@@ -1,0 +1,144 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-07 $
+% $Pfad: GitHub/ML25-11-QR-Code-Recognition/report/Contents/en/Introduction.tex $
+% $Version: 5.0 - Revised with Honest Findings $
+%
+% $Project: ML25-11-QR-Code-Recognition $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Introduction}
+
+Quick Response (QR) codes have become ubiquitous tools for rapid information encoding and retrieval in modern applications ranging from mobile payments to inventory management \cite{ISO:2015}. While desktop and mobile devices easily handle QR code detection, embedded systems face significant challenges due to limited computational resources and memory constraints \cite{OpenMV:2024}. 
+
+OpenMV's built-in \texttt{img.find\_qrcodes()} method, which integrates Daniel Beer's quirc library directly into the MicroPython firmware \cite{OpenMV:QRRelease2016, Beer:quirc}, processes every camera frame through decoding operations---even when frames contain no QR codes. This project investigates whether machine learning pre-filtering can optimize this process on resource-constrained embedded platforms. Specifically, it explores deploying a lightweight convolutional neural network (CNN) on the OpenMV Portenta H7 to perform rapid binary classification (QR present vs.\ absent) before invoking \texttt{img.find\_qrcodes()} \cite{LeCun:2015}.
+
+The system's performance is evaluated through comprehensive benchmarking comparing CNN-enabled versus standard \texttt{img.find\_qrcodes()} operation, alongside established desktop libraries (pyzbar, qreader, OpenCV) using standardized test datasets spanning QR code versions 1-40 and all error correction levels. Importantly, this evaluation reveals that CNN pre-filtering introduces substantial overhead that exceeds the operation it aims to optimize---a finding with significant implications for similar embedded ML optimization efforts.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.65\textwidth]{../../Images/Introduction/QRcodeEverywhere}
+	\caption{QR codes are Everywhere ! }
+	\label{fig:qrcodeeverywhere}
+\end{figure}
+
+\section{Introduction to the Project}
+
+This project develops a CNN-augmented QR code scanner using the Arduino Portenta H7 with LoRa Vision Shield operating within the OpenMV ecosystem. The system implements a two-stage detection pipeline investigating the hypothesis that CNN-based pre-filtering can reduce unnecessary \texttt{img.find\_qrcodes()} invocations. A lightweight binary CNN classifier performs classification on a center-cropped 96×96 pixel region, outputting a confidence score between 0 and 1. Only frames exceeding a configurable threshold (default: 0.9) proceed to the QR decoding stage using OpenMV's built-in \texttt{img.find\_qrcodes()} method.
+
+The OpenMV Portenta H7 platform provides the hardware foundation, featuring dual-core ARM processing (Cortex-M7 at 480 MHz, Cortex-M4 at 240 MHz) and 1 MB internal RAM \cite{OpenMV:2024}. The Arduino Portenta Vision Shield - LoRa integrates the Himax HM01B0 ultra-low-power monochrome camera sensor with 320×320 pixel resolution (supporting QVGA 320×240). The OpenMV firmware version 4.7.0 enables deployment of TensorFlow Lite models with INT8 quantization, allowing CNN inference on microcontroller-class processors \cite{TFLite:2024}. The system operates entirely in MicroPython, with OpenMV's \texttt{img.find\_qrcodes()} leveraging quirc (Daniel Beer's lightweight QR code library) integrated directly into the firmware \cite{MicroPython:2024}.
+
+The binary CNN implements a compact three-layer convolutional architecture (16, 32, 64 filters) with max-pooling and dropout regularization, achieving >90\% classification accuracy on validation data while maintaining approximately 600-700 KB model size. The development process follows the Knowledge Discovery in Databases (KDD) methodology adapted for machine learning workflows: dataset collection with OpenMV camera captures, data preprocessing and organization, CNN model training with TensorFlow/Keras \cite{Keras:2024}, model quantization to INT8 format using TensorFlow Lite converter, and deployment to OpenMV with performance validation \cite{TFLite:2024}.
+
+The project employs test datasets spanning QR code versions 1 through 40 with all error correction levels (L: 7\%, M: 15\%, Q: 25\%, H: 30\% recovery) to evaluate detection performance \cite{ISO:2015}. Performance metrics including decode time, framerate, success rates, and CNN inference overhead are automatically logged to a Supabase cloud database, enabling statistical analysis across different QR code complexities \cite{Supabase:2024}. Comparative benchmarking against desktop libraries provides context for embedded system capabilities, though methodological differences in testing environments (live camera vs.\ pre-captured images) must be considered when interpreting cross-platform comparisons.
+
+\section{Challenges}
+
+The development of CNN-augmented QR code detection for embedded platforms presents several technical challenges that must be addressed to achieve practical deployment.
+
+\begin{itemize}
+	\item \textbf{Resource Constraints on Embedded Platforms}: The OpenMV Portenta H7 operates with 1 MB internal RAM (Add on 8 MB external SDRAM) and processing speeds in hundreds of megahertz---significantly less than desktop processors operating in the gigahertz range \cite{OpenMV:2024}. Traditional QR detection algorithms that work well on desktop systems may exceed embedded platform capabilities when processing frames at acceptable rates. Battery-operated handheld devices require minimizing energy consumption, making continuous frame processing particularly costly.
+	
+	\item \textbf{CNN Model Optimization for Microcontrollers}: Deploying CNN models on microcontrollers requires aggressive optimization including quantization, which converts floating-point operations to integer arithmetic \cite{TFLite:2024}. INT8 quantization reduces model size and increases inference speed but introduces quantization errors that can degrade classification accuracy. Convolutional neural networks process images through multiple layers of learned filters that extract hierarchical features (edges, textures, patterns), differing from traditional artificial neural networks (ANNs) that process flat input vectors without spatial awareness \cite{LeCun:2015, CS231n:2024}.
+	
+	\item \textbf{Inference Overhead vs.\ Optimization Benefit}: For CNN pre-filtering to provide net performance improvement, inference time must be substantially lower than the operation being optimized. If CNN inference overhead approaches or exceeds QR decoding time, the optimization strategy becomes counterproductive. This constraint is particularly challenging on resource-constrained platforms where both CNN inference and traditional algorithms operate under severe computational limitations.
+	
+	\item \textbf{Variability in QR Code Specifications}: QR codes range from version 1 (21×21 modules) to version 40 (177×177 modules) with four error correction levels, creating substantial variability in decoding complexity \cite{ISO:2015}. Environmental factors including lighting variations, perspective distortion, and motion blur further complicate reliable detection. While OpenMV's integrated quirc firmware supports QR versions 1-40 algorithmically, the Himax HM01B0 camera sensor's limited resolution (320×320 pixels) constrains practical detection to approximately version 7 (45×45 modules), as higher-version codes require more pixels for reliable module detection.
+	
+	\item \textbf{Benchmarking Across Different Platforms}: Comparing embedded system performance against desktop libraries presents significant methodological challenges. This project compares two fundamentally different testing scenarios: (1) embedded platform processing live camera captures in real-time with OpenMV \texttt{img.find\_qrcodes()} (quirc firmware in MicroPython), and (2) desktop libraries processing pre-captured PNG image files with optimized Python implementations. Performance differences reflect the combined effects of hardware capabilities (~1000× computational power difference), software runtime environments (MicroPython interpreter vs.\ compiled native libraries), and input methodologies (live camera acquisition vs.\ file I/O). Cross-platform comparisons must be interpreted as comparisons of practical deployment scenarios rather than pure algorithmic efficiency.
+\end{itemize}
+
+\section{Solution}
+
+This project implements and evaluates a two-stage QR code detection system combining CNN-based pre-filtering with OpenMV's \texttt{img.find\_qrcodes()} method to investigate optimization potential on embedded platforms.
+
+\begin{itemize}
+	\item \textbf{Two-Stage Detection Architecture}: The system processes each camera frame through a binary CNN classifier trained to distinguish frames containing QR codes from empty frames. Only frames exceeding a configurable threshold proceed to \texttt{img.find\_qrcodes()}. This architecture enables empirical evaluation of whether CNN pre-filtering provides net performance benefit in real-world deployment.
+	
+	\item \textbf{Optimized CNN Model with INT8 Quantization}: The binary classifier uses a compact three-layer convolutional architecture with INT8 post-training quantization, reducing model size to approximately 600-700 KB while maintaining >90\% classification accuracy \cite{TFLite:2024}. The quantization process uses a representative dataset of 200 images to calibrate quantization parameters, demonstrating successful deployment of quantized models on microcontroller-class hardware.
+	
+	\item \textbf{Modular Software Design}: The system implements five specialized MicroPython modules handling CNN inference (\texttt{binaryCnnScanner.py}), WiFi connectivity (\texttt{networkManager.py}), LED status feedback (\texttt{ledController.py}), and configuration management (\texttt{config.py}) \cite{MicroPython:2024}. This modularity facilitates systematic performance evaluation by enabling independent testing of CNN-enabled versus standard \texttt{img.find\_qrcodes()} operation under identical hardware and environmental conditions.
+	
+	\item \textbf{Cloud-Based Performance Monitoring}: The system incorporates WiFi connectivity and automated data logging to a Supabase cloud database, capturing comprehensive performance metrics including \texttt{img.find\_qrcodes()} decode time, CNN inference time, framerate, QR version and error correction level, and system configuration \cite{Supabase:2024}. This infrastructure enables rigorous comparative analysis of CNN-enabled versus standard \texttt{img.find\_qrcodes()} operation.
+	
+	\item \textbf{Systematic Testing Framework}: The project implements comprehensive testing infrastructure comprising automated QR code generation with configurable parameters (versions 1-40, all ECC levels), multi-library benchmark evaluation across desktop platforms, and data analysis pipeline producing comparative visualizations. This methodology ensures reproducible results and enables fair comparison within each testing environment.
+\end{itemize}
+
+\section{Applications}
+
+This project serves primarily as a research platform for investigating the feasibility and performance characteristics of CNN-augmented QR detection on resource-constrained embedded platforms. The complete pipeline---from CNN training through quantization to deployment with performance monitoring---provides empirical evidence for understanding trade-offs in embedded machine learning optimization, specifically comparing CNN pre-filtering overhead against OpenMV's native \texttt{img.find\_qrcodes()} performance.
+
+The comprehensive benchmarking framework comparing desktop libraries (OpenCV, pyzbar, qreader) with embedded MicroPython \texttt{img.find\_qrcodes()} establishes performance baselines across different deployment scenarios. These findings inform design decisions for practical applications including retail environments for price verification and stock checking, warehouse operations for package tracking, and access control systems requiring embedded vision capabilities.
+
+Additionally, the project demonstrates educational value as a teaching tool for embedded machine learning workflows, encompassing dataset preparation, model training and quantization, embedded deployment, and systematic performance evaluation.
+
+\section{Limitations}
+
+Several limitations must be acknowledged when interpreting results and considering practical deployment of this system. These limitations have significant implications for the validity and scope of conclusions drawn from the evaluation.
+
+\begin{itemize}
+	\item \textbf{Cross-Platform Testing Methodology}: The testing methodology involves fundamentally different environments for embedded and desktop platforms. OpenMV implementations (both CNN-enabled and standard \texttt{img.find\_qrcodes()} operation) process live camera captures from the Himax HM01B0 sensor in real-time, including image acquisition overhead, sensor noise, and environmental variability (lighting, focus, motion). Desktop libraries (OpenCV, pyzbar, qreader) process pre-captured PNG files with consistent quality and no acquisition overhead. These methodological differences mean performance comparisons between platforms reflect practical deployment scenarios rather than pure algorithmic efficiency. Comparisons within the embedded platform (CNN-enabled vs.\ standard \texttt{img.find\_qrcodes()}) remain valid as they share identical testing conditions.
+	
+	\item \textbf{Hardware and Runtime Environment Disparity}: Desktop testing uses a MacBook Air (M1/M2, 8GB RAM) running Python 3.12 with optimized native library implementations. Embedded testing uses Arduino Portenta H7 (ARM Cortex-M7 @ 480MHz, 1MB RAM) running MicroPython interpreter. This represents approximately 1000× difference in computational resources and fundamentally different runtime environments. Performance metrics reflect the combined effects of hardware capabilities, software optimization levels, and runtime efficiency.
+	
+	\item \textbf{Platform-Specific Findings}: The evaluation focuses on the OpenMV Portenta H7 platform. Performance characteristics, particularly CNN inference overhead and QR decoding times, may differ substantially on other embedded platforms or higher-capability systems running embedded Linux. Findings should not be generalized beyond similar microcontroller-class hardware without additional validation.
+	
+	\item \textbf{CNN Overhead in Real-World Operation}: Deployment testing reveals that CNN inference overhead (137ms per frame) substantially exceeds \texttt{img.find\_qrcodes()} decoding time (35-43ms per frame), resulting in net performance degradation. This finding indicates that CNN pre-filtering does not provide optimization benefit in any tested scenario on this platform. The theoretical advantage of skipping empty frames cannot be realized when inference cost exceeds the operation being optimized.
+	
+	\item \textbf{Framerate Impact}: CNN-enabled operation reduces system framerate from approximately 50 FPS to 7 FPS, representing an 86\% decrease in responsiveness. This substantial impact limits practical applicability even in scenarios where intermittent QR code detection might theoretically benefit from pre-filtering.
+	
+	\item \textbf{Binary Classification Approach}: The CNN provides only binary classification (QR present vs.\ absent) without estimating QR code version, error correction level, or providing localization information. More sophisticated architectures might provide additional functionality but would likely increase inference overhead further.
+	
+	\item \textbf{Version Support Constraints}: While OpenMV's integrated quirc firmware algorithmically supports QR codes from version 1 to version 40, the Himax HM01B0 camera sensor's 320×320 pixel resolution limits practical detection capability to approximately version 7 (45×45 modules). Higher-version QR codes contain more densely packed modules that exceed the sensor's spatial resolution for reliable detection. This represents a hardware rather than software limitation. Desktop libraries tested with high-resolution image files support the full version range (1-40).
+	
+	\item \textbf{Clean Test Dataset}: The evaluation dataset consists of well-formed QR codes without intentional damage, degradation, or challenging environmental conditions. Real-world robustness under adverse conditions (partial occlusion, extreme angles, poor lighting) requires additional field testing. However, the controlled dataset enables reproducible comparative analysis.
+	
+	\item \textbf{Sample Size Disparity}: Desktop library testing uses comprehensive datasets (320 scans per library), while embedded testing uses reduced datasets (25-30 captures). This disparity should be considered when comparing statistical reliability of results across platforms.
+\end{itemize}
+
+\section{Key Findings Preview}
+
+Before proceeding with detailed technical documentation, it is important to establish the primary empirical findings that emerged from this investigation:
+
+\begin{itemize}
+	\item \textbf{CNN Deployment Success}: The project successfully demonstrates deployment of a quantized CNN model on microcontroller-class hardware, achieving >90\% classification accuracy with a compact model size suitable for resource-constrained platforms.
+	
+	\item \textbf{Optimization Hypothesis Not Validated}: CNN pre-filtering adds substantial overhead (137ms inference time) that exceeds \texttt{img.find\_qrcodes()} processing time (35-43ms), resulting in 309\% increase in total processing time and 86\% reduction in framerate. The optimization hypothesis---that CNN pre-filtering would improve overall system efficiency---is not supported by deployment testing.
+	
+	\item \textbf{Embedded ML Pipeline Established}: The complete workflow from training through quantization to deployment with performance monitoring, following the KDD process methodology, provides a validated approach for similar embedded ML projects, including valuable lessons about when optimization strategies succeed or fail.
+	
+	\item \textbf{Deployment Platform Comparison}: Comprehensive benchmarking across desktop Python libraries and embedded MicroPython \texttt{img.find\_qrcodes()} establishes performance baselines for different QR detection deployment scenarios, informing practical design decisions while acknowledging methodological constraints in cross-platform interpretation.
+\end{itemize}
+
+These findings demonstrate that negative results---learning what does not work and why---provide valuable contributions to the embedded machine learning field. The rigorous documentation of this optimization attempt, including its limitations, informs future efforts to deploy ML-based optimizations on resource-constrained platforms.
+
+\section{Structure of the Report}
+
+This report documents the complete development, implementation, and evaluation of the CNN-augmented QR code scanner across eleven parts.
+
+\begin{itemize}
+	\item \textbf{Part I: Domain Knowledge - Application} (\autoref{part:application}) provides context for QR code applications and scanning requirements.
+	
+	\item \textbf{Part II: Domain Knowledge - Hardware} (\autoref{part:hardware}) details the OpenMV Portenta H7 platform specifications, Arduino Portenta Vision Shield - LoRa with Himax HM01B0 camera sensor, and hardware configuration.
+	
+	\item \textbf{Part III: Domain Knowledge - Machine Learning/Algorithms} (\autoref{part:algorithms}) explains CNN fundamentals, binary classification, and OpenMV's \texttt{img.find\_qrcodes()} method with integrated quirc library.
+	
+	\item \textbf{Part IV: Domain Knowledge - Tools} (\autoref{part:tools}) documents software tools including OpenMV IDE, MicroPython, TensorFlow/Keras, and testing frameworks.
+	
+	\item \textbf{Part V: Methodology} (\autoref{part:methodology}) describes the systematic development approach following the Knowledge Discovery in Databases (KDD) process adapted for machine learning workflows.
+	
+	\item \textbf{Part VI: Development} (\autoref{part:development}) documents the development process from data collection through CNN training and validation.
+	
+	\item \textbf{Part VII: Development to Deployment} (\autoref{part:deploymentTOdeployment}) covers model conversion including TensorFlow Lite quantization and MicroPython integration.
+	
+	\item \textbf{Part VIII: Deployment} (\autoref{part:deployment}) describes the deployed system architecture and operational procedures.
+	
+	\item \textbf{Part IX: Monitoring} (\autoref{part:monitoring}) explains the cloud-based performance monitoring infrastructure and data logging.
+	
+	\item \textbf{Part X: Verification - Evaluation - Conclusion} (\autoref{part:evaluation}) presents empirical results including decode time analysis, success rates, CNN overhead assessment, comparative benchmarking across platforms, and critical analysis of why the optimization strategy did not achieve intended benefits. This section provides detailed interpretation of findings and their implications for embedded ML optimization.
+	
+	\item \textbf{Part XI: Appendix} contains supplementary materials including source code, configuration parameters, and performance data tables.
+\end{itemize}

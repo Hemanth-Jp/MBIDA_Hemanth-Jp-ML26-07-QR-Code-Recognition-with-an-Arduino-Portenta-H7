@@ -1,0 +1,232 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2026-01-04 15:37:07Z $
+% $Pfad: GitHub/ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/Presentations/QRcodeRecognitionPresentation/slides/solutions.tex $
+% $Version: 1 $
+%
+% $Project: ML26-07 QR code Recognition with an Arduino Portenta H7 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\Mysection{Own Solutions}
+
+\STANDARD{Two-Stage Detection Architecture}
+{
+  \begin{figure}[H]
+    \centering
+    \input{images/solutions/detectionPipeline}
+  \end{figure}
+  
+  \vspace{2.5em}
+  
+  \textbf{Research Implementation: Testing the CNN Pre-filtering Hypothesis} \cite{LeCun:2015}
+  \begin{itemize}
+    \item \textbf{Stage 1 (CNN):} Binary classification (QR present vs. absent)
+    \begin{itemize}
+      \item Inference time: \textasciitilde137ms (measured in deployment)
+      \item Processes center 96×96 region
+      \item Confidence threshold: 0.9 (configurable)
+    \end{itemize}
+    \item \textbf{Stage 2 (QR Decode):} \texttt{img.find\_qrcodes()} only if CNN accepts
+    \begin{itemize}
+      \item Decode time: \textasciitilde 40ms
+      \item \textbf{Key finding:} CNN overhead (137ms) \textgreater\ decode time (40ms)
+    \end{itemize}
+  \end{itemize}
+}
+
+\STANDARD{CNN Model Architecture}
+{
+  \begin{figure}[H]
+    \centering
+    \input{images/solutions/cnnArchitecture}
+  \end{figure}
+  
+  \vspace{-0.5em}
+  
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Network Design} \cite{CS231n:2024,OShea:2015}
+      \begin{itemize}
+        \item Input: 96×96 grayscale
+        \item 3 convolutional blocks
+        \item Filters: 16 → 32 → 64
+        \item Max pooling after each block
+        \item Dense layers: 64 units → 1 (sigmoid)
+      \end{itemize}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \textbf{Optimization Strategy}
+      \begin{itemize}
+        \item Dropout (0.5) for regularization
+        \item Early stopping (patience: 10)
+        \item Learning rate reduction
+        \item Binary cross-entropy loss
+        \item Validation accuracy: \textgreater 95\%
+      \end{itemize}
+    \end{column}
+  \end{columns}
+}
+
+\STANDARD{INT8 Quantization Pipeline}
+{
+	\begin{columns}[T] % top-aligned columns
+		
+		% LEFT COLUMN — Diagram
+		\begin{column}{0.48\textwidth}
+			\centering
+			\vspace{0.3em}
+			\input{images/solutions/quantizationWorkflow}
+		\end{column}
+		
+		% RIGHT COLUMN — Explanation
+		\begin{column}{0.48\textwidth}
+			\textbf{Achieving 30× Size Reduction} \cite{TFLite:2024,Jacob:2018}
+
+			
+			\begin{itemize}
+				\item \textbf{Full precision model (H5):} \(\sim\)7.4MB parameters
+				
+				\item \textbf{Post-training quantization:}
+				\begin{itemize}
+					\item Representative dataset: 200 calibration images  
+					(100 QR + 100 non-QR)
+					\item Input / Output tensors: UINT8 (0–255)
+				\end{itemize}
+				
+				\item \textbf{Quantized model (TFLite):} \(\sim\)600-700 KB
+				
+				\item \textbf{Accuracy retention:} \(>90\%\)  
+				(minimal degradation)
+				
+				\item \textbf{Deployment success:}quantized CNN on microcontroller
+			\end{itemize}
+		\end{column}
+		
+	\end{columns}
+}
+
+\STANDARD{Modular Software Architecture}
+{
+  \begin{figure}[H]
+    \centering
+    \input{images/solutions/softwareModules}
+  \end{figure}
+  
+  \vspace{3.5em}
+  
+  \textbf{Five Specialized MicroPython Modules} \cite{MicroPython:2024}
+  \begin{enumerate}
+    \item \texttt{binaryCnnScanner.py} -- CNN inference \& QR detection
+    \item \texttt{networkManager.py} -- WiFi connectivity \& Supabase uploads
+    \item \texttt{ledController.py} -- RGB LED visual feedback
+    \item \texttt{config.py} -- Centralized configuration management
+    \item \texttt{main.py} -- System orchestration \& main loop
+  \end{enumerate}
+  
+  \textbf{Benefits:} Independent testing, easy CNN enable/disable, maintainability
+}
+
+\STANDARD{Cloud-Based Performance Monitoring}
+{
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Real-time Data Logging} \cite{Supabase:2024}
+      \begin{itemize}
+        \item WiFi connection on boot
+        \item Automatic Supabase upload after each successful scan
+        \item Captures comprehensive metrics:
+        \begin{itemize}
+          \item QR payload \& metadata
+          \item Version \& ECC level
+          \item CNN detection time
+          \item QR decoding time
+          \item Camera IP \& FPS
+        \end{itemize}
+      \end{itemize}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \textbf{Analysis Infrastructure}
+      \begin{itemize}
+        \item Centralized cloud database
+        \item Enables comparative analysis:
+        \begin{itemize}
+          \item OpenMV vs. desktop libraries
+          \item CNN-enabled vs. disabled
+          \item Performance by QR version
+          \item Performance by ECC level
+        \end{itemize}
+        \item Python visualizations via \texttt{generateAnalysisPlots.py}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+}
+
+\STANDARD{Systematic Testing Framework}
+{
+  \textbf{Comprehensive Evaluation Methodology}
+  
+  \vspace{0.5em}
+  
+  \begin{enumerate}
+    \item \textbf{QR Code Generation:} \texttt{GenerateTestQRcodes.py}
+    \begin{itemize}
+      \item Configurable version range (1-40) \cite{ISO:2015}
+      \item All error correction levels (L, M, Q, H)
+      \item Labeled images with descriptive metadata
+      \item Organized directory structure by ECC level
+    \end{itemize}
+    
+    \vspace{0.3em}
+    
+    \item \textbf{Multi-Library Benchmark:} \texttt{QRbenchmark.py}
+    \begin{itemize}
+      \item Tests pyzbar, qreader, OpenCV on identical images \cite{Pyzbar:2024,QReader:2024,OpenCV:2024}
+      \item Measures decode time for each library
+      \item Extracts QR version \& ECC from payload
+      \item Uploads results to Supabase for unified analysis
+    \end{itemize}
+    
+    \vspace{0.3em}
+    
+    \item \textbf{Data Analysis:} Python 12 visualizations via \texttt{generateAnalysisPlots.py}
+  \end{enumerate}
+}
+
+\STANDARD{Visual Feedback System}
+{
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{LED Status Indicators}
+      \begin{itemize}
+        \item \textcolor{blue}{\textbf{Blue blinking}} -- WiFi connecting
+        \item \textcolor{green}{\textbf{Green solid}} -- Ready to scan
+        \item \textbf{White solid} -- Uploading data
+        \item \textcolor{cyan}{\textbf{Cyan solid}} -- Lockout (6s cooldown)
+        \item \textcolor{red}{\textbf{Red blinking}} -- Upload error
+      \end{itemize}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \textbf{Error States (System Halt)}
+      \begin{itemize}
+        \item \textcolor{purple}{\textbf{Purple}} (Red + Blue) -- WiFi failed
+        \item \textcolor{yellow}{\textbf{Yellow}} (Red + Green) -- CNN load failed
+      \end{itemize}
+      
+      \vspace{0.5em}
+      
+      \textbf{Lockout Mechanism}
+      \begin{itemize}
+        \item 6-second cooldown after scan
+        \item Prevents duplicate uploads
+        \item Visible cyan LED feedback
+      \end{itemize}
+    \end{column}
+  \end{columns}
+}

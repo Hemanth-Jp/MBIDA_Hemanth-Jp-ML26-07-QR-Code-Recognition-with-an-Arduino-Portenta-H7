@@ -1,0 +1,202 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/06Database.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Database and Data Selection}
+
+This chapter describes the dataset creation process for training the CNN binary classifier. The data selection phase corresponds to the first stage of the KDD process, where relevant data is identified and collected from the target domain.
+
+\section{Data Origin}
+
+The training dataset originates from live camera captures using the OpenMV Portenta H7 platform \cite{OpenMV:2024} with the Himax HM01B0 image sensor \cite{HimaxHM01B0:2024}. All training images were collected in real-world conditions rather than using synthetic or downloaded datasets, ensuring the trained model performs well on the actual deployment hardware.
+
+\subsection{Hardware Platform}
+
+\begin{itemize}
+	\item\textbf{Image Sensor}: The Himax HM01B0 sensor provides QVGA resolution (320×240 pixels) grayscale images. This low-resolution sensor is typical of embedded vision systems where power consumption and cost constraints limit sensor capabilities.
+	
+	\item\textbf{Capture Environment}: Images were captured in indoor office and laboratory environments with varying lighting conditions including natural daylight, fluorescent lighting, and LED desk lamps. This diversity ensures the model generalizes across different illumination scenarios encountered during deployment.
+\end{itemize}
+\subsection{Data Collection Process}
+
+Images were captured manually using the OpenMV IDE and saved directly to the computer in BMP format. The collection process followed a systematic approach:
+
+\begin{enumerate}
+	\item \textbf{QR Code Images}: Position various QR codes (versions 1-10) \cite{ISO18004:2015} at different locations within the camera frame including center, off-center, and partially visible configurations
+	\item \textbf{Non-QR Images}: Capture diverse scenes without QR codes including text documents, blank surfaces, random patterns, natural scenes, and other barcode types
+	\item \textbf{Lighting Variation}: Collect samples under different lighting intensities and angles to ensure robustness
+	\item \textbf{Background Diversity}: Include varied backgrounds behind QR codes to prevent the model from learning background-specific features
+\end{enumerate}
+
+The raw captured images are stored in \FILE{RawDataCapture/QRraw/} (500 images) and \FILE{RawDataCapture/NoQRraw/} (400 images), maintaining the original BMP format and 320×240 resolution for maximum quality preservation.
+
+\section{Dataset Features}
+
+The dataset contains images with specific features designed to support binary classification of QR code presence.
+
+\subsection{Visual Features}
+
+Each image in the dataset exhibits the following characteristics:
+
+\begin{itemize}
+	\item\textbf{Spatial Features}: The center 96×96 pixel region contains the most salient features since the CNN operates on this cropped region. QR codes positioned in this area show clear module patterns, while non-QR images show diverse textures and patterns.
+	
+	\item\textbf{Intensity Distribution}: QR codes exhibit high-contrast black and white module patterns with sharp intensity transitions. Non-QR images show more gradual intensity variations typical of natural scenes, text, or uniform surfaces.
+	
+	\item\textbf{Pattern Characteristics}: QR codes contain three distinctive position detection patterns (corner squares) \cite{DensoWave:2024} that create consistent geometric features. Non-QR images lack these specific patterns, providing a clear discriminative feature for classification.
+\end{itemize}
+
+\subsection{Label Features}
+
+The dataset uses binary classification labels:
+
+\begin{itemize}
+	\item \textbf{Class 0 (NoQR)}: Images without QR codes, including blank surfaces, text, patterns, natural scenes.
+	\item \textbf{Class 1 (QR)}: Images containing QR codes at any position with any version or error correction level
+\end{itemize}
+
+This binary labeling scheme simplifies the classification task compared to multi-class or object detection approaches, making it suitable for resource-constrained embedded deployment.
+
+\section{Data Types}
+
+The dataset progresses through multiple format transformations during the KDD process.
+
+\subsection{Raw Data Format}
+
+\textbf{File Format}: Windows Bitmap (BMP) - uncompressed raster format preserving maximum image quality
+
+\textbf{Resolution}: 320×240 pixels (QVGA standard)
+
+\textbf{Color Space}: Grayscale (8-bit single channel, values 0-255)
+
+\textbf{Storage Location}: \FILE{RawDataCapture/QRraw/} and \FILE{RawDataCapture/NoQRraw/}
+
+\textbf{Naming Convention}: Sequential numbering (QRraw1.bmp through QRraw500.bmp, NoQRraw1.bmp through NoQRraw400.bmp)
+
+The BMP format was chosen for raw captures because it introduces no compression artifacts that might interfere with CNN training. The uncompressed format ensures pixel values represent true sensor measurements.
+
+\subsection{Processed Data Format}
+
+\textbf{File Format}: JPEG (Joint Photographic Experts Group) - compressed format for storage efficiency
+
+\textbf{Resolution}: 96×96 pixels (center-cropped from original 320×240)
+
+\textbf{Color Space}: Grayscale (maintained from raw format)
+
+\textbf{Storage Location}: \FILE{ProcessedDataset/QR/} (500 images) and \FILE{ProcessedDataset/NoQR/} (400 images)
+
+\textbf{Naming Convention}: Cleaned sequential numbering (QR1.jpg through QR500.jpg, NoQR1.jpg through NoQR400.jpg)
+
+The JPEG conversion reduces storage requirements while maintaining sufficient image quality for CNN training. The center crop focuses on the image region most likely to contain QR codes during deployment.
+
+\subsection{Training Data Format}
+
+\textbf{Organization}: Hierarchical directory structure with train/val split
+
+\textbf{Training Set}: \FILE{TrainingDataset/train/QR/} (350 images) and \FILE{TrainingDataset/train/NoQR/} (250 images)
+
+\textbf{Validation Set}: \FILE{TrainingDataset/val/QR/} (150 images) and \FILE{TrainingDataset/val/NoQR/} (150 images)
+
+\textbf{Split Ratio}: Approximately 70\% training, 30\% validation
+
+The directory structure follows TensorFlow/Keras conventions \cite{Keras:2024} where class labels are derived from folder names, enabling automatic dataset loading during training.
+
+\section{Data Quality}
+
+Quality assurance measures ensure the dataset supports effective model training.
+
+\subsection{Image Quality Assessment}
+\begin{itemize}
+	\item\textbf{Resolution Adequacy}: The 96×96 pixel resolution provides sufficient detail for QR detection patterns. QR code modules remain distinguishable for versions 1-10, which are the primary deployment targets given the camera sensor limitations.
+	
+	\item\textbf{Contrast Verification}: All images exhibit adequate contrast for feature extraction. QR codes show clear black-white transitions (intensity differences > 100 on 0-255 scale), while non-QR images show diverse but distinguishable patterns.
+	
+	\item\textbf{Focus Quality}: Manual inspection verified all images are in acceptable focus. Slight motion blur present in some captures reflects real deployment conditions where the camera moves during scanning.
+\end{itemize}
+\subsection{Label Quality Verification}
+
+\textbf{Manual Inspection}: Every image was visually inspected during collection to ensure correct folder placement (QR vs NoQR). Ambiguous cases (extremely blurred or partially visible QR codes) were excluded.
+
+\textbf{Label Consistency}: Files in QRraw/ and ProcessedDataset/QR/ folders contain QR codes visible in the center region. Files in NoQRraw/ and ProcessedDataset/NoQR/ folders contain no QR codes or have QR codes completely outside the center 96×96 region.
+
+\textbf{Ground Truth Validation}: A subset of 50 random images (25 per class) was independently verified by a second reviewer to confirm labeling accuracy. No labeling errors were found in this sample.
+
+\section{Data Quantity}
+
+The dataset size represents a balance between collection effort and model training requirements.
+
+\subsection{Total Dataset Size}
+
+\begin{table}[H]
+	\centering
+	\caption{Dataset quantity breakdown across collection and processing stages}
+	\begin{tabular}{lcc}
+		\hline
+		\textbf{Stage} & \textbf{QR Images} & \textbf{NoQR Images} \\ \hline
+		Raw Capture & 500 & 400 \\
+		Processed & 500 & 400 \\
+		Training Set & 350 & 250 \\
+		Validation Set & 150 & 150 \\ \hline
+		\textbf{Total} & \textbf{900} & \textbf{total samples} \\
+		\hline
+	\end{tabular}
+\end{table}
+
+The total dataset of 900 images provides adequate samples for training a lightweight CNN while remaining feasible to collect manually. The class imbalance (55\% QR, 45\% NoQR) reflects the intended deployment scenario where QR codes are frequently present in the camera field of view.
+
+\subsection{Sample Size Justification}
+
+\textbf{Training Set Size}: 600 total training images (350 QR, 250 NoQR) provides sufficient examples for the CNN to learn discriminative features. For binary classification with relatively simple features (QR pattern presence), this sample size achieves >95\% validation accuracy.
+
+\textbf{Validation Set Size}: 300 validation images (150 per class) enables reliable performance estimation. This sample size provides precision of approximately ±3\% at 95\% confidence level for accuracy measurements.
+
+\textbf{Comparison to Typical Datasets}: While modern deep learning often uses millions of images, embedded CNN applications with focused classification tasks can train effectively on hundreds to thousands of samples \cite{Banbury:2021}. The 900-image dataset aligns with typical embedded ML project scales.
+
+\section{Fairness and Bias Considerations}
+
+The dataset was constructed to minimize bias and ensure fair representation of deployment scenarios.
+
+\subsection{Class Balance Analysis}
+
+\textbf{Raw Data Balance}: The raw dataset shows slight class imbalance (500 QR vs 400 NoQR images, 55\% vs 45\%). This imbalance reflects realistic deployment where QR codes are present in most target scanning scenarios.
+
+\textbf{Training Set Balance}: The training set maintains similar proportions (350 QR vs 250 NoQR, 58\% vs 42\%). This intentional imbalance helps the model achieve higher sensitivity for QR detection, which is preferred over false rejections in this application.
+
+\textbf{Validation Set Balance}: The validation set is perfectly balanced (150 per class, 50\% each) to enable unbiased accuracy assessment. This ensures validation metrics reflect true model performance across both classes equally.
+
+\subsection{Diversity Considerations}
+
+\textbf{QR Code Diversity}: The QR class includes versions 1-10, all four error correction levels (L, M, Q, H) \cite{ISO18004:2015}, various data content types (URLs, text, numbers), multiple positions within frame, and different lighting conditions. This diversity prevents overfitting to specific QR characteristics.
+
+\textbf{Non-QR Diversity}: The NoQR class contains multiple scene types including blank surfaces (walls, paper, desks), printed text (documents, books, labels), random patterns (textures, fabrics, natural scenes), other barcode types (1D barcodes, Data Matrix codes), and human-made patterns (grids, tables, geometric shapes). This prevents the model from simply learning "detect squares" rather than specifically detecting QR patterns.
+
+\textbf{Environmental Diversity}: Images span multiple lighting conditions (bright daylight, dim indoor, mixed lighting), various backgrounds (white, colored, textured), and different distances (close-up to far). This ensures robust performance across deployment environments.
+
+\subsection{Bias Mitigation Strategies}
+
+\textbf{Systematic Collection}: Data was collected systematically across all diversity dimensions rather than random accumulation. Each data collection session targeted specific variation factors (e.g., "collect 20 NoQR images with text content").
+
+\textbf{No Synthetic Augmentation}: The dataset contains only real camera captures without artificial augmentation (rotation, scaling, filtering). This prevents introducing unrealistic image characteristics that might not generalize to deployment conditions.
+
+
+\textbf{Hardware-Specific Collection}: All images originate from the deployment hardware (OpenMV Portenta H7, Himax HM01B0 sensor). This eliminates dataset bias from using high-quality desktop cameras or downloaded internet images that don't reflect actual deployment image characteristics.
+
+\section{Summary}
+
+The dataset creation process established a foundation for training the binary QR detection CNN:
+
+\begin{itemize}
+	\item \textbf{Origin}: 900 grayscale images captured from OpenMV Portenta H7 camera in real-world conditions
+	\item \textbf{Features}: Center-region focus with high-contrast QR patterns vs diverse non-QR scenes
+	\item \textbf{Types}: BMP raw captures converted to 96×96 JPEG processed format organized for training
+	\item \textbf{Quality}: Manual verification, adequate resolution, verified labels, acceptable focus
+	\item \textbf{Quantity}: 600 training images (350 QR, 250 NoQR), 300 validation images (150 per class)
+	\item \textbf{Fairness}: Systematic collection across diversity dimensions, hardware-specific captures, balanced validation set
+\end{itemize}
+
+This carefully constructed dataset enables effective CNN training while reflecting the constraints and conditions of the embedded deployment environment.

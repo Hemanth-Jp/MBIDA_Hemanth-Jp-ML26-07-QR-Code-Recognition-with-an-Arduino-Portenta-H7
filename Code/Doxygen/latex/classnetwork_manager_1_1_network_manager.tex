@@ -1,0 +1,165 @@
+\doxysection{network\+Manager.\+Network\+Manager Class Reference}
+\hypertarget{classnetwork_manager_1_1_network_manager}{}\label{classnetwork_manager_1_1_network_manager}\index{networkManager.NetworkManager@{networkManager.NetworkManager}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classnetwork_manager_1_1_network_manager_a0d186ebba5ecceddd0119df3df8ccabf}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self)
+\item 
+\mbox{\hyperlink{classnetwork_manager_1_1_network_manager_a5d51c3ef186ededfac506b7f083fdf94}{connect\+Wifi}} (self, led\+\_\+controller=None)
+\item 
+\mbox{\hyperlink{classnetwork_manager_1_1_network_manager_a96a730d83db73921f3e5c69475a0992a}{is\+Connected}} (self)
+\item 
+\mbox{\hyperlink{classnetwork_manager_1_1_network_manager_a11c2c14417a49301c1495f6eab27ac45}{upload\+To\+Supabase}} (self, data)
+\item 
+\mbox{\hyperlink{classnetwork_manager_1_1_network_manager_ae14fce74ced6cfb0c0bbfad71552d8bb}{get\+Scan\+Count}} (self)
+\item 
+\mbox{\hyperlink{classnetwork_manager_1_1_network_manager_aa56b8ef3bf87ec6af2f2c3fd2af77235}{get\+Camera\+Ip}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classnetwork_manager_1_1_network_manager_ae326853fa810567a00e907ed0f4b6069}{wlan}} = network.\+WLAN(network.\+STA\+\_\+\+IF)
+\item 
+str \mbox{\hyperlink{classnetwork_manager_1_1_network_manager_a497b29b7f3c753bd310202c70337305f}{camera\+Ip}} = "{}offline"{}
+\item 
+int \mbox{\hyperlink{classnetwork_manager_1_1_network_manager_a743639d58f35cd865d1c2e8998474890}{scan\+Count}} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief Manager for network operations
+@details Handles WiFi connection, connectivity status, and Supabase uploads
+         with error handling and memory management
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{network_manager_8py_source_l00028}{28}} of file \mbox{\hyperlink{network_manager_8py_source}{network\+Manager.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classnetwork_manager_1_1_network_manager_a0d186ebba5ecceddd0119df3df8ccabf}\index{networkManager.NetworkManager@{networkManager.NetworkManager}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!networkManager.NetworkManager@{networkManager.NetworkManager}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{classnetwork_manager_1_1_network_manager_a0d186ebba5ecceddd0119df3df8ccabf} 
+network\+Manager.\+Network\+Manager.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Initialize network manager
+@details Sets up WiFi interface and initializes tracking variables
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{network_manager_8py_source_l00035}{35}} of file \mbox{\hyperlink{network_manager_8py_source}{network\+Manager.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classnetwork_manager_1_1_network_manager_a5d51c3ef186ededfac506b7f083fdf94}\index{networkManager.NetworkManager@{networkManager.NetworkManager}!connectWifi@{connectWifi}}
+\index{connectWifi@{connectWifi}!networkManager.NetworkManager@{networkManager.NetworkManager}}
+\doxysubsubsection{\texorpdfstring{connectWifi()}{connectWifi()}}
+{\footnotesize\ttfamily \label{classnetwork_manager_1_1_network_manager_a5d51c3ef186ededfac506b7f083fdf94} 
+network\+Manager.\+Network\+Manager.\+connect\+Wifi (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{led\+\_\+controller}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Connect to WiFi network with optional LED blinking
+@details Attempts to connect to configured WiFi network with timeout.
+         Optionally provides visual feedback via LED controller.
+@param led_controller Optional LedController instance for visual feedback
+@return True if connection successful, False otherwise
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{network_manager_8py_source_l00045}{45}} of file \mbox{\hyperlink{network_manager_8py_source}{network\+Manager.\+py}}.
+
+\Hypertarget{classnetwork_manager_1_1_network_manager_aa56b8ef3bf87ec6af2f2c3fd2af77235}\index{networkManager.NetworkManager@{networkManager.NetworkManager}!getCameraIp@{getCameraIp}}
+\index{getCameraIp@{getCameraIp}!networkManager.NetworkManager@{networkManager.NetworkManager}}
+\doxysubsubsection{\texorpdfstring{getCameraIp()}{getCameraIp()}}
+{\footnotesize\ttfamily \label{classnetwork_manager_1_1_network_manager_aa56b8ef3bf87ec6af2f2c3fd2af77235} 
+network\+Manager.\+Network\+Manager.\+get\+Camera\+Ip (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get camera IP address
+@return String containing IP address or "offline" if not connected
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{network_manager_8py_source_l00166}{166}} of file \mbox{\hyperlink{network_manager_8py_source}{network\+Manager.\+py}}.
+
+\Hypertarget{classnetwork_manager_1_1_network_manager_ae14fce74ced6cfb0c0bbfad71552d8bb}\index{networkManager.NetworkManager@{networkManager.NetworkManager}!getScanCount@{getScanCount}}
+\index{getScanCount@{getScanCount}!networkManager.NetworkManager@{networkManager.NetworkManager}}
+\doxysubsubsection{\texorpdfstring{getScanCount()}{getScanCount()}}
+{\footnotesize\ttfamily \label{classnetwork_manager_1_1_network_manager_ae14fce74ced6cfb0c0bbfad71552d8bb} 
+network\+Manager.\+Network\+Manager.\+get\+Scan\+Count (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get total number of successful scans
+@return Integer count of successfully uploaded scans
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{network_manager_8py_source_l00159}{159}} of file \mbox{\hyperlink{network_manager_8py_source}{network\+Manager.\+py}}.
+
+\Hypertarget{classnetwork_manager_1_1_network_manager_a96a730d83db73921f3e5c69475a0992a}\index{networkManager.NetworkManager@{networkManager.NetworkManager}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!networkManager.NetworkManager@{networkManager.NetworkManager}}
+\doxysubsubsection{\texorpdfstring{isConnected()}{isConnected()}}
+{\footnotesize\ttfamily \label{classnetwork_manager_1_1_network_manager_a96a730d83db73921f3e5c69475a0992a} 
+network\+Manager.\+Network\+Manager.\+is\+Connected (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Check if WiFi is connected
+@return True if connected, False otherwise
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{network_manager_8py_source_l00089}{89}} of file \mbox{\hyperlink{network_manager_8py_source}{network\+Manager.\+py}}.
+
+\Hypertarget{classnetwork_manager_1_1_network_manager_a11c2c14417a49301c1495f6eab27ac45}\index{networkManager.NetworkManager@{networkManager.NetworkManager}!uploadToSupabase@{uploadToSupabase}}
+\index{uploadToSupabase@{uploadToSupabase}!networkManager.NetworkManager@{networkManager.NetworkManager}}
+\doxysubsubsection{\texorpdfstring{uploadToSupabase()}{uploadToSupabase()}}
+{\footnotesize\ttfamily \label{classnetwork_manager_1_1_network_manager_a11c2c14417a49301c1495f6eab27ac45} 
+network\+Manager.\+Network\+Manager.\+upload\+To\+Supabase (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{data}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Upload scan data to Supabase
+@details Sends QR scan data to Supabase REST API via HTTP POST.
+         Handles authentication, JSON formatting, and error responses.
+@param data Dictionary containing scan data to upload
+@return True if upload successful, False otherwise
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{network_manager_8py_source_l00096}{96}} of file \mbox{\hyperlink{network_manager_8py_source}{network\+Manager.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classnetwork_manager_1_1_network_manager_a497b29b7f3c753bd310202c70337305f}\index{networkManager.NetworkManager@{networkManager.NetworkManager}!cameraIp@{cameraIp}}
+\index{cameraIp@{cameraIp}!networkManager.NetworkManager@{networkManager.NetworkManager}}
+\doxysubsubsection{\texorpdfstring{cameraIp}{cameraIp}}
+{\footnotesize\ttfamily \label{classnetwork_manager_1_1_network_manager_a497b29b7f3c753bd310202c70337305f} 
+str network\+Manager.\+Network\+Manager.\+camera\+Ip = "{}offline"{}}
+
+
+
+Definition at line \mbox{\hyperlink{network_manager_8py_source_l00042}{42}} of file \mbox{\hyperlink{network_manager_8py_source}{network\+Manager.\+py}}.
+
+\Hypertarget{classnetwork_manager_1_1_network_manager_a743639d58f35cd865d1c2e8998474890}\index{networkManager.NetworkManager@{networkManager.NetworkManager}!scanCount@{scanCount}}
+\index{scanCount@{scanCount}!networkManager.NetworkManager@{networkManager.NetworkManager}}
+\doxysubsubsection{\texorpdfstring{scanCount}{scanCount}}
+{\footnotesize\ttfamily \label{classnetwork_manager_1_1_network_manager_a743639d58f35cd865d1c2e8998474890} 
+int network\+Manager.\+Network\+Manager.\+scan\+Count = 0}
+
+
+
+Definition at line \mbox{\hyperlink{network_manager_8py_source_l00043}{43}} of file \mbox{\hyperlink{network_manager_8py_source}{network\+Manager.\+py}}.
+
+\Hypertarget{classnetwork_manager_1_1_network_manager_ae326853fa810567a00e907ed0f4b6069}\index{networkManager.NetworkManager@{networkManager.NetworkManager}!wlan@{wlan}}
+\index{wlan@{wlan}!networkManager.NetworkManager@{networkManager.NetworkManager}}
+\doxysubsubsection{\texorpdfstring{wlan}{wlan}}
+{\footnotesize\ttfamily \label{classnetwork_manager_1_1_network_manager_ae326853fa810567a00e907ed0f4b6069} 
+network\+Manager.\+Network\+Manager.\+wlan = network.\+WLAN(network.\+STA\+\_\+\+IF)}
+
+
+
+Definition at line \mbox{\hyperlink{network_manager_8py_source_l00040}{40}} of file \mbox{\hyperlink{network_manager_8py_source}{network\+Manager.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+QRcode\+Recognition\+Code/\mbox{\hyperlink{network_manager_8py}{network\+Manager.\+py}}\end{DoxyCompactItemize}

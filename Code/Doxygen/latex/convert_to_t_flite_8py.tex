@@ -1,0 +1,69 @@
+\doxysection{Data\+Set/convert\+To\+TFlite.py File Reference}
+\hypertarget{convert_to_t_flite_8py}{}\label{convert_to_t_flite_8py}\index{DataSet/convertToTFlite.py@{DataSet/convertToTFlite.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespaceconvert_to_t_flite}{convert\+To\+TFlite}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_adb38e5d7c92c92a15149302512230b35}{convert\+To\+TFlite.\+representative\+Dataset}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a9c1a58021e27c72303af1685a0e01677}{convert\+To\+TFlite.\+model}} = tf.\+keras.\+models.\+load\+\_\+model(\textquotesingle{}Models/qr\+Binary\+Cnn.\+h5\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_ad5414069dd4df114ef00de726257a204}{convert\+To\+TFlite.\+converter}} = tf.\+lite.\+TFLite\+Converter.\+from\+\_\+keras\+\_\+model(\mbox{\hyperlink{namespaceconvert_to_t_flite_a9c1a58021e27c72303af1685a0e01677}{model}})
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_aa7db0900dc8ee456a3874d464a4bf72d}{convert\+To\+TFlite.\+optimizations}}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a75f6bca4f511bb06ec6055f2d2adf8bb}{convert\+To\+TFlite.\+representative\+\_\+dataset}}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a8b902e58084bf9571872cd4310fae234}{convert\+To\+TFlite.\+supported\+\_\+ops}}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a65ade7fab779a0001246606634c6e278}{convert\+To\+TFlite.\+inference\+\_\+input\+\_\+type}}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a76172c112df61b8cf8a079522910b2d0}{convert\+To\+TFlite.\+inference\+\_\+output\+\_\+type}}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_ae7c758e0aee542d8602b4fc66d1103a8}{convert\+To\+TFlite.\+tflite\+Model}} = converter.\+convert()
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a5310b35049e8ac0784a3aa8235ffd494}{convert\+To\+TFlite.\+exist\+\_\+ok}}
+\item 
+str \mbox{\hyperlink{namespaceconvert_to_t_flite_a9ffcac9d1bf0d8efd9b894f95628938c}{convert\+To\+TFlite.\+tflite\+Filename}} = \textquotesingle{}Models/qr\+Classifier.\+tflite\textquotesingle{}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a25cbf85568808dcf363bea084e1c6a73}{convert\+To\+TFlite.\+interpreter}} = tf.\+lite.\+Interpreter(model\+\_\+path=\mbox{\hyperlink{namespaceconvert_to_t_flite_a9ffcac9d1bf0d8efd9b894f95628938c}{tflite\+Filename}})
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a89eafab139c118646eddb4f7c9377cfe}{convert\+To\+TFlite.\+input\+Details}} = interpreter.\+get\+\_\+input\+\_\+details()
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_aaa3cb9e49aee243e479a68312aa21e80}{convert\+To\+TFlite.\+output\+Details}} = interpreter.\+get\+\_\+output\+\_\+details()
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a20b0cdea4151939323108ebba2fb94cf}{convert\+To\+TFlite.\+input\+Scale}}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a2fedec2db17497bb732970fd1df094e4}{convert\+To\+TFlite.\+input\+Zero\+Point}}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a160a113d2b2e4018e2c5b7be72ccfca5}{convert\+To\+TFlite.\+output\+Scale}}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a0182c916691a9faf81459970bc4b074e}{convert\+To\+TFlite.\+output\+Zero\+Point}}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_a96d875d0aff704dd32a3c50132871aac}{convert\+To\+TFlite.\+qr\+Images}} = glob.\+glob(\textquotesingle{}Training\+Dataset/train/QR/QR\texorpdfstring{$\ast$}{*}.jpg\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_ae6c6a86ddaf940d8dafc181e4a61f7d3}{convert\+To\+TFlite.\+test\+Img}} = Image.\+open(\mbox{\hyperlink{namespaceconvert_to_t_flite_a96d875d0aff704dd32a3c50132871aac}{qr\+Images}}\mbox{[}0\mbox{]}).convert(\textquotesingle{}L\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_ae35f087d44d34b0b75f7a434bcda3072}{convert\+To\+TFlite.\+test\+Array}} = np.\+array(\mbox{\hyperlink{namespaceconvert_to_t_flite_ae6c6a86ddaf940d8dafc181e4a61f7d3}{test\+Img}}, dtype=np.\+uint8)
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_af02b67e281d15127b9b4a820cb339e69}{convert\+To\+TFlite.\+output}} = interpreter.\+get\+\_\+tensor(\mbox{\hyperlink{namespaceconvert_to_t_flite_aaa3cb9e49aee243e479a68312aa21e80}{output\+Details}}\mbox{[}0\mbox{]}\mbox{[}\textquotesingle{}index\textquotesingle{}\mbox{]})
+\item 
+tuple \mbox{\hyperlink{namespaceconvert_to_t_flite_ae110ff5c31a7dc546141a7c003707d83}{convert\+To\+TFlite.\+output\+Float}} = (output.\+astype(np.\+float32) -\/ \mbox{\hyperlink{namespaceconvert_to_t_flite_a0182c916691a9faf81459970bc4b074e}{output\+Zero\+Point}}) \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespaceconvert_to_t_flite_a160a113d2b2e4018e2c5b7be72ccfca5}{output\+Scale}}
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_adfbfda2e5967eb85a91f90ccf4b12915}{convert\+To\+TFlite.\+noqr\+Images}} = glob.\+glob(\textquotesingle{}Training\+Dataset/train/No\+QR/No\+QR\texorpdfstring{$\ast$}{*}.jpg\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_ab067716ff945f605e2892d50633559c0}{convert\+To\+TFlite.\+test\+Img2}} = Image.\+open(\mbox{\hyperlink{namespaceconvert_to_t_flite_adfbfda2e5967eb85a91f90ccf4b12915}{noqr\+Images}}\mbox{[}0\mbox{]}).convert(\textquotesingle{}L\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_ac9b9ea341ee6afb5b289eae20176bba1}{convert\+To\+TFlite.\+test\+Array2}} = np.\+array(\mbox{\hyperlink{namespaceconvert_to_t_flite_ab067716ff945f605e2892d50633559c0}{test\+Img2}}, dtype=np.\+uint8)
+\item 
+\mbox{\hyperlink{namespaceconvert_to_t_flite_af3656131a9224de0f2deea585e083d83}{convert\+To\+TFlite.\+output2}} = interpreter.\+get\+\_\+tensor(\mbox{\hyperlink{namespaceconvert_to_t_flite_aaa3cb9e49aee243e479a68312aa21e80}{output\+Details}}\mbox{[}0\mbox{]}\mbox{[}\textquotesingle{}index\textquotesingle{}\mbox{]})
+\item 
+tuple \mbox{\hyperlink{namespaceconvert_to_t_flite_a333edc06dc152d22f00fa4e3462ee787}{convert\+To\+TFlite.\+output\+Float2}} = (output2.\+astype(np.\+float32) -\/ \mbox{\hyperlink{namespaceconvert_to_t_flite_a0182c916691a9faf81459970bc4b074e}{output\+Zero\+Point}}) \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespaceconvert_to_t_flite_a160a113d2b2e4018e2c5b7be72ccfca5}{output\+Scale}}
+\end{DoxyCompactItemize}

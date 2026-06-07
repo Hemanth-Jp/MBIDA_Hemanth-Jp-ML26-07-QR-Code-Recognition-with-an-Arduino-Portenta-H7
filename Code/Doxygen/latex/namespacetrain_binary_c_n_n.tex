@@ -1,0 +1,188 @@
+\doxysection{train\+Binary\+CNN Namespace Reference}
+\hypertarget{namespacetrain_binary_c_n_n}{}\label{namespacetrain_binary_c_n_n}\index{trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{namespacetrain_binary_c_n_n_a7065c84e4407df11f14579197cc52947}{img\+Size}} = 96
+\item 
+int \mbox{\hyperlink{namespacetrain_binary_c_n_n_aa354d69263fbb4c67c5960357ebb8690}{batch\+Size}} = 32
+\item 
+int \mbox{\hyperlink{namespacetrain_binary_c_n_n_a6fd6b8bae0c1a536362aff5b1c379223}{epochs}} = 50
+\item 
+\mbox{\hyperlink{namespacetrain_binary_c_n_n_a3e2eabd0deed76916289b651f8a0eae2}{train\+Ds}}
+\item 
+\mbox{\hyperlink{namespacetrain_binary_c_n_n_a7d0e82d46eb62bbaeeb3b66f2260d270}{val\+Ds}}
+\item 
+\mbox{\hyperlink{namespacetrain_binary_c_n_n_ac203b5e706225d3d4f6df9ee6a744597}{normalization}} = keras.\+layers.\+Rescaling(1./255)
+\item 
+\mbox{\hyperlink{namespacetrain_binary_c_n_n_a5e2353ac16a21e9b88cec7ab5832abb1}{model}}
+\item 
+\mbox{\hyperlink{namespacetrain_binary_c_n_n_af487748b18388858bd6d44b2a2691ab4}{optimizer}}
+\item 
+\mbox{\hyperlink{namespacetrain_binary_c_n_n_a47473c09d63850fdb2411b1843f9af69}{loss}}
+\item 
+\mbox{\hyperlink{namespacetrain_binary_c_n_n_ae4d21934486aff281d02ba917eda7330}{metrics}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file trainBinaryCNN.py
+@brief Train binary CNN for QR code detection
+@details Trains a convolutional neural network to classify images as containing
+         QR codes or not. Uses data augmentation, early stopping, and learning
+         rate scheduling for optimal performance.
+\end{DoxyVerb}
+ 
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacetrain_binary_c_n_n_aa354d69263fbb4c67c5960357ebb8690}\index{trainBinaryCNN@{trainBinaryCNN}!batchSize@{batchSize}}
+\index{batchSize@{batchSize}!trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection{\texorpdfstring{batchSize}{batchSize}}
+{\footnotesize\ttfamily \label{namespacetrain_binary_c_n_n_aa354d69263fbb4c67c5960357ebb8690} 
+int train\+Binary\+CNN.\+batch\+Size = 32}
+
+
+
+Definition at line \mbox{\hyperlink{train_binary_c_n_n_8py_source_l00015}{15}} of file \mbox{\hyperlink{train_binary_c_n_n_8py_source}{train\+Binary\+CNN.\+py}}.
+
+\Hypertarget{namespacetrain_binary_c_n_n_a6fd6b8bae0c1a536362aff5b1c379223}\index{trainBinaryCNN@{trainBinaryCNN}!epochs@{epochs}}
+\index{epochs@{epochs}!trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection{\texorpdfstring{epochs}{epochs}}
+{\footnotesize\ttfamily \label{namespacetrain_binary_c_n_n_a6fd6b8bae0c1a536362aff5b1c379223} 
+int train\+Binary\+CNN.\+epochs = 50}
+
+
+
+Definition at line \mbox{\hyperlink{train_binary_c_n_n_8py_source_l00016}{16}} of file \mbox{\hyperlink{train_binary_c_n_n_8py_source}{train\+Binary\+CNN.\+py}}.
+
+\Hypertarget{namespacetrain_binary_c_n_n_a7065c84e4407df11f14579197cc52947}\index{trainBinaryCNN@{trainBinaryCNN}!imgSize@{imgSize}}
+\index{imgSize@{imgSize}!trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection{\texorpdfstring{imgSize}{imgSize}}
+{\footnotesize\ttfamily \label{namespacetrain_binary_c_n_n_a7065c84e4407df11f14579197cc52947} 
+int train\+Binary\+CNN.\+img\+Size = 96}
+
+
+
+Definition at line \mbox{\hyperlink{train_binary_c_n_n_8py_source_l00014}{14}} of file \mbox{\hyperlink{train_binary_c_n_n_8py_source}{train\+Binary\+CNN.\+py}}.
+
+\Hypertarget{namespacetrain_binary_c_n_n_a47473c09d63850fdb2411b1843f9af69}\index{trainBinaryCNN@{trainBinaryCNN}!loss@{loss}}
+\index{loss@{loss}!trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection{\texorpdfstring{loss}{loss}}
+{\footnotesize\ttfamily \label{namespacetrain_binary_c_n_n_a47473c09d63850fdb2411b1843f9af69} 
+train\+Binary\+CNN.\+loss}
+
+
+
+Definition at line \mbox{\hyperlink{train_binary_c_n_n_8py_source_l00089}{89}} of file \mbox{\hyperlink{train_binary_c_n_n_8py_source}{train\+Binary\+CNN.\+py}}.
+
+\Hypertarget{namespacetrain_binary_c_n_n_ae4d21934486aff281d02ba917eda7330}\index{trainBinaryCNN@{trainBinaryCNN}!metrics@{metrics}}
+\index{metrics@{metrics}!trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection{\texorpdfstring{metrics}{metrics}}
+{\footnotesize\ttfamily \label{namespacetrain_binary_c_n_n_ae4d21934486aff281d02ba917eda7330} 
+train\+Binary\+CNN.\+metrics}
+
+
+
+Definition at line \mbox{\hyperlink{train_binary_c_n_n_8py_source_l00090}{90}} of file \mbox{\hyperlink{train_binary_c_n_n_8py_source}{train\+Binary\+CNN.\+py}}.
+
+\Hypertarget{namespacetrain_binary_c_n_n_a5e2353ac16a21e9b88cec7ab5832abb1}\index{trainBinaryCNN@{trainBinaryCNN}!model@{model}}
+\index{model@{model}!trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection{\texorpdfstring{model}{model}}
+{\footnotesize\ttfamily \label{namespacetrain_binary_c_n_n_a5e2353ac16a21e9b88cec7ab5832abb1} 
+train\+Binary\+CNN.\+model}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ =\ \ keras.Sequential([}
+\DoxyCodeLine{00002\ \ \ \ \ \textcolor{comment}{\#\ Input\ layer}}
+\DoxyCodeLine{00003\ \ \ \ \ keras.layers.Input(shape=(imgSize,\ imgSize,\ 1)),}
+\DoxyCodeLine{00004\ \ \ \ \ }
+\DoxyCodeLine{00005\ \ \ \ \ \textcolor{comment}{\#\ First\ convolutional\ block}}
+\DoxyCodeLine{00006\ \ \ \ \ keras.layers.Conv2D(16,\ 3,\ padding=\textcolor{stringliteral}{'same'},\ activation=\textcolor{stringliteral}{'relu'}),\ \ \textcolor{comment}{\#\ 16\ filters,\ 3x3\ kernel}}
+\DoxyCodeLine{00007\ \ \ \ \ keras.layers.MaxPooling2D(),\ \ \textcolor{comment}{\#\ 2x2\ pooling\ (reduces\ to\ 48x48)}}
+\DoxyCodeLine{00008\ \ \ \ \ }
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{comment}{\#\ Second\ convolutional\ block}}
+\DoxyCodeLine{00010\ \ \ \ \ keras.layers.Conv2D(32,\ 3,\ padding=\textcolor{stringliteral}{'same'},\ activation=\textcolor{stringliteral}{'relu'}),\ \ \textcolor{comment}{\#\ 32\ filters}}
+\DoxyCodeLine{00011\ \ \ \ \ keras.layers.MaxPooling2D(),\ \ \textcolor{comment}{\#\ Reduces\ to\ 24x24}}
+\DoxyCodeLine{00012\ \ \ \ \ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{comment}{\#\ Third\ convolutional\ block}}
+\DoxyCodeLine{00014\ \ \ \ \ keras.layers.Conv2D(64,\ 3,\ padding=\textcolor{stringliteral}{'same'},\ activation=\textcolor{stringliteral}{'relu'}),\ \ \textcolor{comment}{\#\ 64\ filters}}
+\DoxyCodeLine{00015\ \ \ \ \ keras.layers.MaxPooling2D(),\ \ \textcolor{comment}{\#\ Reduces\ to\ 12x12}}
+\DoxyCodeLine{00016\ \ \ \ \ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{comment}{\#\ Fully\ connected\ layers}}
+\DoxyCodeLine{00018\ \ \ \ \ keras.layers.Flatten(),\ \ \textcolor{comment}{\#\ Flatten\ feature\ maps}}
+\DoxyCodeLine{00019\ \ \ \ \ keras.layers.Dense(64,\ activation=\textcolor{stringliteral}{'relu'}),\ \ \textcolor{comment}{\#\ Hidden\ layer\ with\ 64\ units}}
+\DoxyCodeLine{00020\ \ \ \ \ keras.layers.Dropout(0.5),\ \ \textcolor{comment}{\#\ 50\%\ dropout\ for\ regularization}}
+\DoxyCodeLine{00021\ \ \ \ \ keras.layers.Dense(1,\ activation=\textcolor{stringliteral}{'sigmoid'})\ \ \textcolor{comment}{\#\ Output:\ 0=NoQR,\ 1=QR}}
+\DoxyCodeLine{00022\ ])}
+
+\end{DoxyCode}
+
+
+Definition at line \mbox{\hyperlink{train_binary_c_n_n_8py_source_l00063}{63}} of file \mbox{\hyperlink{train_binary_c_n_n_8py_source}{train\+Binary\+CNN.\+py}}.
+
+\Hypertarget{namespacetrain_binary_c_n_n_ac203b5e706225d3d4f6df9ee6a744597}\index{trainBinaryCNN@{trainBinaryCNN}!normalization@{normalization}}
+\index{normalization@{normalization}!trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection{\texorpdfstring{normalization}{normalization}}
+{\footnotesize\ttfamily \label{namespacetrain_binary_c_n_n_ac203b5e706225d3d4f6df9ee6a744597} 
+train\+Binary\+CNN.\+normalization = keras.\+layers.\+Rescaling(1./255)}
+
+
+
+Definition at line \mbox{\hyperlink{train_binary_c_n_n_8py_source_l00054}{54}} of file \mbox{\hyperlink{train_binary_c_n_n_8py_source}{train\+Binary\+CNN.\+py}}.
+
+\Hypertarget{namespacetrain_binary_c_n_n_af487748b18388858bd6d44b2a2691ab4}\index{trainBinaryCNN@{trainBinaryCNN}!optimizer@{optimizer}}
+\index{optimizer@{optimizer}!trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection{\texorpdfstring{optimizer}{optimizer}}
+{\footnotesize\ttfamily \label{namespacetrain_binary_c_n_n_af487748b18388858bd6d44b2a2691ab4} 
+train\+Binary\+CNN.\+optimizer}
+
+
+
+Definition at line \mbox{\hyperlink{train_binary_c_n_n_8py_source_l00088}{88}} of file \mbox{\hyperlink{train_binary_c_n_n_8py_source}{train\+Binary\+CNN.\+py}}.
+
+\Hypertarget{namespacetrain_binary_c_n_n_a3e2eabd0deed76916289b651f8a0eae2}\index{trainBinaryCNN@{trainBinaryCNN}!trainDs@{trainDs}}
+\index{trainDs@{trainDs}!trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection{\texorpdfstring{trainDs}{trainDs}}
+{\footnotesize\ttfamily \label{namespacetrain_binary_c_n_n_a3e2eabd0deed76916289b651f8a0eae2} 
+train\+Binary\+CNN.\+train\+Ds}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ =\ \ keras.utils.image\_dataset\_from\_directory(}
+\DoxyCodeLine{00002\ \ \ \ \ \textcolor{stringliteral}{'TrainingDataset/train'},}
+\DoxyCodeLine{00003\ \ \ \ \ image\_size=(imgSize,\ imgSize),}
+\DoxyCodeLine{00004\ \ \ \ \ batch\_size=batchSize,}
+\DoxyCodeLine{00005\ \ \ \ \ color\_mode=\textcolor{stringliteral}{'grayscale'},\ \ \textcolor{comment}{\#\ Single\ channel\ (grayscale)}}
+\DoxyCodeLine{00006\ \ \ \ \ shuffle=\textcolor{keyword}{True},\ \ \textcolor{comment}{\#\ Shuffle\ data\ for\ better\ training}}
+\DoxyCodeLine{00007\ \ \ \ \ seed=42,\ \ \textcolor{comment}{\#\ Fixed\ seed\ for\ reproducibility}}
+\DoxyCodeLine{00008\ \ \ \ \ class\_names=[\textcolor{stringliteral}{'NoQR'},\ \textcolor{stringliteral}{'QR'}]\ \ \textcolor{comment}{\#\ IMPORTANT:\ Explicit\ order!}}
+\DoxyCodeLine{00009\ )}
+
+\end{DoxyCode}
+
+
+Definition at line \mbox{\hyperlink{train_binary_c_n_n_8py_source_l00029}{29}} of file \mbox{\hyperlink{train_binary_c_n_n_8py_source}{train\+Binary\+CNN.\+py}}.
+
+\Hypertarget{namespacetrain_binary_c_n_n_a7d0e82d46eb62bbaeeb3b66f2260d270}\index{trainBinaryCNN@{trainBinaryCNN}!valDs@{valDs}}
+\index{valDs@{valDs}!trainBinaryCNN@{trainBinaryCNN}}
+\doxysubsubsection{\texorpdfstring{valDs}{valDs}}
+{\footnotesize\ttfamily \label{namespacetrain_binary_c_n_n_a7d0e82d46eb62bbaeeb3b66f2260d270} 
+train\+Binary\+CNN.\+val\+Ds}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ =\ \ keras.utils.image\_dataset\_from\_directory(}
+\DoxyCodeLine{00002\ \ \ \ \ \textcolor{stringliteral}{'TrainingDataset/val'},}
+\DoxyCodeLine{00003\ \ \ \ \ image\_size=(imgSize,\ imgSize),}
+\DoxyCodeLine{00004\ \ \ \ \ batch\_size=batchSize,}
+\DoxyCodeLine{00005\ \ \ \ \ color\_mode=\textcolor{stringliteral}{'grayscale'},}
+\DoxyCodeLine{00006\ \ \ \ \ seed=42,}
+\DoxyCodeLine{00007\ \ \ \ \ class\_names=[\textcolor{stringliteral}{'NoQR'},\ \textcolor{stringliteral}{'QR'}]\ \ \textcolor{comment}{\#\ IMPORTANT:\ Must\ match\ train!}}
+\DoxyCodeLine{00008\ )}
+
+\end{DoxyCode}
+
+
+Definition at line \mbox{\hyperlink{train_binary_c_n_n_8py_source_l00040}{40}} of file \mbox{\hyperlink{train_binary_c_n_n_8py_source}{train\+Binary\+CNN.\+py}}.
+

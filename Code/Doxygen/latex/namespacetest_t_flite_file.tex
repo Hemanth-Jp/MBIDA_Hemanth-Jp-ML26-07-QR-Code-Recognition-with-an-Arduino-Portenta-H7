@@ -1,0 +1,172 @@
+\doxysection{test\+TFlite\+File Namespace Reference}
+\hypertarget{namespacetest_t_flite_file}{}\label{namespacetest_t_flite_file}\index{testTFliteFile@{testTFliteFile}}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_ac82d67696cec622cbb55a2e661fb030e}{interpreter}} = tf.\+lite.\+Interpreter(model\+\_\+path=\textquotesingle{}Models/qr\+Classifier.\+tflite\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_a47c24896c1ac5f2eabd3180c496ccda8}{input\+Details}} = interpreter.\+get\+\_\+input\+\_\+details()
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_a26c6469158297f326e8d1bd270cf8a73}{output\+Details}} = interpreter.\+get\+\_\+output\+\_\+details()
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_a24bee8fae191741803f23e5f4373aef7}{input\+Scale}}
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_acc86269b0699b87fe3b592e94666f92b}{input\+Zero\+Point}}
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_a4a1d785a36ce430eb843930dc2d2e35f}{output\+Scale}}
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_a67f888a4e76ae49c7b84f85f7eec3c68}{output\+Zero\+Point}}
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_ad1743dfde07f074680f100dcc216243c}{qr\+Images}} = glob.\+glob(\textquotesingle{}Training\+Dataset/train/QR/\texorpdfstring{$\ast$}{*}.jpg\textquotesingle{})\mbox{[}\+:5\mbox{]}
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_a32da73f37b83a859f3b177239606b224}{img}} = Image.\+open(img\+Path).convert(\textquotesingle{}L\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_ac79a89c52ccbcb9cfd5ab733898c0353}{img\+Array}} = np.\+array(\mbox{\hyperlink{namespacetest_t_flite_file_a32da73f37b83a859f3b177239606b224}{img}}, dtype=np.\+uint8)
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_a99426e6332695310c0286948c987772d}{output}} = interpreter.\+get\+\_\+tensor(\mbox{\hyperlink{namespacetest_t_flite_file_a26c6469158297f326e8d1bd270cf8a73}{output\+Details}}\mbox{[}0\mbox{]}\mbox{[}\textquotesingle{}index\textquotesingle{}\mbox{]})
+\item 
+tuple \mbox{\hyperlink{namespacetest_t_flite_file_a8e04f72c26ea33945de14aea884153ac}{output\+Float}} = (output.\+astype(np.\+float32) -\/ \mbox{\hyperlink{namespacetest_t_flite_file_a67f888a4e76ae49c7b84f85f7eec3c68}{output\+Zero\+Point}}) \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespacetest_t_flite_file_a4a1d785a36ce430eb843930dc2d2e35f}{output\+Scale}}
+\item 
+\mbox{\hyperlink{namespacetest_t_flite_file_aa43272a6864f9ebc9ed9bc43427cdf2d}{no\+Qr\+Images}} = glob.\+glob(\textquotesingle{}Training\+Dataset/train/No\+QR/\texorpdfstring{$\ast$}{*}.jpg\textquotesingle{})\mbox{[}\+:5\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file testTFliteFile.py
+@brief Test TensorFlow Lite model accuracy
+@details Validates that the quantized TFLite model correctly classifies
+         QR and non-QR images with INT8 quantization
+\end{DoxyVerb}
+ 
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacetest_t_flite_file_a32da73f37b83a859f3b177239606b224}\index{testTFliteFile@{testTFliteFile}!img@{img}}
+\index{img@{img}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{img}{img}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_a32da73f37b83a859f3b177239606b224} 
+test\+TFlite\+File.\+img = Image.\+open(img\+Path).convert(\textquotesingle{}L\textquotesingle{})}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00037}{37}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_ac79a89c52ccbcb9cfd5ab733898c0353}\index{testTFliteFile@{testTFliteFile}!imgArray@{imgArray}}
+\index{imgArray@{imgArray}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{imgArray}{imgArray}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_ac79a89c52ccbcb9cfd5ab733898c0353} 
+test\+TFlite\+File.\+img\+Array = np.\+array(\mbox{\hyperlink{namespacetest_t_flite_file_a32da73f37b83a859f3b177239606b224}{img}}, dtype=np.\+uint8)}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00039}{39}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_a47c24896c1ac5f2eabd3180c496ccda8}\index{testTFliteFile@{testTFliteFile}!inputDetails@{inputDetails}}
+\index{inputDetails@{inputDetails}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{inputDetails}{inputDetails}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_a47c24896c1ac5f2eabd3180c496ccda8} 
+test\+TFlite\+File.\+input\+Details = interpreter.\+get\+\_\+input\+\_\+details()}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00018}{18}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_a24bee8fae191741803f23e5f4373aef7}\index{testTFliteFile@{testTFliteFile}!inputScale@{inputScale}}
+\index{inputScale@{inputScale}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{inputScale}{inputScale}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_a24bee8fae191741803f23e5f4373aef7} 
+test\+TFlite\+File.\+input\+Scale}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00022}{22}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_acc86269b0699b87fe3b592e94666f92b}\index{testTFliteFile@{testTFliteFile}!inputZeroPoint@{inputZeroPoint}}
+\index{inputZeroPoint@{inputZeroPoint}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{inputZeroPoint}{inputZeroPoint}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_acc86269b0699b87fe3b592e94666f92b} 
+test\+TFlite\+File.\+input\+Zero\+Point}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00022}{22}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_ac82d67696cec622cbb55a2e661fb030e}\index{testTFliteFile@{testTFliteFile}!interpreter@{interpreter}}
+\index{interpreter@{interpreter}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{interpreter}{interpreter}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_ac82d67696cec622cbb55a2e661fb030e} 
+test\+TFlite\+File.\+interpreter = tf.\+lite.\+Interpreter(model\+\_\+path=\textquotesingle{}Models/qr\+Classifier.\+tflite\textquotesingle{})}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00014}{14}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_aa43272a6864f9ebc9ed9bc43427cdf2d}\index{testTFliteFile@{testTFliteFile}!noQrImages@{noQrImages}}
+\index{noQrImages@{noQrImages}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{noQrImages}{noQrImages}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_aa43272a6864f9ebc9ed9bc43427cdf2d} 
+test\+TFlite\+File.\+no\+Qr\+Images = glob.\+glob(\textquotesingle{}Training\+Dataset/train/No\+QR/\texorpdfstring{$\ast$}{*}.jpg\textquotesingle{})\mbox{[}\+:5\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00058}{58}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_a99426e6332695310c0286948c987772d}\index{testTFliteFile@{testTFliteFile}!output@{output}}
+\index{output@{output}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{output}{output}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_a99426e6332695310c0286948c987772d} 
+test\+TFlite\+File.\+output = interpreter.\+get\+\_\+tensor(\mbox{\hyperlink{namespacetest_t_flite_file_a26c6469158297f326e8d1bd270cf8a73}{output\+Details}}\mbox{[}0\mbox{]}\mbox{[}\textquotesingle{}index\textquotesingle{}\mbox{]})}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00049}{49}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_a26c6469158297f326e8d1bd270cf8a73}\index{testTFliteFile@{testTFliteFile}!outputDetails@{outputDetails}}
+\index{outputDetails@{outputDetails}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{outputDetails}{outputDetails}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_a26c6469158297f326e8d1bd270cf8a73} 
+test\+TFlite\+File.\+output\+Details = interpreter.\+get\+\_\+output\+\_\+details()}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00019}{19}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_a8e04f72c26ea33945de14aea884153ac}\index{testTFliteFile@{testTFliteFile}!outputFloat@{outputFloat}}
+\index{outputFloat@{outputFloat}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{outputFloat}{outputFloat}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_a8e04f72c26ea33945de14aea884153ac} 
+tuple test\+TFlite\+File.\+output\+Float = (output.\+astype(np.\+float32) -\/ \mbox{\hyperlink{namespacetest_t_flite_file_a67f888a4e76ae49c7b84f85f7eec3c68}{output\+Zero\+Point}}) \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespacetest_t_flite_file_a4a1d785a36ce430eb843930dc2d2e35f}{output\+Scale}}}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00052}{52}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_a4a1d785a36ce430eb843930dc2d2e35f}\index{testTFliteFile@{testTFliteFile}!outputScale@{outputScale}}
+\index{outputScale@{outputScale}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{outputScale}{outputScale}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_a4a1d785a36ce430eb843930dc2d2e35f} 
+test\+TFlite\+File.\+output\+Scale}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00023}{23}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_a67f888a4e76ae49c7b84f85f7eec3c68}\index{testTFliteFile@{testTFliteFile}!outputZeroPoint@{outputZeroPoint}}
+\index{outputZeroPoint@{outputZeroPoint}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{outputZeroPoint}{outputZeroPoint}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_a67f888a4e76ae49c7b84f85f7eec3c68} 
+test\+TFlite\+File.\+output\+Zero\+Point}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00023}{23}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+
+\Hypertarget{namespacetest_t_flite_file_ad1743dfde07f074680f100dcc216243c}\index{testTFliteFile@{testTFliteFile}!qrImages@{qrImages}}
+\index{qrImages@{qrImages}!testTFliteFile@{testTFliteFile}}
+\doxysubsubsection{\texorpdfstring{qrImages}{qrImages}}
+{\footnotesize\ttfamily \label{namespacetest_t_flite_file_ad1743dfde07f074680f100dcc216243c} 
+test\+TFlite\+File.\+qr\+Images = glob.\+glob(\textquotesingle{}Training\+Dataset/train/QR/\texorpdfstring{$\ast$}{*}.jpg\textquotesingle{})\mbox{[}\+:5\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{test_t_flite_file_8py_source_l00033}{33}} of file \mbox{\hyperlink{test_t_flite_file_8py_source}{test\+TFlite\+File.\+py}}.
+

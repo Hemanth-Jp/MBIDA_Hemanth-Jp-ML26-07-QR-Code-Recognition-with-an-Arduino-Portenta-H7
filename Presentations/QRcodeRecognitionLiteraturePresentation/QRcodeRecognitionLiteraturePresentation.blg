@@ -1,0 +1,75 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: QRcodeRecognitionLiteraturePresentation.aux
+The style file: biblatex.bst
+A level-1 auxiliary file: Slides/start.aux
+A level-1 auxiliary file: Slides/ContentLiteratureReview.aux
+A level-1 auxiliary file: Slides/end.aux
+A level-1 auxiliary file: Slides/refs.aux
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated field_info (elt_size=4) to 12980 items from 5000.
+Database file #1: QRcodeRecognitionLiteraturePresentation-blx.bib
+Database file #2: ../../MLbib/MyLiterature.bib
+Repeated entry---line 354 of file ../../MLbib/MyLiterature.bib
+ : @misc{Qreader:2024
+ :                   ,
+I'm skipping whatever remains of this entry
+Biblatex version: 3.20
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 57 entries,
+            6402 wiz_defined-function locations,
+            1526 strings with 20191 characters,
+and the built_in function-call counts, 329474 in all, are:
+= -- 22437
+> -- 6469
+< -- 2245
++ -- 7813
+- -- 2521
+* -- 23118
+:= -- 32943
+add.period$ -- 0
+call.type$ -- 57
+change.case$ -- 923
+chr.to.int$ -- 92
+cite$ -- 114
+duplicate$ -- 35657
+empty$ -- 30970
+format.name$ -- 3971
+if$ -- 68449
+int.to.chr$ -- 0
+int.to.str$ -- 198
+missing$ -- 0
+newline$ -- 1508
+num.names$ -- 2902
+pop$ -- 19939
+preamble$ -- 1
+purify$ -- 1128
+quote$ -- 0
+skip$ -- 10503
+stack$ -- 0
+substring$ -- 37695
+swap$ -- 8265
+text.length$ -- 1948
+text.prefix$ -- 142
+top$ -- 1
+type$ -- 1916
+warning$ -- 0
+while$ -- 4097
+width$ -- 0
+write$ -- 1452
+(There was 1 error message)

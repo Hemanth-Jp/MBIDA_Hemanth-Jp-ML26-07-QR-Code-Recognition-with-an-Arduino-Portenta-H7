@@ -1,0 +1,72 @@
+% Required: \usetikzlibrary{positioning, shapes.geometric, calc}
+
+\begin{tikzpicture}[
+	% Core styles with align=center for multi-line support
+	part/.style={rectangle, draw, thick, minimum width=3.2cm, minimum height=1.5cm, fill=gray!20, text width=3cm, align=center, font=\small},
+	board/.style={rectangle, draw, thick, minimum width=4cm, minimum height=2.2cm, fill=blue!20, text width=3.8cm, align=center, font=\small},
+	antenna/.style={rectangle, draw, thick, minimum width=2.2cm, minimum height=1.1cm, fill=yellow!30, text width=2cm, align=center, font=\small},
+	hardware/.style={circle, draw, thick, minimum size=1.3cm, fill=orange!30, align=center, font=\tiny}
+	]
+	
+	% --- TITLE ---
+	\node[font=\Large\bfseries] at (0, 11.5) {Exploded Assembly View};
+	
+	% --- COMPONENTS ---
+	\node[antenna] (lora) at (0, 10) {LoRa Antenna\\ELC-004};
+	
+	\node[part] (frontcover) at (-6.5, 7.5) {Front Cover\\3DP-002};
+	\node[part] (backcover) at (6.5, 7.5) {Back Cover\\3DP-003};
+	
+	\node[board] (visionshield) at (0, 7.5) {Vision Shield\\LoRa\\ELC-002};
+	\node[antenna] (wifiant) at (5, 5) {WiFi Antenna\\ELC-003};
+	
+	\node[board] (portenta) at (0, 4.5) {Portenta H7\\ELC-001};
+	
+	\node[part, minimum height=3cm, minimum width=4cm] (chassis) at (0, 0.5) {Main Chassis\\3DP-001};
+	
+	\node[hardware] (screw1) at (-3, -2.5) {M2.5\\$\times$ 6mm};
+	\node[hardware] (screw2) at (-1, -2.5) {HW-001};
+	\node[hardware] (screw3) at (1, -2.5) {(4x)};
+	\node[hardware] (screw4) at (3, -2.5) {Screws};
+	
+	% --- ASSEMBLY ARROWS (Updated with \small\bfseries labels) ---
+	
+	% Connect LoRa
+	\draw[->, very thick, blue!60] (lora) -- (visionshield) 
+	node[midway, right=3pt, font=\small\bfseries] {Connect};
+	
+	% Connect WiFi
+	\draw[->, very thick, blue!60] (wifiant.west) -- (portenta.east) 
+	node[midway, above=3pt, font=\small\bfseries] {Connect};
+	
+	% Stack Boards
+	\draw[->, very thick, red!60] (visionshield) -- (portenta) 
+	node[midway, right=3pt, font=\small\bfseries] {Stack};
+	
+	% Mount Electronics
+	\draw[->, very thick, green!60!black] (portenta) -- (chassis) 
+	node[midway, right=3pt, font=\small\bfseries] {Mount};
+	
+	% Secure with Screws
+	\draw[->, very thick, green!60!black] (screw2.north) -- (0, -0.7) -- (chassis.south) 
+	node[midway, left=5pt, font=\small\bfseries] {Secure};
+	
+	% Attach Covers (Using L-turns)
+	\draw[->, very thick, orange!60] (frontcover.south) |- (chassis.west) 
+	node[pos=0.8, above=3pt, font=\small\bfseries] {Attach};
+	
+	\draw[->, very thick, orange!60] (backcover.south) |- (chassis.east) 
+	node[pos=0.8, above=3pt, font=\small\bfseries] {Attach};
+	
+	% --- FOOTER / LEGEND ---
+	\node[font=\tiny, below=0.1cm of lora, gray, xshift=-1.2cm] {External Component};
+	\node[font=\tiny, below=0.1cm of wifiant, gray] {Internal Component};
+	
+	\node[rectangle, draw, thick, minimum width=11cm, minimum height=1.5cm, fill=white] (legend) at (0, -4.5) {};
+	\node[font=\small\bfseries, anchor=north] at (legend.north) {Assembly Process Legend};
+	
+	\node[font=\small, blue!70!black] at (-3.5, -4.6) {$\bullet$ Connect Antennas};
+	\node[font=\small, red!70!black] at (0, -4.6) {$\bullet$ Stack Boards};
+	\node[font=\small, green!60!black] at (3.5, -4.6) {$\bullet$ Mount \& Secure};
+	
+\end{tikzpicture}

@@ -1,0 +1,331 @@
+\chapter{QR Code CNN Model Training}
+\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set}{}\label{md__data_set_2_r_e_a_d_m_e___data_set}\index{QR Code CNN Model Training@{QR Code CNN Model Training}}
+\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md0}%
+\Hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md0}%
+
+
+This folder contains all the tools and scripts needed to train, test, and convert the binary CNN model for QR code detection on Open\+MV.\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md1}{}\doxysection{\texorpdfstring{📁 Folder Structure}{📁 Folder Structure}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md1}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DataSet/}
+\DoxyCodeLine{├──\ RawDataCapture/\ \ \ \ \ \ \ \ \ \ \#\ Raw\ 320x240\ BMP\ images\ from\ OpenMV\ camera}
+\DoxyCodeLine{│\ \ \ ├──\ QRraw/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Images\ containing\ QR\ codes}
+\DoxyCodeLine{│\ \ \ └──\ NoQRraw/\ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Images\ without\ QR\ codes}
+\DoxyCodeLine{├──\ ProcessedDataset/\ \ \ \ \ \ \ \ \#\ Processed\ 96x96\ JPG\ images\ (cropped\ center\ region)}
+\DoxyCodeLine{│\ \ \ ├──\ QR/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Processed\ QR\ images}
+\DoxyCodeLine{│\ \ \ └──\ NoQR/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Processed\ non-\/QR\ images}
+\DoxyCodeLine{├──\ TrainingDataset/\ \ \ \ \ \ \ \ \ \#\ Training\ and\ validation\ split}
+\DoxyCodeLine{│\ \ \ ├──\ train/}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ QR/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Training\ images\ with\ QR\ codes}
+\DoxyCodeLine{│\ \ \ │\ \ \ └──\ NoQR/\ \ \ \ \ \ \ \ \ \ \ \ \#\ Training\ images\ without\ QR\ codes}
+\DoxyCodeLine{│\ \ \ └──\ val/}
+\DoxyCodeLine{│\ \ \ \ \ \ \ ├──\ QR/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Validation\ images\ with\ QR\ codes}
+\DoxyCodeLine{│\ \ \ \ \ \ \ └──\ NoQR/\ \ \ \ \ \ \ \ \ \ \ \ \#\ Validation\ images\ without\ QR\ codes}
+\DoxyCodeLine{├──\ Models/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Trained\ models}
+\DoxyCodeLine{│\ \ \ ├──\ qrBinaryCnn.h5\ \ \ \ \ \ \ \#\ Keras\ model\ (full\ precision)}
+\DoxyCodeLine{│\ \ \ └──\ qrClassifier.tflite\ \ \#\ TensorFlow\ Lite\ model\ (INT8\ quantized)}
+\DoxyCodeLine{└──\ [Python\ scripts]\ \ \ \ \ \ \ \ \ \#\ Training\ and\ conversion\ scripts}
+
+\end{DoxyCode}
+\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md2}{}\doxysection{\texorpdfstring{🔄 Complete Workflow}{🔄 Complete Workflow}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md2}
+\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md3}{}\doxysubsection{\texorpdfstring{1. Data Collection}{1. Data Collection}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md3}
+Capture raw training images using Open\+MV camera\+:
+\begin{DoxyItemize}
+\item Save images to {\ttfamily Raw\+Data\+Capture/\+QRraw/} (with QR codes)
+\item Save images to {\ttfamily Raw\+Data\+Capture/\+No\+QRraw/} (without QR codes)
+\item Images should be 320x240 BMP format (QVGA grayscale)
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md4}{}\doxysubsection{\texorpdfstring{2. Data Preprocessing}{2. Data Preprocessing}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md4}
+{\bfseries{Script\+:}} {\ttfamily \doxylink{crop_and_convert_images_8py}{crop\+And\+Convert\+Images.\+py}}
+
+Processes raw images for training\+:
+\begin{DoxyItemize}
+\item Crops center 96x96 region (matching CNN input size)
+\item Converts from BMP to JPG (compression)
+\item Removes \textquotesingle{}raw\textquotesingle{} from filenames
+\item Saves to {\ttfamily Processed\+Dataset/}
+\end{DoxyItemize}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ cropAndConvertImages.py}
+
+\end{DoxyCode}
+
+
+{\bfseries{What it does\+:}}
+\begin{DoxyItemize}
+\item Input\+: {\ttfamily Raw\+Data\+Capture/\+QRraw/\texorpdfstring{$\ast$}{*}.bmp} → Output\+: {\ttfamily Processed\+Dataset/\+QR/\texorpdfstring{$\ast$}{*}.jpg}
+\item Input\+: {\ttfamily Raw\+Data\+Capture/\+No\+QRraw/\texorpdfstring{$\ast$}{*}.bmp} → Output\+: {\ttfamily Processed\+Dataset/\+No\+QR/\texorpdfstring{$\ast$}{*}.jpg}
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md5}{}\doxysubsection{\texorpdfstring{3. Dataset Organization}{3. Dataset Organization}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md5}
+Manually organize processed images into training/validation split\+:
+\begin{DoxyItemize}
+\item Move \texorpdfstring{$\sim$}{\string~}80\% of images to {\ttfamily Training\+Dataset/train/}
+\item Move \texorpdfstring{$\sim$}{\string~}20\% of images to {\ttfamily Training\+Dataset/val/}
+\item Maintain class balance (similar number of QR and No\+QR images)
+\end{DoxyItemize}
+
+{\bfseries{Recommended split\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{TrainingDataset/}
+\DoxyCodeLine{├──\ train/}
+\DoxyCodeLine{│\ \ \ ├──\ QR/\ \ \ \ \ \ (e.g.,\ 800\ images)}
+\DoxyCodeLine{│\ \ \ └──\ NoQR/\ \ \ \ (e.g.,\ 800\ images)}
+\DoxyCodeLine{└──\ val/}
+\DoxyCodeLine{\ \ \ \ ├──\ QR/\ \ \ \ \ \ (e.g.,\ 200\ images)}
+\DoxyCodeLine{\ \ \ \ └──\ NoQR/\ \ \ \ (e.g.,\ 200\ images)}
+
+\end{DoxyCode}
+\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md6}{}\doxysubsection{\texorpdfstring{4. Model Training}{4. Model Training}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md6}
+{\bfseries{Script\+:}} {\ttfamily \doxylink{train_binary_c_n_n_8py}{train\+Binary\+CNN.\+py}}
+
+Trains the binary CNN classifier\+:
+\begin{DoxyItemize}
+\item Input size\+: 96x96 grayscale images
+\item Architecture\+: 3 Conv2D blocks + Dense layers
+\item Output\+: Binary classification (0=No\+QR, 1=QR)
+\item Training features\+:
+\begin{DoxyItemize}
+\item Early stopping (patience=10)
+\item Learning rate reduction (patience=5)
+\item Dropout (0.\+5) for regularization
+\end{DoxyItemize}
+\end{DoxyItemize}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ trainBinaryCNN.py}
+
+\end{DoxyCode}
+
+
+{\bfseries{Output\+:}}
+\begin{DoxyItemize}
+\item {\ttfamily Models/qr\+Binary\+Cnn.\+h5} -\/ Keras model (full precision)
+\item Training logs with accuracy/loss metrics
+\end{DoxyItemize}
+
+{\bfseries{Expected results\+:}}
+\begin{DoxyItemize}
+\item Validation accuracy\+: \texorpdfstring{$>$}{>}95\%
+\item Training time\+: 10-\/30 minutes (depending on dataset size)
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md7}{}\doxysubsection{\texorpdfstring{5. Model Testing (H5)}{5. Model Testing (H5)}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md7}
+{\bfseries{Script\+:}} {\ttfamily \doxylink{test_h5file_8py}{test\+H5file.\+py}}
+
+Validates the trained Keras model\+:
+\begin{DoxyItemize}
+\item Tests on sample QR images (should predict \texorpdfstring{$\sim$}{\string~}1.0)
+\item Tests on sample non-\/\+QR images (should predict \texorpdfstring{$\sim$}{\string~}0.0)
+\end{DoxyItemize}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ testH5file.py}
+
+\end{DoxyCode}
+
+
+{\bfseries{Expected output\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{===\ QR\ Images\ (should\ be\ \string~1.0)\ ===}
+\DoxyCodeLine{QR\_001.jpg:\ 0.998523}
+\DoxyCodeLine{QR\_002.jpg:\ 0.995671}
+\DoxyCodeLine{...}
+\DoxyCodeLine{}
+\DoxyCodeLine{===\ NO\ QR\ Images\ (should\ be\ \string~0.0)\ ===}
+\DoxyCodeLine{NoQR\_001.jpg:\ 0.001234}
+\DoxyCodeLine{NoQR\_002.jpg:\ 0.003456}
+\DoxyCodeLine{...}
+
+\end{DoxyCode}
+\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md8}{}\doxysubsection{\texorpdfstring{6. Model Conversion}{6. Model Conversion}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md8}
+{\bfseries{Script\+:}} {\ttfamily \doxylink{convert_to_t_flite_8py}{convert\+To\+TFlite.\+py}}
+
+Converts Keras model to Tensor\+Flow Lite with INT8 quantization\+:
+\begin{DoxyItemize}
+\item Input format\+: UINT8 (0-\/255)
+\item Output format\+: UINT8 (quantized)
+\item Uses representative dataset for calibration
+\item Optimized for embedded devices (Open\+MV Portenta)
+\end{DoxyItemize}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ convertToTFlite.py}
+
+\end{DoxyCode}
+
+
+{\bfseries{Output\+:}}
+\begin{DoxyItemize}
+\item {\ttfamily Models/qr\+Classifier.\+tflite} -\/ Quantized TFLite model
+\item Model size\+: \texorpdfstring{$\sim$}{\string~}600-\/700 KB (small enough for Open\+MV)
+\item Includes verification tests
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md9}{}\doxysubsection{\texorpdfstring{7. Model Testing (TFLite)}{7. Model Testing (TFLite)}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md9}
+{\bfseries{Script\+:}} {\ttfamily \doxylink{test_t_flite_file_8py}{test\+TFlite\+File.\+py}}
+
+Validates the quantized TFLite model\+:
+\begin{DoxyItemize}
+\item Tests quantization accuracy
+\item Ensures model still performs well after INT8 conversion
+\end{DoxyItemize}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ testTFliteFile.py}
+
+\end{DoxyCode}
+
+
+{\bfseries{Expected output\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Input:\ <class\ 'numpy.uint8'>\ [1,\ 96,\ 96,\ 1]}
+\DoxyCodeLine{Output:\ <class\ 'numpy.uint8'>\ [1,\ 1]}
+\DoxyCodeLine{Output\ quantization:\ scale=0.00390625,\ zero\_point=0}
+\DoxyCodeLine{}
+\DoxyCodeLine{===\ QR\ Images\ (should\ be\ \string~1.0)\ ===}
+\DoxyCodeLine{QR\_001.jpg:\ 0.996094}
+\DoxyCodeLine{QR\_002.jpg:\ 0.992188}
+\DoxyCodeLine{...}
+\DoxyCodeLine{}
+\DoxyCodeLine{===\ NO\ QR\ Images\ (should\ be\ \string~0.0)\ ===}
+\DoxyCodeLine{NoQR\_001.jpg:\ 0.003906}
+\DoxyCodeLine{NoQR\_002.jpg:\ 0.007812}
+\DoxyCodeLine{...}
+
+\end{DoxyCode}
+\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md10}{}\doxysubsection{\texorpdfstring{8. Deployment}{8. Deployment}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md10}
+{\bfseries{Final step\+:}} Copy {\ttfamily qr\+Classifier.\+tflite} to Open\+MV camera\+:
+\begin{DoxyEnumerate}
+\item Connect Open\+MV to computer
+\item Copy {\ttfamily Models/qr\+Classifier.\+tflite} to Open\+MV\textquotesingle{}s root directory
+\item Ensure filename matches {\ttfamily model\+\_\+path} in {\ttfamily \doxylink{binary_cnn_scanner_8py}{binary\+Cnn\+Scanner.\+py}}
+\end{DoxyEnumerate}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md11}{}\doxysection{\texorpdfstring{📦 Dependencies}{📦 Dependencies}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md11}
+Install required packages\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ -\/r\ requirements.txt}
+
+\end{DoxyCode}
+
+
+{\bfseries{requirements.\+txt contents\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{tensorflow>=2.10.0}
+\DoxyCodeLine{pillow>=9.0.0}
+\DoxyCodeLine{numpy>=1.21.0}
+
+\end{DoxyCode}
+\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md12}{}\doxysection{\texorpdfstring{🎯 Model Architecture}{🎯 Model Architecture}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md12}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Input\ (96x96x1\ grayscale)}
+\DoxyCodeLine{\ \ \ \ ↓}
+\DoxyCodeLine{Conv2D\ (16\ filters,\ 3x3)\ +\ ReLU\ +\ MaxPool\ →\ 48x48x16}
+\DoxyCodeLine{\ \ \ \ ↓}
+\DoxyCodeLine{Conv2D\ (32\ filters,\ 3x3)\ +\ ReLU\ +\ MaxPool\ →\ 24x24x32}
+\DoxyCodeLine{\ \ \ \ ↓}
+\DoxyCodeLine{Conv2D\ (64\ filters,\ 3x3)\ +\ ReLU\ +\ MaxPool\ →\ 12x12x64}
+\DoxyCodeLine{\ \ \ \ ↓}
+\DoxyCodeLine{Flatten\ →\ 9216\ features}
+\DoxyCodeLine{\ \ \ \ ↓}
+\DoxyCodeLine{Dense\ (64\ units)\ +\ ReLU\ +\ Dropout\ (0.5)}
+\DoxyCodeLine{\ \ \ \ ↓}
+\DoxyCodeLine{Dense\ (1\ unit)\ +\ Sigmoid\ →\ Output\ (0-\/1)}
+
+\end{DoxyCode}
+
+
+{\bfseries{Total parameters\+:}} \texorpdfstring{$\sim$}{\string~}600K (before quantization) {\bfseries{TFLite size\+:}} \texorpdfstring{$\sim$}{\string~}600\+KB (after INT8 quantization)\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md13}{}\doxysection{\texorpdfstring{🔍 Model Performance}{🔍 Model Performance}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md13}
+{\bfseries{Metrics to monitor\+:}}
+\begin{DoxyItemize}
+\item {\bfseries{Validation Accuracy\+:}} Should be \texorpdfstring{$>$}{>}95\%
+\item {\bfseries{False Positives\+:}} Non-\/\+QR images classified as QR (minimize this)
+\item {\bfseries{False Negatives\+:}} QR images classified as non-\/\+QR (acceptable if low)
+\item {\bfseries{Inference Time\+:}} \texorpdfstring{$\sim$}{\string~}100-\/150ms on Open\+MV Portenta
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md14}{}\doxysection{\texorpdfstring{🚨 Troubleshooting}{🚨 Troubleshooting}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md14}
+\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md15}{}\doxysubsection{\texorpdfstring{Low Accuracy (\texorpdfstring{$<$}{<}90\%)}{Low Accuracy (\texorpdfstring{$<$}{<}90\%)}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md15}
+
+\begin{DoxyItemize}
+\item {\bfseries{Solution\+:}} Collect more training data (aim for 1000+ images per class)
+\item {\bfseries{Solution\+:}} Ensure balanced dataset (equal QR and No\+QR samples)
+\item {\bfseries{Solution\+:}} Verify image quality (clear, properly lit QR codes)
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md16}{}\doxysubsection{\texorpdfstring{Model Too Large (\texorpdfstring{$>$}{>}1MB)}{Model Too Large (\texorpdfstring{$>$}{>}1MB)}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md16}
+
+\begin{DoxyItemize}
+\item {\bfseries{Solution\+:}} Reduce model complexity (fewer filters/layers)
+\item {\bfseries{Solution\+:}} Ensure INT8 quantization is working
+\item {\bfseries{Solution\+:}} Check {\ttfamily \doxylink{convert_to_t_flite_8py}{convert\+To\+TFlite.\+py}} settings
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md17}{}\doxysubsection{\texorpdfstring{Quantization Errors}{Quantization Errors}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md17}
+
+\begin{DoxyItemize}
+\item {\bfseries{Solution\+:}} Verify representative dataset contains diverse samples
+\item {\bfseries{Solution\+:}} Check input normalization (0-\/255 for UINT8)
+\item {\bfseries{Solution\+:}} Ensure output dequantization formula is correct
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md18}{}\doxysubsection{\texorpdfstring{Different Results Between H5 and TFLite}{Different Results Between H5 and TFLite}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md18}
+
+\begin{DoxyItemize}
+\item {\bfseries{Expected\+:}} Small differences due to quantization (\texorpdfstring{$\sim$}{\string~}1-\/2\% accuracy drop)
+\item {\bfseries{Problem\+:}} Large differences (\texorpdfstring{$>$}{>}5\%) indicate quantization issues
+\item {\bfseries{Solution\+:}} Check representative dataset quality and size
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md19}{}\doxysection{\texorpdfstring{📊 Data Collection Tips}{📊 Data Collection Tips}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md19}
+{\bfseries{For QR images\+:}}
+\begin{DoxyItemize}
+\item Vary QR code versions (1-\/10)
+\item Vary QR code positions (center, off-\/center, corners)
+\item Vary lighting conditions
+\item Include different backgrounds
+\item Include partially visible QR codes (edges cut off)
+\end{DoxyItemize}
+
+{\bfseries{For Non-\/\+QR images\+:}}
+\begin{DoxyItemize}
+\item Random patterns and textures
+\item Text documents
+\item Blank/uniform surfaces
+\item Natural scenes
+\item Other barcodes (1D barcodes, Data Matrix, etc.)
+\end{DoxyItemize}
+
+{\bfseries{Balance is key\+:}}
+\begin{DoxyItemize}
+\item Equal number of QR and No\+QR images
+\item Similar diversity in both classes
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md20}{}\doxysection{\texorpdfstring{🔄 Retraining the Model}{🔄 Retraining the Model}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md20}
+To improve the model with new data\+:
+
+
+\begin{DoxyEnumerate}
+\item Add new images to {\ttfamily Raw\+Data\+Capture/}
+\item Run {\ttfamily \doxylink{crop_and_convert_images_8py}{crop\+And\+Convert\+Images.\+py}}
+\item Move processed images to {\ttfamily Training\+Dataset/train/} and {\ttfamily val/}
+\item Run {\ttfamily \doxylink{train_binary_c_n_n_8py}{train\+Binary\+CNN.\+py}} (will overwrite existing model)
+\item Test with {\ttfamily \doxylink{test_h5file_8py}{test\+H5file.\+py}}
+\item Convert with {\ttfamily \doxylink{convert_to_t_flite_8py}{convert\+To\+TFlite.\+py}}
+\item Test with {\ttfamily \doxylink{test_t_flite_file_8py}{test\+TFlite\+File.\+py}}
+\item Deploy to Open\+MV
+\end{DoxyEnumerate}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md21}{}\doxysection{\texorpdfstring{📝 Notes}{📝 Notes}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md21}
+
+\begin{DoxyItemize}
+\item {\bfseries{Image Format\+:}} Open\+MV captures QVGA (320x240), but CNN uses center 96x96 crop
+\item {\bfseries{Grayscale Only\+:}} Color not needed for QR detection, saves memory
+\item {\bfseries{INT8 Quantization\+:}} Critical for fitting on Open\+MV\textquotesingle{}s limited RAM
+\item {\bfseries{Model File\+:}} {\ttfamily qr\+Classifier.\+tflite} must be in Open\+MV root directory
+\item {\bfseries{Class Order\+:}} Important! 0=No\+QR, 1=QR (defined in training script)
+\end{DoxyItemize}\hypertarget{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md22}{}\doxysection{\texorpdfstring{🎓 Understanding the CNN}{🎓 Understanding the CNN}}\label{md__data_set_2_r_e_a_d_m_e___data_set_autotoc_md22}
+The CNN acts as a {\bfseries{pre-\/filter}} before QR decoding\+:
+\begin{DoxyItemize}
+\item {\bfseries{Fast\+:}} 100-\/150ms inference time
+\item {\bfseries{Purpose\+:}} Quickly reject frames without QR codes
+\item {\bfseries{Benefit\+:}} Avoids unnecessary QR decoding on empty frames
+\item {\bfseries{Result\+:}} Intelligent QR scanner that only decodes when needed
+\end{DoxyItemize}
+
+{\bfseries{Workflow\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Camera\ Frame\ →\ CNN\ (has\ QR?)\ →\ If\ Yes:\ QR\ Decode\ →\ If\ No:\ Skip}
+
+\end{DoxyCode}
+
+
+This is much smarter than trying to decode QR codes in every frame! 

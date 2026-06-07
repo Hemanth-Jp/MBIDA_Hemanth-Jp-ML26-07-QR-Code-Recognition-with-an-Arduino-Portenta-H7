@@ -1,0 +1,358 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-26 $
+% $Pfad: Contents/General/en/10Evaluation.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Evaluation}
+
+This chapter presents the evaluation of the CNN-augmented QR code scanner system. The evaluation examines whether the CNN pre-filtering approach provides practical performance improvements on the OpenMV Portenta H7 platform, and compares embedded performance against desktop QR detection libraries.
+
+\section{Evaluation Methodology}
+
+The evaluation follows a systematic approach to measure system performance across multiple dimensions. The primary goal is to determine if CNN pre-filtering added any value compared to direct QR decoding.
+
+\subsection{Performance Metrics}
+
+Four key metrics were defined to evaluate system performance:
+
+\begin{itemize}
+    \item \textbf{QR Decoding Time}: Time required for \texttt{img.find\_qrcodes()} to process a frame and extract QR data, measured in milliseconds.
+    
+    \item \textbf{CNN Inference Time}: Time required for the binary CNN to classify whether a frame contains a QR code, measured in milliseconds. This metric is only applicable when CNN pre-filtering is enabled.
+    
+    \item \textbf{System Framerate}: Number of frames processed per second (FPS), indicating overall system responsiveness.
+    
+    \item \textbf{Detection Success Rate}: Percentage of QR codes successfully detected and decoded across different versions and error correction levels.
+\end{itemize}
+
+\subsection{Testing Framework}
+
+The evaluation uses a two-tiered testing approach:
+\begin{itemize}
+\item\textbf{Embedded Platform Testing}: The OpenMV Portenta H7 \cite{OpenMV:2024} processes live camera captures from the Himax HM01B0 camera sensor \cite{HimaxHM01B0:2024} in real-time. Tests compare system performance with CNN enabled versus CNN disabled. All measurements are taken during actual operation with the camera actively capturing frames.
+
+\item\textbf{Desktop Library Benchmarking}: Three popular Python libraries (pyzbar \cite{Pyzbar:2024}, qreader \cite{Qreader:2024}, OpenCV \cite{OpenCV:2024}) process pre-captured PNG image files on a MacBook Air. This provides context for embedded system capabilities, though the different testing conditions (live camera versus file processing) mean results are not directly comparable.
+\end{itemize}
+
+\subsection{Statistical Analysis Methods}
+
+Performance data is automatically logged to a Supabase cloud database during testing \cite{SupabaseDocs:2024}. Each scan record includes the QR payload, decode method, timing measurements, QR version, and error correction level. Statistical analysis computes mean decode times, success rates, and performance variance across different QR code specifications.
+
+\subsection{Test Dataset Design}
+
+The test dataset covers QR code versions 1 through 40 with all four error correction levels (L, M, Q, H), creating 160 unique QR code specifications \cite{ISO:2015}. Each QR code contains an embedded metadata payload in the format \texttt{V[version][ecc]:data} that enables automated extraction of version and ECC information during benchmarking.
+
+\begin{table}[h]
+    \centering
+    \caption{QR Code Error Correction Levels}
+    \label{table:eccLevels}
+    \begin{tabular}{|p{3cm}| p{9cm} |}
+        \hline
+        \textbf{ECC Level} & \textbf{Error Recovery Capability} \\ \hline
+        L (Low) & 7\% of codewords can be restored \\ \hline
+        M (Medium) & 15\% of codewords can be restored \\ \hline
+        Q (Quartile) & 25\% of codewords can be restored \\ \hline
+        H (High) & 30\% of codewords can be restored \\ \hline
+    \end{tabular}
+\end{table}
+
+\section{Evaluation Application}
+
+This section describes how the evaluation methodology was applied to the actual QR scanner system and benchmarking libraries.
+
+\subsection{Embedded Platform Testing Procedure}
+
+Testing on the OpenMV Portenta H7 followed this workflow:
+
+\begin{enumerate}
+    \item The scanner system boots and initializes the camera, CNN model (if enabled), and network connection
+    \item QR codes are presented to the camera one at a time
+    \item For each frame, the system records:
+    \begin{itemize}
+        \item CNN inference time (if CNN enabled)
+        \item QR decoding time from \texttt{img.find\_qrcodes()}
+        \item Current framerate
+        \item Decoded QR payload
+    \end{itemize}
+    \item Successfully decoded results are transmitted to the Supabase database via WiFi
+    \item The process repeats for the next QR code
+\end{enumerate}
+
+Testing was conducted in two configurations:
+\begin{itemize}
+\item\textbf{CNN-Disabled Mode}: The system directly invokes \texttt{img.find\_qrcodes()} on every frame without pre-filtering. This establishes the baseline performance.
+
+\item\textbf{CNN-Enabled Mode}: The system first performs CNN inference on a center-cropped 96×96 pixel region. Only frames with CNN confidence above 0.9 proceed to \texttt{img.find\_qrcodes()}. Frames classified as not containing QR codes skip the decoding step.
+\end{itemize}
+
+\subsection{Desktop Library Benchmarking Procedure}
+
+Desktop testing used the \FILE{QRbenchmark.py} script to evaluate three Python libraries:
+
+\begin{itemize}
+    \item \textbf{pyzbar}: Wrapper for the zbar barcode library, widely used for barcode scanning
+    \item \textbf{qreader}: Deep learning-based QR detection and decoding library
+    \item \textbf{opencv}: OpenCV's \texttt{QRCodeDetector} class using traditional computer vision
+\end{itemize}
+
+The benchmarking script processes each PNG image file by testing all three libraries sequentially. The actual implementation from \FILE{QRbenchmark.py} shows the complete testing workflow:
+
+\begin{Python}
+def processImage(self, imgPath):
+    filename = imgPath.name
+    print(f"\n{filename}")
+    
+    # Store successful library results
+    libraries = []
+    
+    # 1. Test pyzbar
+    if hasPyzbar:
+        payload, decodeTime = self.decodeWithPyzbar(imgPath)
+        if payload:
+            libraries.append(('pyzbar', payload, 0, decodeTime))
+        
+    # 2. Test qreader
+    if hasQreader:
+        payload, decodeTime = self.decodeWithQreader(imgPath)
+        if payload:
+            libraries.append(('qreader', payload, 0, decodeTime))
+    
+    # 3. Test OpenCV
+    payload, decodeTime = self.decodeWithOpencv(imgPath)
+    if payload:
+        libraries.append(('opencv', payload, 0, decodeTime))
+    
+    # Upload successful decodes to Supabase
+    for libName, payload, detectionTime, decodeTime in libraries:
+        version, eccLevel = self.extractMetadataFromPayload(payload)
+        
+        scanData = {
+            "qr_payload": payload,
+            "decode_method": libName,
+            "qr_version": version,
+            "qr_ecc_level": eccLevel,
+            "cnn_enabled": False,
+            "cnn_detection_time_ms": detectionTime,
+            "qr_decoding_time_ms": decodeTime
+        }
+        
+        self.uploadToSupabase(scanData)
+\end{Python}
+
+Each library has a dedicated decode method that reads the image, measures timing, and returns the payload and decode time. The \texttt{extractMetadataFromPayload()} function parses the QR payload format \texttt{V[version][ecc]:data} to automatically extract version and ECC level information for database storage.
+
+\subsection{Sample Sizes and Test Conditions}
+
+The evaluation includes different sample sizes for embedded and desktop testing:
+\begin{itemize}
+\item\textbf{Desktop Libraries}: Each library (pyzbar, qreader, OpenCV) processed 320 scans across the full range of QR versions 1-40 with all error correction levels.
+
+\item\textbf{Embedded Platform}: The OpenMV system processed approximately 25-30 captures, focused on QR versions 1-7. This reduced range reflects the Himax HM01B0 camera sensor's 320×320 pixel resolution, which limits practical detection to lower-version QR codes due to module density constraints.
+\end{itemize}
+This sample size disparity should be considered when comparing statistical reliability across platforms. The desktop testing provides more comprehensive coverage, while embedded testing focuses on practically achievable QR versions given hardware constraints.
+
+\section{Evaluation Results}
+
+This section presents the empirical performance data collected during evaluation. Results are organized by platform and analysis dimension.
+
+\subsection{CNN Impact on OpenMV Performance}
+
+The primary evaluation question is whether CNN pre-filtering improves overall system performance. Figure \ref{fig:openmvCnnComparison} shows the mean processing times for CNN-disabled and CNN-enabled configurations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../../Images/10Evaluation/openmvCnnComparison}
+    \caption{CNN impact on OpenMV img.find\_qrcodes() performance. CNN inference time (137ms) substantially exceeds QR decoding time (35-43ms).}
+    \label{fig:openmvCnnComparison}
+\end{figure}
+
+Key findings from the CNN comparison:
+
+\begin{itemize}
+    \item \textbf{CNN Disabled}: Mean QR decoding time is 43.3 ms per frame
+    \item \textbf{CNN Enabled}: Mean QR decoding time is 39.4 ms, with additional CNN inference overhead of 137.0 ms
+    \item \textbf{Total Processing Time}: CNN-enabled mode requires 176.4 ms per frame (39.4 + 137.0) versus 43.3 ms without CNN
+    \item \textbf{Performance Impact}: CNN pre-filtering increases total processing time by 307\% (4.1× slower)
+\end{itemize}
+
+The results demonstrate that CNN inference overhead substantially exceeds the operation it aims to optimize. Even in scenarios where frames contain no QR codes, the time saved by skipping \texttt{img.find\_qrcodes()} (43ms) cannot offset the CNN inference cost (137ms).
+
+\subsection{Framerate Impact}
+
+The CNN overhead directly impacts system responsiveness. Figure \ref{fig:openmvTimeBreakdown} illustrates the stacked time breakdown for both configurations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../../Images/10Evaluation/openmvTimeBreakdown}
+    \caption{Total time breakdown showing CNN detection and QR decoding components. The stacked bars visualize the additive nature of CNN overhead.}
+    \label{fig:openmvTimeBreakdown}
+\end{figure}
+
+System framerate measurements:
+
+\begin{table}[h]
+    \centering
+    \caption{System Framerate Comparison}
+    \label{table:framerateComparison}
+    \begin{tabular}{|p{5cm}| p{3cm}| p{3cm} |}
+        \hline
+        \textbf{Configuration} & \textbf{Framerate} & \textbf{Frame Time} \\ \hline
+        CNN Disabled & 50 FPS & 20 ms \\ \hline
+        CNN Enabled & 7 FPS & 143 ms \\ \hline
+        Performance Change & -86\% & +615\% \\ \hline
+    \end{tabular}
+\end{table}
+
+The framerate reduction from 50 FPS to 7 FPS represents a severe degradation in system responsiveness. This makes the CNN-enabled configuration impractical for applications requiring real-time QR scanning.
+
+\subsection{Cross-Platform Performance Comparison}
+
+Desktop library benchmarking provides context for embedded system capabilities. Figure \ref{fig:librarySpeedRanking} ranks all tested implementations by average decode time.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../../Images/10Evaluation/librarySpeedRanking}
+    \caption{Average decode time ranking across all implementations. Note: Desktop libraries process PNG files while OpenMV processes live camera captures, limiting direct comparability.}
+    \label{fig:librarySpeedRanking}
+\end{figure}
+
+Performance ranking (fastest to slowest):
+
+\begin{enumerate}
+    \item OpenCV (MacBook Air): 36.0 ms average
+    \item CNN+OpenMV (Portenta H7): 39.4 ms QR decode only (176.4 ms total with CNN overhead)
+    \item OpenMV img.find\_qrcodes() (Portenta H7): 43.3 ms average
+    \item pyzbar (MacBook Air): 55.9 ms average
+    \item qreader (MacBook Air): 271.1 ms average
+\end{enumerate}
+
+OpenCV achieves fastest performance but with reliability limitations (missing data for versions > 31). OpenMV img.find\_qrcodes() embedded performance (43.3ms) falls between desktop libraries, while qreader trades speed for comprehensive coverage reliability. The ranking reflects both algorithmic efficiency and platform-specific optimizations.
+
+\subsection{Detection Success Rates by QR Version}
+
+Figure \ref{fig:performanceSuccessByVersion} shows the number of successful detections for each QR version across all implementations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../../Images/10Evaluation/performanceSuccessByVersion}
+    \caption{Detection success count by QR version. OpenMV limited to version 7 due to camera resolution constraints.}
+    \label{fig:performanceSuccessByVersion}
+\end{figure}
+
+Key observations:
+
+\begin{itemize}
+    \item Desktop libraries successfully decode QR versions 1-40 consistently
+    \item OpenMV img.find\_qrcodes() implementations (both CNN-enabled and CNN-disabled) handle versions 1-7 reliably
+    \item The version 7 limit for OpenMV img.find\_qrcodes() reflects the 320×320 pixel camera resolution rather than algorithmic limitations
+    \item Both CNN+OpenMV img.find\_qrcodes() and OpenMV img.find\_qrcodes() configurations achieve similar success rates, indicating CNN does not improve performance for the QR code application on Portenta H7
+\end{itemize}
+
+\subsection{Decode Time Analysis by QR Version}
+
+Performance varies across QR code complexity. Figure \ref{fig:performanceTimeByVersion} plots average decode time as a function of QR version.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../../Images/10Evaluation/performanceTimeByVersion}
+    \caption{Average decode time by QR version across all implementations. Higher versions contain more data modules, increasing decode complexity.}
+    \label{fig:performanceTimeByVersion}
+\end{figure}
+
+Trends observed:
+
+\begin{itemize}
+    \item OpenMV img.find\_qrcodes() decode time increases gradually across versions 1-7, ranging from 35ms to 70ms with most values between 35-49ms
+    \item Desktop libraries show varying patterns: OpenCV and pyzbar exhibit some variation, while qreader maintains consistently high decode times
+    \item CNN overhead remains constant (~137ms) regardless of QR version, as it performs binary classification rather than version-specific processing
+\end{itemize}
+
+\subsection{Decode Time Analysis by Error Correction Level}
+
+Error correction level impacts decode complexity. Figure \ref{fig:performanceTimeByEcc} compares average decode times across ECC levels.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{../../Images/10Evaluation/performanceTimeByEcc}
+    \caption{Decode time by error correction level (L=7\%, M=15\%, Q=25\%, H=30\% recovery capability).}
+    \label{fig:performanceTimeByEcc}
+\end{figure}
+
+ECC level impact:
+
+\begin{itemize}
+    \item OpenMV img.find\_qrcodes() decode times: L (34ms), M (36ms), Q (35ms), H (37ms)
+    \item Minimal performance variation across ECC levels for all implementations
+    \item Higher ECC levels add redundancy but do not substantially increase decode time
+\end{itemize}
+
+\subsection{Detailed Performance Heatmaps}
+
+Individual heatmaps visualize decode time across the full QR version and ECC level matrix for each implementation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{../../Images/10Evaluation/heatmapOpenmv}
+    \caption{OpenMV img.find\_qrcodes() decode time heatmap showing consistent moderate performance (35-70ms) within hardware-limited range. Camera sensor resolution restricts detection to QR versions 1-7 only, representing a hardware constraint rather than algorithmic limitation.}
+    \label{fig:heatmapOpenmv}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{../../Images/10Evaluation/heatmapCnnOpenmv}
+    \caption{CNN+OpenMV decode time heatmap showing QR decoding times (34-48ms). Note: This shows only the \texttt{img.find\_qrcodes()} time, not total processing time. CNN inference adds an additional ~137ms overhead not shown here.}
+    \label{fig:heatmapCnnOpenmv}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{../../Images/10Evaluation/heatmapOpencv}
+    \caption{OpenCV decode time heatmap showing fastest performance (most cells < 50ms) but with significant coverage limitations. Missing data for versions > 31 and sparse failures even in supported range indicate reliability concerns despite speed advantages.}
+    \label{fig:heatmapOpencv}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{../../Images/10Evaluation/heatmapPyzbar}
+    \caption{pyzbar decode time heatmap demonstrating fast performance with good coverage across all QR versions 1-40. Contains one significant outlier (426.5ms at version 31, ECC-M) but otherwise maintains speeds mostly under 200ms with complete version support.}
+    \label{fig:heatmapPyzbar}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{../../Images/10Evaluation/heatmapQreader}
+    \caption{qreader decode time heatmap showing slowest performance (172-824ms range) but most reliable coverage. Deep learning approach achieves nearly complete detection across all QR versions and ECC levels with minimal missing data, trading speed for consistency.}
+    \label{fig:heatmapQreader}
+\end{figure}
+
+\subsection{Statistical Overview}
+
+Figure \ref{fig:statisticalAnalysis} summarizes sample sizes and test coverage across all implementations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{../../Images/10Evaluation/statisticalAnalysis}
+    \caption{Left: Dataset size by implementation showing sample count disparity. Right: Test coverage heatmap showing total scans per QR type across all implementations.}
+    \label{fig:statisticalAnalysis}
+\end{figure}
+
+The left panel shows desktop libraries each processed 320 scans while embedded implementations processed 25-30 scans. The right panel visualizes test coverage density across the QR version and ECC matrix, with darker cells indicating more comprehensive testing.
+
+\subsection{Summary of Evaluation Results}
+
+The evaluation reveals several critical findings:
+
+\begin{enumerate}
+    \item CNN pre-filtering adds 137ms inference overhead that exceeds the 43ms QR decode time it aims to optimize
+    \item System framerate degrades from 50 FPS to 7 FPS when CNN is enabled
+    \item The optimization hypothesis is not validated in any tested scenario
+    \item OpenMV img.find\_qrcodes() performs QR decoding in acceptable time ranges (43.3ms average) without requiring optimization
+    \item Desktop libraries show varied performance-reliability tradeoffs: OpenCV fastest (36ms) but unreliable beyond version 31, pyzbar balanced (56ms), qreader slowest (271ms) but most reliable
+    \item QR version impacts decode time moderately; ECC level shows minimal impact
+\end{enumerate}
+
+These results provide the empirical foundation for the validation and conclusion discussions in subsequent chapters.

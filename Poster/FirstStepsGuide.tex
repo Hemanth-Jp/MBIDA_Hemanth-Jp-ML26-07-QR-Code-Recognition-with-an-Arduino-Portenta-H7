@@ -1,0 +1,259 @@
+\documentclass[25pt,a0paper,portrait]{tikzposter}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{adjustbox}
+\usepackage{booktabs}
+\usepackage{comment}
+
+\setlength{\itemsep}{2pt}
+
+\makeatletter
+\def\TP@titlegraphictotitledistance{-6cm}
+\settitle{%
+	\centering
+	\vbox{%
+		\@titlegraphic\\[\TP@titlegraphictotitledistance]
+		\centering\color{titlefgcolor}%
+		{\bfseries\Huge\scshape \@title\par}%
+		\vspace*{0.5em}%
+		{\large \@author\par}%
+	}%
+}
+\makeatother
+
+\setlength{\columnsep}{5cm}
+
+% Metadata
+\title{First Steps Guide - CNN-Augmented QR Code Scanner}
+\author{OpenMV Portenta H7 Quick Start}
+
+% Logo placeholders - replace with your university logo files
+\titlegraphic{%
+	\includegraphics[height=4cm]{images/HochschuleLogo}\hfill
+	\includegraphics[height=4cm]{images/logo2.jpeg}%
+}
+
+\usetheme{Desert}
+
+\begin{document}
+	\maketitle
+	\begin{columns}
+		
+		% ===================== LEFT COLUMN =====================
+		\column{0.5}
+		\colorlet{blocktitlebgcolor}{blue}
+		
+		\block{System Overview}{
+			\textbf{What is this system?}
+			\begin{itemize}
+				\item QR code scanner with CNN pre-filtering on OpenMV Portenta H7
+				\item Uploads scan results to Supabase cloud database
+				\item WiFi-enabled with LED status indicators
+				\item Supports QR codes version 1-6 ($\sim$7) with all error correction levels
+			\end{itemize}
+			
+			\textbf{What's Pre-Configured:}
+			\begin{itemize}
+				\item All Python files already loaded on OpenMV
+				\item CNN model (\texttt{qrClassifier.tflite}) already deployed
+				\item Supabase database already created and configured
+				\item LED controller set up (RGB LED on pins 1, 2, 3)
+			\end{itemize}
+			
+			\textbf{Your Task:}
+			\begin{itemize}
+				\item Edit \texttt{config.py} with YOUR WiFi credentials
+				\item Plug in OpenMV and start scanning!
+			\end{itemize}
+		}
+		
+		\block{Supabase Database Access}{
+			\textbf{Login Credentials:}
+			
+			\vspace{0.3cm}
+			\begin{center}
+				\renewcommand{\arraystretch}{1.5}
+				{\Large
+					\begin{tabular}{ll}
+						\toprule
+						\textbf{Field} & \textbf{Value} \\
+						\midrule
+						Username & \texttt{qrcodescannerdb@yahoo.com} \\
+						Password & \texttt{QRcodeScannerdb123!} \\
+						Table Name & \texttt{qrcodes} \\
+						\bottomrule
+					\end{tabular}
+				}
+			\end{center}
+			
+			\vspace{0.3cm}
+			\textbf{How to Check Your Scans:}
+			\begin{itemize}
+				\item Go to \texttt{supabase.com} and login
+				\item Navigate to: Table Editor $\rightarrow$ qrcodes table
+				\item View all scan results with timestamps, QR data, decode times
+			\end{itemize}
+			
+			\textbf{What Gets Logged:}
+			\begin{itemize}
+				\item QR code content (payload)
+				\item Detection method (CNN-OpenMV or OpenMV)
+				\item Camera IP address and FPS
+				\item QR version, ECC level, region coordinates
+				\item CNN detection time and QR decoding time (milliseconds)
+			\end{itemize}
+		}
+		
+		\block{Step 1: Edit config.py}{
+			\textbf{Open \texttt{config.py} in OpenMV IDE and edit:}
+			
+			\vspace{0.3cm}
+			\textbf{WiFi Configuration (REQUIRED - Lines 5-6):}
+			\begin{itemize}
+				\item \texttt{wifiSsid = "YOUR\_WIFI\_NAME"}
+				\item \texttt{wifiPassword = "YOUR\_WIFI\_PASSWORD"}
+			\end{itemize}
+			
+			\textbf{CNN Settings (Already Configured - Lines 14-15):}
+			\begin{itemize}
+				\item \texttt{cnnEnabled = True}
+				\item \texttt{cnnThreshold = 0.9}
+			\end{itemize}
+			
+			\textbf{Supabase Settings (Already Configured - Lines 9-11):}
+			\begin{itemize}
+				\item \texttt{supabaseUrl = "..."} (DO NOT CHANGE)
+				\item \texttt{supabaseKey = "..."} (DO NOT CHANGE)
+				\item \texttt{tableName = "qrcodes"} (DO NOT CHANGE)
+			\end{itemize}
+			
+			\vspace{0.3cm}
+			\textbf{Optional Tuning:}
+			\begin{itemize}
+				\item \textbf{cnnThreshold}: Higher (0.95) = stricter, Lower (0.85) = more permissive
+				\item \textbf{cnnEnabled}: Set to \texttt{False} to disable CNN pre-filtering
+			\end{itemize}
+		}
+		
+		\block{CNN-Augmented QR Code Scanner Platform }{
+			\begin{minipage}{0.48\linewidth}
+				\centering
+				\includegraphics[width=\linewidth]{images/heatmapOpenmv}
+			\end{minipage}%
+			\hfill
+			\begin{minipage}{0.48\linewidth}
+				\centering
+				\includegraphics[width=\linewidth]{images/ProductSketch}
+			\end{minipage}
+		}
+		
+		% ===================== RIGHT COLUMN =====================
+		\column{0.5}
+		\colorlet{blocktitlebgcolor}{blue}
+		
+		\block{Step 2: Power On \& Scan}{
+			\textbf{Operation Steps:}
+			\begin{enumerate}
+				\item Save \texttt{config.py} with your WiFi credentials
+				\item Connect OpenMV Portenta H7 to power (USB or battery)
+				\item System automatically:
+				\begin{itemize}
+					\item Initializes camera
+					\item Loads CNN model
+					\item Connects to WiFi (watch LED!)
+					\item Starts scanning
+				\end{itemize}
+				\item Point camera at QR code
+				\item Watch LED turn white (uploading to Supabase)
+				\item Check Supabase table to see your scan!
+			\end{enumerate}
+			
+			\vspace{0.3cm}
+			\textbf{System Behavior:}
+			\begin{itemize}
+				\item 6-second lockout after each successful scan (prevents duplicates)
+				\item Continuous scanning - no button press needed
+				\item Automatic cloud upload after each detection
+			\end{itemize}
+		}
+		
+		\block{LED Status Guide}{
+			\textbf{Understanding the RGB LED Colors:}
+			
+			\vspace{0.3cm}
+			\begin{center}
+				\renewcommand{\arraystretch}{1.4}
+				{\large
+					\begin{tabular}{lll}
+						\toprule
+						\textbf{Color} & \textbf{Status} & \textbf{Meaning} \\
+						\midrule
+						Blue Blinking & Connecting & WiFi in progress \\
+						Green Solid & Ready & System ready to scan \\
+						White Solid & Uploading & Sending to Supabase \\
+						Cyan Solid & Locked & 6-sec cooldown \\
+						Red Blinking & Error & Upload failed \\
+						\midrule
+						\multicolumn{3}{c}{\textbf{Fatal Errors (System Halts)}} \\
+						\midrule
+						Purple Solid & WiFi Failed & Check credentials \\
+						Yellow Solid & CNN Failed & Model load error \\
+						\bottomrule
+					\end{tabular}
+				}
+			\end{center}
+			
+			\vspace{0.3cm}
+			\textbf{Normal Sequence:}
+			\begin{itemize}
+				\item Power on $\rightarrow$ Blue (connecting) $\rightarrow$ Green (ready) $\rightarrow$ White (uploading) $\rightarrow$ Cyan (locked) $\rightarrow$ Green (ready again)
+			\end{itemize}
+		}
+		
+		\block{Troubleshooting}{
+			\textbf{Purple LED (WiFi Failed):}
+			\begin{itemize}
+				\item Check WiFi SSID and password in \texttt{config.py}
+				\item Ensure WiFi network is 2.4GHz (not 5GHz)
+				\item Verify WiFi is within range
+				\item Reset OpenMV after fixing
+			\end{itemize}
+			
+			\textbf{Yellow LED (CNN Failed):}
+			\begin{itemize}
+				\item Verify \texttt{qrClassifier.tflite} is in root directory
+				\item Or set \texttt{cnnEnabled = False} in \texttt{config.py}
+				\item Reset OpenMV after fixing
+			\end{itemize}
+			
+			\textbf{Red Blinking (Upload Failed):}
+			\begin{itemize}
+				\item WiFi connection lost - check network stability
+				\item System continues scanning, retries upload automatically
+			\end{itemize}
+			
+			\textbf{No QR Code Detected:}
+			\begin{itemize}
+				\item Ensure QR code is version 7 or lower (hardware limitation)
+				\item Improve lighting conditions
+				\item Hold QR code steady, 10-30cm from camera
+				\item Try lowering \texttt{cnnThreshold} to 0.85
+			\end{itemize}
+		}
+		
+		\block{Quick Reference}{
+		
+			\textbf{Support Information:}
+			\begin{itemize}
+				\item Full documentation: See QRcodeRecognitionManual.pdf
+				\item GitHub: https://github.com/Wings-hub/ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7
+			\end{itemize}
+		}
+		
+	\end{columns}
+\end{document}

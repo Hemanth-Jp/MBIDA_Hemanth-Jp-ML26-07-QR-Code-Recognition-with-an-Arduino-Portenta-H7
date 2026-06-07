@@ -1,0 +1,63 @@
+% Preamble required: 
+% \usetikzlibrary{positioning, shapes.geometric, calc}
+
+\begin{tikzpicture}[node distance=1.2cm and 1.5cm, auto,
+	layer/.style={rectangle, draw, fill=blue!20, minimum width=2.5cm, minimum height=0.9cm, text centered, align=center, font=\small},
+	data/.style={trapezium, trapezium left angle=70, trapezium right angle=110, draw, fill=green!20, minimum height=0.8cm, text centered, align=center, font=\small},
+	decision/.style={diamond, draw, fill=yellow!20, minimum width=2cm, minimum height=1.8cm, aspect=1.5, text centered, align=center, font=\small},
+	result/.style={rectangle, draw, minimum width=2.2cm, minimum height=0.8cm, text centered, align=center, font=\small}]
+	
+	% --- ROW 1: INPUT -> CONV1 ---
+	\node[data] (input) {Frame\\320×240};
+	\node[data, right=of input] (extract) {Extract\\96×96};
+	\node[layer, right=of extract] (conv1) {Conv2D (1)\\16 filters};
+	\node[layer, right=of conv1] (pool1) {MaxPool\\48×48};
+	
+	% --- ROW 2: CONV2 -> CONV3 (Flowing right to left) ---
+	\node[layer, below=2cm of pool1] (conv2) {Conv2D (2)\\32 filters};
+	\node[layer, left=of conv2] (pool2) {MaxPool\\24×24};
+	\node[layer, left=of pool2] (conv3) {Conv2D (3)\\64 filters};
+	\node[layer, left=of conv3] (pool3) {MaxPool\\12×12};
+	
+	% --- ROW 3: FLATTEN -> DECISION ---
+	\node[layer, below=2cm of pool3] (flatten) {Flatten\\9216 feat.};
+	\node[layer, right=of flatten] (dense) {Dense +\\Dropout};
+	\node[layer, right=of dense] (output) {Output\\Sigmoid};
+	\node[data, right=of output] (confidence) {Conf.\\0.0-1.0};
+	
+	% --- FINAL LOGIC ---
+	\node[decision, below=1.5cm of confidence] (decide) {Score\\> 0.9?};
+	\node[result, fill=green!20, right=1cm of decide] (accept) {Accept\\QR Decode};
+	\node[result, fill=red!20, left=1cm of decide] (reject) {Reject\\Skip Frame};
+	
+	% --- ARROWS ---
+	% Row 1
+	\draw[->, thick] (input) -- (extract);
+	\draw[->, thick] (extract) -- (conv1);
+	\draw[->, thick] (conv1) -- (pool1);
+	
+	% Snake Turn 1 (Pool1 to Conv2)
+	\draw[->, thick] (pool1.south) -- ++(0,-1.5) -| (conv2.north) node[midway, above right] {Next Layer};
+	
+	% Row 2
+	\draw[->, thick] (conv2) -- (pool2);
+	\draw[->, thick] (pool2) -- (conv3);
+	\draw[->, thick] (conv3) -- (pool3);
+	
+	% Snake Turn 2 (Pool3 to Flatten)
+	\draw[->, thick] (pool3.south) -- ++(0,-0.5) -| (flatten.north);
+	
+	% Row 3
+	\draw[->, thick] (flatten) -- (dense);
+	\draw[->, thick] (dense) -- (output);
+	\draw[->, thick] (output) -- (confidence);
+	
+	% Decision Logic
+	\draw[->, thick] (confidence) -- (decide);
+	\draw[->, thick] (decide) -- node[above] {Yes} (accept);
+	\draw[->, thick] (decide) -- node[above] {No} (reject);
+	
+	% Timing
+	\node[below=0.2cm of confidence, font=\scriptsize\bfseries, text=red!60!black] {$\sim$137 ms total};
+	
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Ensure \usetikzlibrary{positioning} is in your preamble
+\begin{tikzpicture}[node distance=2cm, auto]
+	% Define a style for error boxes
+	% Added font=\bfseries for bold text
+	% Using \tikzset instead of the older \tikzstyle
+	\tikzset{errbox/.style={rectangle, draw=black!60, thick, minimum width=3cm, minimum height=1cm, text centered, align=center, font=\bfseries}}
+	
+	% Node 1: Purple LED -> Reddish fill
+	\node[errbox, fill=purple!40] (err1) {Purple LED\\WiFi Error};
+	
+	% Node 2: Yellow LED -> Changed fill to Yellow to match text
+	\node[errbox, fill=yellow!40, below=of err1] (err2) {Yellow LED\\CNN Error};
+	
+	% Node 3: Red Blinking -> Orange fill
+	\node[errbox, fill=orange!40, below=of err2] (err3) {Red Blinking\\Upload Error};
+	
+	% Note Node: Added fill color, rounded corners, and bold font
+	\node[right=4cm of err2, text width=3cm, font=\small\bfseries, align=center, fill=gray!15, draw=gray!50, rounded corners] (note) {Fatal errors require\\device reset};
+	
+	% Arrows
+	\draw[->, thick, dashed, gray!80] (err1) -| (note);
+	\draw[->, thick, dashed, gray!80] (err2) -- (note);
+	% Added connection for the third error as well for completeness
+
+\end{tikzpicture}

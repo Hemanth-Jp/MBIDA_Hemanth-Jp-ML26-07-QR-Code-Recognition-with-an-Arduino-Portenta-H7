@@ -1,0 +1,196 @@
+\doxysection{QRbenchmark.\+Qr\+Benchmark Class Reference}
+\hypertarget{class_q_rbenchmark_1_1_qr_benchmark}{}\label{class_q_rbenchmark_1_1_qr_benchmark}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_a29bb31d459c1b96083bb7f90c91c4115}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self)
+\item 
+\mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_a8ca58c0bc8b8e0c349aa78731b577cab}{decode\+With\+Pyzbar}} (self, img\+Path)
+\item 
+\mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_abe32a09e998bd4ecd5ff71ad2ced193e}{decode\+With\+Qreader}} (self, img\+Path)
+\item 
+\mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_af874b223d954e39544999c34b2dd8b12}{decode\+With\+Opencv}} (self, img\+Path)
+\item 
+\mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_a1dd510d0413cde5244da2b2b86fc4507}{extract\+Metadata\+From\+Payload}} (self, payload)
+\item 
+\mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_a04a8522ccf2dc2282c77833ed9dc7013}{upload\+To\+Supabase}} (self, data)
+\item 
+\mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_a47a48c0608f9ce6b2ed077594bb2c7ca}{process\+Image}} (self, img\+Path)
+\item 
+\mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_aed527c083d5841388e718b54ff9ef188}{scan\+Folder}} (self, folder\+Path)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_a5efa8175dfd76c8570e5d3b9e28d7dbe}{qreader\+Instance}} = QReader() if \mbox{\hyperlink{namespace_q_rbenchmark_a4cf3f49a4dbb42f42e71a7724ce94b5e}{has\+Qreader}} else None
+\item 
+\mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_a93fbabc2a8c73b585a4af09ebfab42dc}{opencv\+Detector}} = cv2.\+QRCode\+Detector()
+\item 
+list \mbox{\hyperlink{class_q_rbenchmark_1_1_qr_benchmark_aa85c8132f64e877fd7803b943d43bd54}{results}} = \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief QR code benchmark testing class
+@details Compares performance of pyzbar, qreader, and OpenCV libraries
+         for QR code detection and decoding
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00050}{50}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_a29bb31d459c1b96083bb7f90c91c4115}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_a29bb31d459c1b96083bb7f90c91c4115} 
+QRbenchmark.\+Qr\+Benchmark.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Initialize benchmark with available QR libraries
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00057}{57}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_af874b223d954e39544999c34b2dd8b12}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!decodeWithOpencv@{decodeWithOpencv}}
+\index{decodeWithOpencv@{decodeWithOpencv}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{decodeWithOpencv()}{decodeWithOpencv()}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_af874b223d954e39544999c34b2dd8b12} 
+QRbenchmark.\+Qr\+Benchmark.\+decode\+With\+Opencv (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{img\+Path}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Decode using OpenCV
+@param imgPath Path to image file
+@return Tuple of (decoded payload string or None, decode time in ms)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00114}{114}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_a8ca58c0bc8b8e0c349aa78731b577cab}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!decodeWithPyzbar@{decodeWithPyzbar}}
+\index{decodeWithPyzbar@{decodeWithPyzbar}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{decodeWithPyzbar()}{decodeWithPyzbar()}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_a8ca58c0bc8b8e0c349aa78731b577cab} 
+QRbenchmark.\+Qr\+Benchmark.\+decode\+With\+Pyzbar (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{img\+Path}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Decode using pyzbar
+@param imgPath Path to image file
+@return Tuple of (decoded payload string or None, decode time in ms)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00065}{65}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_abe32a09e998bd4ecd5ff71ad2ced193e}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!decodeWithQreader@{decodeWithQreader}}
+\index{decodeWithQreader@{decodeWithQreader}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{decodeWithQreader()}{decodeWithQreader()}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_abe32a09e998bd4ecd5ff71ad2ced193e} 
+QRbenchmark.\+Qr\+Benchmark.\+decode\+With\+Qreader (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{img\+Path}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Decode using qreader (detection + decoding)
+@param imgPath Path to image file
+@return Tuple of (decoded payload string or None, decode time in ms)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00087}{87}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_a1dd510d0413cde5244da2b2b86fc4507}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!extractMetadataFromPayload@{extractMetadataFromPayload}}
+\index{extractMetadataFromPayload@{extractMetadataFromPayload}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{extractMetadataFromPayload()}{extractMetadataFromPayload()}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_a1dd510d0413cde5244da2b2b86fc4507} 
+QRbenchmark.\+Qr\+Benchmark.\+extract\+Metadata\+From\+Payload (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{payload}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Extract version and ECC from payload like 'V01L:AAA...'
+@details Parses embedded metadata from test QR code payloads
+@param payload QR code payload string
+@return Tuple of (version number, ECC level character) or (None, None) if parsing fails
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00133}{133}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_a47a48c0608f9ce6b2ed077594bb2c7ca}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!processImage@{processImage}}
+\index{processImage@{processImage}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{processImage()}{processImage()}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_a47a48c0608f9ce6b2ed077594bb2c7ca} 
+QRbenchmark.\+Qr\+Benchmark.\+process\+Image (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{img\+Path}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Process single image with all 3 libraries
+@details Tests pyzbar, qreader, and OpenCV, then uploads successful results
+@param imgPath Path object pointing to image file
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00196}{196}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_aed527c083d5841388e718b54ff9ef188}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!scanFolder@{scanFolder}}
+\index{scanFolder@{scanFolder}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{scanFolder()}{scanFolder()}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_aed527c083d5841388e718b54ff9ef188} 
+QRbenchmark.\+Qr\+Benchmark.\+scan\+Folder (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{folder\+Path}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Scan all QR images in folder
+@details Recursively finds all PNG images and processes each one
+@param folderPath Path to folder containing QR code images
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00262}{262}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_a04a8522ccf2dc2282c77833ed9dc7013}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!uploadToSupabase@{uploadToSupabase}}
+\index{uploadToSupabase@{uploadToSupabase}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{uploadToSupabase()}{uploadToSupabase()}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_a04a8522ccf2dc2282c77833ed9dc7013} 
+QRbenchmark.\+Qr\+Benchmark.\+upload\+To\+Supabase (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{data}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Upload scan result to Supabase
+@param data Dictionary containing scan data
+@return True if upload successful, False otherwise
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00162}{162}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_a93fbabc2a8c73b585a4af09ebfab42dc}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!opencvDetector@{opencvDetector}}
+\index{opencvDetector@{opencvDetector}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{opencvDetector}{opencvDetector}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_a93fbabc2a8c73b585a4af09ebfab42dc} 
+QRbenchmark.\+Qr\+Benchmark.\+opencv\+Detector = cv2.\+QRCode\+Detector()}
+
+
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00062}{62}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_a5efa8175dfd76c8570e5d3b9e28d7dbe}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!qreaderInstance@{qreaderInstance}}
+\index{qreaderInstance@{qreaderInstance}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{qreaderInstance}{qreaderInstance}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_a5efa8175dfd76c8570e5d3b9e28d7dbe} 
+QRbenchmark.\+Qr\+Benchmark.\+qreader\+Instance = QReader() if \mbox{\hyperlink{namespace_q_rbenchmark_a4cf3f49a4dbb42f42e71a7724ce94b5e}{has\+Qreader}} else None}
+
+
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00061}{61}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+\Hypertarget{class_q_rbenchmark_1_1_qr_benchmark_aa85c8132f64e877fd7803b943d43bd54}\index{QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}!results@{results}}
+\index{results@{results}!QRbenchmark.QrBenchmark@{QRbenchmark.QrBenchmark}}
+\doxysubsubsection{\texorpdfstring{results}{results}}
+{\footnotesize\ttfamily \label{class_q_rbenchmark_1_1_qr_benchmark_aa85c8132f64e877fd7803b943d43bd54} 
+list QRbenchmark.\+Qr\+Benchmark.\+results = \mbox{[}$\,$\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{_q_rbenchmark_8py_source_l00063}{63}} of file \mbox{\hyperlink{_q_rbenchmark_8py_source}{QRbenchmark.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Generate\+Test\+QRcodes/\mbox{\hyperlink{_q_rbenchmark_8py}{QRbenchmark.\+py}}\end{DoxyCompactItemize}

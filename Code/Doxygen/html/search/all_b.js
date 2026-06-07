@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['accuracy_2090_0',['Low Accuracy (&lt;90%)',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md15',1,'']]],
+  ['actions_1',['Actions',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md118',1,'GitHub Actions'],['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md120',1,'Setup GitHub Actions']]],
+  ['actions_20failing_2',['GitHub Actions failing',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md140',1,'']]],
+  ['actions_20workflow_3',['GitHub Actions Workflow',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md132',1,'']]],
+  ['add_20status_20badge_4',['Optional: Add Status Badge',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md121',1,'']]],
+  ['adding_20new_20tests_5',['Adding New Tests',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md142',1,'']]],
+  ['addlabel_6',['addLabel',['../namespace_generate_test_q_rcodes.html#a743bc038bcd8efc962b5bd0c4d706c73',1,'GenerateTestQRcodes']]],
+  ['advanced_20topics_7',['Advanced Topics',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md45',1,'🎓 Advanced Topics'],['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md101',1,'📚 Advanced Topics']]],
+  ['all_20tests_8',['All Tests',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md117',1,'']]],
+  ['alpha_9',['alpha',['../namespacegenerate_analysis_plots.html#a08113bf8c3230c5f3404d9a054f98df9',1,'generateAnalysisPlots']]],
+  ['analysis_10',['4. Library Performance Analysis',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md39',1,'']]],
+  ['analysis_20visualization_20generator_11',['QR Code Performance Analysis - Visualization Generator',['../md__project_analysis_visualizations_2_r_e_a_d_m_e.html',1,'']]],
+  ['analyzing_20results_20in_20supabase_12',['📊 Analyzing Results in Supabase',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md41',1,'']]],
+  ['and_20tflite_13',['Different Results Between H5 and TFLite',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md18',1,'']]],
+  ['annot_14',['annot',['../namespacegenerate_analysis_plots.html#a7cd3b9c7a1e7c1199be3ee481c36b9b1',1,'generateAnalysisPlots']]],
+  ['architecture_15',['🎯 Model Architecture',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md12',1,'']]],
+  ['author_16',['Author',['../md__project_analysis_visualizations_2_r_e_a_d_m_e.html#autotoc_md63',1,'']]],
+  ['automated_20testing_20pipeline_17',['Automated Testing Pipeline',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md49',1,'']]],
+  ['avgtime_18',['avgTime',['../namespacegenerate_analysis_plots.html#aa169db6e19c4d792429d7f9c25398312',1,'generateAnalysisPlots']]],
+  ['ax_19',['ax',['../namespacegenerate_analysis_plots.html#aeb436a5d93cb232d7b7ee165914b7ca1',1,'generateAnalysisPlots']]],
+  ['ax1_20',['ax1',['../namespacegenerate_analysis_plots.html#a9c335f223321bef58f5885834c1065f3',1,'generateAnalysisPlots']]],
+  ['ax2_21',['ax2',['../namespacegenerate_analysis_plots.html#a72922628dd29f7fe7364ce700b3abfc9',1,'generateAnalysisPlots']]],
+  ['axes_22',['axes',['../namespacegenerate_analysis_plots.html#ac8c20f22f42ed71afe65043b05fc65a1',1,'generateAnalysisPlots']]],
+  ['axis_23',['axis',['../namespacegenerate_analysis_plots.html#ac71175516452978de5a830e548f6e651',1,'generateAnalysisPlots']]]
+];

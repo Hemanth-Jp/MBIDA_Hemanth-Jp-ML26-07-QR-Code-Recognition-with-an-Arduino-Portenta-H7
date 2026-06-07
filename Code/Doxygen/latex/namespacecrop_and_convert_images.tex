@@ -1,0 +1,64 @@
+\doxysection{crop\+And\+Convert\+Images Namespace Reference}
+\hypertarget{namespacecrop_and_convert_images}{}\label{namespacecrop_and_convert_images}\index{cropAndConvertImages@{cropAndConvertImages}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacecrop_and_convert_images_a2e038550eaaa4d2e70273b3ee1faacaa}{crop\+And\+Convert}} (\mbox{\hyperlink{namespacecrop_and_convert_images_a44ee46fc16afc4c609f33d4cf906287d}{input\+Folder}}, \mbox{\hyperlink{namespacecrop_and_convert_images_a9c6e246642c265995aef0cc48715f102}{output\+Folder}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacecrop_and_convert_images_a44ee46fc16afc4c609f33d4cf906287d}{input\+Folder}}
+\item 
+\mbox{\hyperlink{namespacecrop_and_convert_images_a9c6e246642c265995aef0cc48715f102}{output\+Folder}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file cropAndConvertImages.py
+@brief Crop and convert training images
+@details Processes raw camera captures (320x240 BMP) by cropping to center 96x96
+         and converting to JPG format for CNN training
+\end{DoxyVerb}
+ 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacecrop_and_convert_images_a2e038550eaaa4d2e70273b3ee1faacaa}\index{cropAndConvertImages@{cropAndConvertImages}!cropAndConvert@{cropAndConvert}}
+\index{cropAndConvert@{cropAndConvert}!cropAndConvertImages@{cropAndConvertImages}}
+\doxysubsubsection{\texorpdfstring{cropAndConvert()}{cropAndConvert()}}
+{\footnotesize\ttfamily \label{namespacecrop_and_convert_images_a2e038550eaaa4d2e70273b3ee1faacaa} 
+crop\+And\+Convert\+Images.\+crop\+And\+Convert (\begin{DoxyParamCaption}\item[{}]{input\+Folder}{, }\item[{}]{output\+Folder}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Crop center 96x96 from 320x240 images and convert to JPG
+@details Extracts the center region of interest matching CNN input size
+         and saves in compressed JPG format
+@param inputFolder Path to folder containing raw BMP images
+@param outputFolder Path to folder where processed JPGs will be saved
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{crop_and_convert_images_8py_source_l00012}{12}} of file \mbox{\hyperlink{crop_and_convert_images_8py_source}{crop\+And\+Convert\+Images.\+py}}.
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacecrop_and_convert_images_a44ee46fc16afc4c609f33d4cf906287d}\index{cropAndConvertImages@{cropAndConvertImages}!inputFolder@{inputFolder}}
+\index{inputFolder@{inputFolder}!cropAndConvertImages@{cropAndConvertImages}}
+\doxysubsubsection{\texorpdfstring{inputFolder}{inputFolder}}
+{\footnotesize\ttfamily \label{namespacecrop_and_convert_images_a44ee46fc16afc4c609f33d4cf906287d} 
+crop\+And\+Convert\+Images.\+input\+Folder}
+
+
+
+Definition at line \mbox{\hyperlink{crop_and_convert_images_8py_source_l00070}{70}} of file \mbox{\hyperlink{crop_and_convert_images_8py_source}{crop\+And\+Convert\+Images.\+py}}.
+
+\Hypertarget{namespacecrop_and_convert_images_a9c6e246642c265995aef0cc48715f102}\index{cropAndConvertImages@{cropAndConvertImages}!outputFolder@{outputFolder}}
+\index{outputFolder@{outputFolder}!cropAndConvertImages@{cropAndConvertImages}}
+\doxysubsubsection{\texorpdfstring{outputFolder}{outputFolder}}
+{\footnotesize\ttfamily \label{namespacecrop_and_convert_images_a9c6e246642c265995aef0cc48715f102} 
+crop\+And\+Convert\+Images.\+output\+Folder}
+
+
+
+Definition at line \mbox{\hyperlink{crop_and_convert_images_8py_source_l00071}{71}} of file \mbox{\hyperlink{crop_and_convert_images_8py_source}{crop\+And\+Convert\+Images.\+py}}.
+

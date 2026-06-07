@@ -1,0 +1,58 @@
+\begin{tikzpicture}
+    % Timeline axis
+    \draw[thick, ->] (0,0) -- (14,0) node[right] {Time (seconds)};
+    
+    % Time markers
+    \foreach \x/\label in {0/0, 2/2, 4/4, 6/6, 8/8, 10/10, 12/12} {
+        \draw (\x,0.1) -- (\x,-0.1);
+        \node[below] at (\x,-0.2) {\label};
+    }
+    
+    % States as colored blocks
+    % First scan
+    \draw[fill=green!30] (0,0.5) rectangle (0.2,1.5) node[midway, rotate=90, font=\tiny] {};
+    \node[above] at (0.0001,1.5) {\scriptsize Green};
+    
+    % Detection + Upload
+    \draw[fill=white, draw=black] (0.2,0.5) rectangle (2.2,1.5);
+    \node[above] at (1.2,1.5) {\scriptsize White (Upload)};
+    \node[] at (1.2,1) {\scriptsize QR Detected};
+    
+    % Lockout period
+    \draw[fill=cyan!40] (2.2,0.5) rectangle (8.2,1.5);
+    \node[above] at (5.2,1.5) {\scriptsize Cyan (Lockout)};
+    \node[] at (5.2,1) {\scriptsize 6 seconds};
+    \draw[<->, thick] (2.2,0.3) -- (8.2,0.3) node[midway, below, font=\scriptsize] {Lockout Period};
+    
+    % Ready again
+    \draw[fill=green!30] (8.2,0.5) rectangle (8.8,1.5);
+    \node[above] at (8.5,1.5) {\scriptsize Green};
+    
+    % Second scan
+    \draw[fill=white, draw=black] (8.8,0.5) rectangle (10.8,1.5);
+    \node[above] at (9.8,1.5) {\scriptsize White};
+    \node[] at (9.8,1) {\scriptsize QR Detected};
+    
+    % Second lockout
+    \draw[fill=cyan!40] (10.8,0.5) rectangle (13,1.5);
+    \node[] at (11.9,1) {\scriptsize Lockout};
+    
+% === Annotations ===
+% The 'above=0.3cm' pushes the text labels up away from the arrowheads
+\draw[->, thick, red] (1,2.6) -- (1,1.9) 
+node[above=0.3cm] {\scriptsize Upload occurs};
+
+\draw[->, thick, red] (5,2.6) -- (5,1.9) 
+node[above=0.3cm] {\scriptsize Detection suspended};
+
+\draw[->, thick, green!60!black] (8.5,2.6) -- (8.5,1.9) 
+node[above=0.3cm] {\scriptsize Ready for next scan};
+    
+    % Note box
+    \node[rectangle, draw, fill=yellow!10, text width=3.5cm, font=\scriptsize] at (11,-1.5) {
+        \textbf{Note:} During cyan LED,\\
+        QR detection is disabled.\\
+        Remove previous QR code.
+    };
+    
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['main_0',['main',['../namespacemain.html',1,'main'],['../namespace_generate_test_q_rcodes.html#aebc5bf7e510b16bdb948e7f3e133a07e',1,'GenerateTestQRcodes.main()'],['../namespace_q_rbenchmark.html#aa5c6d37516fa04237b5ec07e5784d725',1,'QRbenchmark.main()']]],
+  ['main_20loop_20flow_1',['Main Loop Flow',['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md81',1,'']]],
+  ['main_2epy_2',['main.py',['../main_8py.html',1,'']]],
+  ['marker_3',['marker',['../namespacegenerate_analysis_plots.html#a8a099fd73054ac0582159b0dea747025',1,'generateAnalysisPlots']]],
+  ['markersize_4',['markersize',['../namespacegenerate_analysis_plots.html#a5f772e246c84ecaa60dbb447cfb4d705',1,'generateAnalysisPlots']]],
+  ['metrics_5',['Custom Benchmark Metrics',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md48',1,'']]],
+  ['metrics_6',['metrics',['../namespacetrain_binary_c_n_n.html#ae4d21934486aff281d02ba917eda7330',1,'trainBinaryCNN']]],
+  ['minimal_20test_20run_20fast_7',['Minimal test run (fast)',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md126',1,'']]],
+  ['mode_8',['Offline Mode',['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md104',1,'']]],
+  ['model_9',['Model',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md20',1,'🔄 Retraining the Model'],['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md98',1,'Test CNN Model'],['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md94',1,'Update CNN Model']]],
+  ['model_10',['model',['../namespaceconvert_to_t_flite.html#a9c1a58021e27c72303af1685a0e01677',1,'convertToTFlite.model'],['../namespacetest_h5file.html#aacc5d613962babefb52ca5c0ff713829',1,'testH5file.model'],['../namespacetrain_binary_c_n_n.html#a5e2353ac16a21e9b88cec7ab5832abb1',1,'trainBinaryCNN.model']]],
+  ['model_20architecture_11',['🎯 Model Architecture',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md12',1,'']]],
+  ['model_20conversion_12',['6. Model Conversion',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md8',1,'']]],
+  ['model_20performance_13',['🔍 Model Performance',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md13',1,'']]],
+  ['model_20testing_20h5_14',['5. Model Testing (H5)',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md7',1,'']]],
+  ['model_20testing_20tflite_15',['7. Model Testing (TFLite)',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md9',1,'']]],
+  ['model_20too_20large_201mb_16',['Model Too Large (&gt;1MB)',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md16',1,'']]],
+  ['model_20training_17',['Model Training',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md6',1,'4. Model Training'],['../md__data_set_2_r_e_a_d_m_e___data_set.html',1,'QR Code CNN Model Training']]],
+  ['model_5fpath_18',['model_path',['../classbinary_cnn_scanner_1_1_binary_cnn_scanner.html#a30ff6703fb15b5a8c389c455ad141b72',1,'binaryCnnScanner::BinaryCnnScanner']]],
+  ['module_20named_20config_20or_20similar_19',['&quot;No module named &apos;config&apos;&quot; or similar',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md136',1,'']]],
+  ['modules_20',['How Tests Find Modules',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md129',1,'']]],
+  ['monitoring_21',['📈 Performance Monitoring',['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md95',1,'']]],
+  ['multiple_20cameras_22',['Multiple Cameras',['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md103',1,'']]]
+];

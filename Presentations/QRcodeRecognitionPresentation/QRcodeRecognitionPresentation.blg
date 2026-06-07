@@ -1,0 +1,68 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: QRcodeRecognitionPresentation.aux
+The style file: biblatex.bst
+A level-1 auxiliary file: Slides/start.aux
+A level-1 auxiliary file: Slides/end.aux
+A level-1 auxiliary file: Slides/quellen.aux
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: QRcodeRecognitionPresentation-blx.bib
+Database file #2: Documents/MyLiterature.bib
+Biblatex version: 3.20
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 23 entries,
+            6402 wiz_defined-function locations,
+            1357 strings with 15268 characters,
+and the built_in function-call counts, 162276 in all, are:
+= -- 12035
+> -- 3016
+< -- 890
++ -- 4673
+- -- 1415
+* -- 11478
+:= -- 17948
+add.period$ -- 0
+call.type$ -- 23
+change.case$ -- 364
+chr.to.int$ -- 92
+cite$ -- 46
+duplicate$ -- 17206
+empty$ -- 14473
+format.name$ -- 1703
+if$ -- 32672
+int.to.chr$ -- 0
+int.to.str$ -- 54
+missing$ -- 0
+newline$ -- 686
+num.names$ -- 1069
+pop$ -- 8194
+preamble$ -- 1
+purify$ -- 474
+quote$ -- 0
+skip$ -- 4161
+stack$ -- 0
+substring$ -- 21676
+swap$ -- 3459
+text.length$ -- 789
+text.prefix$ -- 48
+top$ -- 1
+type$ -- 765
+warning$ -- 0
+while$ -- 2201
+width$ -- 0
+write$ -- 664

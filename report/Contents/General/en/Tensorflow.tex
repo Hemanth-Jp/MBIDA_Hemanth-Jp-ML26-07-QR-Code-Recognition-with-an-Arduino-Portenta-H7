@@ -1,0 +1,210 @@
+%%%
+%
+% $Autor: Srikanth $
+% $Datum: 2025-11-14 $
+% $Dateiname: 
+% $Version: 4620 $
+%
+% !TeX spellcheck = GB
+% !TeX program = pdflatex
+% !TeX encoding = utf8
+%
+%%%
+
+\chapter{\textcolor{red}{Package \PYTHON{TensorFlow}}}
+
+\index{TensorFlow}
+
+% ----------------------------------------------------------
+\section{Introduction}
+\index{TensorFlow!Introduction}
+
+TensorFlow is a widely adopted numerical computation and deep-learning framework. 
+It provides a flexible graph-based execution model, automatic differentiation, and 
+high-performance operations on CPU, GPU, and distributed systems. As described in 
+\cite{Geron:2017}, TensorFlow enables scalable training workflows and efficient model 
+deployment.  
+
+TensorFlow Lite, supports embedded systems, and compression 
+techniques such as quantization and pruning have been shown to improve latency and 
+energy efficiency on microcontrollers \cite{Contoli:2023}. Furthermore, cloud-based 
+training pipelines using AWS SageMaker and distributed TensorFlow are documented in 
+\cite{Mengle:2019}.
+
+% ----------------------------------------------------------
+\section{Description}
+\index{TensorFlow!Description}
+
+TensorFlow provides a complete machine-learning pipeline:
+
+\begin{itemize}
+    \item \textbf{Model Definition} using high-level \PYTHON{} APIs such as 
+    \PYTHON{tf.keras.Sequential}.
+    \item \textbf{Training} using optimizers like Adam or SGD.
+    \item \textbf{Graph Execution} through TensorFlow’s optimized runtime.
+    \item \textbf{Conversion} to TensorFlow Lite for deployment on constrained devices.
+    \item \textbf{Distributed Training} on clusters or cloud services 
+    (\cite{Mengle:2019}).
+\end{itemize}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1cm,
+    decision/.style={
+        diamond,
+        draw=orange!80!black,
+        thick,
+        fill=orange!10,
+        aspect=2,
+        text width=2.5cm,
+        text centered
+    },
+    block/.style={
+        rectangle,
+        rounded corners,
+        draw=green!50!black,
+        thick,
+        fill=green!5,
+        minimum width=3.8cm,
+        minimum height=1cm,
+        text centered
+    },
+    arrow/.style={-Latex, thick},
+]
+
+% Nodes
+\node[block] (batch) {Load Mini-Batch};
+\node[block, below=of batch] (forward) {Forward Pass};
+\node[block, below=of forward] (loss) {Compute Loss};
+\node[block, below=of loss] (backward) {Backpropagation};
+\node[block, below=of backward] (update) {Update Weights};
+\node[decision, below=of update, yshift=-0.4cm] (stop) {Converged?};
+\node[block, below=of stop, yshift=-0.4cm] (end) {End Training};
+
+% Arrows
+\draw[arrow] (batch) -- (forward);
+\draw[arrow] (forward) -- (loss);
+\draw[arrow] (loss) -- (backward);
+\draw[arrow] (backward) -- (update);
+\draw[arrow] (update) -- (stop);
+
+\draw[arrow] (stop.east) -- ++(2,0) |- (batch.east);
+\draw[arrow] (stop) -- (end);
+
+\end{tikzpicture}
+\caption{Internal TensorFlow training loop (forward pass, loss, backpropagation, update).}
+\end{figure}
+
+TensorFlow Lite also supports:
+\begin{itemize}
+    \item Dynamic Quantization
+    \item Full-Integer Quantization
+    \item Pruning
+\end{itemize}
+as analyzed in \cite{Contoli:2023} for Human Activity Recognition applications.
+
+% ----------------------------------------------------------
+\section{Installation}
+\index{TensorFlow!Installation}
+
+TensorFlow can be installed using:
+
+\SHELL{pip install tensorflow}
+
+To verify installation:
+
+\PYTHON{import tensorflow as tf}
+
+When targeting embedded hardware, TensorFlow Lite Runtime is available:
+
+\SHELL{pip install tflite-runtime}
+
+% ----------------------------------------------------------
+\section{Example - Manual}
+
+To run the following TensorFlow example manually, follow these steps:
+
+\begin{enumerate}
+	\item \textbf{Create a new Python file} named \PYTHON{tfexample.py}.
+	\item \textbf{Install TensorFlow} if not installed:
+	\SHELL{pip install tensorflow}
+	\item \textbf{Prepare training data}.  
+	For demonstration, load any dataset such as MNIST or provide your own 
+	\PYTHON{x\_train} and \PYTHON{y\_train}.
+	\item \textbf{Copy the code below} into the file.
+	\item \textbf{Run the script:}
+	\SHELL{python tfexample.py}
+	\item \textbf{Observe the model output}, including loss and accuracy for each epoch.
+\end{enumerate}
+
+\begin{lstlisting}[language=MyPython]
+	import tensorflow as tf
+	
+	model = tf.keras.Sequential([
+	tf.keras.layers.Dense(32, activation='relu', input_shape=(784,)),
+	tf.keras.layers.Dense(10, activation='softmax')
+	])
+	
+	model.compile(
+	optimizer='adam',
+	loss='sparse_categorical_crossentropy',
+	metrics=['accuracy']
+	)
+	
+	# Example dummy training: replace with real data
+	import numpy as np
+	x_train = np.random.rand(1000, 784)
+	y_train = np.random.randint(0, 10, 1000)
+	
+	model.fit(x_train, y_train, epochs=5)
+\end{lstlisting}
+
+
+% ----------------------------------------------------------
+\section{Example}
+
+Converting a trained model to TensorFlow Lite \cite{Contoli:2023}:
+
+\begin{lstlisting}[language=MyPython]
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+tflite_model = converter.convert()
+
+with open("model.tflite", "wb") as f:
+    f.write(tflite_model)
+\end{lstlisting}
+
+% ----------------------------------------------------------
+\section{Example - Code}
+
+Check TensorFlow version:
+
+\begin{lstlisting}[language=MyPython]
+import tensorflow as tf
+print(tf.__version__)
+\end{lstlisting}
+
+Inline: The current version is stored in \PYTHON{tf.\_\_version\_\_}.
+
+% ----------------------------------------------------------
+\section{Example - Files}
+
+Saving and loading models:
+
+\begin{lstlisting}[language=MyBash]
+model.save("saved_model/")
+restored = tf.keras.models.load_model("saved_model/")
+\end{lstlisting}
+
+\FILE{TensorFlowExample.py}
+
+% ----------------------------------------------------------
+\section{Further Reading}
+
+\nocite{Geron:2017}
+\nocite{Contoli:2023}
+\nocite{Mengle:2019}
+
+\printbibliography[
+    heading=subbibliography,
+    segment=\therefsegment
+]

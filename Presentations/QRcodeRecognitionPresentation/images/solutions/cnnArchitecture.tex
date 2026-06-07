@@ -1,0 +1,52 @@
+\begin{center}
+	\begin{tikzpicture}[
+		scale=0.7,
+		transform shape,
+		node distance=0.8cm,
+		layer/.style={
+			rectangle,
+			fill=HSELhellblau!30,
+			draw=HSELblau, thick,
+			minimum width=1.8cm,
+			minimum height=0.6cm,
+			align=center,
+			font=\footnotesize
+		},
+		arrow/.style={->, thick, HSELblau}
+		]
+		
+		% Input
+		\node[layer] (input) {Input 96×96×1};
+		
+		% Conv Block 1
+		\node[layer, right=0.8cm of input] (conv1) {Conv2D (16)};
+		\node[layer, right=0.8cm of conv1] (pool1) {MaxPool 48×48};
+		
+		% Conv Block 2
+		\node[layer, right=0.8cm of pool1] (conv2) {Conv2D (32)};
+		\node[layer, right=0.8cm of conv2] (pool2) {MaxPool 24×24};
+		
+		% Conv Block 3
+		\node[layer, below=0.6cm of pool2] (conv3) {Conv2D (64)};
+		\node[layer, left=0.8cm of conv3] (pool3) {MaxPool 12×12};
+		
+		% Dense Layers
+		\node[layer, left=0.8cm of pool3] (flatten) {Flatten (9216)};
+		\node[layer, left=0.8cm of flatten] (dense1) {Dense (64)};
+		\node[layer, left=0.8cm of dense1] (dropout) {Dropout 0.5};
+		\node[layer, left=0.8cm of dropout] (output) {Output (Sigmoid)};
+		
+		% Arrows
+		\draw[arrow] (input) -- (conv1);
+		\draw[arrow] (conv1) -- (pool1);
+		\draw[arrow] (pool1) -- (conv2);
+		\draw[arrow] (conv2) -- (pool2);
+		\draw[arrow] (pool2) -- (conv3);
+		\draw[arrow] (conv3) -- (pool3);
+		\draw[arrow] (pool3) -- (flatten);
+		\draw[arrow] (flatten) -- (dense1);
+		\draw[arrow] (dense1) -- (dropout);
+		\draw[arrow] (dropout) -- (output);
+		
+	\end{tikzpicture}
+\end{center}

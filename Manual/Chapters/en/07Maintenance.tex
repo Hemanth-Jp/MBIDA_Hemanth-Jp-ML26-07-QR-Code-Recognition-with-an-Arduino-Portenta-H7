@@ -1,0 +1,346 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-18 $
+% $Pfad: GitHub/ML25-11-QR-Code-Recognition/Manual/Chapters/en/07Maintenance.tex $
+% $Version: 1.0 $
+%
+% $Project: CNN-Augmented QR Code Scanner $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Maintenance}
+
+\section{Overview}
+
+The CNN-Augmented QR Code Scanner requires minimal maintenance under normal operating conditions. This chapter describes routine maintenance procedures, configuration updates, and device care recommendations.
+
+\section{Routine Maintenance}
+
+\subsection{Physical Cleaning}
+
+The device should be kept clean to ensure optimal camera performance:
+
+\begin{itemize}
+    \item \textbf{Camera Lens}: Clean the camera lens weekly with a soft, lint-free cloth
+    \item \textbf{Board Surface}: Remove dust from the Portenta H7 board using compressed air
+    \item \textbf{LED Indicator}: Wipe the LED with a dry cloth if visibility is reduced
+    \item \textbf{Connectors}: Inspect USB-C connector for debris or damage
+\end{itemize}
+
+\subsubsection{Cleaning Procedure}
+
+\begin{enumerate}
+    \item \textbf{Power Off}: Disconnect power before cleaning
+    \item \textbf{Camera Lens}: Use a microfiber cloth in circular motions, do not apply liquid directly
+    \item \textbf{Compressed Air}: Hold can upright, use short bursts to remove dust
+    \item \textbf{Inspection}: Check for visible damage or loose connections
+    \item \textbf{Power On}: Reconnect power and verify operation (green LED)
+\end{enumerate}
+
+\textbf{Warning}: Do not use water or cleaning solvents on the device. Do not spray compressed air directly onto sensitive components.
+
+\subsection{Connection Inspection}
+
+Regularly inspect physical connections:
+
+\begin{itemize}
+    \item \textbf{USB-C Cable}: Check for fraying, bending, or damage
+    \item \textbf{Power Adapter}: Verify adapter output is 5V, minimum 1A
+    \item \textbf{LED Connections}: Confirm LED is securely connected to pins 1, 2, 3
+    \item \textbf{Camera Module}: Verify camera is properly seated in connector
+\end{itemize}
+
+\section{Configuration Updates}
+
+\subsection{WiFi Network Changes}
+
+When WiFi credentials change:
+
+\begin{enumerate}
+    \item \textbf{Connect USB}: Connect device to computer via USB-C
+    \item \textbf{Open config.py}: Edit the configuration file
+    \item \textbf{Update Credentials}:
+    \begin{verbatim}
+    wifiSsid = "NEW_NETWORK_NAME"
+    wifiPassword = "NEW_PASSWORD"
+    \end{verbatim}
+    \item \textbf{Save File}: Save changes to config.py
+    \item \textbf{Eject Device}: Safely remove USB mass storage
+    \item \textbf{Reset Device}: Press reset button or power cycle
+    \item \textbf{Verify Connection}: Confirm green LED after blue blinking
+\end{enumerate}
+
+\subsection{CNN Configuration Adjustments}
+
+To modify CNN operation parameters:
+
+\textbf{Enable/Disable CNN}:
+\begin{verbatim}
+cnnEnabled = True   # or False
+\end{verbatim}
+
+\textbf{Adjust Confidence Threshold}:
+\begin{verbatim}
+cnnThreshold = 0.9   # Range: 0.0 to 1.0
+\end{verbatim}
+
+\textbf{Threshold Guidelines}:
+\begin{itemize}
+    \item \textbf{0.95-0.99}: Very strict, minimal false positives, may miss some QR codes
+    \item \textbf{0.90-0.94}: Balanced (recommended), good detection with low false positives
+    \item \textbf{0.80-0.89}: Permissive, catches more QR codes, more false positives
+    \item \textbf{Below 0.80}: Not recommended, excessive false positives
+\end{itemize}
+
+\subsection{Timing Parameter Adjustments}
+
+Modify operational timing in config.py:
+
+\begin{verbatim}
+lockoutPeriodMs = 6000        # Lockout duration (milliseconds)
+uploadIndicatorDelay = 2000   # White LED duration (milliseconds)
+statusUpdateInterval = 30      # Serial print frequency (frames)
+\end{verbatim}
+
+Changes take effect after device reset.
+
+\section{Firmware Updates}
+
+\subsection{Application Code Updates}
+
+To update MicroPython application code:
+
+\begin{enumerate}
+    \item \textbf{Backup Current Files}: Copy existing .py files from device
+    \item \textbf{Connect via USB}: Connect device to computer
+    \item \textbf{Replace Files}: Copy new versions of main.py, binaryCnnScanner.py, etc.
+    \item \textbf{Preserve Configuration}: Do not overwrite config.py unless intentional
+    \item \textbf{Verify Files}: Confirm all required modules are present
+    \item \textbf{Reset Device}: Power cycle or press reset button
+    \item \textbf{Test Operation}: Verify green LED and perform test scan
+\end{enumerate}
+
+\subsection{CNN Model Updates}
+
+To deploy a new CNN model:
+
+\begin{enumerate}
+    \item \textbf{Backup Old Model}: Copy existing qrClassifier.tflite
+    \item \textbf{Verify New Model}: Confirm new model is INT8 quantized, 96×96 input
+    \item \textbf{Replace Model File}: Copy new qrClassifier.tflite to device root
+    \item \textbf{Reset Device}: Power cycle to load new model
+    \item \textbf{Verify Loading}: Ensure no yellow LED (CNN load failure)
+    \item \textbf{Test Detection}: Perform test scans with known QR codes
+\end{enumerate}
+
+\subsection{OpenMV Firmware Updates}
+
+OpenMV firmware updates are performed using the OpenMV IDE:
+
+\begin{enumerate}
+    \item \textbf{Download OpenMV IDE}: Obtain from openmv.io
+    \item \textbf{Connect Device}: Connect Portenta H7 via USB
+    \item \textbf{Open IDE}: Launch OpenMV IDE application
+    \item \textbf{Load Bootloader}: Tools → Run Bootloader
+    \item \textbf{Update Firmware}: Tools → Run Firmware Update
+    \item \textbf{Select Version}: Choose OpenMV v4.7.0 or newer
+    \item \textbf{Apply Update}: Follow IDE prompts to flash firmware
+    \item \textbf{Reload Application}: Copy application files back to device
+\end{enumerate}
+
+\textbf{Warning}: Firmware updates erase all files on the device. Backup all files before updating.
+
+\section{Database Maintenance}
+
+\subsection{Database Access}
+
+Access the Supabase database for data analysis:
+
+\begin{itemize}
+    \item \textbf{URL}: supabase.com
+    \item \textbf{Username}: qrcodescannerdb@yahoo.com
+    \item \textbf{Password}: QRcodeScannerdb123!
+    \item \textbf{Table}: qrscans
+\end{itemize}
+
+\subsection{Data Management}
+
+The database accumulates scan records over time:
+
+\begin{itemize}
+    \item \textbf{Storage Growth}: Each scan adds one record (approximately 200-500 bytes)
+    \item \textbf{Data Retention}: Records persist indefinitely unless manually deleted
+    \item \textbf{Export}: Use Supabase interface to export data to CSV
+    \item \textbf{Analysis}: Query data using SQL or Supabase dashboard
+\end{itemize}
+
+\subsection{Database Cleanup}
+
+To remove old or test data:
+
+\begin{enumerate}
+    \item \textbf{Login to Supabase}: Access database via web interface
+    \item \textbf{Select Table}: Navigate to qrscans table
+    \item \textbf{Filter Records}: Use SQL or UI filters to select records for deletion
+    \item \textbf{Delete Records}: Execute DELETE query or use UI delete function
+    \item \textbf{Verify Deletion}: Confirm records are removed
+\end{enumerate}
+
+\textbf{Example SQL for cleanup}:
+\begin{verbatim}
+DELETE FROM qrscans WHERE created_at < '2025-01-01';
+\end{verbatim}
+
+\section{Backup and Recovery}
+
+\subsection{Configuration Backup}
+
+Regularly backup device configuration:
+
+\begin{enumerate}
+    \item \textbf{Connect via USB}: Connect device to computer
+    \item \textbf{Copy config.py}: Save copy to computer
+    \item \textbf{Document Settings}: Record current WiFi, CNN, and timing parameters
+    \item \textbf{Store Safely}: Keep backup in secure location
+\end{enumerate}
+
+\subsection{Application Code Backup}
+
+Backup application files for recovery:
+
+\begin{itemize}
+    \item main.py
+    \item binaryCnnScanner.py
+    \item networkManager.py
+    \item ledController.py
+    \item config.py
+    \item urequests.py
+    \item qrClassifier.tflite
+\end{itemize}
+
+Copy all files via USB mass storage to computer for safekeeping.
+
+\subsection{Recovery Procedure}
+
+To restore device to working state:
+
+\begin{enumerate}
+    \item \textbf{Connect Device}: Connect via USB-C
+    \item \textbf{Delete Corrupted Files}: Remove damaged or incorrect files
+    \item \textbf{Copy Backup Files}: Restore known-good files from backup
+    \item \textbf{Verify Configuration}: Check config.py settings
+    \item \textbf{Reset Device}: Power cycle device
+    \item \textbf{Test Operation}: Verify LED patterns and scan function
+\end{enumerate}
+
+\section{Long-Term Storage}
+
+When storing the device for extended periods:
+
+\begin{itemize}
+    \item \textbf{Power Off}: Disconnect power supply
+    \item \textbf{Clean Device}: Remove dust and debris before storage
+    \item \textbf{Protect Camera}: Cover camera lens with protective film or cap
+    \item \textbf{Store Dry}: Keep in dry environment, avoid extreme temperatures
+    \item \textbf{Cable Storage}: Coil USB cable loosely, avoid tight bends
+    \item \textbf{Periodic Testing}: Power on device every 3-6 months to verify function
+\end{itemize}
+
+\section{Performance Monitoring}
+
+\subsection{Regular Performance Checks}
+
+Monitor device performance through database records:
+
+\begin{enumerate}
+    \item \textbf{Query Recent Scans}: Check last 10-20 database entries
+    \item \textbf{Review Timing Metrics}: Verify CNN and decode times remain consistent
+    \item \textbf{Check Success Rate}: Confirm scans are completing successfully
+    \item \textbf{Verify IP Address}: Ensure camera\_ip field shows correct WiFi assignment
+\end{enumerate}
+
+\subsection{Performance Degradation Indicators}
+
+Signs that maintenance or recalibration may be needed:
+
+\begin{itemize}
+    \item \textbf{Increased Decode Times}: QR decode time increasing beyond 50 ms average
+    \item \textbf{Reduced FPS}: Frame rate dropping below 5 FPS with CNN enabled
+    \item \textbf{Detection Failures}: Previously reliable QR codes no longer detected
+    \item \textbf{Frequent Upload Failures}: Red blinking LED occurring regularly
+\end{itemize}
+
+\section{Preventive Maintenance Schedule}
+
+\subsection{Weekly Maintenance}
+
+\begin{itemize}
+    \item Clean camera lens
+    \item Verify LED indicator functionality
+    \item Check physical connections
+\end{itemize}
+
+\subsection{Monthly Maintenance}
+
+\begin{itemize}
+    \item Review database entries for performance trends
+    \item Verify WiFi connection stability
+    \item Inspect USB cable for wear
+    \item Clean board with compressed air
+\end{itemize}
+
+\subsection{Quarterly Maintenance}
+
+\begin{itemize}
+    \item Backup all device files
+    \item Review and optimize configuration parameters
+    \item Test with full QR version range (1-7)
+    \item Document any configuration changes
+\end{itemize}
+
+\subsection{Annual Maintenance}
+
+\begin{itemize}
+    \item Check for OpenMV firmware updates
+    \item Review CNN model performance, consider retraining if needed
+    \item Comprehensive device inspection
+    \item Replace USB cable if signs of wear
+    \item Export and archive database records
+\end{itemize}
+
+\section{Component Replacement}
+
+\subsection{Replaceable Components}
+
+The following components can be replaced if damaged:
+
+\begin{itemize}
+    \item \textbf{USB-C Cable}: Standard USB-C cable, data-capable
+    \item \textbf{Power Adapter}: 5V DC, minimum 1A, USB-C output
+    \item \textbf{RGB LED}: 3-channel common cathode or anode LED
+    \item \textbf{Camera Module}: Himax HM01B0 compatible module
+\end{itemize}
+
+\subsection{Non-Replaceable Components}
+
+The following require professional service or board replacement:
+
+\begin{itemize}
+    \item Portenta H7 processor
+    \item Internal memory (RAM/Flash)
+    \item Integrated circuits on board
+\end{itemize}
+
+\section{Device Disposal}
+
+When disposing of the device:
+
+\begin{enumerate}
+    \item \textbf{Data Erasure}: Delete config.py to remove WiFi credentials
+    \item \textbf{Optional}: Format internal storage via OpenMV IDE
+    \item \textbf{Electronic Waste}: Dispose through proper e-waste recycling
+    \item \textbf{Documentation}: Retain backup of configuration and code if needed
+\end{enumerate}
+
+Follow local regulations for electronic waste disposal. The device contains electronic components that should not be disposed of in regular waste.

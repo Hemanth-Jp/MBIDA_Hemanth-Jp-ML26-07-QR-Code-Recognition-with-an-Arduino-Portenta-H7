@@ -1,0 +1,95 @@
+\doxysection{test\+QRscanner Namespace Reference}
+\hypertarget{namespacetest_q_rscanner}{}\label{namespacetest_q_rscanner}\index{testQRscanner@{testQRscanner}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classtest_q_rscanner_1_1_test_benchmark}{Test\+Benchmark}}
+\item 
+class \mbox{\hyperlink{classtest_q_rscanner_1_1_test_configuration}{Test\+Configuration}}
+\item 
+class \mbox{\hyperlink{classtest_q_rscanner_1_1_test_data_processing}{Test\+Data\+Processing}}
+\item 
+class \mbox{\hyperlink{classtest_q_rscanner_1_1_test_edge_cases}{Test\+Edge\+Cases}}
+\item 
+class \mbox{\hyperlink{classtest_q_rscanner_1_1_test_file_validation}{Test\+File\+Validation}}
+\item 
+class \mbox{\hyperlink{classtest_q_rscanner_1_1_test_integration}{Test\+Integration}}
+\item 
+class \mbox{\hyperlink{classtest_q_rscanner_1_1_test_model}{Test\+Model}}
+\item 
+class \mbox{\hyperlink{classtest_q_rscanner_1_1_test_performance}{Test\+Performance}}
+\item 
+class \mbox{\hyperlink{classtest_q_rscanner_1_1_test_q_r_generation}{Test\+QRGeneration}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetest_q_rscanner_a916ff6bafae93cb65c3ad69d03aa8a59}{temp\+\_\+dir}} ()
+\item 
+\mbox{\hyperlink{namespacetest_q_rscanner_ac9377bf90a7d65d44927b4191132018f}{sample\+\_\+image}} ()
+\item 
+\mbox{\hyperlink{namespacetest_q_rscanner_aadff0cf1c6a16ad33361c56e27746839}{sample\+\_\+qr\+\_\+dataset}} (\mbox{\hyperlink{namespacetest_q_rscanner_a916ff6bafae93cb65c3ad69d03aa8a59}{temp\+\_\+dir}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetest_q_rscanner_a908c3c65ef5e7da9b6b4d0210bbed4c0}{BASE\+\_\+\+DIR}} = os.\+path.\+dirname(os.\+path.\+dirname(os.\+path.\+abspath(\+\_\+\+\_\+file\+\_\+\+\_\+)))
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file testQRscanner.py
+@brief Pytest suite for QR scanner codebase
+@details Tests configuration, model files, training pipeline, and utilities
+         Updated for multi-directory structure (DataSet, GenerateTestQRcodes, QRcodeRecognitionCode)
+         Tests are now located in Code/testing/ folder
+\end{DoxyVerb}
+ 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacetest_q_rscanner_ac9377bf90a7d65d44927b4191132018f}\index{testQRscanner@{testQRscanner}!sample\_image@{sample\_image}}
+\index{sample\_image@{sample\_image}!testQRscanner@{testQRscanner}}
+\doxysubsubsection{\texorpdfstring{sample\_image()}{sample\_image()}}
+{\footnotesize\ttfamily \label{namespacetest_q_rscanner_ac9377bf90a7d65d44927b4191132018f} 
+test\+QRscanner.\+sample\+\_\+image (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Create a simple 96x96 grayscale test image\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{test_q_rscanner_8py_source_l00037}{37}} of file \mbox{\hyperlink{test_q_rscanner_8py_source}{test\+QRscanner.\+py}}.
+
+\Hypertarget{namespacetest_q_rscanner_aadff0cf1c6a16ad33361c56e27746839}\index{testQRscanner@{testQRscanner}!sample\_qr\_dataset@{sample\_qr\_dataset}}
+\index{sample\_qr\_dataset@{sample\_qr\_dataset}!testQRscanner@{testQRscanner}}
+\doxysubsubsection{\texorpdfstring{sample\_qr\_dataset()}{sample\_qr\_dataset()}}
+{\footnotesize\ttfamily \label{namespacetest_q_rscanner_aadff0cf1c6a16ad33361c56e27746839} 
+test\+QRscanner.\+sample\+\_\+qr\+\_\+dataset (\begin{DoxyParamCaption}\item[{}]{temp\+\_\+dir}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Create minimal dataset structure for testing\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{test_q_rscanner_8py_source_l00043}{43}} of file \mbox{\hyperlink{test_q_rscanner_8py_source}{test\+QRscanner.\+py}}.
+
+\Hypertarget{namespacetest_q_rscanner_a916ff6bafae93cb65c3ad69d03aa8a59}\index{testQRscanner@{testQRscanner}!temp\_dir@{temp\_dir}}
+\index{temp\_dir@{temp\_dir}!testQRscanner@{testQRscanner}}
+\doxysubsubsection{\texorpdfstring{temp\_dir()}{temp\_dir()}}
+{\footnotesize\ttfamily \label{namespacetest_q_rscanner_a916ff6bafae93cb65c3ad69d03aa8a59} 
+test\+QRscanner.\+temp\+\_\+dir (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Create temporary directory for test files\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{test_q_rscanner_8py_source_l00030}{30}} of file \mbox{\hyperlink{test_q_rscanner_8py_source}{test\+QRscanner.\+py}}.
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacetest_q_rscanner_a908c3c65ef5e7da9b6b4d0210bbed4c0}\index{testQRscanner@{testQRscanner}!BASE\_DIR@{BASE\_DIR}}
+\index{BASE\_DIR@{BASE\_DIR}!testQRscanner@{testQRscanner}}
+\doxysubsubsection{\texorpdfstring{BASE\_DIR}{BASE\_DIR}}
+{\footnotesize\ttfamily \label{namespacetest_q_rscanner_a908c3c65ef5e7da9b6b4d0210bbed4c0} 
+test\+QRscanner.\+BASE\+\_\+\+DIR = os.\+path.\+dirname(os.\+path.\+dirname(os.\+path.\+abspath(\+\_\+\+\_\+file\+\_\+\+\_\+)))}
+
+
+
+Definition at line \mbox{\hyperlink{test_q_rscanner_8py_source_l00020}{20}} of file \mbox{\hyperlink{test_q_rscanner_8py_source}{test\+QRscanner.\+py}}.
+

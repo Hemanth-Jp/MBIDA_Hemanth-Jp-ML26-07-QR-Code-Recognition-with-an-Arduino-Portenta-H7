@@ -1,0 +1,1 @@
+Arduino Portena H7 Case with the Vision Shield by OpenMV, LLC on grabcad : https://grabcad.com/library/arduino-portena-h7-case-with-the-vision-shield-1

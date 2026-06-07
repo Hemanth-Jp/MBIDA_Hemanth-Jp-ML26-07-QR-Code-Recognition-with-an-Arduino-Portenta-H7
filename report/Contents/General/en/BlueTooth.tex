@@ -1,0 +1,1209 @@
+%%%%%%%%%%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2020-01-29 07:55:27Z $
+% $Pfad: General/BlueTooth.tex
+% $Version: 1785 $
+%
+%
+%%%%%%%%%%%%%%%
+
+%todo https://rootsaid.com/arduino-ble-example/
+
+
+\chapter{BlueTooth}
+
+
+\begin{center}
+    \includegraphics[width=\textwidth]{Bluetooth/BleBulletinBoardModel}
+    \captionof{figure}{BLE Devices -- Peripheral and Central Devices}    
+\end{center}
+
+
+\section{Quick Start}
+
+This tutorial shows you how to use the free \href{https://www.forward.com.au/pfod/pfodDesigner/index.html}{pfodDesignerV3} V3.0.3774+ Android app to create a general purpose Bluetooth Low Energy (BLE) and WiFi connection for Arduino NANO 33 boards without doing any programming. There are three (3) Arduino NANO 33 boards, the NANO 33 BLE and NANO 33 BLE Sense, which connect by BLE only and the NANO 33 IoT which can connect via BLE or WiFi.
+    
+Connecting using pfodApp is the most flexible way to connect via BLE (or WiFi). See
+
+Using pfodApp to connect to the NANO 33 BLE (Step 4) and
+
+Using pfodApp to connect to the NANO 33 IoT via BLE (Step 7) and
+
+Using pfodApp to connect to the NANO 33 IoT via WiFi (Step 9) below.
+    
+owever simple sketches are also provided to send user defined command words via Telnet, for WiFi, or via the free \href{https://play.google.com/store/apps/details?id=com.nordicsemi.nrfUARTv2&hl=en&pli=1}{Nordic nRF UART 2.0} for BLE. See
+
+Using the Nordic nRF UART 2.0 app to connect to NANO 33 BLE (Step 5) and
+
+Using the Nordic nRF UART 2.0 app to connect to the NANO 33 IoT via BLE (Step 8) and
+
+Using a Telnet terminal program to connect to the NANO 33 IoT via WiFi (Step 10) below
+    
+This tutorial is also available on-line at \href{https://www.forward.com.au/pfod/BLE/Nano33/index.html}{Arduino NANO 33 Made Easy}.
+
+
+\section{Supplies}
+
+Arduino NANO 33 -- either BLE or Sense or IoT
+
+optionally \href{https://www.forward.com.au/pfod/pfodDesigner/index.html}{pfodDesignerV3} and \href{https://www.forward.com.au/pfod/index.html}{pfodApp}
+
+\section{Step 1: Introduction}
+
+ There are a number of problems with BLE. See this page for \href{https://www.forward.com.au/pfod/BLE/BLEProblems/index.html}{BLE problems and solutions} and there are some \href{https://www.forward.com.au/pfod/BLE/index.html#TroubleShooting}{BLE trouble shooting tips}. The learning curve is steep and the specification has hundreds of specialise connect services each of which requires its own mobile application to connect to. This tutorial shows you how to generate Arduino code for a general purpose Nordic UART BLE connection over which you can send and receive a stream of commands and data to a general purpose BLE UART mobile application. The free \href{https://www.forward.com.au/pfod/pfodDesigner/index.html}{pfodDesignerV3} Android application is used to generate the Arduino code. The output is designed to connect to the paid \href{https://www.forward.com.au/pfod/index.html}{pfodApp} Android application which can display menus, send command, log data and show charts. No Android programming is required. The Arduino code has complete control over what is displayed by pfodApp.
+    
+For the NANO 33 IoT you can also connect via WiFi. Again the pfodDesignerV3 generates all the Arduino code and by default is designed to connect to pfodApp with optional 128bit security.
+    
+However you do not need to use pfodApp, you can connect to the generated code using the free Nordic \href{https://play.google.com/store/apps/details?id=com.nordicsemi.nrfUARTv2&hl=en}{nRF UART 2.0} or a Telnet programs (for the WiFi connection). Sketches are included which provide command words to control the boards.
+    
+The free pfodDesigner V3.0.3774+ will generate Arduino code for a wide range of boards and connection types including Serial connections, Bluetooth Low Energy (BLE), WiFi, SMS, Radio/LoRa, Bluetooth Classic and Ethernet. For examples Arduino code for of a wide range of BLE boards see \href{https://www.forward.com.au/pfod/BLE/index.html}{Bluetooth Low Energy (BLE) made simple} with pfodApp. Here we will be using a BLE connection for NANO 33 BLE, Sense and IoT and a WiFi connection for the IoT.
+    
+Each of the NANO 33 boards has extra sensor components that differ between the three (3) boards. The pfodDesignerV3 generates code to read/write the digital outputs and perform analogReads and analogWrites. In the examples below we will turn the board LED on and off and read the voltage at A0 and log and plot it. Once that sketch is running you can add each board's specialised sensor libraries and sent their data in place of the analogRead(A0).
+    
+pfodDesigner generates simple menus and charts, however you can also program custom graphical interfaces in your Arduino sketch. Above is an example of slider control adjusting a guage. All the code for this control is in your Arduino sketch. No Android programming necessary. See \href{https://www.forward.com.au/pfod/pfodControls/index.html}{Custom Arduino Controls} for more examples.
+    
+\section{How pfodApp is optimised for short BLE style messages}
+
+Bluetooth Low Energy (BLE) or Bluetooth V4 is a completely different version of Bluetooth. BLE has been optimised for very low power consumption. pfodApp is a general purpose Android app whose screens, menus, buttons, sliders and plots are completely defined by the device you connect to.
+    
+BLE only sends 20 bytes in each message. Fortunately the pfod Specification was designed around very small messages. Almost all of pfod's command are less then 20 bytes. The usual exception is the initial main menu message which specifies what text, menus, buttons, etc. pfodApp should display to the user, but the size of this message is completely controlled by you and you can use sub-menus to reduce the size of the main menu.
+    
+The \href{https://www.forward.com.au/pfod/pfodSpecification.pdf}{pfod specification} also has a number of features to reduce the message size. While the BLE device must respond to every command the pfodApp sends, the response can be as simple as {} (an empty response). If you need to update the menu the user is viewing in response to a command or due to a re-request, you need only send back the changes in the existing menu, rather then resending the entire menu. These features keep the almost all messages to less than 20 bytes. pfodApp caches menus across re-connections so that the whole menu only needs to be sent once. Thereafter short menu updates can be sent.
+
+
+\section{Step 2: Creating the Custom Android Menus and Generating the Code}
+\begin{center}
+    \includegraphics[width=\textwidth]{Bluetooth/AndroidMenu}
+    \captionof{figure}{Step 2: Creating the Custom Android Menus and Generating the Code}    
+\end{center}
+
+Before looking at each of these BLE modules, pfodDesignerV3 will first be used to create a custom menu to turn a Led on and off and plot the voltage read at A0. pfodDesignerV3 can then generate code tailored to the particular hardware you select.
+
+You can skip over this step and come back to it later if you like. The section on each module, below, includes the completed code sketch for this example menu generated for that module and also includes sketches that do not need pfodApp
+
+The free pfodDesignerV3 is used to create the menu and show you an accurate preview of how the menu will look on your mobile. The pfodDesignerV3 allows you to create menus and sub-menus with buttons and sliders optionally connected to I/O pins and generate the sketch code for you (see the pfodDesigner example tutorials) but the pfodDesignerV3 does not cover all the features pfodApp supports. See the pfodSpecification.pdf for a complete list including data logging and plotting, multi- and single- selections screens, sliders, text input, etc.
+
+Create the Custom menu to turn the Arduino LED on and off and Plot A0
+Start a new menu and select as a target Bluetooth Low Energy (BLE) and then select NANO 33 BLE (and Sense). pfodDesignerV3.0.3770+ has support for NANO 33 boards.
+
+Then follow the tutorial Design a Custom menu to turn the Arduino Led on and off for step by step instructions for creating a LED on/off menu using pfodDesignerV3.
+
+If you don't like the colours of font sizes or the text, you can easily edit them in pfodDesignerV3 to whatever you want and see a WYSIWYG (What You See Is What You Get) display of the designed menu.
+
+Now we will add a Chart button to display the A0 reading. The steps to does this in pfodDesignerV3 are shown in Adding a Chart and Logging Data The AtoD range is 0 to 1023 for 0 to 3.3V
+
+Generating the code from pfodDesignerV3 gives the this sketch \FILE{Nano33BLE\_Led\_A0.ino}
+
+% Hier weiter: https://www.instructables.com/Arduino-NANO-33-Made-Easy-BLE-Sense-and-IoT/
+
+\section{BLE Mobile App ``Nordic Semiconductors nRF Connect''}
+
+\begin{itemize}
+  \item On your mobile, install the App ``Nordic Semiconductors nRF Connect''. There are Android and IOS versions.
+  \item In the Arduino IDE open Serial Monitor by clicking on the magnifying glass icon on the top right.
+\end{itemize}
+
+The Nano will start sending BLE advertising packets and wait for a Central (Mobile Phone) to connect.
+
+\begin{center}
+  \includegraphics[width=\textwidth]{BlueTooth/BlueToothApp01}
+  \captionof{figure}of{center}{App nRF  is searching the Arduino Nano BLE Sense}
+\end{center}
+
+\medskip
+
+
+
+In the App nRF on your mobile select \textbf{Scan} and you should see \textbf{Nano33BLE} as a device you can connect to.
+
+Attention: BLE Peripherals can only connect to one device at a time -- if the Nano33BLE is already connected it could be to another device nearby.
+
+\begin{center}
+  \includegraphics[scale=0.3]{BlueTooth/BlueToothApp02}
+  \captionof{figure}of{center}{App nRF  is searching the Arduino Nano BLE Sense}
+\end{center}
+
+\medskip
+
+Connect to the Nano and select the Unknown Service.
+
+\begin{center}
+  \includegraphics[scale=0.3]{BlueTooth/BlueToothApp03}
+  \captionof{figure}of{center}{App nRF  is getting data the Arduino Nano BLE Sense}
+\end{center}
+
+\medskip
+
+Touch the \textbf{down arrow} next to the characteristic \textbf{Digital}  and it will read the message ``Hello World!'' being broadcast by the Nano33BLE.
+
+
+\section{Arduino BLE Example -- Explained Step by Step}
+
+
+\subsection{Arduino BLE Example Code Explained}
+
+In this tutorial series, I will give you a basic idea you need to know about Bluetooth Low Energy and I will show you how you can make Arduino BLE Chipset to send and receive data wirelessly from mobile phones and other Arduino boards. Let's Get Started.
+
+
+Arduino Nano 33 BLE Sense, Nano with BLE connectivity focussing on IOT, which is packed with a wide variety of sensors such as 9 axis Inertial Measurement Unit, pressure, light, and even gestures sensors and a microphone.
+
+ It is powered by Nina B306 module that supports BLE as well as Bluetooth 5 connection. The inbuilt Bluetooth module consumes very low power and can be easily accessed using Arduino libraries. This makes it easier to program and enable wireless connectivity to any of your projects in no time. You won’t have to use external Bluetooth modules to add Bluetooth capability to your project. Save space and power.
+ 
+\subsection{Arduino BLE – Bluetooth Low Energy Introduction}
+
+BLE is a version of Bluetooth which is optimized for very low power consuming situations with very low data rate. We can even operate these devices using a coin cell for weeks or even months.
+ 
+ Arduino have a wonderful \href{https://www.arduino.cc/reference/en/libraries/arduinoble/}{introduction to BLE} \Mynote{cite} but here in this post, I will give you a brief introduction for you to get started with BLE communication.\cite{Arduino:2021}
+ 
+ Basically, there are two types of devices when we consider a BLE communication block.
+ 
+\begin{itemize}
+  \item The Peripheral Device
+  \item The Central Device
+\end{itemize}
+
+Peripheral Device is like a Notice board, from where we can read data from various notices or pin new notices to the board. It posts data for all devices that needs this information.
+
+\begin{center}
+  \includegraphics[width=\textwidth]{Bluetooth/BleBulletinBoardModel}
+  \captionof{figure}{BLE Devices -- Peripheral and Central Devices}    
+\end{center}
+
+
+Central Devices are like people who are reading notices from the notice board. Multiple users can read and get data from the notice board at the same time. Similarly multiple central devices can read data from the peripheral device at the same time. 
+
+The information that is given by the Peripheral devices are structured as Services. And These services are further divided into characteristics. Think of Services as different notices in the notice board and services as different paragraphs in each notice board.
+
+If Accelerometer is a service, then their values X, Y and Z can be three characteristics.
+
+Now let's take a look at a simple Arduino BLE example. 
+
+\subsection{Arduino BLE Example 1 -- Battery Level Indicator}
+
+In this example, I will explain how you can read the level of a battery connected to pin A0 of an Arduino using a smartphone via BLE. This is the code here. This is pretty much the same as that of the example code for Battery Monitor with minor changes. I will explain it for you.
+
+First you have to install the library ArduinoBLE from the library manager.
+
+Just go to \FILE{Sketch -> Include Library -> Manage Library} and Search for \PYTHON{ArduinoBLE} and simply install it.
+
+\subsection{Arduino BLE Tutorial Battery Level Indicator Code}
+
+\begin{code}
+\begin{Arduino}
+#include <ArduinoBLE.h>
+BLEService batteryService("1101");
+BLEUnsignedCharCharacteristic batteryLevelChar("2101", BLERead | BLENotify);
+
+void setup() {
+    Serial.begin(9600);
+    while (!Serial);
+    
+    pinMode(LED_BUILTIN, OUTPUT);
+    if (!BLE.begin()) 
+    {
+        Serial.println("starting BLE failed!");
+        while (1);
+    }
+    
+    BLE.setLocalName("BatteryMonitor");
+    BLE.setAdvertisedService(batteryService);
+    batteryService.addCharacteristic(batteryLevelChar);
+    BLE.addService(batteryService);
+    
+    BLE.advertise();
+    Serial.println("Bluetooth device active, waiting for connections...");
+}
+
+void loop() 
+{
+    BLEDevice central = BLE.central();
+    
+    if (central) 
+    {
+        Serial.print("Connected to central: ");
+        Serial.println(central.address());
+        digitalWrite(LED_BUILTIN, HIGH);
+        
+        while (central.connected()) {
+            
+            int battery = analogRead(A0);
+            int batteryLevel = map(battery, 0, 1023, 0, 100);
+            Serial.print("Battery Level % is now: ");
+            Serial.println(batteryLevel);
+            batteryLevelChar.writeValue(batteryLevel);
+            delay(200);
+            
+        }
+    }
+    digitalWrite(LED_BUILTIN, LOW);
+    Serial.print("Disconnected from central: ");
+    Serial.println(central.address());
+}
+\end{Arduino}
+\captionof{figure}{Arduino BLE Tutorial Battery Level Indicator Code}
+
+\end{code}
+
+
+\subsection{Arduino Bluetooth Battery Level Indicator Code Explained}
+
+
+The first line of the code is to include the file \FILE{ArduinoBLE.h}. Then we will declare the Battery Service as well the battery level characteristics here. Here we will be giving two permissions  -- \PYTHON{BLERead} and \PYTHON{BLENotify}. 
+
+\PYTHON{BLERead} will allow central devices (Mobile Phone) to read data from the Peripheral device (Arduino).  And BLENotify allows remote clients to get notifications if this characteristic changes. 
+
+Now we will jump on to the Setup function.
+
+\begin{lstlisting}[language=MyPython]
+Serial.begin(9600);
+while (!Serial);
+pinMode(LED_BUILTIN, OUTPUT);
+if (!BLE.begin()) {
+    Serial.println("starting BLE failed!");
+    while (1);
+}
+\end{lstlisting}
+
+Here it will initialize the Serial Communication and BLE and wait for serial monitor to open. 
+
+Set a local name for the BLE device. This name will appear in advertising packets and can be used by remote devices to identify this BLE device.
+
+\begin{lstlisting}[language=MyPython]
+BLE.setLocalName("BatteryMonitor");
+BLE.setAdvertisedService(batteryService);
+batteryService.addCharacteristic(batteryLevelChar);
+BLE.addService(batteryService);
+\end{lstlisting}
+
+Here we will add and set the value for the Service UUID and the Characteristic.
+
+\begin{lstlisting}[language=MyPython]
+BLE.advertise();
+Serial.println("Bluetooth device active, waiting for connections...");
+\end{lstlisting}
+
+And here, we will Start advertising BLE.  It will start continuously transmitting BLE advertising packets and will be visible to remote BLE central devices until it receives a new connection.
+
+\begin{lstlisting}[language=MyPython]
+BLEDevice central = BLE.central();
+if (central) {
+    Serial.print("Connected to central: ");
+    Serial.println(central.address());
+    digitalWrite(LED_BUILTIN, HIGH);
+\end{lstlisting}
+
+And here, the loop function. Once everything is setup and have started advertising, the device will wait for any central device. Once it is connected, it will display the MAC address of the device and it will turn on the builtin LED.
+    
+\begin{lstlisting}[language=MyPython]
+    while (central.connected()) {
+        int battery = analogRead(A0);
+        int batteryLevel = map(battery, 0, 1023, 0, 100);
+        Serial.print("Battery Level % is now: ");
+        Serial.println(batteryLevel);
+        batteryLevelChar.writeValue(batteryLevel);
+        delay(200);
+    }
+\end{lstlisting}
+
+Now, it will start to read analog voltage from A0, which will be a value in between 0 and 1023 and will map it with in the 0 to 100 range. It will print out the battery level in the serial monitor and the value will be written for the batteryLevelchar charecteristics and waits for 200 ms. After that the whole loop will be executed again as long as the central device is connected to this peripheral device.
+    
+\begin{lstlisting}[language=MyPython]
+    digitalWrite(LED_BUILTIN, LOW);
+    Serial.print("Disconnected from central: ");
+    Serial.println(central.address());
+    Once it is disconnected, a message will be shown on the central device and LED will be turned off. 
+\end{lstlisting}
+
+\subsection{Installing the App for Android}
+
+In your Android smartphone, install the app ``nRF Connect''. Open it and start the scanner. You will see the device ``Battery Monitor'' in the device list. Now tap on connect and a new tab will be opened. 
+
+\begin{center}
+  \includegraphics[width=\textwidth]{Bluetooth/BatteryApp}
+  \captionof{figure}{Battery app ``nRF Connect''}    
+\end{center}
+
+
+Go to that and you will see the services and characteristics of the device.Tap on Battery service and you will the battery levels being read from the Arduino.
+
+%\begin{center}
+%  \includegraphics[width=\textwidth]{Bluetooth/BatteryAppAttention}
+%  \captionof{figure}{Arduino BLE with ``nRF Connect''}    
+%\end{center}
+
+
+\subsection{Example 2 -- Arduino BLE Accelerometer Tutorial}
+
+I showed you a very easy example to show you jpw you can send simple data via Bluetooth. If you are new to this, try this example first. It will help to give you a better understanding of the BLE.
+
+\subsubsection{Step 1 -- Installing Libraries}
+
+For this example, we will need two libraries 
+
+\begin{itemize}
+  \item \FILE{ArduinoBLE} -- To Send Data via Bluetooth
+  \item \FILE{LSM9DS1} -- To Read data from inbuilt Accelerometer
+\end{itemize}
+
+Both these libraries are available in library manager. Simply search for that using the name and click on install.
+
+\subsubsection{Step 2 -- Test Accelerometer Code (Optional)}
+
+Now we will try running the accelerometer code to make sure that these data are being read properly. For that, use the below code.
+
+
+\begin{lstlisting}[language=MyPython]
+#include <Arduino_LSM9DS1.h>
+
+void setup() {
+    Serial.begin(9600);
+    while (!Serial);
+    Serial.println("Started");
+    
+    if (!IMU.begin()) {
+        Serial.println("Failed to initialize IMU!");
+        while (1);
+    }
+    
+    Serial.print("Accelerometer sample rate = ");
+    Serial.print(IMU.accelerationSampleRate());
+    Serial.println(" Hz");
+    Serial.println();
+    Serial.println("Acceleration in G's");
+    Serial.println("XtYtZ");
+}
+
+void loop() {
+    float x, y, z;
+    
+    if (IMU.accelerationAvailable()) {
+        IMU.readAcceleration(x, y, z);
+        
+        Serial.print(x);
+        Serial.print('t');
+        Serial.print(y);
+        Serial.print('t');
+        Serial.println(z);
+    }
+}
+\end{lstlisting}
+
+Once uploaded, start the serial monitor. You will see the data being populated. Try tilting the board in all direction and you will see the value changes accordingly.
+
+\subsubsection{Step 3 -- Upload the Code}
+
+Now its time to upload the complete code. Copy the code below and paste it in the IDE.
+
+\begin{lstlisting}[language=MyPython]
+#include <ArduinoBLE.h>
+#include <Arduino_LSM9DS1.h>
+
+int accelX=1;
+int accelY=1;
+float x, y, z;
+
+BLEService customService("1101");
+BLEUnsignedIntCharacteristic customXChar("2101", BLERead | BLENotify);
+BLEUnsignedIntCharacteristic customYChar("2102", BLERead | BLENotify);
+
+void setup() {
+    IMU.begin();
+    Serial.begin(9600); 
+    while (!Serial);
+    
+    pinMode(LED_BUILTIN, OUTPUT);
+    
+    if (!BLE.begin()) {
+        Serial.println("BLE failed to Initiate");
+        delay(500);
+        while (1);
+    }
+    
+    BLE.setLocalName("Arduino Accelerometer");
+    BLE.setAdvertisedService(customService);
+    customService.addCharacteristic(customXChar);
+    customService.addCharacteristic(customYChar);
+    BLE.addService(customService);
+    customXChar.writeValue(accelX);
+    customYChar.writeValue(accelY);
+    
+    BLE.advertise();
+    
+    Serial.println("Bluetooth device is now active, waiting for connections...");
+}
+
+
+void loop() {
+    
+    BLEDevice central = BLE.central();
+    if (central) {
+        Serial.print("Connected to central: ");
+        Serial.println(central.address());
+        digitalWrite(LED_BUILTIN, HIGH);
+        while (central.connected()) {
+            delay(200);
+            read_Accel();
+            
+            customXChar.writeValue(accelX);
+            customYChar.writeValue(accelY);
+            
+            Serial.print("At Main Function");
+            Serial.println("");
+            Serial.print(accelX);
+            Serial.print(" - ");
+            Serial.println(accelY);
+            Serial.println("");
+            Serial.println("");
+        }
+    }
+    digitalWrite(LED_BUILTIN, LOW);
+    Serial.print("Disconnected from central: ");
+    Serial.println(central.address());
+}
+
+void read_Accel() {
+    
+    if (IMU.accelerationAvailable()) {
+        IMU.readAcceleration(x, y, z);
+        accelX = (1+x)*100;
+        accelY = (1+y)*100;
+        
+    }
+}
+\end{lstlisting}
+
+Select the right port and board. Click on upload.
+
+\subsubsection{Step 4 -- Testing Arduino BLE Accelerometer}
+
+In your Android smartphone, install the app ``nRF Connect''. Open it and start the scanner. You will see the device “Arduino Accelerometer” in the device list. Now tap on connect and a new tab will be opened.
+
+\begin{center}
+    \centering
+    \includegraphics[width=0.6\textwidth]{Bluetooth/BatteryAppAcc}
+    \captionof{figure}{nRF Connect Screen}    
+\end{center}
+
+\begin{center}
+    \centering
+    \includegraphics[width=0.6\textwidth]{Bluetooth/BatteryAppAcc2}
+    \captionof{figure}{Accelerometer Values Read from Arduino Using BLE}    
+\end{center}
+
+Go to that and you will see the services and characteristics of the device.
+
+Tap on Unknown Service and you will see the accelerometer values being read from the Arduino.
+
+In the next post, I will show you how you can send inbuilt sensor values such as accelerometer, gyroscope, color sensor and gesture sensor from the Arduino to your phone as well as another Arduino via BLE.
+
+
+
+
+
+
+
+
+
+\section{Arduino Library \PYTHON{BLEAK}}
+
+Low Energy (BLE) protocol. BLE allows you to exchange data between devices wirelessly and efficiently. You can use the bleak library in Python to interact with \HREF{https://www.hackster.io/sridhar-rajagopal/control-arduino-nano-ble-with-bluetooth-python-331e33}{BLE devices}.
+
+To get started, you need to install the bleak library using pip:
+
+\medskip
+
+\SHELL{pip install bleak}
+
+
+\medskip
+
+Then, you need to write a Python program that can scan for BLE devices, connect to the Arduino Nano 33 BLE 33 Sense, and read or write data to its characteristics. Characteristics are the attributes that define the data and behavior of a BLE device. \HREF{https://docs.arduino.cc/tutorials/nano-33-ble-sense/cheat-sheet/}{For example, the Arduino Nano 33 BLE 33 Sense has a characteristic for each color of its RGB LED}.
+
+You can find an example of a Python program that can control the RGB LED of the Arduino Nano 33 BLE 33 Sense using bleak here3. You can also find the corresponding Arduino sketch that sets up the BLE service and characteristics for the Nano 33 BLE 33 Sense here4.
+
+
+\section{Test}
+
+
+\section{Test with Bluetooth Module Connection}
+
+The same procedure we need to follow for making the successful bleutooth coonection, the one we follow for on-board sensors. Below figure \ref{fig:testsoftware-fur-bluetooth} shows the ArduinoBLE library in the example section of Arduino IDE.
+
+\begin{center}
+    \includegraphics[width=0.7\linewidth]{Nano33BLESense/TestsoftwareBluetooth}
+    \captionof{figure}of{center}{Bluetooth Connection}
+    \label{fig:testsoftware-fur-bluetooth}
+\end{center}
+
+Bluetooth wireless technology allows us to share the data, the voice, the music, the video, and a lot of information between paired devices, It is built into many products, from mobile phones, cars to medical devices and computers. It has lower power consumption. It is easily upgradeable. It has range better than Infrared communication. Bluetooth is used for voice and data transfer, we can communicate by recieving and sending the data with other bluetooth connected devices. It is also possible to output a value on the phone side or also on the laptop by making the proper pairing. 
+
+
+
+
+
+\section{BLEStack}
+
+
+\begin{center}
+    \begin{tikzpicture}
+        % First Rectangle
+        \draw[black, fill=LightBlue!50, rounded corners] (1,0) rectangle (12,2);
+        \node[black, align=center] at (6.5,1) {%
+            Application \\
+            Profiles and Services
+        };
+        
+        % 2nd Rectangle
+        \draw[black!90, fill=LightBlue, rounded corners] (0,-1.5) rectangle (14,-15.5);
+        
+        
+        
+        % First Inner Rectangle
+        \draw[black!90, fill=LightBlue, rounded corners] (0.5,-2.5) rectangle (13.5,-10);
+        \node[black, align=center] at (13,-3) {%
+            Host
+        };
+        
+        % First Row
+        % First Inner Rectangle
+        \draw[black!90, fill=LightBlue!50, rounded corners] (2.5,-3) rectangle (5.5,-5);
+        \node[black, align=center] at (4,-4) {%
+            Generic Attribute \\
+            Profile (GATT)
+        };
+        
+        % Second Inner Rectangle
+        \draw[black!90, fill=LightBlue!50, rounded corners] (6,-3) rectangle (12,-5);
+        \draw[black!90, fill=LightBlue!50, rounded corners] (9.5,-3) rectangle (12,-9.5);
+        \draw[LightBlue!50, fill=LightBlue!50 ] (9.4,-3.01) rectangle (9.6,-4.99);
+        \node[black, align=center] at (9,-4) {%
+            Generic Access Profile \\
+            (GAP)
+        };
+        
+        % Second Row
+        % Third Inner Rectangle
+        \draw[black!90, fill=LightBlue!50, rounded corners] (2.5,-5.5) rectangle (5.5,-7.5);
+        \node[black, align=center] at (4,-6.5) {%
+            Attribute Protocol \\
+            (ATT)
+        };
+        
+        % Fourth Inner Rectangle
+        \draw[black!90, fill=LightBlue!50, rounded corners] (6,-5.5) rectangle (9,-7.5);
+        \node[black, align=center] at (7.5,-6.5) {%
+            Security Manager \\
+            (SM)
+        };
+        
+        % Third Row
+        % Fifth Inner Rectangle
+        \draw[black!90, fill=LightBlue!50, rounded corners] (1,-8) rectangle (9,-9.5);
+        \node[black, align=center] at (5,-8.75) {%
+            Logical Link COntrol and Application Layer \\
+            Protocol (L2CAP)
+        };
+        
+        
+        
+        % Second Inner Rectangle
+        \draw[black!90, fill=LightBlue, rounded corners] (0.5,-10.5) rectangle (13.5,-15);
+        \node[black, align=center] at (12.5,-11) {%
+            Controller
+        };
+        
+        %2.0 First Inner Rectangle
+        \draw[black!90, fill=LightBlue!50, rounded corners] (0.8,-11) rectangle (11.5,-12.5);
+        \node[black, align=center] at (6,-11.75) {%
+            Link Layer (LL)
+        };
+        %2.0 First Inner Rectangle
+        \draw[black!90, fill=LightBlue!50, rounded corners] (0.8,-13) rectangle (11.5,-14.5);
+        \node[black, align=center] at (6,-13.75) {%
+            Physical Layer (PHY)
+        };
+        
+        % Add arrow
+        % \draw [<->, >=Stealth, black!10] (1.75,0) -- (1.75,-8);
+        \draw [line width=4pt, black!20, <->, >=Stealth, fill=black!10] (1.75,0) -- (1.75,-8);
+        \draw [line width=4pt, black!20, <->, >=Stealth, fill=black!10] (4,0) -- (4,-3);
+        \draw [line width=4pt, black!20, <->, >=Stealth, fill=black!10] (9,0) -- (9,-3);
+        
+        
+    \end{tikzpicture}
+    
+\end{center}
+
+
+\section{Control Arduino Nano BLE with Bluetooth \& Python}
+
+The BLE communication uses the \textbf{Generic Attribute Profile (GATT)} and the \textbf{Attribute Protocol (ATT)} to define and manage services and characteristics.  
+We define a single GATT service with three characteristics that control the \textbf{RGB LEDs} on the Arduino Nano board.
+
+\section{Peripheral Device (Arduino Nano 33 BLE Sense)}
+
+\subsection{GATT Service and Characteristics}
+The Arduino defines a top-level BLE service and three characteristics corresponding to the \texttt{RED}, \texttt{GREEN}, and \texttt{BLUE} components of the onboard RGB LED.  
+Each characteristic can be read and written by a connected central device.
+
+\begin{lstlisting}[language=MyBash, caption={Arduino BLE Service and Characteristics Definition}]
+	/**
+	* @file BLE_RGB.ino
+	* @brief Arduino Nano 33 BLE Peripheral controlling onboard RGB LED via BLE.
+	*/
+	
+	BLEService nanoService("13012F00-F8C3-4F4A-A8F4-15CD926DA146"); 
+	
+	// Characteristics for each LED color (read/write)
+	BLEByteCharacteristic redLEDCharacteristic(
+	"13012F01-F8C3-4F4A-A8F4-15CD926DA146", BLERead | BLEWrite);
+	
+	BLEByteCharacteristic greenLEDCharacteristic(
+	"13012F02-F8C3-4F4A-A8F4-15CD926DA146", BLERead | BLEWrite);
+	
+	BLEByteCharacteristic blueLEDCharacteristic(
+	"13012F03-F8C3-4F4A-A8F4-15CD926DA146", BLERead | BLEWrite);
+\end{lstlisting}
+
+\subsection{Setup Function}
+In the \texttt{setup()} function, the Arduino configures the BLE service, sets its advertised name, and initializes the LED pins.  
+The device begins advertising itself for central devices to connect.
+
+\begin{lstlisting}[language=MyBash, caption={Arduino BLE Setup with Advertising}]
+	void setup() {
+		Serial.begin(9600);
+		pinMode(RED_PIN, OUTPUT);
+		pinMode(GREEN_PIN, OUTPUT);
+		pinMode(BLUE_PIN, OUTPUT);
+		
+		// Initialize BLE subsystem
+		if (!BLE.begin()) {
+			Serial.println("Starting BLE failed!");
+			while (1);
+		}
+		
+		// Set advertised local name and service UUID
+		BLE.setLocalName("Arduino Nano 33 BLE Sense");
+		BLE.setAdvertisedService(nanoService);
+		
+		// Add characteristics to service
+		nanoService.addCharacteristic(redLEDCharacteristic);
+		nanoService.addCharacteristic(greenLEDCharacteristic);
+		nanoService.addCharacteristic(blueLEDCharacteristic);
+		
+		// Add service and set initial values
+		BLE.addService(nanoService);
+		redLEDCharacteristic.writeValue(0);
+		greenLEDCharacteristic.writeValue(0);
+		blueLEDCharacteristic.writeValue(0);
+		
+		// Start advertising
+		BLE.advertise();
+		
+		Serial.println("BLE LED Peripheral device is now advertising.");
+	}
+\end{lstlisting}
+
+\subsection{Main Loop}
+The \texttt{loop()} continuously checks for a central device connection and responds to write events on each LED characteristic.  
+Because the onboard RGB LED uses inverted logic, setting a pin to \texttt{LOW} turns the LED \textbf{ON}, and \texttt{HIGH} turns it \textbf{OFF}.
+
+\begin{lstlisting}[language=MyBash, caption={Arduino BLE Main Loop Handling Characteristic Updates}]
+	void loop() {
+		// Wait for a central device
+		BLEDevice central = BLE.central();
+		
+		if (central) {
+			Serial.print("Connected to central: ");
+			Serial.println(central.address());
+			
+			// Stay connected until central disconnects
+			while (central.connected()) {
+				
+				// Handle RED LED writes
+				if (redLEDCharacteristic.written()) {
+					if (redLEDCharacteristic.value()) {
+						Serial.println("RED LED on");
+						digitalWrite(RED_PIN, LOW);
+					} else {
+						Serial.println("RED LED off");
+						digitalWrite(RED_PIN, HIGH);
+					}
+				}
+				
+				// Handle GREEN LED writes
+				if (greenLEDCharacteristic.written()) {
+					if (greenLEDCharacteristic.value()) {
+						Serial.println("GREEN LED on");
+						digitalWrite(GREEN_PIN, LOW);
+					} else {
+						Serial.println("GREEN LED off");
+						digitalWrite(GREEN_PIN, HIGH);
+					}
+				}
+				
+				// Handle BLUE LED writes
+				if (blueLEDCharacteristic.written()) {
+					if (blueLEDCharacteristic.value()) {
+						Serial.println("BLUE LED on");
+						digitalWrite(BLUE_PIN, LOW);
+					} else {
+						Serial.println("BLUE LED off");
+						digitalWrite(BLUE_PIN, HIGH);
+					}
+				}
+			}
+			
+			// Central device disconnected
+			Serial.print("Disconnected from central: ");
+			Serial.println(central.address());
+		}
+	}
+\end{lstlisting}
+
+\section{Central Device (Python with Bleak)}
+
+\subsection{Overview}
+The central device, implemented in Python, uses the \texttt{bleak} library for BLE communication and the \texttt{asyncio} framework for asynchronous control.  
+It connects to the peripheral, reads the current LED states, and allows the user to toggle the LEDs interactively.
+
+\begin{lstlisting}[language=MyPython, caption={Python BLE Central Device using Bleak}]
+	"""
+	@file central_ble_led.py
+	@brief Central BLE client using Bleak to control Arduino Nano RGB LEDs.
+	"""
+	
+	import asyncio
+	from bleak import BleakClient, discover
+	
+	# UUIDs must match those on the Arduino peripheral
+	RED_LED_UUID = "13012F01-F8C3-4F4A-A8F4-15CD926DA146"
+	GREEN_LED_UUID = "13012F02-F8C3-4F4A-A8F4-15CD926DA146"
+	BLUE_LED_UUID = "13012F03-F8C3-4F4A-A8F4-15CD926DA146"
+	
+	# Global LED states
+	RED, GREEN, BLUE = False, False, False
+	on_value = bytearray([1])
+	off_value = bytearray([0])
+	
+	def getValue(state: bool) -> bytearray:
+	"""Return bytearray for LED state."""
+	return on_value if state else off_value
+	
+	async def setColor(client: BleakClient):
+	"""Prompt user to toggle LEDs and write new values to characteristics."""
+	global RED, GREEN, BLUE
+	val = input("Enter rgb to toggle red, green, blue LEDs: ").lower()
+	
+	if 'r' in val:
+	RED = not RED
+	await client.write_gatt_char(RED_LED_UUID, getValue(RED))
+	
+	if 'g' in val:
+	GREEN = not GREEN
+	await client.write_gatt_char(GREEN_LED_UUID, getValue(GREEN))
+	
+	if 'b' in val:
+	BLUE = not BLUE
+	await client.write_gatt_char(BLUE_LED_UUID, getValue(BLUE))
+	
+	async def run():
+	"""Main asynchronous loop for BLE discovery and LED control."""
+	global RED, GREEN, BLUE
+	print("ProtoStax Arduino Nano BLE LED Central Service")
+	print("Searching for Arduino Nano 33 BLE Sense Peripheral...")
+	
+	found = False
+	devices = await discover()
+	
+	for d in devices:
+	if "Arduino Nano 33 BLE Sense" in d.name:
+	print(f"Found {d.name} at {d.address}")
+	found = True
+	
+	async with BleakClient(d.address) as client:
+	print(f"Connected to {d.address}")
+	
+	# Read initial LED states
+	val = await client.read_gatt_char(RED_LED_UUID)
+	RED = bool(val[0])
+	print("RED ON" if RED else "RED OFF")
+	
+	val = await client.read_gatt_char(GREEN_LED_UUID)
+	GREEN = bool(val[0])
+	print("GREEN ON" if GREEN else "GREEN OFF")
+	
+	val = await client.read_gatt_char(BLUE_LED_UUID)
+	BLUE = bool(val[0])
+	print("BLUE ON" if BLUE else "BLUE OFF")
+	
+	# Begin color toggle loop
+	while True:
+	await setColor(client)
+	
+	if not found:
+	print("Could not find Arduino Nano 33 BLE Sense Peripheral.")
+	
+	# Entry point
+	if __name__ == "__main__":
+	asyncio.run(run())
+\end{lstlisting}
+
+\section{LED Color Mapping}
+The RGB LED on the Arduino operates in \textbf{reverse logic}—a \texttt{LOW} signal turns the LED \textbf{ON}, and a \texttt{HIGH} signal turns it \textbf{OFF}.  
+The possible color combinations are summarized below:
+
+\begin{center}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\textbf{R} & \textbf{G} & \textbf{B} & \textbf{Color}\\
+		\hline
+		OFF & OFF & OFF & OFF \\
+		ON  & OFF & OFF & RED \\
+		OFF & ON  & OFF & GREEN \\
+		OFF & OFF & ON  & BLUE \\
+		ON  & ON  & OFF & ORANGE \\
+		ON  & OFF & ON  & PURPLE \\
+		OFF & ON  & ON  & CYAN \\
+		ON  & ON  & ON  & WHITE \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\section{Peripheral Device aka Arduino Nano}
+
+
+The Generic Attribute Profile (or GATT) defines how Bluetooth LE devices can transfer data back and forth, using the Attribute Protocol (or ATT) which organizes the data hierarchically into Service and Characteristics.
+
+For our purpose, we define a top level service, as well as 3 characteristics, corresponding to each of the 3 colors of our RGB LED:
+
+
+\begin{lstlisting}[language=MyBash]
+BLEService nanoService("13012F00-F8C3-4F4A-A8F4-15CD926DA146"); 
+BLEByteCharacteristic redLEDCharacteristic("13012F01-F8C3-4F4A-A8F4-15CD926DA146", BLERead | BLEWrite);
+BLEByteCharacteristic greenLEDCharacteristic("13012F02-F8C3-4F4A-A8F4-15CD926DA146", BLERead | BLEWrite);
+BLEByteCharacteristic blueLEDCharacteristic("13012F03-F8C3-4F4A-A8F4-15CD926DA146", BLERead | BLEWrite);
+\end{lstlisting}
+
+The UUIDs used above have been randomly generated. They must match between the peripheral device (the Nano) and the central device (the Python program).
+
+In our setup function, apart from setting up the pinMode for the RGB LEDs, we also setup our BLE service. Here, we set the local name for our BLE peripheral - central devices will see this when trying to connect to advertising services.
+
+We add the service and characteristics we defined above, set their initial values, and start advertising. Here, at this point, central devices that are listening will see our advertising packets and know that we are ready to accept connections.
+
+
+\begin{lstlisting}[language=MyPython]
+// set advertised local name and service UUID:
+BLE.setLocalName("Arduino Nano 33 BLE Sense");
+BLE.setAdvertisedService(nanoService);
+// add the characteristic to the service
+nanoService.addCharacteristic(redLEDCharacteristic);
+nanoService.addCharacteristic(greenLEDCharacteristic);
+nanoService.addCharacteristic(blueLEDCharacteristic);
+// add service
+BLE.addService(nanoService);
+// set the initial value for the characeristic:
+redLEDCharacteristic.writeValue(0);
+greenLEDCharacteristic.writeValue(0);
+blueLEDCharacteristic.writeValue(0);
+// start advertising
+BLE.advertise();
+\end{lstlisting}
+
+In our main loop(), we wait for a central device to connect. We then wait to see if any of the characteristics are written to, and the value of that characteristic. In our example, a non-zero value written to the redLEDCharacteristic, for example, will cause us to turn on the RED LED. When we encounter a zero value, we turn off the LED.
+
+\begin{lstlisting}[language=MyPython]
+void loop() {
+	BLEDevice central = BLE.central();
+	if (central) {
+		...
+		while (central.connected()) {
+			if (redLEDCharacteristic.written()) {
+				if (redLEDCharacteristic.value()) {  // any non-zero value
+					Serial.println("RED LED on");
+					digitalWrite(RED_PIN, LOW); // LOW will turn the LED on
+				} else { // a zero value
+					Serial.println(F("RED LED off"));
+					digitalWrite(RED_PIN, HIGH); // HIGH will turn the LED off
+				}
+			} 
+			.... do similar stuff for GREEN and BLUE
+		}
+		// when the central disconnects, print it out:
+		Serial.print(F("Disconnected from central: "));
+		Serial.println(central.address());
+	}
+}
+\end{lstlisting}
+
+Here we have to note that the RGB LEDs on the Arduino Nano 33 BLE Sense follow a reverse logic, so setting the pin LOW turns ON the LED and setting it HIGH turns it OFF.
+
+The onboard RGB LED also does not support PWM, so the states of the LEDs can either be ON or OFF, giving us 7 different colors:
+
+\begin{lstlisting}[language=MyBash]
+R   | G   | B
+OFF | OFF | OFF    - OFF
+ON  | OFF | OFF    - RED
+OFF | ON  | OFF    - GREEN
+OFF | OFF | ON     - BLUE
+ON  | ON  | OFF    - ORANGE
+ON  | OFF | ON     - PURPLE
+OFF | ON  | ON     - CYAN
+ON  | ON  | ON     - WHITE
+\end{lstlisting}
+
+The Central device can also read the characteristic's value. This is automatically handled by the BLE library and we don't need to do anything more. We initialize the value appropriately on startup, and maintain the value, so it can be read anytime.
+
+Let's dive into the code - Central Device aka Python
+On the Python side, we utilize the Python bleak library for BLE support - of course, the machine we are running it on needs to have Bluetooth support as well!
+
+We also use the asyncio asynchronous framework for our program. Our main loop here is the run() function. It goes into discover mode and checks the local names of the Bluetooth devices that are advertising, and connects to the device with the local name of "Arduino Nano 33 BLE Sense" (the local name we chose).
+
+It then reads the RED, GREEN and BLUE Characteristics to know the initial states of the LEDs, and then goes into the setColor() loop:
+
+\begin{lstlisting}[language=MyPython]
+async def run():
+global RED, GREEN, BLUE
+print('ProtoStax Arduino Nano BLE LED Peripheral Central Service')
+print('Looking for Arduino Nano 33 BLE Sense Peripheral Device...')
+found = False
+devices = await discover()
+for d in devices: 
+if 'Arduino Nano 33 BLE Sense'in d.name:
+	print('Found Arduino Nano 33 BLE Sense Peripheral')
+	found = True
+async with BleakClient(d.address) as client:
+print(f'Connected to {d.address}')
+val = await client.read_gatt_char(RED_LED_UUID)
+if (val == on_value):
+	print ('RED ON')
+	RED = True
+else:
+	print ('RED OFF')
+	RED = False
+... do similar stuff for GREEN and BLUE
+while True:
+	await setColor(client)
+if not found:
+	print('Could not find Arduino Nano 33 BLE Sense Peripheral')
+\end{lstlisting}
+
+
+In setColor(), it prompts for user input, and checks the user input to see if the string has any 'r', 'g' or 'b' values in it. It then toggles the color and writes the appropriate value to the characteristic, and waits for further user input again. This continues until the user hits Control-C to stop the program.
+
+\begin{lstlisting}[language=MyPython]
+async def setColor(client):
+global RED, GREEN, BLUE
+val = input('Enter rgb to toggle red, green and blue LEDs :')
+print(val)
+if ('r' in val):
+	RED = not RED
+await client.write_gatt_char(RED_LED_UUID, getValue(RED))
+\end{lstlisting}
+
+
+... do similar stuff for GREEN and BLUE
+
+\subsection{Taking the Project Further}
+
+The Arduino Nano has a whole bunch of sensors onboard. You can extend the project by adding characteristics for the other sensors - for example, reading the temperature, humidity and pressure values (there is no need to write these values, so the characteristics can be defined read-only). You'll also need to modify the program to handle the read command - polling the sensor and writing the data with the current value of the sensor.
+
+On the central device (Python Program), you can choose the store the data along with the timestamp of when it was read, to a database or comma-separated file. This way, your central device can act like a data logger, and you can even utilize the data to perform actions, or send the data to a cloud service like AWS to process and run analytics on. Having the central device on Python allows you to utilize the numerous packages and libraries and capabilities of Python.
+
+
+\chapter{Bluetooth}
+\label{chap:bluetooth}
+
+\section{History of Bluetooth}
+
+Bluetooth is a standard for short-range wireless communication that was launched in the late 1990s. Its origin dates back to 1998, when several major technology companies — including Ericsson, IBM, Intel, Nokia, and Toshiba — founded the Bluetooth Special Interest Group. The goal of this group was to develop a universal, platform-independent radio technology that would be low-cost, energy-efficient, and free of licensing fees. Communication was to take place in the unlicensed 2.4-GHz band for industrial, scientific, and medical applications, which is also used by other technologies such as \ac{usb} or microwave ovens \cite{Bluetooth:2025}.
+
+The name “Bluetooth” originates from the nickname of the Danish King Harald Blåtand (Harald Bluetooth), who was known in the 10th century for uniting the Scandinavian peoples. This symbolism was transferred to the technology: Bluetooth was intended to connect devices from different manufacturers. The well-known logo consists of the Nordic runes representing the initials H and B. It was retained because the name, initially intended as a placeholder, became established and contributed to the brand’s identity \cite{Haartsen:1998}.
+
+The spread of Bluetooth was facilitated by the decision of the Bluetooth Special Interest Group to make the intellectual property contained in the specification freely available to its members. As early as 1999, the first Bluetooth specification (Version 1.0A) was published, comprising more than 1600 pages. In the same year, the first chipsets and products were introduced. Within just a few years, the number of member companies grew to over 3,000, leading to rapid adoption \cite{Bluetooth:2025}.
+
+\medskip
+
+The visual design of the Bluetooth logo is shown in \autoref{fig:bluetoothlogo}.
+
+\begin{center}
+	\includegraphics[width=0.75\textwidth]{Bluetooth/BluetoothLogo}
+	\captionof{figure}[Bluetooth logo with runes of Harald Blåtand’s initials]{Bluetooth logo with runes of Harald Blåtand’s initials, based on \cite{Alza:2025}}
+	\label{fig:bluetoothlogo}
+\end{center}
+
+\section{Bluetooth Low Energy (BLE)}
+\label{sec:ble}
+
+With the growing need for energy-efficient communication in mobile and connected systems, Bluetooth Low Energy (BLE) emerged as a complement to the classic Bluetooth technology. BLE was officially introduced in 2010 as part of the Bluetooth 4.0 specification by the Bluetooth Special Interest Group (SIG) \cite{Bluetooth:2025}.
+In contrast to classic Bluetooth (BR/EDR), which was designed for continuous data transmission with relatively high data rates and energy consumption, BLE follows an event-driven approach. Short data packets are transmitted only when needed, while the device remains in sleep mode in between transmissions. This allows sensors or wearables to operate for months using only a small coin cell battery \cite{Arduino:2023a}.
+
+Today, BLE is widely used in various fields: wearable devices such as fitness trackers and smartwatches use BLE to communicate with smartphones without significantly affecting battery life. In smart home systems, battery-powered sensors efficiently connect to central control units. BLE is also used in medical devices for wireless transmission of vital data, and in industrial automation for condition monitoring. Another application area includes so-called beacons — small transmitters that regularly broadcast signals and are used for indoor positioning \cite{Bluetooth:2025}.
+
+\section{Comparison Between Bluetooth Classic and BLE}
+
+Despite their shared origins, classic Bluetooth and BLE differ in several technical aspects. Bluetooth Classic operates with a constant, connection-oriented communication channel, providing a higher data rate but also higher energy consumption. BLE, on the other hand, uses short connection intervals with small data volumes, enabling extremely energy-efficient communication \cite{Arduino:2023a}.
+
+Regarding range, both technologies operate in the 2.4-GHz ISM band. However, BLE has been optimized for longer distances through newer extensions such as Bluetooth 5. While classic Bluetooth typically supports up to seven simultaneous connections, BLE is more flexible and can connect to many more devices depending on the implementation \cite{Bluetooth:2025}.
+
+\medskip
+A structured comparison of both technologies is provided in \autoref{tab:bt_vs_ble}.
+
+\begin{table}[H]
+	\centering
+	\captionof{figure}{Comparison of Bluetooth and \ac{ble}}
+	\label{tab:bt_vs_ble}
+	\begin{tabular}{|p{3cm}|p{4.5cm}|p{4.5cm}|}
+		\hline
+		\textbf{Property} & \textbf{Bluetooth Classic} & \textbf{Bluetooth Low Energy (BLE)} \\ \hline
+		Standardized since & 1999 (Version 1.0) & 2010 (Version 4.0) \\ \hline
+		Power consumption & High & Very low \\ \hline
+		Data rate & Up to 3 Mbit/s & Up to 2 Mbit/s \\ \hline
+		Connection type & Continuous connection & Event-driven (short intervals) \\ \hline
+		Audio transmission & Yes (Advanced Audio Distribution Profile) & No (only with LE Audio since Version 5.2) \\ \hline
+		Typical applications & Audio, file transfer, mouse, keyboard & Sensors, wearables, \ac{iot} devices \\ \hline
+		Range & 10 to 100 m & 10 to 400 m \\ \hline
+		Power source & Rechargeable battery, frequent charging required & Coin cell, long lifetime \\ \hline
+	\end{tabular}
+\end{table}
+
+\chapter{Bluetooth} \label{Bluetooth}
+
+\section{Introduction}
+Bluetooth is a globally license-free radio system for wireless data transmission over short distances, developed by Ericsson in 1994. Communication takes place in the frequency range of 2.402–2.480\,GHz. By using frequency hopping, interference from other devices such as Wi-Fi routers or microwave ovens is minimized \cite{Bluetooth:2025}.
+
+\section{Application Examples}
+Bluetooth can replace physical cable connections.
+
+\textbf{Specific examples:}
+\begin{itemize}
+	\item Connecting smartphones with audio devices
+	\item Exchanging files between smartphones, e.g., photos
+	\item Connecting input devices such as keyboards
+	\item Connecting sensors (smart home)
+\end{itemize}
+\cite{Bluetooth:2025}
+
+\section{How Bluetooth Works}
+Bluetooth operates in the frequency range of 2.402–2.480\,GHz and uses a frequency-hopping mechanism that switches up to 1600 times per second between 79 channels to minimize interference. Devices form so-called piconets consisting of one master and up to seven active slaves, with the master coordinating communication through time multiplexing. Multiple piconets can combine to form a scatternet \cite{Bluetooth:2025}.
+
+\subsection{Pairing Bluetooth Devices}
+Before two Bluetooth devices can communicate, they must “get to know” each other through a process called pairing. This ensures that both devices are authenticated and a secure connection is established. Up to Bluetooth 2.0, the pairing process required users to manually enter a PIN on both devices. This PIN served as a shared encryption and authentication key to prevent eavesdropping or man-in-the-middle attacks. However, pairing only needed to be performed once to establish a permanent relationship between devices \cite{Bluetooth:2025}.
+
+With the introduction of Bluetooth 2.1, the pairing process was simplified and made more secure through \textit{Secure Simple Pairing} (SSP). Instead of a PIN, the Diffie–Hellman algorithm is used for key exchange, eliminating manual input. If both devices have displays, users confirm a matching code to authorize the connection. If one device lacks a display, this confirmation step is skipped, which can increase vulnerability to man-in-the-middle attacks \cite{Bluetooth:2025}.
+
+Once paired, devices can communicate permanently without having to repeat the security process each time \cite{Bluetooth:2025}.
+
+\section{Introduction to BLE}
+\ac{ble} is a low-power radio protocol introduced with Bluetooth 4.0, specifically designed for devices with low energy requirements such as sensors, wearables, and IoT applications. Unlike “Bluetooth Classic,” which is optimized for continuous, high-energy connections (e.g., for audio streaming), BLE is optimized for short and efficient data transmissions, making it suitable for coin cell-powered devices \cite{Arduino:2023a}.
+
+
+\section{How BLE Works}
+The following section briefly explains the basic concept. BLE follows a client–server model (also called the central–peripheral model) \cite{Arduino:2023a}:
+\begin{itemize}
+	\item \textbf{Peripheral (Server):} e.g., a sensor or Arduino device providing data.
+	\item \textbf{Central (Client):} e.g., a smartphone or PC that reads or writes data from/to the peripheral.
+\end{itemize}
+
+The concept can be illustrated with a “bulletin board” analogy: peripherals act as bulletin boards offering information, while central devices act as people reading or interacting with them. A single bulletin board (peripheral) can be read by multiple people (centrals) simultaneously \cite{Arduino:2023a}.
+
+This is illustrated in Figure \ref{BLModel}.
+
+\begin{figure}
+	\includegraphics[width=\textwidth]{Bluetooth/BleBulletinBoardModel}
+	\caption{BLE Devices – Peripheral and Central Devices \cite{Arduino:2023a}} 
+	\label{BLModel}
+\end{figure}
+
+\section{Used BLE Hardware}
+On the Nano33BLESense board, Bluetooth communication is handled by the NINA-B306 Bluetooth Low Energy 5.0 module. In the datasheet, it is labeled as \texttt{U1} on the board \cite{Arduino:2023a}. For simplicity, it will be referred to as the BLE module below.
+
+The BLE module belongs to the NINA-B30 series manufactured by the Swiss company u-blox AG.  
+It features an ARM Cortex-M4 processor with a floating-point unit, offering 1 MB of flash memory and 256 kB of RAM \cite{Ublox:2023}.
+
+The module supports Bluetooth Low Energy 5 and is designed as an open-CPU variant, meaning custom applications can run directly on the module.
+
+It includes an integrated \ac{pcb} antenna and is optimized for low-power operation, including an internal low-power oscillator \cite{Ublox:2023}.
+
+Each BLE module is pre-programmed with a unique 48-bit Bluetooth address. If the module’s memory is damaged or erased, the address can be recovered from the Data Matrix code printed on the housing.  
+An interesting point is the transmission range, as shown in \ref{tab:BLE-Modul1}. According to the datasheet, the BLE module’s range is up to 1400~m. However, such a long range is unlikely to be achieved in a typical smartphone application \cite{Ublox:2023}.
+
+The BLE module includes many other features suitable for different projects. In the key box project, however, the standard configuration is used. For other applications, consulting the datasheet is highly recommended \cite{Ublox:2023}.
+
+\begin{table}
+	\centering
+	\caption{Technical specifications of the NINA-B3x6 module according to \cite{Ublox:2023}}
+	\label{tab:BLE-Modul1}
+	\begin{tabular}{|l|p{8cm}|}
+		\hline
+		\textbf{Property} & \textbf{NINA-B3x6} \\ \hline
+		Bluetooth version & 5.0 \\ \hline
+		Frequency band & 2.4 GHz, 40 channels \\ \hline
+		Typical output power (conducted) & +8 dBm \\ \hline
+		Radiated power (EIRP) & +10 dBm \\ \hline
+		Sensitivity (conducted) & -94 dBm \\ \hline
+		Sensitivity in long-range mode & -100 dBm \\ \hline
+		Supported radio modes & Bluetooth Low Energy, IEEE 802.15.4, proprietary 2.4-GHz modes \\ \hline
+		BLE data rates & 1 Mbps, 2 Mbps, 500 kbps, 125 kbps \\ \hline
+		Module size & 10.0 × 15.0 mm \\ \hline
+	\end{tabular}
+\end{table}
+
+
+
+
+
+\section{ArduinoBLE Library}
+
+The \PYTHON{ArduinoBLE} library can be installed via the "Library Manager" on the left, similar to the process described in the sensor chapter \ref{Libraryinstall}.  
+The publisher of the library is Arduino.  
+The library provides a wide range of functions.  
+The following section explains the functions used in the example \ref{lst:CodeBLEVerbinden}.  
+Additional functions can be found in \cite{Arduino:2023a}.
+
+\section*{Functions Used from the ArduinoBLE Library}
+
+The following sketch uses key functions from the \textbf{ArduinoBLE} library to operate the Arduino Nano 33 BLE Sense as a BLE peripheral device.
+
+\textbf{Global BLE Functions}
+\begin{itemize}
+	\item \PYTHON{BLE.begin()}: Initializes the BLE hardware.
+	\item \PYTHON{BLE.setLocalName("Nano33BLE")}: Sets the visible device name.
+	\item \PYTHON{BLE.setAdvertisedServiceUuid(SERVICE\_UUID)}: Specifies which service UUID is advertised.
+	\item \PYTHON{BLE.addService(customService)}: Adds the created service to the configuration.
+	\item \PYTHON{BLE.advertise()}: Starts advertising for BLE.
+	\item \PYTHON{BLE.central()}: Returns a \PYTHON{BLEDevice} object when a central device is connected.
+\end{itemize}
+
+\textbf{BLEService}
+\begin{itemize}
+	\item \PYTHON{BLEService customService(SERVICE\_UUID)}: Creates a custom service with the specified UUID.
+	\item \PYTHON{customService.addCharacteristic(customChar)}: Adds a characteristic to the service.
+\end{itemize}
+
+\textbf{BLECharacteristic}
+\begin{itemize}
+	\item \PYTHON{BLECharacteristic customChar(...)}: Creates a characteristic with read and notify permissions.
+	\item \PYTHON{customChar.writeValue("Hello!")}: Sets the initial value of the characteristic.
+\end{itemize}
+
+\textbf{BLEDevice}
+\begin{itemize}
+	\item \PYTHON{central.connected()}: Checks if the central device is still connected.
+	\item \PYTHON{central.address()}: Returns the MAC address of the connected device.
+\end{itemize}
+
+\textbf{Constants Used}
+\begin{itemize}
+	\item \PYTHON{BLERead}: Allows the central device to read the characteristic value.
+	\item \PYTHON{BLENotify}: Enables sending notifications when the characteristic value changes.\cite{Arduino:2023a}
+\end{itemize}
+
+
+
+
+
+
+
+

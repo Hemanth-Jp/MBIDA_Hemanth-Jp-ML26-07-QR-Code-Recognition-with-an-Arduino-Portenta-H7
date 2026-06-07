@@ -1,0 +1,52 @@
+% Ensure these are in your preamble:
+% \usepackage{float} 
+% \usetikzlibrary{positioning, shapes.geometric}
+
+\begin{tikzpicture}[node distance=1.5cm, auto,
+	% Define a base style for the states to keep code clean
+	state/.style={rectangle, draw, minimum width=2.5cm, minimum height=1.2cm, text centered, align=center},
+	callout/.style={ellipse, draw, fill=yellow!20, font=\scriptsize, align=center}]
+	
+	% Timeline with states
+	\node[state, fill=blue!20] (power) {Connect Power\\USB-C};
+	
+	\node[state, fill=blue!40, below=of power] (blueBlink) {Blue Blinking\\WiFi Connecting};
+	
+	\node[state, fill=green!30, below=of blueBlink] (green) {Green Solid\\System Ready};
+	
+	\node[state, fill=red!30, right=4cm of blueBlink] (purple) {Purple Solid\\WiFi Failed};
+	
+	% Arrows
+	\draw[->, thick] (power) -- (blueBlink) node[midway, right] {Immediate};
+	\draw[->, thick] (blueBlink) -- (green) node[midway, right] {0-30 seconds};
+	\draw[->, thick] (blueBlink) -- (purple) node[midway, above] {After 30s timeout};
+	
+	% Success path annotation (text width handles alignment, but align=flush left is safer)
+	\node[rectangle, draw, fill=green!10, text width=3cm, font=\scriptsize, align=flush left, below=1.5cm of green] (success) {
+		\textbf{Success Path:}\\
+		1. Blue blinking\\
+		2. Green solid\\
+		3. Ready to scan
+	};
+	
+	% Failure path annotation
+	\node[rectangle, draw, fill=red!10, text width=3cm, font=\scriptsize, align=flush left, below=1.5cm of purple] (failure) {
+		\textbf{Failure Path:}\\
+		1. Blue blinking\\
+		2. Purple solid\\
+		3. System halted\\
+		4. Fix config.py\\
+		5. Reset device
+	};
+	
+	\draw[->, dashed] (green) -- (success);
+	\draw[->, dashed] (purple) -- (failure);
+	
+	% User action callouts (Fixed with callout style)
+	\node[callout, left=2.5cm of power] (user1) {User Action};
+	\node[callout, left=2.5cm of green] (user2) {Present\\QR Code};
+	
+	\draw[->, dashed] (user1) -- (power);
+	\draw[->, dashed] (user2) -- (green);
+	
+\end{tikzpicture}

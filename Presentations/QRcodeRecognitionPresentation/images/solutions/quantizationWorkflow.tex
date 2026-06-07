@@ -1,0 +1,42 @@
+\begin{center}
+	\vspace{-0.6cm}
+	\begin{tikzpicture}[
+		node distance=0.55cm,
+		box/.style={
+			rectangle, rounded corners,
+			fill=HSELhellblau!30,
+			draw=HSELblau, thick,
+			minimum width=3.2cm,
+			minimum height=0.65cm,
+			align=center,
+			font=\footnotesize
+		},
+		arrow/.style={->, thick, HSELblau},
+		note/.style={font=\scriptsize, text=HSELblau}
+		]
+		
+		% Pipeline
+		\node[box] (train) {Training (TF / Keras)};
+		\node[note, below=0.15cm of train, xshift=-0.6cm] {FP32};
+		
+		\node[box, below=0.6cm of train] (h5) {H5 Model (\textasciitilde7.4 MB)};
+		
+		\node[box, below=0.6cm of h5] (dataset) {Rep. Dataset (200 imgs)};
+		\node[note, right=0.15cm of dataset, align=left] {100 QR\\100 non-QR};
+		
+		\node[box, below=0.6cm of dataset] (quant) {TFLite Converter (INT8)};
+		
+		\node[box, below=0.6cm of quant] (tflite) {TFLite Model (\textasciitilde600 KB)};
+		\node[note, below=0.15cm of tflite, xshift=-0.6cm] {INT8};
+		
+		\node[box, below=0.6cm of tflite] (deploy) {\textbf{OpenMV Deployment}};
+		
+		% Arrows
+		\draw[arrow] (train) -- (h5);
+		\draw[arrow] (h5) -- (dataset);
+		\draw[arrow] (dataset) -- node[right, font=\scriptsize] {calibrate} (quant);
+		\draw[arrow] (quant) -- (tflite);
+		\draw[arrow] (tflite) -- (deploy);
+		
+	\end{tikzpicture}
+\end{center}

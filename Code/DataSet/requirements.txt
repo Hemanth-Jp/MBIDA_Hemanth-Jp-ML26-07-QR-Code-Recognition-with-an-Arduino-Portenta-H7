@@ -1,0 +1,6 @@
+Pillow
+tensorflow==2.13.0
+tensorflow-macos==2.13.0
+tensorflow-estimator==2.13.0
+opencv-python
+matplotlib

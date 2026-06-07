@@ -1,0 +1,1 @@
+This Arduino Portena H7 Case with the Vision Shield was created by OpenMV, LLC, and is licensed under Creative Commons - Attribution-ShareAlike.

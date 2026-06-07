@@ -1,0 +1,532 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2026-01-29 15:42:14Z $
+% $Pfad: GitHub/ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/report/Contents/General/en/19Supabase.tex $
+% $Version: 1 $
+%
+% $Project: ML26-07 QR code Recognition with an Arduino Portenta H7 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Domain Knowledge - Supabase}
+
+This chapter introduces Supabase, the cloud database platform used for performance monitoring and data collection in this project.
+
+\section{Introduction}
+
+Supabase is an open-source Backend-as-a-Service (BaaS) platform that provides a PostgreSQL database with auto-generated REST API, real-time subscriptions, authentication, and file storage \cite{SupabaseDocs:2024}. Often described as an open-source Firebase alternative, Supabase enables rapid development of data-driven applications without managing database infrastructure.
+
+Founded in 2020, Supabase leverages PostgreSQL—the world's most advanced open-source relational database—and wraps it with modern developer tools including RESTful APIs, GraphQL support, and real-time data synchronization \cite{SupabaseAbout:2024}.
+
+\section{Description}
+
+Supabase provides four core services built on PostgreSQL:
+
+\textbf{Database}: Full PostgreSQL database with SQL editor, table management, and Row-Level Security (RLS) for fine-grained access control \cite{SupabaseDatabase:2024}.
+
+\textbf{Authentication}: User management with email/password, OAuth providers, and magic links. Integrates seamlessly with RLS policies.
+
+\textbf{Storage}: Object storage for files and media with access control policies.
+
+\textbf{Real-time}: WebSocket-based subscriptions to database changes, enabling live data updates in applications \cite{SupabaseRealtime:2024}.
+
+\subsection{Key Features for This Project}
+
+\textbf{Auto-generated REST API}: Every table automatically exposes Create, Read, Update, Delete (CRUD) endpoints via RESTful API \cite{SupabaseAPI:2024}.
+
+\textbf{Instant Scalability}: Cloud-hosted PostgreSQL scales automatically without infrastructure management.
+
+\textbf{SQL Access}: Full PostgreSQL capabilities including complex queries, joins, aggregations, and custom functions.
+
+\textbf{Cross-Platform}: Access from desktop Python (supabase-py client), embedded devices (HTTP requests), and web browsers (JavaScript client).
+
+\section{Installation}
+
+\subsection{Desktop Installation}
+
+Install the official Python client library:
+\begin{verbatim}
+pip install supabase
+\end{verbatim}
+
+The \texttt{supabase} package provides high-level abstractions over the REST API:
+\begin{Python}
+from supabase import create_client
+
+# Initialize client
+supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+\end{Python}
+
+\subsection{OpenMV (Embedded) Usage}
+
+OpenMV MicroPython does not support the full Supabase client library. Instead, use HTTP requests directly via the \texttt{urequests} module (included in OpenMV firmware):
+
+\begin{Python}
+import urequests
+
+# No installation needed - urequests is built-in
+# Use REST API directly (see Section 7)
+\end{Python}
+
+\section{Setup and Configuration}
+
+\subsection{Account Access}
+
+This project uses a dedicated Supabase account for QR scanner data collection.
+
+\textbf{Access Information}:
+\begin{itemize}
+    \item \textbf{Dashboard URL}: \url{https://supabase.com/dashboard}
+    \item \textbf{Login}: Use credentials:
+    \begin{itemize}
+        \item Username: \texttt{qrcodescannerdb@yahoo.com}
+        \item Password: \texttt{QRcodeScannerdb123!}
+    \end{itemize}
+    \item \textbf{Project Name}: QR Code Scanner Monitoring
+    \item \textbf{Project URL}: \texttt{https://zqgbeykfgfuxviyiwqbk.supabase.co}
+\end{itemize}
+
+\subsection{Obtaining API Credentials}
+
+After logging in to the Supabase dashboard \cite{SupabaseGettingStarted:2024}:
+
+\begin{enumerate}
+    \item Navigate to \textbf{Project Settings} (gear icon, bottom-left)
+    \item Click \textbf{API} in the left sidebar
+    \item Copy credentials:
+    \begin{itemize}
+        \item \textbf{Project URL}: Used as base URL for all API requests
+        \item \textbf{anon public key}: Safe to use in client applications
+        \item \textbf{service\_role key}: Admin access (keep secret)
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}
+	\centering
+	\includegraphics[width=1\linewidth]{../../Images/19Supabase/APIcredential}
+\caption{Supabase API credentials location }
+	\label{fig:apicredential}
+\end{figure}
+
+\textbf{Project Configuration}:
+\begin{Python}
+# From config.py
+supabaseUrl = "zqgbeykfgfuxviyiwqbk.supabase.co"
+supabaseKey = "sb_publishable_ZMEOi8Lk_GNFVtdT8Ssnsg_5Dc5UPxT"
+tableName = "qrscans"
+\end{Python}
+
+\section{Database Schema}
+
+The \texttt{qrscans} table stores all QR detection performance data.
+
+\subsection{Table Structure}
+
+\begin{table}[H]
+\centering
+\caption{qrscans table schema}
+\small
+\begin{tabular}{llp{6cm}}
+\hline
+\textbf{Column} & \textbf{Type} & \textbf{Description} \\ \hline
+id & bigint & Auto-increment primary key \\
+created\_at & timestamp & Auto-generated insertion time \\
+qr\_payload & text & Decoded QR code content \\
+decode\_method & text & Library used (OpenMV, CNN+OpenMV, OpenCV, etc.) \\
+camera\_ip & text & Device IP address \\
+camera\_fps & real & Framerate at time of scan \\
+qr\_region\_x & int & QR code X position \\
+qr\_region\_y & int & QR code Y position \\
+qr\_region\_width & int & QR code width in pixels \\
+qr\_region\_height & int & QR code height in pixels \\
+qr\_version & int & QR version (1-40) \\
+qr\_ecc\_level & text & Error correction (L/M/Q/H) \\
+cnn\_enabled & boolean & CNN pre-filtering active \\
+cnn\_detection\_time\_ms & int & CNN inference time \\
+qr\_decoding\_time\_ms & int & QR decode time \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Table Creation SQL}
+
+Execute in Supabase SQL Editor (Dashboard → SQL Editor → New Query):
+
+\begin{verbatim}
+CREATE TABLE qrscans (
+    id BIGSERIAL PRIMARY KEY,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    qr_payload TEXT,
+    decode_method TEXT,
+    camera_ip TEXT,
+    camera_fps REAL,
+    qr_region_x INT,
+    qr_region_y INT,
+    qr_region_width INT,
+    qr_region_height INT,
+    qr_version INT,
+    qr_ecc_level TEXT,
+    cnn_enabled BOOLEAN,
+    cnn_detection_time_ms INT,
+    qr_decoding_time_ms INT
+);
+
+-- Enable Row Level Security (optional)
+ALTER TABLE qrscans ENABLE ROW LEVEL SECURITY;
+
+-- Create policy to allow public inserts (for OpenMV uploads)
+CREATE POLICY "Allow public inserts" ON qrscans
+    FOR INSERT WITH CHECK (true);
+
+-- Create policy to allow public reads (for analysis)
+CREATE POLICY "Allow public reads" ON qrscans
+    FOR SELECT USING (true);
+\end{verbatim}
+
+\section{Desktop Usage}
+
+Desktop Python applications use the official Supabase client library for data retrieval and analysis.
+
+\subsection{Querying Data}
+
+From \FILE{generateAnalysisPlots.py}:
+
+\begin{Python}
+from supabase import create_client
+import pandas as pd
+
+# Initialize client
+SUPABASE_URL = "https://zqgbeykfgfuxviyiwqbk.supabase.co"
+SUPABASE_KEY = "sb_publishable_ZMEOi8Lk_GNFVtdT8Ssnsg_5Dc5UPxT"
+supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+
+# Query all records
+response = supabase.table('qrscansbkp').select('*').execute()
+df = pd.DataFrame(response.data)
+
+print(f"Loaded {len(df):,} scan records")
+\end{Python}
+
+\subsection{Filtered Queries}
+
+Query specific decode methods:
+\begin{Python}
+# Get only OpenMV scans
+response = supabase.table('qrscans') \
+    .select('*') \
+    .eq('decode_method', 'OpenMV img.find_qrcodes()') \
+    .execute()
+\end{Python}
+
+Query by QR version:
+\begin{Python}
+# Get only Version 5 QR codes
+response = supabase.table('qrscans') \
+    .select('*') \
+    .eq('qr_version', 5) \
+    .execute()
+\end{Python}
+
+Query with time range:
+\begin{Python}
+# Get scans from last 24 hours
+from datetime import datetime, timedelta
+yesterday = datetime.now() - timedelta(days=1)
+
+response = supabase.table('qrscans') \
+    .select('*') \
+    .gte('created_at', yesterday.isoformat()) \
+    .execute()
+\end{Python}
+
+\subsection{Uploading from Desktop}
+
+From \FILE{QRbenchmark.py} using HTTP requests:
+
+\begin{Python}
+import requests
+
+def uploadToSupabase(data):
+    url = f"https://{supabaseUrl}/rest/v1/{tableName}"
+    headers = {
+        "apikey": supabaseKey,
+        "Authorization": f"Bearer {supabaseKey}",
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+    }
+    
+    response = requests.post(url, json=[data], headers=headers)
+    return response.status_code in [200, 201, 204]
+
+# Example usage
+scanData = {
+    "qr_payload": "V05M:TestData",
+    "decode_method": "OpenCV cv2.QRCodeDetector()",
+    "qr_version": 5,
+    "qr_ecc_level": "M",
+    "qr_decoding_time_ms": 42
+}
+
+if uploadToSupabase(scanData):
+    print("Upload successful")
+\end{Python}
+
+\section{OpenMV (Embedded) Usage}
+
+Embedded devices use direct HTTP POST requests since MicroPython lacks the full Supabase client library.
+
+\subsection{Upload Implementation}
+
+From \FILE{networkManager.py}:
+
+\begin{Python}
+import urequests
+import gc
+
+def uploadToSupabase(self, data):
+    # Check WiFi connection
+    if not self.isConnected():
+        return False
+    
+    try:
+        # Free memory before upload
+        gc.collect()
+        
+        # Construct REST API URL
+        url = "https://{}/rest/v1/{}".format(
+            supabaseUrl, tableName)
+        
+        # Set authentication headers
+        headers = {
+            "apikey": supabaseKey,
+            "Authorization": "Bearer {}".format(supabaseKey),
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"  # Don't return created row
+        }
+        
+        # Send POST request (note: data wrapped in array)
+        response = urequests.post(url, json=[data], headers=headers)
+        print("Status:", response.status_code)
+        
+        # Check success
+        success = response.status_code in [200, 201, 204]
+        
+        # Close response
+        response.close()
+        return success
+        
+    except Exception as e:
+        print("Upload error:", str(e)[:80])
+        return False
+    finally:
+        # Always cleanup
+        gc.collect()
+\end{Python}
+
+\subsection{Data Preparation}
+
+From \FILE{binaryCnnScanner.py}:
+
+\begin{Python}
+def prepareScanData(self, code, cameraIp):
+    # Extract QR metadata
+    rect = code.rect()
+    ecc_map = {0: "M", 1: "L", 2: "H", 3: "Q"}
+    ecc_level = ecc_map.get(code.ecc_level(), "Unknown")
+    
+    # Format data for Supabase
+    return {
+        "qr_payload": str(code.payload()),
+        "decode_method": "CNN+OpenMV img.find_qrcodes()" 
+                        if self.use_cnn else "OpenMV img.find_qrcodes()",
+        "camera_ip": cameraIp,
+        "camera_fps": round(self.getFps(), 1),
+        "qr_region_x": rect[0],
+        "qr_region_y": rect[1],
+        "qr_region_width": rect[2],
+        "qr_region_height": rect[3],
+        "qr_version": code.version(),
+        "qr_ecc_level": ecc_level,
+        "cnn_enabled": self.use_cnn,
+        "cnn_detection_time_ms": self.last_detection_time_ms,
+        "qr_decoding_time_ms": self.last_decoding_time_ms
+    }
+\end{Python}
+
+\subsection{Main Loop Integration}
+
+From \FILE{main.py}:
+
+\begin{Python}
+while True:
+    img = scanner.captureImage()
+    code = scanner.detectQr(img)
+    
+    if code:
+        # Prepare scan data
+        data = scanner.prepareScanData(
+            code, net_manager.getCameraIp())
+        
+        # Upload to Supabase
+        leds.uploading()  # White LED
+        if net_manager.uploadToSupabase(data):
+            print("Upload Success!")
+            last_upload_time = time.ticks_ms()
+        else:
+            leds.error()  # Red LED
+\end{Python}
+
+\section{Navigation Guide}
+
+This section provides step-by-step navigation through the Supabase dashboard.
+
+\subsection{Accessing the Dashboard}
+
+\begin{enumerate}
+    \item Navigate to \url{https://supabase.com/dashboard}
+    \item Login with: \texttt{qrcodescannerdb@yahoo.com} / \texttt{QRcodeScannerdb123!}
+    \item Select project: "QR Code Scanner Monitoring"
+\end{enumerate}
+
+\subsection{Viewing Data in Table Editor}
+
+\begin{enumerate}
+    \item Click \textbf{Table Editor} (database icon) in left sidebar
+    \item Select \textbf{qrscans} table from dropdown
+    \item View, filter, and sort records
+    \item Click any row to view/edit details
+\end{enumerate}
+
+
+\begin{figure}
+	\centering
+	\includegraphics[width=1\linewidth]{../../Images/19Supabase/SupabaseTableEditorInterface}
+\caption{Supabase Table Editor interface}
+	\label{fig:supabasetableeditorinterface}
+\end{figure}
+
+
+\subsection{Using SQL Editor}
+
+\begin{enumerate}
+    \item Click \textbf{SQL Editor} in left sidebar
+    \item Click \textbf{New query}
+    \item Write SQL query:
+    \begin{verbatim}
+    SELECT decode_method, AVG(qr_decoding_time_ms) 
+    FROM qrscans 
+    GROUP BY decode_method;
+    \end{verbatim}
+    \item Click \textbf{Run} or press Ctrl+Enter
+    \item View results in table below editor
+\end{enumerate}
+
+\subsection{Accessing API Documentation}
+
+\begin{enumerate}
+    \item Click \textbf{API Docs} (book icon) in left sidebar
+    \item Select table: \textbf{qrscans}
+    \item View auto-generated examples:
+    \begin{itemize}
+        \item JavaScript/TypeScript
+        \item Python
+        \item cURL commands
+    \end{itemize}
+    \item Copy-paste examples for quick integration
+\end{enumerate}
+
+\section{Security and Keys}
+
+\subsection{Key Types}
+
+Supabase provides two main API keys \cite{SupabaseAuth:2024}:
+
+\textbf{anon (public) key}:
+\begin{itemize}
+    \item Safe to use in client applications (web, mobile, embedded)
+    \item Subject to Row-Level Security policies
+    \item Used in this project for all operations
+    \item Example: \texttt{sb\_publishable\_...}
+\end{itemize}
+
+\textbf{service\_role (secret) key}:
+\begin{itemize}
+    \item Bypasses Row-Level Security
+    \item Admin-level access to all data
+    \item NEVER expose in client code
+    \item Use only in secure server environments
+\end{itemize}
+
+\subsection{Best Practices}
+
+\textbf{Environment Variables}: Store keys in environment variables, not hardcoded:
+\begin{Python}
+import os
+
+SUPABASE_URL = os.getenv('SUPABASE_URL')
+SUPABASE_KEY = os.getenv('SUPABASE_KEY')
+\end{Python}
+
+\textbf{Row-Level Security}: Enable RLS on all tables to control access:
+\begin{verbatim}
+ALTER TABLE qrscans ENABLE ROW LEVEL SECURITY;
+\end{verbatim}
+
+\textbf{API Key Rotation}: Periodically regenerate keys in Settings → API
+
+\textbf{Git Ignore}: Add config files to \texttt{.gitignore}:
+\begin{verbatim}
+# .gitignore
+config.py
+.env
+\end{verbatim}
+
+\subsection{Project Security Configuration}
+
+This project uses the anon key for both OpenMV uploads and desktop queries. RLS policies allow public inserts (for device uploads) and public reads (for analysis):
+
+\begin{verbatim}
+-- Allow any device to upload scans
+CREATE POLICY "Public inserts" ON qrscans
+    FOR INSERT WITH CHECK (true);
+
+-- Allow anyone to read data for analysis
+CREATE POLICY "Public reads" ON qrscans
+    FOR SELECT USING (true);
+\end{verbatim}
+
+For production deployments with sensitive data, implement authentication and restrict policies to authenticated users.
+
+\section{Further Reading}
+
+\textbf{Official Documentation}:
+\begin{itemize}
+    \item Supabase Documentation: \cite{SupabaseDocs:2024}
+    \item Getting Started Guide: \cite{SupabaseGettingStarted:2024}
+    \item Database Guide: \cite{SupabaseDatabase:2024}
+    \item REST API Reference: \cite{SupabaseAPI:2024}
+    \item Authentication Guide: \cite{SupabaseAuth:2024}
+    \item Real-time Subscriptions: \cite{SupabaseRealtime:2024}
+\end{itemize}
+
+\textbf{Python Client Library}:
+\begin{itemize}
+    \item supabase-py GitHub: \url{https://github.com/supabase-community/supabase-py}
+    \item Python Client Docs: \url{https://supabase.com/docs/reference/python}
+\end{itemize}
+
+\textbf{PostgreSQL Resources}:
+\begin{itemize}
+    \item PostgreSQL Documentation: \url{https://www.postgresql.org/docs/}
+    \item SQL Tutorial: \url{https://www.postgresql.org/docs/current/tutorial.html}
+\end{itemize}
+
+\section{Summary}
+
+Supabase provides cloud-hosted PostgreSQL with auto-generated REST API, enabling seamless data collection from embedded devices and analysis from desktop applications. The project uses a dedicated account (\texttt{qrcodescannerdb@yahoo.com}) with the \texttt{qrscans} table storing 15 metrics per scan including QR metadata, timing data, and device information.
+
+Desktop applications use the \texttt{supabase-py} client library for high-level queries and data analysis. OpenMV devices use direct HTTP POST requests via \texttt{urequests} for real-time upload during QR detection. The system successfully logged thousands of scans, enabling comparative analysis that revealed CNN inference overhead (137ms) exceeds QR decode time (43ms), proving the optimization ineffective.
+
+Supabase's auto-generated API, instant scalability, and cross-platform accessibility made it ideal.

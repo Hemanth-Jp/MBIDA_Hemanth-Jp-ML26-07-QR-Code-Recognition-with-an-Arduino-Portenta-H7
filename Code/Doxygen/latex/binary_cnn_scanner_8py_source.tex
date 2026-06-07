@@ -1,0 +1,241 @@
+\doxysection{binary\+Cnn\+Scanner.\+py}
+\hypertarget{binary_cnn_scanner_8py_source}{}\label{binary_cnn_scanner_8py_source}\index{QRcodeRecognitionCode/binaryCnnScanner.py@{QRcodeRecognitionCode/binaryCnnScanner.py}}
+\mbox{\hyperlink{binary_cnn_scanner_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00001}\mbox{\hyperlink{namespacebinary_cnn_scanner}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00002}00002\ \textcolor{stringliteral}{@file\ binaryCnnScanner.py}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00003}00003\ \textcolor{stringliteral}{@brief\ Binary\ CNN-\/based\ QR\ code\ scanner\ for\ OpenMV}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00004}00004\ \textcolor{stringliteral}{@details\ Updated\ for\ OpenMV\ v4.7.0\ (ml\ module).\ Provides\ QR\ code\ detection}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00005}00005\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ with\ optional\ CNN\ pre-\/filtering\ for\ improved\ performance.}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00006}00006\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00008}00008\ \textcolor{comment}{\#\ ===================================}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00009}00009\ \textcolor{comment}{\#\ binaryCnnScanner.py}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00010}00010\ \textcolor{comment}{\#\ Updated\ for\ OpenMV\ v4.7.0\ (ml\ module)}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00011}00011\ \textcolor{comment}{\#\ ===================================}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00013}00013\ \textcolor{keyword}{import}\ sensor}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00014}00014\ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00015}00015\ \textcolor{keyword}{import}\ os}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00017}00017\ \textcolor{comment}{\#\ Recent\ firmware\ uses\ 'ml'\ instead\ of\ 'tf'}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00018}00018\ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00019}00019\ \ \ \ \ \textcolor{keyword}{import}\ ml}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00020}\mbox{\hyperlink{namespacebinary_cnn_scanner_a6b8bc1cb71c007c19662777739aecd67}{00020}}\ \ \ \ \ USING\_ML\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00021}00021\ \textcolor{keywordflow}{except}\ ImportError:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00022}00022\ \ \ \ \ \textcolor{keyword}{import}\ tf\ \textcolor{keyword}{as}\ ml}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00023}00023\ \ \ \ \ USING\_ML\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00025}00025\ \textcolor{keyword}{from}\ config\ \textcolor{keyword}{import}\ cameraPixformat,\ cameraFramesize,\ cameraSkipFrames}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00026}00026\ \textcolor{keyword}{from}\ config\ \textcolor{keyword}{import}\ cameraAutoGain,\ cameraLensCorrection,\ cnnEnabled,\ cnnThreshold}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00028}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner}{00028}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner}{BinaryCnnScanner}}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00029}00029\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00030}00030\ \textcolor{stringliteral}{\ \ \ \ @brief\ QR\ code\ scanner\ with\ optional\ CNN\ pre-\/filtering}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00031}00031\ \textcolor{stringliteral}{\ \ \ \ @details\ Manages\ camera\ initialization,\ CNN\ model\ loading,\ and\ QR\ code\ detection}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00032}00032\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ with\ performance\ metrics\ tracking}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00033}00033\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00034}00034\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00035}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a66354644c906fcd98083437da42c102a}{00035}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a66354644c906fcd98083437da42c102a}{\_\_init\_\_}}(self,\ led\_controller=None):}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00036}00036\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00037}00037\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Initialize\ the\ binary\ CNN\ scanner}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00038}00038\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Sets\ up\ camera,\ loads\ CNN\ model\ if\ enabled,\ and\ initializes}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00039}00039\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ performance\ tracking\ variables.\ Halts\ system\ if\ CNN\ is\ required\ but\ fails\ to\ load.}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00040}00040\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ led\_controller\ Optional\ LED\ controller\ for\ error\ indication}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00041}00041\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00042}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a4231d662dd793cf226f049073611eb3e}{00042}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a4231d662dd793cf226f049073611eb3e}{clock}}\ =\ time.clock()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00043}00043\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aba1758d57996578ef8128119601026af}{setupCamera}}()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00044}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a7f4598745965c44864eeb000346053a1}{00044}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a7f4598745965c44864eeb000346053a1}{use\_cnn}}\ =\ cnnEnabled\ \ \textcolor{comment}{\#\ Load\ from\ config}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00045}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_ab1e601722da7e1044d1d58aa1bdc24f3}{00045}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_ab1e601722da7e1044d1d58aa1bdc24f3}{net}}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a063567aea0158ed36ea4f889d5e79593}{net}}\ =\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00046}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30ff6703fb15b5a8c389c455ad141b72}{00046}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30ff6703fb15b5a8c389c455ad141b72}{model\_path}}\ =\ \textcolor{stringliteral}{"{}qrClassifier.tflite"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00048}00048\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Timing\ tracking}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00049}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a2ddd5c4f0cc845fb14e332bda3c54663}{00049}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a2ddd5c4f0cc845fb14e332bda3c54663}{last\_detection\_time\_ms}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00050}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a9717765c51ce36d4abe24364604aca29}{00050}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a9717765c51ce36d4abe24364604aca29}{last\_decoding\_time\_ms}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Only\ try\ to\ load\ CNN\ if\ enabled\ in\ config}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00053}00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a7f4598745965c44864eeb000346053a1}{use\_cnn}}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00055}00055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ if\ model\ file\ exists}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00056}00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ os.stat(self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30ff6703fb15b5a8c389c455ad141b72}{model\_path}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ In\ v4.7.0,\ you\ directly\ create\ a\ Model\ object}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_ab1e601722da7e1044d1d58aa1bdc24f3}{net}}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a063567aea0158ed36ea4f889d5e79593}{net}}\ =\ ml.Model(self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30ff6703fb15b5a8c389c455ad141b72}{model\_path}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a7f4598745965c44864eeb000346053a1}{use\_cnn}}\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}✓\ CNN\ model\ loaded\ via\ ml.Model"{}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00061}00061\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ e:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ CNN\ is\ required\ but\ failed\ to\ load\ -\/\ HALT\ SYSTEM}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}❌\ CNN\ Initialization\ failed:"{}},\ e)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}CNN\ is\ enabled\ in\ config\ but\ model\ failed\ to\ load\ -\/\ System\ halted"{}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Show\ distinctive\ error\ LED\ pattern\ (Red\ +\ Green\ =\ Yellow\ for\ CNN\ error)}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00067}00067\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ led\_controller:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ led\_controller.turnOffAll()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ led\_controller.ledRed.on()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ led\_controller.ledGreen.on()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Halt\ forever}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ \textcolor{keyword}{True}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep(1)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}ℹ\ CNN\ disabled\ via\ config"{}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00078}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a21618c88ac20bd98fb450fbd0b9792fe}{00078}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a21618c88ac20bd98fb450fbd0b9792fe}{cnn\_threshold}}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aed663f60955fefeb838d82f757afd0db}{cnn\_threshold}}\ =\ cnnThreshold\ \ \textcolor{comment}{\#\ Load\ from\ config}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00080}00080\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Performance\ metrics}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00081}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aeb3b3195f01ff7578df40d024bfa7238}{00081}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aeb3b3195f01ff7578df40d024bfa7238}{cnn\_checks}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00082}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a8930bd8056708e227090214ed4bc6bf6}{00082}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a8930bd8056708e227090214ed4bc6bf6}{cnn\_positives}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00083}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a1162fe93d05babda5270c04f25559b89}{00083}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a1162fe93d05babda5270c04f25559b89}{decode\_attempts}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00084}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_af10c02b37d72749c516dce1715e2a5b5}{00084}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_af10c02b37d72749c516dce1715e2a5b5}{successful\_decodes}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00086}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aba1758d57996578ef8128119601026af}{00086}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aba1758d57996578ef8128119601026af}{setupCamera}}(self):}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00087}00087\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00088}00088\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Configure\ camera\ sensor\ settings}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00089}00089\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Sets\ pixel\ format,\ frame\ size,\ auto-\/gain,\ and\ skip\ frames}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00090}00090\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ according\ to\ configuration\ parameters}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00091}00091\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ sensor.reset()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Set\ pixel\ format\ based\ on\ config}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ cameraPixformat\ ==\ \textcolor{stringliteral}{"{}GRAYSCALE"{}}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ \ \ \ \ sensor.set\_pixformat(sensor.GRAYSCALE)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00097}00097\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ \ \ \ \ sensor.set\_pixformat(sensor.RGB565)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00100}00100\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Set\ frame\ size\ based\ on\ config}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00101}00101\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ cameraFramesize\ ==\ \textcolor{stringliteral}{"{}QVGA"{}}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00102}00102\ \ \ \ \ \ \ \ \ \ \ \ \ sensor.set\_framesize(sensor.QVGA)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Skip\ initial\ frames\ to\ allow\ sensor\ to\ stabilize}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00105}00105\ \ \ \ \ \ \ \ \ sensor.skip\_frames(time=cameraSkipFrames)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ sensor.set\_auto\_gain(cameraAutoGain)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Camera\ initialized"{}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00109}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a05d2cd387ed5f5b790defc59d244cb72}{00109}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a05d2cd387ed5f5b790defc59d244cb72}{captureImage}}(self):}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00111}00111\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Capture\ an\ image\ from\ the\ camera}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00112}00112\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Takes\ a\ snapshot\ and\ applies\ lens\ correction}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00113}00113\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Captured\ and\ corrected\ image\ object}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00114}00114\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00115}00115\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a4231d662dd793cf226f049073611eb3e}{clock}}.tick()\ \ \textcolor{comment}{\#\ Update\ FPS\ counter}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00116}00116\ \ \ \ \ \ \ \ \ img\ =\ sensor.snapshot()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ img.lens\_corr(cameraLensCorrection)\ \ \textcolor{comment}{\#\ Apply\ lens\ correction}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ img}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00121}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30c619f895eddbba86570d71a095085e}{00121}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30c619f895eddbba86570d71a095085e}{detectQr}}(self,\ img):}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00123}00123\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Detect\ QR\ code\ in\ image\ with\ optional\ CNN\ pre-\/filtering}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00124}00124\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ If\ CNN\ is\ enabled,\ first\ checks\ if\ image\ likely\ contains\ a\ QR\ code}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00125}00125\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ before\ attempting\ expensive\ QR\ decoding.\ Tracks\ timing\ metrics.}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00126}00126\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ img\ Image\ object\ to\ scan\ for\ QR\ codes}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00127}00127\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ QR\ code\ object\ if\ found,\ None\ otherwise}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00128}00128\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00129}00129\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aeb3b3195f01ff7578df40d024bfa7238}{cnn\_checks}}\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00130}00130\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a2ddd5c4f0cc845fb14e332bda3c54663}{last\_detection\_time\_ms}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00131}00131\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a9717765c51ce36d4abe24364604aca29}{last\_decoding\_time\_ms}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00132}00132\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00133}00133\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ CNN\ pre-\/filtering\ stage}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00134}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a063567aea0158ed36ea4f889d5e79593}{00134}}\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a7f4598745965c44864eeb000346053a1}{use\_cnn}}\ \textcolor{keywordflow}{and}\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_ab1e601722da7e1044d1d58aa1bdc24f3}{net}}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a063567aea0158ed36ea4f889d5e79593}{net}}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Extract\ center\ 96x96\ for\ CNN}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00137}00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x\_offset\ =\ (320\ -\/\ 96)\ //\ 2\ \ \textcolor{comment}{\#\ 112}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00138}00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y\_offset\ =\ (240\ -\/\ 96)\ //\ 2\ \ \textcolor{comment}{\#\ 72}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cnn\_img\ =\ img.copy(roi=(x\_offset,\ y\_offset,\ 96,\ 96))}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00140}00140\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00141}00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Measure\ CNN\ inference\ time}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00142}00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cnn\_start\ =\ time.ticks\_ms()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ outputs\ =\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_ab1e601722da7e1044d1d58aa1bdc24f3}{net}}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a063567aea0158ed36ea4f889d5e79593}{net}}.predict([cnn\_img])}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a2ddd5c4f0cc845fb14e332bda3c54663}{last\_detection\_time\_ms}}\ =\ time.ticks\_diff(time.ticks\_ms(),\ cnn\_start)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00145}00145\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00146}00146\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ predictions\ =\ outputs[0].flatten()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00148}00148\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ OpenMV\ already\ dequantizes!\ Use\ raw\ value\ directly}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00149}00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ confidence\ =\ float(predictions[0])}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00150}00150\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00151}00151\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Debug\ output\ every\ 30\ frames}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aeb3b3195f01ff7578df40d024bfa7238}{cnn\_checks}}\ \%\ 30\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00153}00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}CNN\ confidence:\ \{confidence:.3f\}\ (threshold:\ \{self.cnn\_threshold\})"{}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00154}00154\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ CNN\ time:\ \{self.last\_detection\_time\_ms\}ms"{}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00155}00155\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00156}00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Reject\ if\ confidence\ below\ threshold}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00157}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aed663f60955fefeb838d82f757afd0db}{00157}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ confidence\ <\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a21618c88ac20bd98fb450fbd0b9792fe}{cnn\_threshold}}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aed663f60955fefeb838d82f757afd0db}{cnn\_threshold}}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00158}00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aeb3b3195f01ff7578df40d024bfa7238}{cnn\_checks}}\ \%\ 30\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00159}00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}\ \ →\ CNN\ rejected\ (below\ threshold)"{}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00160}00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00161}00161\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00162}00162\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a8930bd8056708e227090214ed4bc6bf6}{cnn\_positives}}\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aeb3b3195f01ff7578df40d024bfa7238}{cnn\_checks}}\ \%\ 30\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}\ \ →\ CNN\ accepted!"{}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00165}00165\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ e:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Only\ print\ error\ on\ first\ check\ to\ avoid\ spam}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00168}00168\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aeb3b3195f01ff7578df40d024bfa7238}{cnn\_checks}}\ ==\ 1:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00169}00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}CNN\ Error:"{}},\ e)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00170}00170\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00171}00171\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ CNN\ disabled\ -\/\ detection\ time\ is\ 0}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00172}00172\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a2ddd5c4f0cc845fb14e332bda3c54663}{last\_detection\_time\_ms}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00173}00173\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00174}00174\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ QR\ decoding\ stage}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00175}00175\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a1162fe93d05babda5270c04f25559b89}{decode\_attempts}}\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00176}00176\ \ \ \ \ \ \ \ \ decode\_start\ =\ time.ticks\_ms()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00177}00177\ \ \ \ \ \ \ \ \ codes\ =\ img.find\_qrcodes()\ \ \textcolor{comment}{\#\ Attempt\ QR\ decoding}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00178}00178\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a9717765c51ce36d4abe24364604aca29}{last\_decoding\_time\_ms}}\ =\ time.ticks\_diff(time.ticks\_ms(),\ decode\_start)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00179}00179\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00180}00180\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Return\ first\ code\ if\ found}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00181}00181\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ codes:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00182}00182\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_af10c02b37d72749c516dce1715e2a5b5}{successful\_decodes}}\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00183}00183\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ codes[0]}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00184}00184\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00185}00185\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00187}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a3e794aec0c1ea2d46fe149c8b1ffa9d9}{00187}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a3e794aec0c1ea2d46fe149c8b1ffa9d9}{getFps}}(self):}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00188}00188\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00189}00189\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Get\ current\ frames\ per\ second}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00190}00190\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Current\ FPS\ as\ float}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00191}00191\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00192}00192\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a4231d662dd793cf226f049073611eb3e}{clock}}.fps()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00193}00193\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00194}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a69fbbdcfbe6e7935ec13824a33f0d52c}{00194}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a69fbbdcfbe6e7935ec13824a33f0d52c}{drawQrVisual}}(self,\ img,\ code):}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00195}00195\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00196}00196\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Draw\ visual\ indicator\ on\ detected\ QR\ code}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00197}00197\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ img\ Image\ object\ to\ draw\ on}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00198}00198\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ code\ QR\ code\ object\ containing\ rectangle\ coordinates}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00199}00199\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00200}00200\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ code:}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00201}00201\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Draw\ red\ rectangle\ around\ QR\ code}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00202}00202\ \ \ \ \ \ \ \ \ \ \ \ \ img.draw\_rectangle(code.rect(),\ color=(255,\ 0,\ 0),\ thickness=3)}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00203}00203\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00204}\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aa985babaeced9079370eca9fe3f3480a}{00204}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aa985babaeced9079370eca9fe3f3480a}{prepareScanData}}(self,\ code,\ cameraIp):}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00205}00205\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00206}00206\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Prepare\ complete\ scan\ data\ for\ Supabase\ including\ all\ QR\ metadata\ and\ timing}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00207}00207\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ code\ QR\ code\ object\ containing\ payload\ and\ metadata}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00208}00208\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ cameraIp\ IP\ address\ of\ the\ camera}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00209}00209\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @return\ Dictionary\ containing\ all\ scan\ data\ for\ database\ upload}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00210}00210\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00211}00211\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Get\ rectangle\ coordinates}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00212}00212\ \ \ \ \ \ \ \ \ rect\ =\ code.rect()}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00213}00213\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00214}00214\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Map\ ECC\ level\ integer\ to\ string}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00215}00215\ \ \ \ \ \ \ \ \ ecc\_map\ =\ \{0:\ \textcolor{stringliteral}{"{}M"{}},\ 1:\ \textcolor{stringliteral}{"{}L"{}},\ 2:\ \textcolor{stringliteral}{"{}H"{}},\ 3:\ \textcolor{stringliteral}{"{}Q"{}}\}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00216}00216\ \ \ \ \ \ \ \ \ ecc\_level\ =\ ecc\_map.get(code.ecc\_level(),\ \textcolor{stringliteral}{"{}Unknown"{}})}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00217}00217\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00218}00218\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Determine\ decode\ method\ based\ on\ CNN\ usage}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00219}00219\ \ \ \ \ \ \ \ \ decode\_method\ =\ \textcolor{stringliteral}{"{}CNN-\/OpenMV\ img.find\_qrcodes()"{}}\ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a7f4598745965c44864eeb000346053a1}{use\_cnn}}\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{"{}OpenMV\ img.find\_qrcodes()"{}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00220}00220\ }
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00221}00221\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00222}00222\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}qr\_payload"{}}:\ str(code.payload()),}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00223}00223\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}decode\_method"{}}:\ decode\_method,}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00224}00224\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}camera\_ip"{}}:\ cameraIp,}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00225}00225\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}camera\_fps"{}}:\ round(self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a3e794aec0c1ea2d46fe149c8b1ffa9d9}{getFps}}(),\ 1),}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00226}00226\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}qr\_region\_x"{}}:\ rect[0],}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00227}00227\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}qr\_region\_y"{}}:\ rect[1],}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00228}00228\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}qr\_region\_width"{}}:\ rect[2],}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00229}00229\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}qr\_region\_height"{}}:\ rect[3],}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00230}00230\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}qr\_version"{}}:\ code.version(),}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00231}00231\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}qr\_ecc\_level"{}}:\ ecc\_level,}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00232}00232\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cnn\_enabled"{}}:\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a7f4598745965c44864eeb000346053a1}{use\_cnn}},}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00233}00233\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}cnn\_detection\_time\_ms"{}}:\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a2ddd5c4f0cc845fb14e332bda3c54663}{last\_detection\_time\_ms}},}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00234}00234\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}qr\_decoding\_time\_ms"{}}:\ self.\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a9717765c51ce36d4abe24364604aca29}{last\_decoding\_time\_ms}}}
+\DoxyCodeLine{\Hypertarget{binary_cnn_scanner_8py_source_l00235}00235\ \ \ \ \ \ \ \ \ \}}
+
+\end{DoxyCode}

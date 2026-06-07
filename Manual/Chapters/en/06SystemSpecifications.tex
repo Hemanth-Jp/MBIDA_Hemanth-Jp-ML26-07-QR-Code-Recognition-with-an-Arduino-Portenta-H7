@@ -1,0 +1,470 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-18 $
+% $Pfad: GitHub/ML25-11-QR-Code-Recognition/Manual/Chapters/en/06SystemSpecifications.tex $
+% $Version: 1.0 $
+%
+% $Project: CNN-Augmented QR Code Scanner $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{System Specifications}
+
+\section{Hardware Specifications}
+
+\subsection{Processing Unit}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Parameter} & \textbf{Specification} \\
+        \hline
+        Platform & Arduino Portenta H7 \\
+        \hline
+        Primary Processor & ARM Cortex-M7, 480 MHz \\
+        \hline
+        Secondary Processor & ARM Cortex-M4, 240 MHz \\
+        \hline
+        Internal RAM & 1 MB SRAM \\
+        \hline
+        External RAM & 8 MB SDRAM \\
+        \hline
+        Flash Memory & 2 MB (OpenMV firmware + application) \\
+        \hline
+        Architecture & Dual-core ARM (STM32H747) \\
+        \hline
+    \end{tabular}
+    \caption{Processing Unit Specifications}
+    \label{tab:processor_specs}
+\end{table}
+
+\subsection{Camera Module}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Parameter} & \textbf{Specification} \\
+        \hline
+        Model & Himax HM01B0 \\
+        \hline
+        Resolution & QVGA (320×240 pixels) \\
+        \hline
+        Color Mode & Grayscale (8-bit) \\
+        \hline
+        Frame Rate & Up to 60 FPS (variable based on processing) \\
+        \hline
+        Interface & Parallel camera interface \\
+        \hline
+        Lens Correction & Digital correction applied (factor: 1.8) \\
+        \hline
+        Field of View & Standard QVGA FOV \\
+        \hline
+        Focus & Fixed focus \\
+        \hline
+    \end{tabular}
+    \caption{Camera Module Specifications}
+    \label{tab:camera_specs}
+\end{table}
+
+\subsection{LED Indicator}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Parameter} & \textbf{Specification} \\
+        \hline
+        Type & RGB LED (3-channel) \\
+        \hline
+        Red Channel Pin & GPIO Pin 1 \\
+        \hline
+        Green Channel Pin & GPIO Pin 2 \\
+        \hline
+        Blue Channel Pin & GPIO Pin 3 \\
+        \hline
+        Control Method & Digital on/off (per channel) \\
+        \hline
+        Colors Available & 8 (off, R, G, B, RG, RB, GB, RGB) \\
+        \hline
+        Update Rate & Real-time based on system state \\
+        \hline
+    \end{tabular}
+    \caption{LED Indicator Specifications}
+    \label{tab:led_specs}
+\end{table}
+
+\subsection{Power Requirements}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Parameter} & \textbf{Specification} \\
+        \hline
+        Input Voltage & 5V DC \\
+        \hline
+        Input Current & Minimum 1A (1.5A recommended) \\
+        \hline
+        Power Connector & USB Type-C \\
+        \hline
+        Operating Power & Approximately 5W \\
+        \hline
+        Power Source & USB power adapter or computer USB port \\
+        \hline
+    \end{tabular}
+    \caption{Power Requirements}
+    \label{tab:power_specs}
+\end{table}
+
+\subsection{Physical Specifications}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Parameter} & \textbf{Specification} \\
+        \hline
+        Form Factor & Arduino Portenta H7 board \\
+        \hline
+        Dimensions & 66.04 mm × 25.4 mm (board) \\
+        \hline
+        Weight & Approximately 32 grams \\
+        \hline
+        Mounting & Standard Arduino mounting holes \\
+        \hline
+        Operating Temperature & 0°C to 70°C \\
+        \hline
+        Storage Temperature & -40°C to 85°C \\
+        \hline
+    \end{tabular}
+    \caption{Physical Specifications}
+    \label{tab:physical_specs}
+\end{table}
+
+\section{Software Specifications}
+
+\subsection{Firmware Platform}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Component} & \textbf{Version/Details} \\
+        \hline
+        OpenMV Firmware & Version 4.7.0 \\
+        \hline
+        MicroPython & Included with OpenMV firmware \\
+        \hline
+        TensorFlow Lite & INT8 quantization support \\
+        \hline
+        CNN Framework & TensorFlow Lite Micro \\
+        \hline
+        Bootloader & OpenMV bootloader \\
+        \hline
+    \end{tabular}
+    \caption{Firmware Platform Specifications}
+    \label{tab:firmware_specs}
+\end{table}
+
+\subsection{Application Modules}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|p{8cm}|}
+        \hline
+        \textbf{Module} & \textbf{Function} \\
+        \hline
+        main.py & Main application entry point, initialization, main loop \\
+        \hline
+        binaryCnnScanner.py & CNN inference and QR detection logic \\
+        \hline
+        networkManager.py & WiFi connectivity and Supabase upload handling \\
+        \hline
+        ledController.py & LED visual feedback controller \\
+        \hline
+        config.py & Configuration parameters (WiFi, CNN, system) \\
+        \hline
+        urequests.py & HTTP client library for MicroPython \\
+        \hline
+        qrClassifier.tflite & CNN model file (INT8 quantized, 600-700 KB) \\
+        \hline
+    \end{tabular}
+    \caption{Application Module List}
+    \label{tab:modules}
+\end{table}
+
+\subsection{CNN Model Specifications}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Parameter} & \textbf{Specification} \\
+        \hline
+        Model Type & Binary classifier (QR present/absent) \\
+        \hline
+        Architecture & 3-layer convolutional network \\
+        \hline
+        Layer Configuration & 16, 32, 64 filters \\
+        \hline
+        Input Size & 96×96 pixels, grayscale \\
+        \hline
+        Output & Single confidence value (0.0-1.0) \\
+        \hline
+        Quantization & INT8 post-training quantization \\
+        \hline
+        Model Size & 600-700 KB \\
+        \hline
+        Inference Time & Approximately 137 ms per frame \\
+        \hline
+        Classification Accuracy & >90\% on training/validation set \\
+        \hline
+    \end{tabular}
+    \caption{CNN Model Specifications}
+    \label{tab:cnn_model_specs}
+\end{table}
+
+\section{Network Specifications}
+
+\subsection{WiFi Connectivity}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Parameter} & \textbf{Specification} \\
+        \hline
+        Protocol & IEEE 802.11 b/g/n \\
+        \hline
+        Frequency Band & 2.4 GHz only \\
+        \hline
+        Security & WPA/WPA2 personal \\
+        \hline
+        Connection Mode & Station (STA) \\
+        \hline
+        IP Assignment & DHCP (dynamic) \\
+        \hline
+        Connection Timeout & 30 seconds \\
+        \hline
+        Reconnection & Manual (requires device reset) \\
+        \hline
+    \end{tabular}
+    \caption{WiFi Specifications}
+    \label{tab:wifi_specs}
+\end{table}
+
+\subsection{Cloud Database Configuration}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Parameter} & \textbf{Specification} \\
+        \hline
+        Platform & Supabase (PostgreSQL) \\
+        \hline
+        Database URL & supabase.com \\
+        \hline
+        Project & bcdctihbesxfyhyegwye.supabase.co \\
+        \hline
+        Table Name & qrscans \\
+        \hline
+        Protocol & HTTPS (REST API) \\
+        \hline
+        Authentication & Bearer token \\
+        \hline
+        Data Format & JSON \\
+        \hline
+        Upload Method & HTTP POST \\
+        \hline
+        Retry Logic & None (manual rescan required) \\
+        \hline
+    \end{tabular}
+    \caption{Cloud Database Configuration}
+    \label{tab:database_config}
+\end{table}
+
+\section{Performance Specifications}
+
+\subsection{Detection Performance}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Metric} & \textbf{Value} \\
+        \hline
+        QR Version Support (Spec) & Versions 1-40 \\
+        \hline
+        QR Version Support (Practical) & Versions 1-7 \\
+        \hline
+        Error Correction Levels & L, M, Q, H (all supported) \\
+        \hline
+        CNN Inference Time & 137 ms average \\
+        \hline
+        QR Decode Time (CNN mode) & 39.4 ms average \\
+        \hline
+        QR Decode Time (Direct mode) & 43.3 ms average \\
+        \hline
+        Total Processing Time (CNN) & 176.4 ms per frame \\
+        \hline
+        Frame Rate (CNN enabled) & 5-10 FPS \\
+        \hline
+        Frame Rate (CNN disabled) & 30-60 FPS \\
+        \hline
+        Detection Success Rate & Version-dependent (1-7: high, 8+: limited) \\
+        \hline
+        Lockout Period & 6 seconds (configurable) \\
+        \hline
+    \end{tabular}
+    \caption{Detection Performance Metrics}
+    \label{tab:performance_metrics}
+\end{table}
+
+\subsection{System Timing}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Operation} & \textbf{Duration} \\
+        \hline
+        Startup (Camera Init) & 2 seconds \\
+        \hline
+        WiFi Connection & 0-30 seconds \\
+        \hline
+        CNN Model Loading & 1-2 seconds \\
+        \hline
+        Per-Frame CNN Time & 137 ms \\
+        \hline
+        Per-Frame QR Decode & 39-43 ms \\
+        \hline
+        Upload Indication & 2 seconds (configurable) \\
+        \hline
+        Lockout Period & 6 seconds (configurable) \\
+        \hline
+        Complete Scan Cycle & Approximately 8 seconds \\
+        \hline
+    \end{tabular}
+    \caption{System Timing Specifications}
+    \label{tab:timing_specs}
+\end{table}
+
+\section{QR Code Specifications}
+
+\subsection{Supported QR Code Standards}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Parameter} & \textbf{Specification} \\
+        \hline
+        Standard & ISO/IEC 18004 \\
+        \hline
+        Version Range & 1-40 (1-7 practical) \\
+        \hline
+        Module Size Range & 21×21 to 177×177 \\
+        \hline
+        Error Correction L & 7\% recovery \\
+        \hline
+        Error Correction M & 15\% recovery \\
+        \hline
+        Error Correction Q & 25\% recovery \\
+        \hline
+        Error Correction H & 30\% recovery \\
+        \hline
+        Data Types & Numeric, alphanumeric, byte, kanji \\
+        \hline
+        Maximum Capacity & Version-dependent (up to 2953 bytes) \\
+        \hline
+    \end{tabular}
+    \caption{QR Code Standard Support}
+    \label{tab:qr_standards}
+\end{table}
+
+\subsection{Detection Capabilities by Version}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \textbf{QR Version} & \textbf{Module Size} & \textbf{Detection Status} \\
+        \hline
+        Version 1 & 21×21 & Excellent \\
+        \hline
+        Version 2 & 25×25 & Excellent \\
+        \hline
+        Version 3 & 29×29 & Excellent \\
+        \hline
+        Version 4 & 33×33 & Good \\
+        \hline
+        Version 5 & 37×37 & Good \\
+        \hline
+        Version 6 & 41×41 & Good \\
+        \hline
+        Version 7 & 45×45 & Good \\
+        \hline
+        Version 8+ & 49×177 & Limited/Unreliable \\
+        \hline
+    \end{tabular}
+    \caption{Detection Reliability by QR Version}
+    \label{tab:qr_detection_versions}
+\end{table}
+
+\section{Environmental Specifications}
+
+\subsection{Operating Conditions}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Parameter} & \textbf{Range} \\
+        \hline
+        Operating Temperature & 0°C to 70°C \\
+        \hline
+        Storage Temperature & -40°C to 85°C \\
+        \hline
+        Relative Humidity & 10\% to 90\% (non-condensing) \\
+        \hline
+        Ambient Lighting & Indoor lighting recommended \\
+        \hline
+        Detection Distance & 10-30 cm optimal \\
+        \hline
+    \end{tabular}
+    \caption{Environmental Operating Specifications}
+    \label{tab:environmental_specs}
+\end{table}
+
+\section{Limitations}
+
+\subsection{Hardware Limitations}
+
+\begin{itemize}
+    \item \textbf{Camera Resolution}: QVGA (320×240) limits QR version detection to version 7 and below
+    \item \textbf{Processing Speed}: CNN adds 137 ms overhead to each frame
+    \item \textbf{Memory}: 1 MB internal RAM constrains model size and buffer allocation
+    \item \textbf{WiFi Frequency}: 2.4 GHz only, 5 GHz networks not supported
+\end{itemize}
+
+\subsection{Software Limitations}
+
+\begin{itemize}
+    \item \textbf{No Reconnection}: WiFi connection lost requires device reset
+    \item \textbf{No Retry Logic}: Failed uploads require manual rescan
+    \item \textbf{No Caching}: Scan data not cached locally, immediate upload required
+    \item \textbf{Configuration}: Changes require device reset to apply
+\end{itemize}
+
+\subsection{Detection Limitations}
+
+\begin{itemize}
+    \item \textbf{Version Range}: Reliable detection limited to QR versions 1-7
+    \item \textbf{Distance Sensitivity}: Performance degrades outside 10-30 cm range
+    \item \textbf{Lighting Dependency}: Requires adequate ambient lighting (no low-light operation)
+    \item \textbf{Motion Sensitivity}: Significant camera shake causes detection failures
+\end{itemize}

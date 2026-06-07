@@ -1,0 +1,230 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-18 $
+% $Pfad: GitHub/ML25-11-QR-Code-Recognition/Manual/Chapters/en/02InstallationAndSetup.tex $
+% $Version: 1.0 $
+%
+% $Project: CNN-Augmented QR Code Scanner $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Installation and Setup}
+
+\section{Prerequisites}
+
+Before operating the device, ensure the following requirements are met:
+
+\subsection{Network Requirements}
+
+\begin{itemize}
+    \item \textbf{WiFi Network}: 2.4 GHz WiFi network with WPA/WPA2 security
+    \item \textbf{Network Access}: SSID and password for WiFi connection
+    \item \textbf{Internet Access}: Active internet connection for cloud database uploads
+    \item \textbf{Firewall}: Port 443 (HTTPS) must be accessible for Supabase communication
+\end{itemize}
+
+\subsection{Hardware Requirements}
+
+\begin{itemize}
+    \item \textbf{Power Supply}: USB-C power adapter providing 5V, minimum 1A current
+    \item \textbf{Camera Module}: Himax HM01B0 camera (integrated with Portenta H7+ Vision Shield)
+    \item \textbf{LED Indicator}: RGB LED connected to GPIO pins 1, 2, 3
+    \item \textbf{USB Connection}: USB-C cable for configuration and firmware updates
+\end{itemize}
+
+\subsection{Software Prerequisites}
+
+The device ships with the following software pre-installed:
+
+\begin{itemize}
+    \item \textbf{OpenMV Firmware}: Version 4.7.0
+    \item \textbf{MicroPython Runtime}: Included with OpenMV firmware
+    \item \textbf{CNN Model}: qrClassifier.tflite (INT8 quantized, 600-700 KB)
+    \item \textbf{Application Code}: main.py and supporting modules
+\end{itemize}
+
+\section{Initial Configuration}
+
+\subsection{WiFi Network Configuration}
+
+The device requires WiFi configuration before first use. Configuration is performed by editing the \texttt{config.py} file on the device.
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/02InstallationAndSetup/wifiSetupProcess.tikz}
+    \caption{WiFi Configuration Procedure}
+    \label{fig:wifi_setup}
+\end{figure}
+
+\subsubsection{Configuration Procedure}
+
+\begin{enumerate}
+    \item \textbf{Connect Device to Computer}: Connect the Portenta H7 to your computer using a USB-C cable
+    \item \textbf{Access File System}: The device appears as a USB mass storage device
+    \item \textbf{Open Configuration File}: Locate and open \texttt{config.py} in a text editor
+    \item \textbf{Set WiFi Credentials}: Modify the following parameters:
+    \begin{verbatim}
+    wifiSsid = "YOUR_NETWORK_NAME"
+    wifiPassword = "YOUR_NETWORK_PASSWORD"
+    \end{verbatim}
+    \item \textbf{Save Changes}: Save the \texttt{config.py} file
+    \item \textbf{Disconnect USB}: Safely eject the device from your computer
+\end{enumerate}
+
+\subsection{Cloud Database Access}
+
+The device is pre-configured to connect to the Supabase cloud database.
+
+\begin{itemize}
+	\item \textbf{Database URL:} \texttt{supabase.com}
+	\item \textbf{Table Name:} \texttt{qrscans}
+	\item \textbf{Access Method:} Automatic upload via REST API
+	\item \textbf{Login Credentials:}
+	\begin{itemize}
+		\item \textbf{Username:} \texttt{qrcodescannerdb@yahoo.com}
+		\item \textbf{Password:} \texttt{QRcodeScannerdb123!}
+	\end{itemize}
+\end{itemize}
+Database config credentials are configured in config.py.
+
+
+\subsection{CNN Configuration}
+
+The CNN pre-filtering system can be enabled or disabled through the configuration file:
+
+\begin{verbatim}
+cnnEnabled = True    # Enable CNN pre-filtering
+cnnThreshold = 0.9   # Confidence threshold (0.0-1.0)
+\end{verbatim}
+
+\textbf{Configuration Parameters}:
+
+\begin{itemize}
+    \item \textbf{cnnEnabled}: Set to \texttt{True} for two-stage detection, \texttt{False} for direct QR decoding
+    \item \textbf{cnnThreshold}: Confidence threshold between 0.0 and 1.0. Higher values reduce false positives but may miss QR codes. Default: 0.9
+\end{itemize}
+
+\section{First Power-On}
+
+\subsection{Startup Sequence}
+
+When the device is first powered on, it executes the following initialization sequence:
+
+\begin{enumerate}
+    \item \textbf{Camera Initialization}: Camera sensor is configured for QVGA grayscale capture
+    \item \textbf{CNN Model Loading}: TensorFlow Lite model is loaded into memory (if CNN is enabled)
+    \item \textbf{LED Initialization}: RGB LED is configured and tested
+    \item \textbf{WiFi Connection}: Device attempts to connect to the configured WiFi network
+\end{enumerate}
+
+\subsection{WiFi Connection Process}
+
+The device displays the following LED patterns during WiFi connection:
+
+\begin{itemize}
+    \item \textbf{Blue Blinking}: WiFi connection in progress (up to 30 seconds)
+    \item \textbf{Green Solid}: WiFi connection successful, system ready to scan
+    \item \textbf{Purple Solid (Red + Blue)}: WiFi connection failed, system halted
+\end{itemize}
+
+If the purple LED is displayed, verify WiFi credentials in \texttt{config.py} and restart the device.
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/02InstallationAndSetup/startupSequence.tikz}
+    \caption{Device Startup Sequence}
+    \label{fig:startup_sequence}
+\end{figure}
+
+\section{Verification}
+
+\subsection{Connection Verification}
+
+To verify successful WiFi connection:
+
+\begin{enumerate}
+    \item \textbf{Observe LED}: Green solid LED indicates successful connection
+    \item \textbf{Check Serial Output}: Connect via USB and open serial console to view IP address assignment
+    \item \textbf{Test QR Scan}: Present a QR code to the camera and observe LED feedback
+\end{enumerate}
+
+\subsection{CNN Model Verification}
+
+If CNN is enabled, verify successful model loading:
+
+\begin{itemize}
+    \item \textbf{No Yellow LED}: Yellow LED (Red + Green) at startup indicates CNN loading failure
+    \item \textbf{Green LED After Startup}: System proceeds to green LED only if CNN loaded successfully
+\end{itemize}
+
+\section{Advanced Configuration}
+
+\subsection{System Timing Parameters}
+
+Additional configuration parameters in \texttt{config.py}:
+
+\begin{verbatim}
+lockoutPeriodMs = 6000           # Post-scan lockout (milliseconds)
+statusUpdateInterval = 30         # Status print frequency (frames)
+uploadIndicatorDelay = 2000      # Upload LED duration (milliseconds)
+\end{verbatim}
+
+\subsection{Camera Configuration}
+
+Camera parameters are configurable but require understanding of OpenMV sensor settings:
+
+\begin{verbatim}
+cameraPixformat = "GRAYSCALE"     # Pixel format
+cameraFramesize = "QVGA"          # Frame size (320x240)
+cameraSkipFrames = 2000           # Stabilization delay (ms)
+cameraAutoGain = False            # Auto-gain control
+cameraLensCorrection = 1.8        # Distortion correction
+\end{verbatim}
+
+Modification of camera parameters may affect detection performance and should only be performed if necessary.
+
+\subsection{LED Pin Configuration}
+
+If the LED is connected to different GPIO pins, update the following:
+
+\begin{verbatim}
+ledRedPin = 1      # Red LED GPIO pin
+ledGreenPin = 2    # Green LED GPIO pin
+ledBluePin = 3     # Blue LED GPIO pin
+\end{verbatim}
+
+\section{Configuration Changes}
+
+To apply configuration changes:
+
+\begin{enumerate}
+    \item \textbf{Connect via USB}: Connect the device to your computer
+    \item \textbf{Edit config.py}: Make necessary changes to configuration parameters
+    \item \textbf{Save File}: Save the modified configuration file
+    \item \textbf{Reset Device}: Press the reset button or power cycle the device
+    \item \textbf{Verify Changes}: Observe LED patterns to confirm successful startup
+\end{enumerate}
+
+\section{Network Troubleshooting}
+
+\subsection{WiFi Connection Issues}
+
+If WiFi connection fails (purple LED):
+
+\begin{itemize}
+    \item \textbf{Verify Credentials}: Ensure SSID and password are correct in \texttt{config.py}
+    \item \textbf{Check Network Type}: Confirm the network is 2.4 GHz (5 GHz networks are not supported)
+    \item \textbf{Signal Strength}: Move the device closer to the WiFi access point
+    \item \textbf{Network Authentication}: Verify the network uses WPA/WPA2 (enterprise authentication is not supported)
+\end{itemize}
+
+\subsection{Upload Failures}
+
+If QR codes are detected but uploads fail (red blinking LED):
+
+\begin{itemize}
+    \item \textbf{Internet Connection}: Verify the WiFi network has active internet access
+    \item \textbf{Firewall Settings}: Ensure HTTPS traffic (port 443) is not blocked
+    \item \textbf{Database Status}: Verify Supabase database is accessible (check supabase.com status)
+\end{itemize}

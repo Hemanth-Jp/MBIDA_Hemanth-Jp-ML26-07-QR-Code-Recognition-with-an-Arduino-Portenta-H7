@@ -1,0 +1,42 @@
+\begin{theindex}
+
+  \item  File
+    \subitem ../images/, 349
+    \subitem .doxyfile, 344
+    \subitem .github/workflows/GitHubActionsTestsCases.yml, 265
+    \subitem .ino, 345
+    \subitem 20HardwareTest.py, 277, 278, 281
+    \subitem binaryCnnScanner.py, 178, 205, 243, 250
+    \subitem Code/Testing/testQRscanner.py, 266
+    \subitem convertToTFlite.py, 205, 232, 240, 248, 249
+    \subitem cropAndConvertImages.py, 203, 215, 219, 240
+    \subitem doxygen-1.12.0-setup.exe, 334
+    \subitem doxygen.exe, 338
+    \subitem generateAnalysisPlots.py, 176
+    \subitem graphviz-12.2.1 (64-bit) EXE installer, 336
+    \subitem images, 349
+    \subitem index.html, 347
+    \subitem main.py, 179
+    \subitem Models/qrBinaryCnn.h5, 204
+    \subitem Models/qrClassifier.tflite, 205
+    \subitem networkManager.py, 177
+    \subitem ProcessedDataset/, 217, 221, 222
+    \subitem ProcessedDataset/NoQR/, 203, 211, 215
+    \subitem ProcessedDataset/QR/, 203, 211, 215
+    \subitem qr-test-codes/, 160
+    \subitem QRbenchmark.py, 159--164, 177, 286, 287
+    \subitem qrBinaryCnn.h5, 247, 249
+    \subitem qrClassifier.tflite, 205, 233, 234, 242, 243, 247, 249
+    \subitem RawDataCapture/NoQRraw/, 203, 209, 210, 215
+    \subitem RawDataCapture/QRraw/, 203, 209, 210, 215
+    \subitem testH5file.py, 205
+    \subitem testTFliteFile.py, 205, 249
+    \subitem trainBinaryCNN.py, 168, 169, 204, 222, 225, 227, 249
+    \subitem TrainingDataset/train/, 221
+    \subitem TrainingDataset/train/NoQR/, 203, 211
+    \subitem TrainingDataset/train/QR/, 203, 211
+    \subitem TrainingDataset/val/, 221
+    \subitem TrainingDataset/val/NoQR/, 204, 211
+    \subitem TrainingDataset/val/QR/, 204, 211
+
+\end{theindex}

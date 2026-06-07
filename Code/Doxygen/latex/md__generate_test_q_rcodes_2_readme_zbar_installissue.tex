@@ -1,0 +1,34 @@
+\chapter{Readme\+Zbar\+Installissue}
+\hypertarget{md__generate_test_q_rcodes_2_readme_zbar_installissue}{}\label{md__generate_test_q_rcodes_2_readme_zbar_installissue}\index{ReadmeZbarInstallissue@{ReadmeZbarInstallissue}}
+Fixing \textquotesingle{}Unable to find zbar shared library\textquotesingle{} mac\+OS (Apple Silicon/\+M-\/series)
+
+Cause\+: Python cannot find the library in its default search paths.
+
+
+\begin{DoxyEnumerate}
+\item Install zbar\+: {\ttfamily brew install zbar}
+\item Create a Symbolic Link\+:
+\end{DoxyEnumerate}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{mkdir\ -\/p\ \string~/lib}
+\DoxyCodeLine{}
+\DoxyCodeLine{ln\ -\/s\ \$(brew\ -\/-\/prefix\ zbar)/lib/libzbar.dylib\ \string~/lib/libzbar.dylib}
+
+\end{DoxyCode}
+
+
+Windows
+
+Cause\+: Missing system dependencies (DLLs).
+
+
+\begin{DoxyEnumerate}
+\item Install Visual C++ Redistributable 2013\+: Download from Microsoft\textquotesingle{}s website.
+\item Choose Version\+:
+
+• {\ttfamily vcredist\+\_\+x64.\+exe} for 64-\/bit Python.
+
+• {\ttfamily vcredist\+\_\+x86.\+exe} for 32-\/bit Python. 
+\end{DoxyEnumerate}

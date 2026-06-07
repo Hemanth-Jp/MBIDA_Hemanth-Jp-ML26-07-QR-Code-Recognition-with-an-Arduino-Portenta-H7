@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['cameraautogain_0',['cameraAutoGain',['../namespaceconfig.html#ab7d455542009278c90843491bb900ed9',1,'config']]],
+  ['cameraframesize_1',['cameraFramesize',['../namespaceconfig.html#a67bd2781752dc5820069e23703c8999b',1,'config']]],
+  ['cameraip_2',['cameraIp',['../classnetwork_manager_1_1_network_manager.html#a497b29b7f3c753bd310202c70337305f',1,'networkManager::NetworkManager']]],
+  ['cameralenscorrection_3',['cameraLensCorrection',['../namespaceconfig.html#a9cbcbaf5805efe0f9bbe4c087024a6cb',1,'config']]],
+  ['camerapixformat_4',['cameraPixformat',['../namespaceconfig.html#a274860f9a8af9b4c0d65e1a557f89a1c',1,'config']]],
+  ['cameraskipframes_5',['cameraSkipFrames',['../namespaceconfig.html#a65d736b91c55b357a6f9b26cc9d4174b',1,'config']]],
+  ['cbar_5fkws_6',['cbar_kws',['../namespacegenerate_analysis_plots.html#a2314568257dcba02199130600566187f',1,'generateAnalysisPlots']]],
+  ['clock_7',['clock',['../classbinary_cnn_scanner_1_1_binary_cnn_scanner.html#a4231d662dd793cf226f049073611eb3e',1,'binaryCnnScanner::BinaryCnnScanner']]],
+  ['cmap_8',['cmap',['../namespacegenerate_analysis_plots.html#ac3502fb9a531ea245823a689491f8eb3',1,'generateAnalysisPlots']]],
+  ['cnn_5fchecks_9',['cnn_checks',['../classbinary_cnn_scanner_1_1_binary_cnn_scanner.html#aeb3b3195f01ff7578df40d024bfa7238',1,'binaryCnnScanner::BinaryCnnScanner']]],
+  ['cnn_5fpositives_10',['cnn_positives',['../classbinary_cnn_scanner_1_1_binary_cnn_scanner.html#a8930bd8056708e227090214ed4bc6bf6',1,'binaryCnnScanner::BinaryCnnScanner']]],
+  ['cnn_5fthreshold_11',['cnn_threshold',['../classbinary_cnn_scanner_1_1_binary_cnn_scanner.html#a21618c88ac20bd98fb450fbd0b9792fe',1,'binaryCnnScanner.BinaryCnnScanner.cnn_threshold'],['../classbinary_cnn_scanner_1_1_binary_cnn_scanner.html#aed663f60955fefeb838d82f757afd0db',1,'binaryCnnScanner.BinaryCnnScanner.cnn_threshold']]],
+  ['cnncomparison_12',['cnnComparison',['../namespacegenerate_analysis_plots.html#a4734a58ea94275f757c789266616e8ed',1,'generateAnalysisPlots']]],
+  ['cnnenabled_13',['cnnEnabled',['../namespaceconfig.html#a7aaa951017d064041eff20e59fbbfd45',1,'config']]],
+  ['cnnthreshold_14',['cnnThreshold',['../namespaceconfig.html#a403d0d4494eaee5c80ef50fb1da7a11b',1,'config']]],
+  ['code_15',['code',['../namespacemain.html#a34b67cec4c4f37f486695c0218b0e17d',1,'main']]],
+  ['color_16',['color',['../namespacegenerate_analysis_plots.html#a6354db06b0e04c688899c8964d0f363f',1,'generateAnalysisPlots']]],
+  ['colors_17',['colors',['../namespacegenerate_analysis_plots.html#a75d30e7353097479dde130e09cf5b005',1,'generateAnalysisPlots']]],
+  ['colors_5flib_18',['colors_lib',['../namespacegenerate_analysis_plots.html#a8f0c7e3e6ea130d266034ccf71a5c044',1,'generateAnalysisPlots']]],
+  ['colors_5fsample_19',['colors_sample',['../namespacegenerate_analysis_plots.html#abfec6ec296baa1f86dda7758d44820b4',1,'generateAnalysisPlots']]],
+  ['container_20',['container',['../namespacegenerate_analysis_plots.html#aa67b4ed8bcec047bc317220372e982f2',1,'generateAnalysisPlots']]],
+  ['converter_21',['converter',['../namespaceconvert_to_t_flite.html#ad5414069dd4df114ef00de726257a204',1,'convertToTFlite']]],
+  ['current_5ftime_22',['current_time',['../namespacemain.html#a29cdf5a6de1e46e4afceb8f4a27460cc',1,'main']]]
+];

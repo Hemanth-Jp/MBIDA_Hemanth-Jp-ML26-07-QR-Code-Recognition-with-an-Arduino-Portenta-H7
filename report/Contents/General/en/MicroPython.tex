@@ -1,0 +1,56 @@
+\chapter{MicroPython \& OpenMV}
+\section{Introduction}
+In this chapter we will be looking at MicroPython and OpenMV in detail. We will be describing some of the features of the MicroPython programming language and how we can run MicroPython scripts on the Arduino Portenta H7 board by using the OpenMV IDE. We will be implementing a basic MicroPython script in the OpenMV IDE to blink LED's on the Arduino Portenta H7 board.
+
+\section{MicroPython}
+
+MicroPython is a tiny Python programming language interpreter that works on small embedded development boards and is open source. Instead of using complex  low-level languages like C or C++, MicroPython allows us  to write clean and simple  Python code to control hardware (what Arduino uses for programming). It is a lean and efficient Python 3 implementation that includes only a tiny part of the Python standard library and is optimized for use on microcontrollers and in constrained environments and it is compact enough to fit and run within just 256k of code space and 16k of RAM.\cite{Romero:2020a}
+It has unique features which makes it different from other embedded systems such as :
+\begin{itemize}
+	\item \textbf{Interactive REPL(Read-Evaluate-Print-Loop)} :  This helps in connecting to a board and execute the code without any need for compiling or uploading. It is a four step process in which it first reads the user input, evaluate the code, print any results and loop back to first step.
+	\item \textbf{Extensive software library} : MicroPython like the normal python programming language has libraries built in to support many tasks. For example parsing JSON data from a web service, searching text with a regular expression, or even doing network socket programming is easy with built-in libraries for MicroPython.
+	\item \textbf{Extensibility} : MicroPython is extensible with low-level C/C++ functions which means we can combine high level MicroPython code with faster low level code when needed.
+\end{itemize}
+The MicroPython programming language implements the core python 3 language but it can?t implement the entire standard library of Python 3 because trying to fit big libraries into tiny boards with just kilobytes of memory is not possible. One thing to note is that MicroPython is only a programming language interpreter whereas Arduino is an entire ecosystem which has the Arduino IDE and the hardware which in this case is Arduino Portenta H7.
+
+\section{Implementing MicroPython on Portenta H7 with OpenMV IDE}
+MicroPython scripts can be run on the Arduino Portenta H7 with the help of OpenMV IDE\cite{Romero:2020}. OpenMV comes with it?s own firmware which is built on MicroPython. We can explore the features of the Arduino Portenta H7 by using different classes and modules provided in MicroPython.
+
+In order to implement MicroPython on the Arduino Portenta H7, we first need to connect the Arduino Portenta H7 with the computer using a USB -C cable and flash it by double pressing the reset button. After the flashing is done the bootloader gets updated while flashing the green LED. Now we open the OpenMV IDE and click on connect option provided at the bottom of the screen as done in the earlier chapters. This will install the latest OpenMV firmware to the Arduino Portenta H7 board. After the firmware is updated, we need to click on the play button to connect the board with OpenMV IDE and start programming in the IDE.
+To be able to check whether MicroPython program can run on the Arduino Portenta H7 we write a simple program in MicroPython to blink LED?s on the board using the OpenMV IDE.
+\subsection{Example script for blinking builtin LED on the Arduino Portenta H7 with OpenMV}
+In the program we first import pyb module which contains board related functionality such as PIN handling. Then we create variables to control the built in LED?s using \PYTHON{pyb.LED()} function. Then we switch on the red,blue and green LED?s with a delay of 1000ms  using \PYTHON{redLED.on()} function and off the LED using  \PYTHON{redLED.off()}. Now after the program is complete we hit the play button in the bottom to upload the script.
+
+\begin{lstlisting}
+	import pyb
+	redLED = pyb.LED(1) # built-in red LED
+	greenLED = pyb.LED(2) # built-in green LED
+	blueLED = pyb.LED(3) # built-in blue LED
+	while True:
+	# Turns on the red LED
+	redLED.on()
+	# Makes the script wait for 1 second (1000 miliseconds)
+	pyb.delay(1000)
+	# Turns off the red LED
+	redLED.off()
+	pyb.delay(1000)
+	greenLED.on()
+	pyb.delay(1000)
+	greenLED.off()
+	pyb.delay(1000)
+	blueLED.on()
+	pyb.delay(1000)
+	blueLED.off()
+	pyb.delay(1000)
+\end{lstlisting}
+
+
+
+We can see from the figure \ref{figure 7.2} that the output is flashing red,blue and green LED?s at a time interval of 1000ms. Therefore we can say that the MicroPython scripts can be run on the Arduino Portenta H7 with the use of OpenMV IDE
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Arduino/outputmerged}
+	\caption{Output RGB LED blinking red , blue and green}
+	\label{figure 7.2}
+\end{figure}
+

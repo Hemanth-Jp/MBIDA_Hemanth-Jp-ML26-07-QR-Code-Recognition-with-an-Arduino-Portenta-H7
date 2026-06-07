@@ -1,0 +1,41 @@
+% Required in preamble:
+% \usetikzlibrary{positioning, shapes.geometric}
+
+\begin{tikzpicture}[node distance=2cm, auto,
+	% Added align=center to both styles to allow for line breaks
+	action/.style={rectangle, draw, fill=blue!20, minimum width=3.8cm, minimum height=1cm, text centered, align=center},
+	led/.style={ellipse, draw, minimum width=2.5cm, minimum height=1cm, text centered, align=center}]
+	
+	% Main workflow
+	\node[led, fill=green!20] (ready) {Green LED\\Ready};
+	\node[action, below=1.5cm of ready] (present) {User Presents\\QR Code};
+	\node[action, below=1.5cm of present] (detect) {System Detects\\QR Code};
+	\node[led, fill=white, below=1.5cm of detect] (white) {White LED\\Uploading};
+	\node[action, below=1.5cm of white] (upload) {Upload to\\Database};
+	\node[led, fill=cyan!40, below=1.5cm of upload] (cyan) {Cyan LED\\Lockout (6s)};
+	\node[action, below=1.5cm of cyan] (remove) {User Removes\\QR Code};
+	\node[led, fill=green!20, below=1.5cm of remove] (readyAgain) {Green LED\\Ready for Next};
+	
+	% Arrows with timing
+	\draw[->, thick] (ready) -- (present) node[midway, right] {User action};
+	\draw[->, thick] (present) -- (detect) node[midway, right] {Automatic};
+	\draw[->, thick] (detect) -- (white) node[midway, right] {Immediate};
+	\draw[->, thick] (white) -- (upload) node[midway, right] {~2 seconds};
+	\draw[->, thick] (upload) -- (cyan) node[midway, right] {Success};
+	\draw[->, thick] (cyan) -- (remove) node[midway, right] {User action};
+	\draw[->, thick] (remove) -- (readyAgain) node[midway, right] {After 6s};
+	
+	% Error path
+	\node[led, fill=red!30, right=3cm of upload] (redBlink) {Red Blinking\\Error};
+	\node[action, below=1cm of redBlink] (retry) {Check WiFi\\Retry Scan};
+	
+	\draw[->, thick, red!60!black] (upload) -- node[above] {Failed} (redBlink);
+	\draw[->, thick] (redBlink) -- (retry) node[midway, right] {~1 second};
+	
+	% Fixed Retry Path: Routing it back to the 'ready' state
+	\draw[->, thick, dashed, red!60!black] (retry.east) -- ++(1,0) |- (ready.east);
+	
+	% Loop arrow
+	\draw[->, thick, dashed] (readyAgain.west) -- ++(-1.5,0) |- node[near end, left] {Next scan} (ready.west);
+	
+\end{tikzpicture}

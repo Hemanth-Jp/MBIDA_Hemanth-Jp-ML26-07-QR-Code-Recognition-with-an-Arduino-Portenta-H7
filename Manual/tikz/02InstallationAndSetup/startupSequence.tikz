@@ -1,0 +1,55 @@
+% Required: \usetikzlibrary{positioning, shapes.geometric}
+
+\begin{tikzpicture}[node distance=1.1cm, auto,
+	% Added align=center to EVERY style to prevent LR Mode errors
+	base/.style={rectangle, draw, minimum width=3.5cm, minimum height=0.8cm, text centered, align=center, font=\small},
+	init/.style={base, fill=blue!10},
+	% Diamonds need a specific width or align=center to support line breaks
+	check/.style={diamond, draw, fill=yellow!10, aspect=2, text centered, align=center, font=\scriptsize, inner sep=0pt},
+	error/.style={base, fill=red!20},
+	success/.style={base, fill=green!20}]
+	
+	% --- VERTICAL MAIN PATH ---
+	\node[init] (power) {Power On};
+	\node[init, below=of power] (camera) {Camera Init\\(QVGA Grayscale)};
+	
+	\node[check, below=1.2cm of camera] (isCnn) {CNN\\Enabled?};
+	\node[init, below=1.2cm of isCnn] (cnnLoad) {Load CNN Model\\(qrClassifier.tflite)};
+	\node[check, below=1.2cm of cnnLoad] (cnnOk) {Model\\Loaded?};
+	
+	\node[init, below=1.2cm of cnnOk] (sysInit) {LED \& WiFi Init\\(Blue Blinking)};
+	\node[check, below=1.2cm of sysInit] (wifiOk) {Connected\\< 30s?};
+	\node[success, below=1.2cm of wifiOk] (ready) {Green LED\\Ready to Scan};
+	
+	% --- SIDE NODES ---
+	\node[error, left=1.5cm of cnnOk] (haltYellow) {Yellow LED\\System Halt};
+	\node[error, left=1.5cm of wifiOk] (haltPurple) {Purple LED\\System Halt};
+	\node[init, right=1.5cm of cnnLoad] (direct) {Direct Mode\\(Skip CNN)};
+	
+	% --- CONNECTING ARROWS ---
+	\draw[->, thick] (power) -- (camera);
+	\draw[->, thick] (camera) -- (isCnn);
+	
+	% CNN Path
+	\draw[->, thick] (isCnn) -- node[right] {Yes} (cnnLoad);
+	\draw[->, thick] (cnnLoad) -- (cnnOk);
+	\draw[->, thick] (cnnOk) -- node[right] {Yes} (sysInit);
+	
+	% Bypass Path (Single Turn)
+	\draw[->, thick] (isCnn.east) -| node[pos=0.25, above] {No} (direct.north);
+	\draw[->, thick] (direct.south) |- (sysInit.east);
+	
+	% Error Paths
+	\draw[->, thick] (cnnOk.west) -- node[above] {No} (haltYellow.east);
+	\draw[->, thick] (wifiOk.west) -- node[above] {No} (haltPurple.east);
+	
+	% Final Path
+	\draw[->, thick] (sysInit) -- (wifiOk);
+	\draw[->, thick] (wifiOk) -- node[right] {Yes} (ready);
+	
+	% Time Annotations (kept subtle)
+	\node[right=0.2cm of camera, font=\tiny, gray] {~2s};
+	\node[right=0.2cm of cnnLoad, font=\tiny, gray] {~1-2s};
+	\node[right=0.2cm of sysInit, font=\tiny, gray] {0-30s};
+	
+\end{tikzpicture}

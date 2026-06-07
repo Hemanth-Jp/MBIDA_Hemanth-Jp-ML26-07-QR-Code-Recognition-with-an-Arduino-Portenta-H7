@@ -1,0 +1,249 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/05Methodology.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Methodology}
+
+This chapter explains the systematic approach used to develop the CNN-augmented QR code scanner. The methodology selection process is discussed first, followed by a detailed description of how the Knowledge Discovery in Databases (KDD) process was applied to this project.
+
+\section{Methodology Selection}
+
+Developing machine learning systems requires a structured approach to ensure reproducibility and systematic progress. Three established methodologies were considered for this project: CRISP-DM, the traditional ML Pipeline, and the KDD Process.
+
+\subsection{Methodology Options}
+
+\textbf{CRISP-DM (Cross-Industry Standard Process for Data Mining)} is a widely-used framework in industry that emphasizes business understanding and iterative refinement \cite{Wirth:2000}. CRISP-DM consists of six phases: business understanding, data understanding, data preparation, modeling, evaluation, and deployment. This methodology is particularly strong for commercial data mining projects where business objectives drive technical decisions.
+
+\textbf{Traditional ML Pipeline} follows a linear sequence: data collection, preprocessing, feature engineering, model training, validation, and deployment. This approach is straightforward and works well for standard machine learning tasks where each step follows naturally from the previous one.
+
+\textbf{KDD Process (Knowledge Discovery in Databases)} provides a systematic framework specifically designed for extracting useful patterns from data. The KDD process consists of five main steps: selection, preprocessing, transformation, data mining, and interpretation/evaluation. This methodology emphasizes the complete workflow from raw data to actionable knowledge.
+
+\subsection{Methodology Choice: KDD Process}
+
+The KDD process was selected for this project based on two key justifications:
+
+\textbf{Justification 1: Direct Mapping to Embedded ML Workflow}
+
+The KDD process naturally aligns with the complete embedded machine learning workflow used in this project. Starting from raw camera captures, through preprocessing and model training, to deployment on the OpenMV Portenta H7, each phase of development corresponds clearly to a KDD stage. The emphasis on data transformation (converting BMP to JPG, cropping center regions, quantization to INT8) matches KDD's explicit transformation phase, which is less prominent in CRISP-DM.
+
+\textbf{Justification 2: Research Focus Rather Than Business Focus}
+
+This project aims to investigate whether CNN pre-filtering improves QR detection performance on embedded platforms, representing a research question rather than a business problem. KDD's focus on discovering patterns and knowledge from data aligns better with this research objective than CRISP-DM's business-centric approach. The project requires systematic experimentation and evaluation of technical performance metrics (decode time, framerate, accuracy) rather than business value assessment.
+
+\section{KDD Process Overview}
+
+The Knowledge Discovery in Databases process provides a structured five-step approach for extracting useful knowledge from raw data. Figure \ref{fig:kddProcess} illustrates the complete KDD workflow applied to this project.
+
+
+\begin{figure}[H]
+	\centering
+	\input{../../tikz/05Methodology/kddProcess.tex}
+	\caption{KDD Process workflow showing the five phases from data selection through interpretation/evaluation. Each phase transforms data progressively toward deployable knowledge.}
+	\label{fig:kddProcess}
+\end{figure}
+
+The five phases of the KDD process are:
+
+\begin{enumerate}
+	\item \textbf{Selection}: Identify and collect relevant data from available sources
+	\item \textbf{Preprocessing}: Clean and prepare data for analysis by handling missing values, noise, and inconsistencies
+	\item \textbf{Transformation}: Convert data into suitable formats and extract relevant features
+	\item \textbf{Data Mining}: Apply machine learning algorithms to discover patterns
+	\item \textbf{Interpretation/Evaluation}: Assess discovered patterns and deploy useful knowledge
+\end{enumerate}
+
+Each phase builds upon the previous one, creating a systematic path from raw data to deployed machine learning models.
+
+\section{KDD Process Applied to This Project}
+
+This section maps the project's development workflow to the KDD process phases, demonstrating how each step contributes to the final deployed system.
+
+\subsection{Phase 1: Selection - Data Collection}
+
+The selection phase involves capturing raw training images using the OpenMV Portenta H7 camera with the Himax HM01B0 sensor \cite{HimaxHM01B0:2024}. Images are saved in QVGA resolution (320×240 pixels) in BMP format for maximum quality.
+
+Data is organized into two classes to support binary classification:
+
+\begin{itemize}
+	\item \FILE{RawDataCapture/QRraw/}: Images containing QR codes at various positions and lighting conditions
+	\item \FILE{RawDataCapture/NoQRraw/}: Images without QR codes including random patterns, text, and blank surfaces
+\end{itemize}
+
+The goal is balanced data collection with equal representation of both classes and sufficient diversity in QR code versions, positions, backgrounds, and lighting conditions. This ensures the trained model generalizes well to varied real-world conditions rather than memorizing specific training examples.
+
+\subsection{Phase 2: Preprocessing - Image Processing}
+
+The preprocessing phase converts raw camera captures into training-ready images using the \FILE{cropAndConvertImages.py} script. This script performs three operations on each image:
+
+\begin{enumerate}
+	\item \textbf{Center Cropping}: Extracts the central 96×96 pixel region from each 320×240 image, matching the CNN input size and focusing on the area most likely to contain QR codes
+	\item \textbf{Format Conversion}: Converts BMP images to JPG format with compression to reduce storage requirements
+	\item \textbf{Filename Cleaning}: Removes 'raw' suffix from filenames for cleaner organization
+\end{enumerate}
+
+The script processes images from both classes:
+
+\begin{Python}
+	# Simplified preprocessing workflow
+	for imagePath in rawImagePaths:
+	img = Image.open(imagePath)
+	# Crop center 96x96 region
+	centerX = (320 - 96) // 2  # 112
+	centerY = (240 - 96) // 2  # 72
+	croppedImg = img.crop((centerX, centerY, 
+	centerX + 96, centerY + 96))
+	# Save as JPG
+	croppedImg.save(outputPath, 'JPEG')
+\end{Python}
+
+Processed images are saved to \FILE{ProcessedDataset/QR/} and \FILE{ProcessedDataset/NoQR/} directories, ready for the transformation phase.
+
+\subsection{Phase 3: Transformation - Dataset Organization and Splitting}
+
+The transformation phase organizes processed images into training and validation sets following an 80-20 split ratio. This manual organization step ensures balanced class distribution and maintains data quality:
+
+\begin{itemize}
+	\item \textbf{Training Set ($\sim$80\%)}: Used to train the CNN model, saved to \FILE{TrainingDataset/train/QR/} and \FILE{TrainingDataset/train/NoQR/}
+	\item \textbf{Validation Set ($\sim$20\%)}: Used to evaluate model performance during training, saved to \FILE{TrainingDataset/val/QR/} and \FILE{TrainingDataset/val/NoQR/}
+\end{itemize}
+
+The transformation phase also includes data normalization during model training. The \FILE{trainBinaryCNN.py} script applies pixel value scaling:
+
+\begin{Python}
+	# Normalize pixel values from 0-255 to 0-1 range
+	normalization = keras.layers.Rescaling(1./255)
+	trainDs = trainDs.map(lambda x, y: (normalization(x), y))
+	valDs = valDs.map(lambda x, y: (normalization(x), y))
+\end{Python}
+
+This normalization ensures consistent input ranges for the neural network, improving training stability and convergence speed.
+
+\subsection{Phase 4: Data Mining - Model Training and Quantization}
+
+The data mining phase applies machine learning algorithms to discover patterns in the prepared data. This phase consists of three main activities: model training, validation, and quantization.
+
+\subsubsection{Model Training}
+
+The \FILE{trainBinaryCNN.py} script trains a convolutional neural network for binary classification \cite{KerasSequential:2024}. The CNN architecture consists of three convolutional blocks followed by dense layers:
+
+\begin{Python}
+	model = keras.Sequential([
+	keras.layers.Input(shape=(96, 96, 1)),
+	
+	# First convolutional block
+	keras.layers.Conv2D(16, 3, padding='same', activation='relu'),
+	keras.layers.MaxPooling2D(),
+	
+	# Second convolutional block
+	keras.layers.Conv2D(32, 3, padding='same', activation='relu'),
+	keras.layers.MaxPooling2D(),
+	
+	# Third convolutional block
+	keras.layers.Conv2D(64, 3, padding='same', activation='relu'),
+	keras.layers.MaxPooling2D(),
+	
+	# Dense layers
+	keras.layers.Flatten(),
+	keras.layers.Dense(64, activation='relu'),
+	keras.layers.Dropout(0.5),
+	keras.layers.Dense(1, activation='sigmoid')
+	])
+\end{Python}
+
+The model uses binary crossentropy loss and the Adam optimizer. Training includes two callback mechanisms:
+
+\begin{itemize}
+	\item \textbf{Early Stopping}: Halts training if validation loss does not improve for 10 consecutive epochs, preventing overfitting
+	\item \textbf{Learning Rate Reduction}: Reduces learning rate by 50\% if validation loss plateaus for 5 epochs, helping fine-tune the model
+\end{itemize}
+
+The trained model achieves greater than 90\% validation accuracy and is saved as \FILE{Models/qrBinaryCnn.h5} in Keras format.
+
+\subsubsection{Model Validation}
+
+The \FILE{testH5file.py} script validates the trained Keras model by testing predictions on sample images from both classes. Expected behavior is:
+
+\begin{itemize}
+	\item QR images should produce predictions close to 1.0 (high confidence QR code present)
+	\item Non-QR images should produce predictions close to 0.0 (high confidence no QR code)
+\end{itemize}
+
+This validation step ensures the model learned meaningful patterns rather than memorizing noise in the training data.
+
+\subsubsection{Model Quantization}
+
+The \FILE{convertToTFlite.py} script converts the full-precision Keras model to TensorFlow Lite format with INT8 quantization for deployment on the OpenMV Portenta H7 \cite{TFLiteQuantization:2024}. Quantization reduces model size and increases inference speed by converting floating-point weights to 8-bit integers \cite{Jacob:2018}.
+
+The conversion process requires a representative dataset for calibration:
+
+\begin{Python}
+	def representativeDataset():
+	for imagePath in calibrationImages:
+	img = tf.keras.preprocessing.image.load_img(
+	imagePath, 
+	color_mode='grayscale',
+	target_size=(96, 96)
+	)
+	imgArray = tf.keras.preprocessing.image.img_to_array(img)
+	imgArray = tf.expand_dims(imgArray, 0)
+	yield [imgArray]
+	
+	converter = tf.lite.TFLiteConverter.from_keras_model(model)
+	converter.optimizations = [tf.lite.Optimize.DEFAULT]
+	converter.representative_dataset = representativeDataset
+	converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+	tfliteModel = converter.convert()
+\end{Python}
+
+The quantized model is saved as \FILE{Models/qrClassifier.tflite} with approximately 600-700 KB size, small enough to fit in the OpenMV's limited memory \cite{Lai:2018}. The \FILE{testTFliteFile.py} script validates that quantization did not significantly degrade accuracy.
+
+\subsection{Phase 5: Interpretation/Evaluation - Deployment and Performance Assessment}
+
+The interpretation/evaluation phase deploys the quantized model to the OpenMV Portenta H7 and evaluates real-world performance. The model file \FILE{qrClassifier.tflite} is copied to the OpenMV's root directory where it is loaded by the \FILE{binaryCnnScanner.py} module.
+
+\subsubsection{Model Integration}
+
+The scanner system integrates the CNN model for pre-filtering:
+
+\begin{Python}
+	# Load CNN model (from binaryCnnScanner.py)
+	self.net = ml.Model("qrClassifier.tflite")
+	
+	# CNN inference on center-cropped region
+	cnnImg = img.copy(roi=(112, 72, 96, 96))
+	cnnStart = time.ticks_ms()
+	outputs = self.net.predict([cnnImg])
+	cnnTime = time.ticks_diff(time.ticks_ms(), cnnStart)
+	
+	confidence = float(outputs[0].flatten()[0])
+	
+	# Only decode if confidence exceeds threshold
+	if confidence >= 0.9:
+	codes = img.find_qrcodes()
+\end{Python}
+
+The CNN performs binary classification on each frame, outputting a confidence score between 0 and 1. Only frames with confidence above 0.9 proceed to QR decoding, potentially saving processing time on frames without QR codes.
+
+\subsubsection{Performance Evaluation}
+
+The deployed system logs performance metrics to a Supabase cloud database for analysis \cite{SupabaseDocs:2024}:
+
+\begin{itemize}
+	\item \textbf{CNN Inference Time}: Time required for CNN classification (measured: 137ms average)
+	\item \textbf{QR Decode Time}: Time required for \texttt{img.find\_qrcodes()} operation (measured: 43.3ms average)
+	\item \textbf{System Framerate}: Frames processed per second (measured: 7 FPS with CNN, 50 FPS without CNN)
+	\item \textbf{Detection Success Rate}: Percentage of QR codes successfully detected
+\end{itemize}
+
+Performance data enables empirical evaluation of whether the CNN optimization strategy achieves its intended goal of improving overall system efficiency. The evaluation reveals that CNN inference overhead (137ms) substantially exceeds QR decode time (43.3ms), indicating the optimization strategy does not provide performance benefit on this hardware platform.
+
+\section{Summary}
+
+The KDD process provided a systematic framework for developing the CNN-augmented QR code scanner from initial data collection through deployment and evaluation. Each phase built upon the previous one, progressing from raw camera captures to a deployed embedded ML system with comprehensive performance monitoring.
+
+The methodology's emphasis on data transformation (preprocessing, quantization) and systematic evaluation aligns well with the technical requirements of embedded machine learning deployment. While the final evaluation demonstrates that CNN pre-filtering does not improve performance on the OpenMV Portenta H7, the structured KDD approach ensures the negative result is rigorously documented and reproducible, contributing valuable knowledge to the embedded ML research community.

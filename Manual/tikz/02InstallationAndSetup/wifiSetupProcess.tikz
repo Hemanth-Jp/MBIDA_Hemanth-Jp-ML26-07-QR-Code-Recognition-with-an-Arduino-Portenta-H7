@@ -1,0 +1,45 @@
+% Preamble: \usetikzlibrary{positioning}
+
+\begin{tikzpicture}[
+	node distance=2cm, 
+	auto,
+	flowstep/.style={
+		rectangle, 
+		draw, 
+		fill=blue!20, 
+		minimum width=4.5cm, 
+		minimum height=1cm, 
+		text centered, 
+		align=center,
+		font=\small
+	}
+	]
+	
+	% --- MAIN VERTICAL SPINE ---
+	\node[flowstep] (connect) {1. Connect Device to\\Computer via USB-C};
+	\node[flowstep, below=1.2cm of connect] (access) {2. Access File System\\(USB Mass Storage)};
+	\node[flowstep, below=1.2cm of access] (open) {3. Open config.py\\in Text Editor};
+	\node[flowstep, below=1.2cm of open] (edit) {4. Edit WiFi Credentials\\wifiSsid \& wifiPassword};
+	\node[flowstep, below=1.2cm of edit] (save) {5. Save File};
+	\node[flowstep, below=1.2cm of save] (eject) {6. Safely Eject Device};
+	\node[flowstep, below=1.2cm of eject] (power) {7. Connect Power\\or Press Reset};
+	\node[flowstep, below=1.2cm of power] (verify) {8. Verify Blue Blinking LED\\Then Green LED};
+	
+	% --- TERMINAL NODES ---
+	\node[rectangle, draw, fill=green!20, right=2.5cm of verify, minimum width=2.5cm, align=center] (success) {Success\\Green LED};
+	\node[rectangle, draw, fill=red!20, right=2.5cm of power, minimum width=2.5cm, align=center] (failure) {Failure\\Purple LED};
+	
+	% --- STANDARD CONNECTORS ---
+	\foreach \source/\dest in {connect/access, access/open, open/edit, edit/save, save/eject, eject/power, power/verify}
+	\draw[->, thick] (\source) -- (\dest);
+	
+	% Verification branches (using clean turns)
+	\draw[->, thick, green!60!black] (verify.east) -- (success.west);
+
+\draw[->, thick, red!60!black] (verify) -- (failure);
+	
+	% --- THE PROPER RETRY LINE ---
+	% Vertical then Horizontal (single 90-degree turn)
+	\draw[->, thick, dashed, red!60!black] (failure.north) |- node[pos=0.8, above] {Retry} (edit.east);
+	
+\end{tikzpicture}

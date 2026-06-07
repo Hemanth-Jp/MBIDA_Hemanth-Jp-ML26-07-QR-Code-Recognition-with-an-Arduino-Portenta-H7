@@ -1,0 +1,402 @@
+\acswitchoff 
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Menu Button}}{31}{figure.1.1}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Arduino IDE 2.3.3 Download}}{32}{figure.1.2}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces Summary of Download Options}}{33}{figure.1.3}%
+\contentsline {figure}{\numberline {1.4}{\ignorespaces Arduino IDE Create Agent Installation}}{33}{figure.1.4}%
+\contentsline {figure}{\numberline {1.5}{\ignorespaces Arduino Setup Installation options}}{34}{figure.1.5}%
+\contentsline {figure}{\numberline {1.6}{\ignorespaces Arduino Setup Installation Folder}}{34}{figure.1.6}%
+\contentsline {figure}{\numberline {1.7}{\ignorespaces Arduino IDE Sketch}}{34}{figure.1.7}%
+\contentsline {figure}{\numberline {1.8}{\ignorespaces Steps for Installation}}{35}{figure.1.8}%
+\contentsline {figure}{\numberline {1.9}{\ignorespaces ArduinoIDE Create Agent Installation}}{35}{figure.1.9}%
+\contentsline {figure}{\numberline {1.10}{\ignorespaces Open the Download folder}}{36}{figure.1.10}%
+\contentsline {figure}{\numberline {1.11}{\ignorespaces Copy to the Applications Folder}}{36}{figure.1.11}%
+\contentsline {figure}{\numberline {1.12}{\ignorespaces Arduino IDE Sketch}}{37}{figure.1.12}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Overview}}{39}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Sketchbook}}{40}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Board Manager}}{41}{figure.2.3}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Library Manager}}{41}{figure.2.4}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Command Prompt with Administrator Privileges}}{43}{figure.2.5}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Command Prompt}}{43}{figure.2.6}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Including the Nano33BLESenseLED Library}}{44}{figure.2.7}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Serial Monitor}}{45}{figure.2.8}%
+\contentsline {figure}{\numberline {2.9}{\ignorespaces Examples}}{46}{figure.2.9}%
+\contentsline {figure}{\numberline {2.10}{\ignorespaces Debugging Example}}{46}{figure.2.10}%
+\contentsline {figure}{\numberline {2.11}{\ignorespaces Autocomplete}}{47}{figure.2.11}%
+\contentsline {figure}{\numberline {2.12}{\ignorespaces Menu Bar Option}}{47}{figure.caption.5}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Arduino Mbed OS Portenta Boards Installation}}{49}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Arduino Portenta H7 Reset Button}}{50}{figure.3.2}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces green and orange Builtin-LED}}{51}{figure.3.3}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Select Available Port for Uploading Arduino Sketch}}{51}{figure.caption.6}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Upload the Program in Arduino board}}{52}{figure.caption.7}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Setting the Port}}{52}{figure.caption.8}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces LED Example Sketch}}{53}{figure.3.7}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces LED-Built Example}}{53}{figure.3.8}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Upload Basic Sketch}}{54}{figure.caption.9}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Program ``Hello World'' - \textcolor {FileColor}{\texttt {\fontdimen 2\font =0.4em\fontdimen 3\font =0.2em\fontdimen 4\font =0.1em\fontdimen 7\font =0.1em\hyphenchar \font =`\-Blink.ino}}}}{54}{figure.3.10}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Compile Blink Sketch}}{54}{figure.3.11}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Serial Blink Sketch}}{55}{figure.3.12}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Output LED Color}}{56}{figure.caption.10}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Arduino PortentaH7 Connected to a Laptop}}{56}{figure.3.14}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Example LED-Test}}{57}{figure.3.15}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Blink Sketch Compile}}{57}{figure.3.16}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Arduino Web Editor}}{59}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces finding-an-example}}{60}{figure.4.2}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Adding arduino-cli.exe file storage location to PATH system variable}}{64}{figure.caption.11}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Installation of Arduino CLI}}{64}{figure.caption.12}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Return values of the “board list” function }}{76}{figure.caption.21}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Updating the board index}}{76}{figure.caption.22}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Installing the core for Arduino Portenta H7}}{77}{figure.caption.23}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces List available boards}}{77}{figure.caption.24}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Creating a new Sketch with CLI}}{77}{figure.5.7}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Compiling a sketch with CLI }}{78}{figure.5.8}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Uploading the compiled sketch}}{79}{figure.5.9}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces The orange LED of the Arduino starts to flash}}{79}{figure.5.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Exmaple output of Graphviz}}{81}{figure.6.1}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Start image from the website \textcolor {blue}{\url {https://doxygen.nl/}}}}{82}{figure.6.2}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Download area from the website \textcolor {blue}{\url {https://doxygen.nl/}}}}{82}{figure.6.3}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Query after the complete installation during the installation process of doxygen}}{83}{figure.6.4}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Query after the complete installation during the installation process of doxygen}}{83}{figure.6.5}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Start image from the website \textcolor {blue}{\url {https://www.graphviz.org/}}}}{84}{figure.6.6}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Download area from the website \textcolor {blue}{\url {https://www.graphviz.org/download/}}}}{84}{figure.6.7}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Query for adding the Graphviz path to the system variable \textcolor {ShellColor}{\texttt {\fontdimen 2\font =0.4em\fontdimen 3\font =0.2em\fontdimen 4\font =0.1em\fontdimen 7\font =0.1em\hyphenchar \font =`\-PATH}}}}{85}{figure.6.8}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces Query for the path to Graphviz}}{85}{figure.6.9}%
+\contentsline {figure}{\numberline {6.10}{\ignorespaces Query for the start menu of Graphviz}}{86}{figure.6.10}%
+\contentsline {figure}{\numberline {6.11}{\ignorespaces DoxyWizard tab ``Wizard'' - Project}}{87}{figure.6.11}%
+\contentsline {figure}{\numberline {6.12}{\ignorespaces DoxyWizard tab ``Wizard'' - Mode}}{88}{figure.6.12}%
+\contentsline {figure}{\numberline {6.13}{\ignorespaces DoxyWizard tab ``Wizard'' - Diagrams}}{88}{figure.6.13}%
+\contentsline {figure}{\numberline {6.14}{\ignorespaces DoxyWizard tab ``Wizard'' - Output}}{89}{figure.6.14}%
+\contentsline {figure}{\numberline {6.15}{\ignorespaces DoxyWizard tab ``Wizard'' - Expert - Build}}{90}{figure.6.15}%
+\contentsline {figure}{\numberline {6.16}{\ignorespaces DoxyWizard tab ``Wizard'' - Expert - Dot}}{91}{figure.6.16}%
+\contentsline {figure}{\numberline {6.17}{\ignorespaces DoxyWizard tab ``Wizard'' - Run}}{92}{figure.6.17}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Screenshot of the Colab UI}}{101}{figure.caption.41}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Selecting GPU under Hardware accelerator}}{102}{figure.caption.42}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces Architecture of a single shot detector \blx@tocontentsinit {0}\cite {Bochkovskiy:2020}}}{104}{figure.caption.43}%
+\contentsline {figure}{\numberline {7.4}{\ignorespaces Setting GPU and OpenCV to 1 in Makefile}}{104}{figure.caption.44}%
+\contentsline {figure}{\numberline {7.5}{\ignorespaces Verification of CUDA version}}{105}{figure.caption.45}%
+\contentsline {figure}{\numberline {7.6}{\ignorespaces darknet file with no extensions created after successful execution of make command}}{105}{figure.caption.46}%
+\contentsline {figure}{\numberline {7.7}{\ignorespaces Obj and Test folders containing training and validation datasets respectively}}{107}{figure.caption.48}%
+\contentsline {figure}{\numberline {7.8}{\ignorespaces Contents of the obj.names file}}{108}{figure.caption.49}%
+\contentsline {figure}{\numberline {7.9}{\ignorespaces Contents of the obj.data file}}{108}{figure.caption.50}%
+\contentsline {figure}{\numberline {7.10}{\ignorespaces Training the model in Google Colab}}{109}{figure.caption.53}%
+\contentsline {figure}{\numberline {7.11}{\ignorespaces Training Failed after 2000 iterations due to Run-time limitations of Google Colab}}{110}{figure.caption.54}%
+\contentsline {figure}{\numberline {7.12}{\ignorespaces Unable to access the GPU}}{110}{figure.caption.55}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Python Installation}}{111}{figure.caption.56}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces Training history of the simple model visualised with TensorBoard}}{121}{figure.caption.65}%
+\contentsline {figure}{\numberline {9.2}{\ignorespaces Training history of the simple model visualised with TensorBoard}}{122}{figure.caption.67}%
+\contentsline {figure}{\numberline {9.3}{\ignorespaces Training history of the simple model visualised with TensorBoard}}{123}{figure.caption.69}%
+\contentsline {figure}{\numberline {9.4}{\ignorespaces Trainingshistorie des einfachen Modells visualisiert mit TensorBoard}}{124}{figure.caption.70}%
+\contentsline {figure}{\numberline {9.5}{\ignorespaces Header lines of the data set Iris}}{126}{figure.caption.75}%
+\contentsline {figure}{\numberline {9.6}{\ignorespaces Output of the categories of the data set Iris}}{128}{figure.caption.76}%
+\contentsline {figure}{\numberline {9.7}{\ignorespaces Names of the categories in the data set Iris}}{128}{figure.caption.77}%
+\contentsline {figure}{\numberline {9.8}{\ignorespaces Checking the data set Iris}}{129}{figure.caption.80}%
+\contentsline {figure}{\numberline {9.9}{\ignorespaces Variance in the data set Iris}}{129}{figure.caption.85}%
+\contentsline {figure}{\numberline {9.10}{\ignorespaces Coding of the categories before (left) and after conversion}}{130}{figure.caption.88}%
+\contentsline {figure}{\numberline {9.11}{\ignorespaces Course of the accuracy for the training and test data during the training of the model}}{132}{figure.caption.92}%
+\contentsline {figure}{\numberline {9.12}{\ignorespaces Course of the loss function for the training and test data during the training of the model}}{133}{figure.caption.93}%
+\contentsline {figure}{\numberline {9.13}{\ignorespaces Course of accuracy for the training and test data during the training of the second model}}{135}{figure.caption.97}%
+\contentsline {figure}{\numberline {9.14}{\ignorespaces Course of the loss function for the training and test data during the training of the second model}}{136}{figure.caption.99}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces PortentaH7 Hardware}}{142}{figure.10.1}%
+\contentsline {figure}{\numberline {10.2}{\ignorespaces Types of PortentaH7}}{145}{figure.10.2}%
+\contentsline {figure}{\numberline {10.3}{\ignorespaces Bluetooth-portentaH7}}{147}{figure.10.3}%
+\contentsline {figure}{\numberline {10.4}{\ignorespaces PortentaH7-connection}}{147}{figure.10.4}%
+\contentsline {figure}{\numberline {10.5}{\ignorespaces BluetoothLibrary}}{148}{figure.10.5}%
+\contentsline {figure}{\numberline {10.6}{\ignorespaces Select Board Portenta H7}}{150}{figure.10.6}%
+\contentsline {figure}{\numberline {10.7}{\ignorespaces Select Port}}{150}{figure.10.7}%
+\contentsline {figure}{\numberline {10.8}{\ignorespaces App NRF-Connect}}{151}{figure.10.8}%
+\contentsline {figure}{\numberline {10.9}{\ignorespaces BluetoothScan}}{152}{figure.10.9}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {11.1}{\ignorespaces Arduino Portenta \href {https://store.arduino.cc/portenta-h7}{Arduino Store}}}{154}{figure.caption.111}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {12.1}{\ignorespaces Menu bar options}}{157}{figure.caption.112}%
+\contentsline {figure}{\numberline {12.3}{\ignorespaces Arduino Setup Installation options}}{158}{figure.caption.114}%
+\contentsline {figure}{\numberline {12.2}{\ignorespaces Menu butons}}{158}{figure.caption.113}%
+\contentsline {figure}{\numberline {12.4}{\ignorespaces Arduino Setup: Installation Folder}}{159}{figure.caption.115}%
+\contentsline {figure}{\numberline {12.5}{\ignorespaces Arduino Sketch}}{159}{figure.caption.116}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {13.2}{\ignorespaces Install packages for Arduino Portenta H7}}{161}{figure.caption.118}%
+\contentsline {figure}{\numberline {13.1}{\ignorespaces Arduino Portenta H7 Connected to a laptop }}{162}{figure.caption.117}%
+\contentsline {figure}{\numberline {13.3}{\ignorespaces Upload Basic Sketch}}{163}{figure.caption.119}%
+\contentsline {figure}{\numberline {13.4}{\ignorespaces Compile Blink Sketch}}{163}{figure.caption.120}%
+\contentsline {figure}{\numberline {13.5}{\ignorespaces Serial Blink Sketch}}{164}{figure.caption.121}%
+\contentsline {figure}{\numberline {13.6}{\ignorespaces Serial Blink Sketch}}{164}{figure.caption.122}%
+\contentsline {figure}{\numberline {13.7}{\ignorespaces Output LED color}}{165}{figure.caption.123}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {14.1}{\ignorespaces Update Bootloader}}{167}{figure.caption.124}%
+\contentsline {figure}{\numberline {14.2}{\ignorespaces Updload Bootloader sketch}}{168}{figure.caption.125}%
+\contentsline {figure}{\numberline {14.3}{\ignorespaces Updating Bootloader}}{168}{figure.caption.126}%
+\contentsline {figure}{\numberline {14.4}{\ignorespaces Face Filter output}}{169}{figure.caption.127}%
+\contentsline {figure}{\numberline {14.5}{\ignorespaces Face tracking output}}{170}{figure.caption.128}%
+\contentsline {figure}{\numberline {14.6}{\ignorespaces Find circles output}}{170}{figure.caption.129}%
+\contentsline {figure}{\numberline {14.7}{\ignorespaces QR Code output}}{171}{figure.caption.130}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {15.1}{\ignorespaces Output RGB LED blinking red , blue and green}}{175}{figure.caption.131}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {17.1}{\ignorespaces Add Dataset}}{180}{figure.caption.132}%
+\contentsline {figure}{\numberline {17.2}{\ignorespaces Dataset class Folders}}{181}{figure.caption.133}%
+\contentsline {figure}{\numberline {17.3}{\ignorespaces export to Edge Impulse}}{181}{figure.caption.134}%
+\contentsline {figure}{\numberline {17.4}{\ignorespaces Data Acquisition in Edge Impulse}}{182}{figure.caption.135}%
+\contentsline {figure}{\numberline {17.5}{\ignorespaces Impulse Design}}{182}{figure.caption.136}%
+\contentsline {figure}{\numberline {17.6}{\ignorespaces Save Parameters}}{183}{figure.caption.137}%
+\contentsline {figure}{\numberline {17.7}{\ignorespaces Generate Features}}{183}{figure.caption.138}%
+\contentsline {figure}{\numberline {17.8}{\ignorespaces Feature Explorer }}{183}{figure.caption.139}%
+\contentsline {figure}{\numberline {17.9}{\ignorespaces Edit Neural Network Program }}{184}{figure.caption.140}%
+\contentsline {figure}{\numberline {17.10}{\ignorespaces Model output }}{184}{figure.caption.141}%
+\contentsline {figure}{\numberline {17.11}{\ignorespaces Deployment to the Arduino Portenta H7}}{185}{figure.caption.142}%
+\contentsline {figure}{\numberline {17.12}{\ignorespaces Face detection output}}{185}{figure.caption.143}%
+\contentsline {figure}{\numberline {17.13}{\ignorespaces Pen detection }}{186}{figure.caption.144}%
+\contentsline {figure}{\numberline {17.14}{\ignorespaces Flowchart of the overall process }}{187}{figure.caption.145}%
+\contentsline {figure}{\numberline {17.15}{\ignorespaces Sample Images from UTKFace Dataset }}{188}{figure.caption.146}%
+\contentsline {figure}{\numberline {17.16}{\ignorespaces Arduino-CLI Installation }}{189}{figure.caption.147}%
+\contentsline {figure}{\numberline {17.17}{\ignorespaces Node.js Installation }}{189}{figure.caption.148}%
+\contentsline {figure}{\numberline {17.18}{\ignorespaces Connecting Arduino Portenta H7 with Edge Impulse }}{190}{figure.caption.149}%
+\contentsline {figure}{\numberline {17.19}{\ignorespaces Connected Devices in the Edge Impulse}}{190}{figure.caption.150}%
+\contentsline {figure}{\numberline {17.20}{\ignorespaces Labelling an Image }}{191}{figure.caption.151}%
+\contentsline {figure}{\numberline {17.21}{\ignorespaces Create Impulse}}{191}{figure.caption.152}%
+\contentsline {figure}{\numberline {17.22}{\ignorespaces Save parameters}}{192}{figure.caption.153}%
+\contentsline {figure}{\numberline {17.23}{\ignorespaces Generate Features}}{192}{figure.caption.154}%
+\contentsline {figure}{\numberline {17.24}{\ignorespaces Completed training}}{193}{figure.caption.155}%
+\contentsline {figure}{\numberline {17.25}{\ignorespaces Testing the model}}{193}{figure.caption.156}%
+\contentsline {figure}{\numberline {17.26}{\ignorespaces Live classification by using vision shield camera}}{194}{figure.caption.157}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {18.1}{\ignorespaces Sample Images from flowers dataset}}{196}{figure.caption.158}%
+\contentsline {figure}{\numberline {18.2}{\ignorespaces Setting up the dataset}}{196}{figure.caption.159}%
+\contentsline {figure}{\numberline {18.3}{\ignorespaces Rescaling and Data Augmentation}}{197}{figure.caption.160}%
+\contentsline {figure}{\numberline {18.4}{\ignorespaces Training the model}}{197}{figure.caption.161}%
+\contentsline {figure}{\numberline {18.5}{\ignorespaces Testing the model}}{198}{figure.caption.162}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {19.1}{\ignorespaces Optionen der Menüleiste}}{206}{figure.caption.167}%
+\contentsline {figure}{\numberline {19.2}{\ignorespaces Serieller Blink-Sketch I}}{207}{figure.caption.168}%
+\contentsline {figure}{\numberline {19.3}{\ignorespaces Serieller Blink-Sketch II}}{207}{figure.caption.169}%
+\contentsline {figure}{\numberline {19.4}{\ignorespaces Ausgang LED-Farbe}}{208}{figure.caption.170}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {20.1}{\ignorespaces Portenta Vision Shield}}{209}{figure.caption.171}%
+\contentsline {figure}{\numberline {20.2}{\ignorespaces Portenta Vision Shield PinDiagram}}{210}{figure.caption.172}%
+\contentsline {figure}{\numberline {20.3}{\ignorespaces Board}}{211}{figure.caption.173}%
+\contentsline {figure}{\numberline {20.4}{\ignorespaces Board Topology}}{212}{figure.caption.174}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {21.1}{\ignorespaces VisionShield}}{213}{figure.caption.175}%
+\contentsline {figure}{\numberline {21.2}{\ignorespaces Connection VS}}{214}{figure.caption.178}%
+\contentsline {figure}{\numberline {21.3}{\ignorespaces Portentaport}}{215}{figure.caption.179}%
+\contentsline {figure}{\numberline {21.4}{\ignorespaces Processingimage}}{216}{figure.caption.184}%
+\contentsline {figure}{\numberline {21.5}{\ignorespaces CameraOutput}}{219}{figure.caption.189}%
+\contentsline {figure}{\numberline {21.6}{\ignorespaces VisionShield}}{222}{figure.caption.192}%
+\contentsline {figure}{\numberline {21.7}{\ignorespaces Connection Vision Shield}}{223}{figure.caption.195}%
+\contentsline {figure}{\numberline {21.8}{\ignorespaces SavingImage}}{227}{figure.caption.203}%
+\contentsline {figure}{\numberline {21.9}{\ignorespaces HaarCascade}}{230}{figure.caption.204}%
+\contentsline {figure}{\numberline {21.10}{\ignorespaces BitmapImage}}{232}{figure.caption.213}%
+\contentsline {figure}{\numberline {21.11}{\ignorespaces ImageOutput}}{234}{figure.caption.216}%
+\contentsline {figure}{\numberline {21.12}{\ignorespaces Arduinos Vision Shield für den Portenta H7 \href {https://store.arduino.cc/portenta-h7}{Arduino Store}}}{235}{figure.caption.217}%
+\contentsline {figure}{\numberline {21.13}{\ignorespaces Arduinos Vision Shield für den Portenta H7 \href {https://store.arduino.cc/portenta-h7}{Arduino Store}}}{235}{figure.caption.218}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {22.1}{\ignorespaces Portenta Cat. M1/NB IoT GNSS-Shield}}{238}{figure.caption.220}%
+\contentsline {figure}{\numberline {22.2}{\ignorespaces Portenta Cat. M1/NB IoT GNSS Shield Pinout}}{239}{figure.caption.222}%
+\contentsline {figure}{\numberline {22.3}{\ignorespaces Portenta Cat. M1/NB IoT GNSS Shield Top View}}{239}{figure.caption.223}%
+\contentsline {figure}{\numberline {22.4}{\ignorespaces Portenta Cat. M1/NB IoT GNSS Shield Bottom View}}{240}{figure.caption.225}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {23.1}{\ignorespaces Arduino Mbed OS Portenta core installation in Arduino IDE}}{246}{figure.caption.227}%
+\contentsline {figure}{\numberline {23.2}{\ignorespaces Arduino Mbed OS Portenta core installation in Arduino IDE}}{246}{figure.caption.228}%
+\contentsline {figure}{\numberline {23.3}{\ignorespaces GSM Client Code for Portenta IoT GNSS Shield}}{248}{figure.caption.231}%
+\contentsline {figure}{\numberline {23.4}{\ignorespaces Arduino Mbed OS Portenta core installation in Arduino IDE}}{249}{figure.caption.232}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {25.1}{\ignorespaces LSM9DS1 axis on this card}}{259}{figure.caption.238}%
+\contentsline {figure}{\numberline {25.2}{\ignorespaces LSM9DS1 axis on this card}}{259}{figure.caption.239}%
+\contentsline {figure}{\numberline {25.3}{\ignorespaces Explication of pin mode}}{261}{figure.caption.240}%
+\contentsline {figure}{\numberline {25.4}{\ignorespaces Wire include}}{262}{figure.25.4}%
+\contentsline {figure}{\numberline {25.5}{\ignorespaces Board card installation}}{262}{figure.25.5}%
+\contentsline {figure}{\numberline {25.6}{\ignorespaces Library choice}}{262}{figure.25.6}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {26.1}{\ignorespaces Examples in the library \textcolor {PythonColor}{\texttt {\fontdimen 2\font =0.4em\fontdimen 3\font =0.2em\fontdimen 4\font =0.1em\fontdimen 7\font =0.1em\hyphenchar \font =`\-Arduino\_LSM9DS1}}}}{275}{figure.caption.246}%
+\contentsline {figure}{\numberline {26.2}{\ignorespaces \emph {Axis Acceleration of Accelerometer Sensor}}}{278}{figure.caption.247}%
+\contentsline {figure}{\numberline {26.3}{\ignorespaces \emph {Angular Speed of Gyroscope Sensor}}}{279}{figure.caption.248}%
+\contentsline {figure}{\numberline {26.4}{\ignorespaces Library setup in Arduino IDE}}{279}{figure.caption.249}%
+\contentsline {figure}{\numberline {26.5}{\ignorespaces \textbf {Pin connections LSM9DS1}}}{281}{figure.caption.254}%
+\contentsline {figure}{\numberline {26.6}{\ignorespaces \textbf {Pin description LSM9DS1}}}{282}{figure.caption.257}%
+\contentsline {figure}{\numberline {26.7}{\ignorespaces \textbf {Sensor Characteristics}}}{283}{figure.caption.260}%
+\contentsline {figure}{\numberline {26.8}{\ignorespaces \textbf {Temperature Sensor Characteristics}}}{283}{figure.caption.263}%
+\contentsline {figure}{\numberline {26.9}{\ignorespaces \textbf {Absolute Maximum Temperature }}}{284}{figure.caption.266}%
+\contentsline {figure}{\numberline {26.10}{\ignorespaces \textbf {Accelerometer and gyroscope block diagram}}}{284}{figure.caption.269}%
+\contentsline {figure}{\numberline {26.11}{\ignorespaces \textbf {Magnetometer block diagram}}}{285}{figure.caption.272}%
+\contentsline {figure}{\numberline {26.12}{\ignorespaces \textbf {LSM9DS1 electrical connections}}}{286}{figure.caption.275}%
+\contentsline {figure}{\numberline {26.13}{\ignorespaces Output des Testprogramms}}{287}{figure.caption.276}%
+\contentsline {figure}{\numberline {26.14}{\ignorespaces Der Programmablaufplan}}{288}{figure.caption.277}%
+\contentsline {figure}{\numberline {26.15}{\ignorespaces Anzeige des Arduino OLED Displays sobald der Arduino eingeschaltet ist}}{293}{figure.caption.278}%
+\contentsline {figure}{\numberline {26.16}{\ignorespaces Ausgabe von Messdaten}}{293}{figure.caption.279}%
+\contentsline {figure}{\numberline {26.17}{\ignorespaces Der Reset Button des Arduino}}{294}{figure.caption.280}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {30.1}{\ignorespaces LSM9DS1 axis on this card}}{311}{figure.30.1}%
+\contentsline {figure}{\numberline {30.2}{\ignorespaces LSM9DS1 axis on this card}}{311}{figure.30.2}%
+\contentsline {figure}{\numberline {30.3}{\ignorespaces Explication of pin mode}}{313}{figure.30.3}%
+\contentsline {figure}{\numberline {30.4}{\ignorespaces Wire include }}{314}{figure.30.4}%
+\contentsline {figure}{\numberline {30.5}{\ignorespaces Board card installation}}{314}{figure.30.5}%
+\contentsline {figure}{\numberline {30.6}{\ignorespaces Library choice }}{314}{figure.30.6}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {31.1}{\ignorespaces BLE Devices -- Peripheral and Central Devices}}{319}{figure.31.1}%
+\contentsline {figure}{\numberline {31.2}{\ignorespaces Step 2: Creating the Custom Android Menus and Generating the Code}}{321}{figure.31.2}%
+\contentsline {figure}{\numberline {31.3}{\ignorespaces o}}{322}{figure.31.3}%
+\contentsline {figure}{\numberline {31.4}{\ignorespaces o}}{323}{figure.31.4}%
+\contentsline {figure}{\numberline {31.5}{\ignorespaces o}}{323}{figure.31.5}%
+\contentsline {figure}{\numberline {31.6}{\ignorespaces BLE Devices -- Peripheral and Central Devices}}{325}{figure.31.6}%
+\contentsline {figure}{\numberline {31.7}{\ignorespaces Arduino BLE Tutorial Battery Level Indicator Code}}{326}{code.caption.284}%
+\contentsline {figure}{\numberline {31.8}{\ignorespaces Battery app ``nRF Connect''}}{328}{figure.31.8}%
+\contentsline {figure}{\numberline {31.9}{\ignorespaces nRF Connect Screen}}{332}{figure.31.9}%
+\contentsline {figure}{\numberline {31.10}{\ignorespaces Accelerometer Values Read from Arduino Using BLE}}{333}{figure.31.10}%
+\contentsline {figure}{\numberline {31.11}{\ignorespaces o}}{334}{figure.31.11}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {32.1}{\ignorespaces Bluetooth-Logo mit Runen der Initialen Harald Blåtands}}{339}{figure.32.1}%
+\contentsline {figure}{\numberline {32.2}{\ignorespaces Vergleich von Bluetooth und \ac {ble}}}{340}{table.caption.293}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {33.1}{\ignorespaces BLE Devices -- Peripheral and Central Devices \blx@tocontentsinit {0}\cite {Arduino2025c}}}{343}{figure.caption.294}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {34.1}{\ignorespaces NRF Connect Application}}{347}{figure.34.1}%
+\contentsline {figure}{\numberline {34.2}{\ignorespaces Landing page}}{348}{figure.34.2}%
+\contentsline {figure}{\numberline {34.3}{\ignorespaces List of devices}}{349}{figure.34.3}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {35.1}{\ignorespaces Installation der App \glqq nRF Connect\grqq \ auf iOS}}{351}{figure.35.1}%
+\contentsline {figure}{\numberline {35.2}{\ignorespaces Scannen und hinzufügen von BLE-Geräten}}{353}{figure.35.2}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {36.1}{\ignorespaces Flussdiagramm zur Funktion von nRF Connect [Eigene Darstellung]}}{360}{figure.caption.297}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {37.1}{\ignorespaces Verbindung mit dem Nano33BLESense}}{361}{figure.37.1}%
+\contentsline {figure}{\numberline {37.2}{\ignorespaces Installation der App und Bluetooth-Einrichtung unter Android}}{363}{figure.caption.298}%
+\contentsline {figure}{\numberline {37.3}{\ignorespaces nRF Connect im Appstore [eigene Darstellung]}}{364}{figure.caption.299}%
+\contentsline {figure}{\numberline {37.4}{\ignorespaces nRF Connect im Appstore [eigene Darstellung]}}{365}{figure.caption.300}%
+\contentsline {figure}{\numberline {37.5}{\ignorespaces nRF Connect im Appstore [eigene Darstellung]}}{366}{figure.caption.301}%
+\contentsline {figure}{\numberline {37.6}{\ignorespaces Geräte-Scanner in nRF Connect [eigene Darstellung]}}{367}{figure.caption.302}%
+\contentsline {figure}{\numberline {37.7}{\ignorespaces Verbinden mit dem Nano33BLESense [eigene Darstellung]}}{368}{figure.caption.303}%
+\contentsline {figure}{\numberline {37.8}{\ignorespaces Verbindung mit dem Nano33BLESense hergestellt [eigene Darstellung]}}{369}{figure.caption.304}%
+\contentsline {figure}{\numberline {37.9}{\ignorespaces Ablesen des Ergebnis vorbereiten [eigene Darstellung]}}{370}{figure.caption.305}%
+\contentsline {figure}{\numberline {37.10}{\ignorespaces Ergebnis ablesen nrfConnect [eigene Darstellung]}}{371}{figure.caption.306}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {38.1}{\ignorespaces Bluetooth-portentaH7}}{377}{figure.caption.315}%
+\contentsline {figure}{\numberline {38.2}{\ignorespaces PortentaH7-connection}}{377}{figure.caption.316}%
+\contentsline {figure}{\numberline {38.3}{\ignorespaces Bluetooth-Library}}{378}{figure.caption.317}%
+\contentsline {figure}{\numberline {38.4}{\ignorespaces select-board-h7}}{380}{figure.caption.318}%
+\contentsline {figure}{\numberline {38.5}{\ignorespaces Select the Port to which the Portenta is connected to}}{380}{figure.caption.319}%
+\contentsline {figure}{\numberline {38.6}{\ignorespaces NRF-Connect}}{381}{figure.caption.320}%
+\contentsline {figure}{\numberline {38.7}{\ignorespaces Bluetooth-scan}}{382}{figure.caption.321}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {39.1}{\ignorespaces Full Interface}}{385}{figure.caption.328}%
+\contentsline {figure}{\numberline {39.2}{\ignorespaces SetUpServer}}{386}{figure.caption.331}%
+\contentsline {figure}{\numberline {39.3}{\ignorespaces BasicSetup}}{386}{figure.caption.332}%
+\contentsline {figure}{\numberline {39.4}{\ignorespaces LEDState}}{386}{figure.caption.333}%
+\contentsline {figure}{\numberline {39.5}{\ignorespaces NewTab}}{390}{figure.caption.334}%
+\contentsline {figure}{\numberline {39.6}{\ignorespaces NamingNewTab}}{391}{figure.caption.335}%
+\contentsline {figure}{\numberline {39.7}{\ignorespaces HeaderFile}}{391}{figure.caption.336}%
+\contentsline {figure}{\numberline {39.8}{\ignorespaces Uplaoding}}{392}{figure.caption.337}%
+\contentsline {figure}{\numberline {39.9}{\ignorespaces SerialMonitor}}{392}{figure.caption.338}%
+\contentsline {figure}{\numberline {39.10}{\ignorespaces PortentaAccessPoint}}{393}{figure.caption.339}%
+\contentsline {figure}{\numberline {39.11}{\ignorespaces URLAccessPoint}}{393}{figure.caption.340}%
+\contentsline {figure}{\numberline {39.12}{\ignorespaces HTML Page}}{393}{figure.caption.341}%
+\contentsline {figure}{\numberline {39.13}{\ignorespaces ClientDetails}}{394}{figure.caption.342}%
+\contentsline {figure}{\numberline {39.14}{\ignorespaces GETRequest}}{395}{figure.caption.343}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {40.1}{\ignorespaces Install MKRWAN}}{402}{figure.caption.354}%
+\contentsline {figure}{\numberline {40.2}{\ignorespaces MKRWAN Standalone}}{402}{figure.caption.355}%
+\contentsline {figure}{\numberline {40.3}{\ignorespaces SerialMonitor}}{403}{figure.caption.356}%
+\contentsline {figure}{\numberline {40.4}{\ignorespaces Things Network}}{403}{figure.caption.359}%
+\contentsline {figure}{\numberline {40.5}{\ignorespaces Select Application}}{404}{figure.caption.360}%
+\contentsline {figure}{\numberline {40.6}{\ignorespaces AddingApplication}}{404}{figure.caption.361}%
+\contentsline {figure}{\numberline {40.7}{\ignorespaces AppParameter}}{404}{figure.caption.362}%
+\contentsline {figure}{\numberline {40.8}{\ignorespaces MCore}}{405}{figure.caption.363}%
+\contentsline {figure}{\numberline {40.9}{\ignorespaces UploadCode}}{406}{figure.caption.364}%
+\contentsline {figure}{\numberline {40.10}{\ignorespaces RegisteringDevice}}{406}{figure.caption.365}%
+\contentsline {figure}{\numberline {40.11}{\ignorespaces RegisteringDevice}}{407}{figure.caption.366}%
+\contentsline {figure}{\numberline {40.12}{\ignorespaces Secondstep}}{407}{figure.caption.367}%
+\contentsline {figure}{\numberline {40.13}{\ignorespaces Secondstep}}{408}{figure.caption.368}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {41.1}{\ignorespaces LoRa}}{410}{figure.caption.369}%
+\contentsline {figure}{\numberline {41.2}{\ignorespaces Bandwidth vs. range of short distance, cellullar and LPWA networks. Image credits: The Things Network.}}{410}{figure.caption.370}%
+\contentsline {figure}{\numberline {41.3}{\ignorespaces LoRa with Antenna}}{411}{figure.caption.371}%
+\contentsline {figure}{\numberline {41.4}{\ignorespaces Source: The Things Network}}{413}{figure.caption.373}%
+\contentsline {figure}{\numberline {41.5}{\ignorespaces LoRaWAN Topology}}{414}{figure.caption.374}%
+\contentsline {figure}{\numberline {41.6}{\ignorespaces P2P LoRa}}{414}{figure.caption.375}%
+\contentsline {figure}{\numberline {41.7}{\ignorespaces Typical LoRaWAN network architecture example.}}{416}{figure.caption.378}%
+\contentsline {figure}{\numberline {41.8}{\ignorespaces LoRaWAN network layers. Image credits: Semtech.}}{418}{figure.caption.380}%
+\contentsline {figure}{\numberline {41.9}{\ignorespaces Class A default configuration profile. Image credits: The Things Network.}}{418}{figure.caption.383}%
+\contentsline {figure}{\numberline {41.10}{\ignorespaces Class B default configuration profile. Image credits: The Things Network.}}{419}{figure.caption.386}%
+\contentsline {figure}{\numberline {41.11}{\ignorespaces Class C default configuration profile. Image credits: The Things Network}}{419}{figure.caption.389}%
+\contentsline {figure}{\numberline {41.12}{\ignorespaces Over-The-Air activation process. Image credits: Heath Raftery.}}{420}{figure.caption.390}%
+\contentsline {figure}{\numberline {41.13}{\ignorespaces Activation by Personalization process. Image credits: Heath Raftery.}}{420}{figure.caption.391}%
+\contentsline {figure}{\numberline {41.14}{\ignorespaces Things Network}}{420}{figure.caption.392}%
+\contentsline {figure}{\numberline {41.15}{\ignorespaces Select Application}}{421}{figure.caption.393}%
+\contentsline {figure}{\numberline {41.16}{\ignorespaces AddingApplication}}{421}{figure.caption.394}%
+\contentsline {figure}{\numberline {41.17}{\ignorespaces AppParameter}}{422}{figure.caption.395}%
+\contentsline {figure}{\numberline {41.18}{\ignorespaces MCore}}{422}{figure.caption.396}%
+\contentsline {figure}{\numberline {41.19}{\ignorespaces UploadCode}}{423}{figure.caption.397}%
+\contentsline {figure}{\numberline {41.20}{\ignorespaces RegisteringDevice}}{423}{figure.caption.398}%
+\contentsline {figure}{\numberline {41.21}{\ignorespaces RegisteringDevice}}{424}{figure.caption.399}%
+\contentsline {figure}{\numberline {41.22}{\ignorespaces Secondstep}}{424}{figure.caption.400}%
+\contentsline {figure}{\numberline {41.23}{\ignorespaces TTN}}{425}{figure.caption.401}%
+\contentsline {figure}{\numberline {41.24}{\ignorespaces Install MKRWAN}}{426}{figure.caption.408}%
+\contentsline {figure}{\numberline {41.25}{\ignorespaces MKRWAN Standalone}}{426}{figure.caption.409}%
+\contentsline {figure}{\numberline {41.26}{\ignorespaces SerialMonitor}}{427}{figure.caption.410}%
+\contentsline {figure}{\numberline {41.27}{\ignorespaces Monitor Output}}{428}{figure.caption.413}%
+\contentsline {figure}{\numberline {41.28}{\ignorespaces Connection for SX1276 chip to the Arduino Portenta H7}}{429}{figure.caption.416}%
+\contentsline {figure}{\numberline {41.29}{\ignorespaces Communication test of two Arduino Portenta H7 by LoRa}}{430}{figure.caption.417}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {42.1}{\ignorespaces OpenMV IDE Installation}}{438}{figure.caption.441}%
+\contentsline {figure}{\numberline {42.2}{\ignorespaces OpenMV IDE Installation folder}}{439}{figure.caption.442}%
+\contentsline {figure}{\numberline {42.3}{\ignorespaces OpenMV IDE Setup Install}}{439}{figure.caption.443}%
+\contentsline {figure}{\numberline {42.4}{\ignorespaces OpenMV IDE}}{440}{figure.caption.444}%
+\contentsline {figure}{\numberline {42.5}{\ignorespaces Installing latest firmware}}{440}{figure.caption.445}%
+\contentsline {figure}{\numberline {42.6}{\ignorespaces firmware update complete}}{441}{figure.caption.446}%
+\contentsline {figure}{\numberline {42.7}{\ignorespaces RGB LED blinking blue, red and green in Portenta H7}}{443}{figure.caption.447}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {43.1}{\ignorespaces Face Filter output}}{445}{figure.caption.448}%
+\contentsline {figure}{\numberline {43.2}{\ignorespaces Face tracking output}}{446}{figure.caption.449}%
+\contentsline {figure}{\numberline {43.3}{\ignorespaces Find circles output}}{447}{figure.caption.450}%
+\contentsline {figure}{\numberline {43.4}{\ignorespaces QR Code output}}{447}{figure.caption.451}%
+\contentsline {figure}{\numberline {43.5}{\ignorespaces Arduino Nicla Vision - Time of Flight sensor}}{448}{figure.caption.452}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {44.1}{\ignorespaces 1-D Linear Bar Code}}{454}{figure.caption.465}%
+\contentsline {figure}{\numberline {44.2}{\ignorespaces UPC-Code}}{455}{figure.caption.468}%
+\contentsline {figure}{\numberline {44.3}{\ignorespaces EAN-Code}}{455}{figure.caption.469}%
+\contentsline {figure}{\numberline {44.4}{\ignorespaces CODE-128}}{456}{figure.caption.470}%
+\contentsline {figure}{\numberline {44.5}{\ignorespaces 2D Matrix}}{457}{figure.caption.471}%
+\contentsline {figure}{\numberline {44.6}{\ignorespaces QR Code}}{458}{figure.caption.472}%
+\contentsline {figure}{\numberline {44.7}{\ignorespaces Version 1-3}}{459}{figure.caption.473}%
+\contentsline {figure}{\numberline {44.8}{\ignorespaces Version 38-40}}{460}{figure.caption.474}%
+\contentsline {figure}{\numberline {44.9}{\ignorespaces Pattern in QR Code}}{461}{figure.caption.475}%
+\contentsline {figure}{\numberline {44.10}{\ignorespaces Version 1}}{461}{figure.caption.476}%
+\contentsline {figure}{\numberline {44.11}{\ignorespaces Version 10}}{461}{figure.caption.477}%
+\contentsline {figure}{\numberline {44.12}{\ignorespaces Version 40}}{462}{figure.caption.478}%
+\contentsline {figure}{\numberline {44.13}{\ignorespaces Type of 2D Code}}{462}{figure.caption.479}%
+\contentsline {figure}{\numberline {44.14}{\ignorespaces Enter text for QR Code generation}}{463}{figure.44.14}%
+\contentsline {figure}{\numberline {44.15}{\ignorespaces Body for QR Code generation}}{463}{figure.44.15}%
+\contentsline {figure}{\numberline {44.16}{\ignorespaces Body Frame for QR Code generation}}{463}{figure.44.16}%
+\contentsline {figure}{\numberline {44.17}{\ignorespaces QR Code generation using QRCode Monkey}}{464}{figure.44.17}%
+\contentsline {figure}{\numberline {44.18}{\ignorespaces 1-D Linear Bar Code}}{465}{figure.caption.480}%
+\contentsline {figure}{\numberline {44.19}{\ignorespaces 1-D Linear Bar Code}}{465}{figure.caption.481}%
+\contentsline {figure}{\numberline {44.20}{\ignorespaces 1-D Linear Bar Code}}{466}{figure.caption.482}%
+\contentsline {figure}{\numberline {44.21}{\ignorespaces QR-Code Original }}{466}{figure.caption.483}%
+\contentsline {figure}{\numberline {44.22}{\ignorespaces Positionsmarkierungen eines Qr-Codes}}{467}{figure.caption.486}%
+\contentsline {figure}{\numberline {44.23}{\ignorespaces Positionsmarkierungen mit Ausrichtungsmarker}}{467}{figure.caption.489}%
+\contentsline {figure}{\numberline {44.24}{\ignorespaces Taktzelle/ Timing Marker }}{468}{figure.caption.492}%
+\contentsline {figure}{\numberline {44.25}{\ignorespaces Formatinformation }}{468}{figure.caption.495}%
+\contentsline {figure}{\numberline {44.26}{\ignorespaces Datenbereich }}{469}{figure.caption.500}%
+\contentsline {figure}{\numberline {44.27}{\ignorespaces Barcode Code-128 }}{469}{figure.caption.501}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {45.1}{\ignorespaces Kreisförmiger Barcode von Bernard Silver und Norman Joseph Woodland \blx@tocontentsinit {0}\cite {United:2024}}}{471}{figure.caption.504}%
+\contentsline {figure}{\numberline {45.2}{\ignorespaces KarTrack zur Identifikation von Eisenbahnwagons \blx@tocontentsinit {0}\cite {United:2024}}}{472}{figure.caption.505}%
+\contentsline {figure}{\numberline {45.3}{\ignorespaces Beispiel eines UPC-A-Barcode nach \blx@tocontentsinit {0}\cite {United:2024}}}{472}{figure.caption.506}%
+\contentsline {figure}{\numberline {45.4}{\ignorespaces Beispiel eines EAN-13-Barcode nach \blx@tocontentsinit {0}\cite {Wissensfabrik:2020}}}{473}{figure.caption.507}%
+\contentsline {figure}{\numberline {45.5}{\ignorespaces EAN-Barcode mit Ziffernzuordnung \blx@tocontentsinit {0}\cite [S. 3]{Wissensfabrik:2020}}}{474}{figure.caption.508}%
+\contentsline {figure}{\numberline {45.6}{\ignorespaces EAN Ziffern mit Balkenbereichen \blx@tocontentsinit {0}\cite [S. 5]{Wissensfabrik:2020}}}{475}{figure.caption.509}%
+\contentsline {figure}{\numberline {45.7}{\ignorespaces Code-Varianten A, B und C \blx@tocontentsinit {0}\cite [S. 6]{Wissensfabrik:2020}}}{476}{figure.caption.510}%
+\addvspace {10\p@ }

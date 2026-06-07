@@ -1,0 +1,452 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-29 $
+% $Pfad: Contents/General/en/19GitHubBadges.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{GitHub Badges}
+
+This chapter introduces GitHub badges as visual indicators for project status, technology stack, and build health, demonstrating their implementation in the project README file.
+
+\section{Introduction}
+
+GitHub badges are small, dynamic SVG images that display real-time information about a repository, including build status, test coverage, version numbers, and technology stack \cite{ShieldsIO:2024}. Badges enhance repository documentation by providing instant visual feedback on project health and technical specifications.
+
+Badges serve three primary purposes: conveying project status at a glance (CI/CD pipeline status, test results), documenting technology stack (programming languages, frameworks, platforms), and establishing project credibility (active maintenance, passing tests, comprehensive coverage) \cite{GitHubBadges:2024}.
+
+\section{Badge Types}
+
+\subsection{Status Badges}
+
+Status badges display real-time information about automated processes and project metrics.
+
+\textbf{Build Status Badges}: Indicate whether the latest commit passes continuous integration tests. Green badges signify passing builds, red indicate failures.
+
+\textbf{Test Coverage Badges}: Show percentage of code covered by automated tests, helping assess code quality.
+
+\textbf{Version Badges}: Display current release version or package version number.
+
+\textbf{License Badges}: Identify the software license governing repository usage and distribution.
+
+\subsection{Technology Stack Badges}
+
+Technology badges document the tools, languages, and platforms used in the project \cite{ShieldsIO:2024}.
+
+\textbf{Language Badges}: Indicate programming languages (Python, JavaScript, etc.)
+
+\textbf{Framework Badges}: Show frameworks and libraries (TensorFlow, React, etc.)
+
+\textbf{Platform Badges}: Identify deployment platforms (Arduino, Raspberry Pi, etc.)
+
+\textbf{Service Badges}: Document external services (databases, cloud providers, APIs)
+
+\subsection{Custom Badges}
+
+Custom badges display project-specific information using Shields.io or custom SVG images. These can show custom metrics, project-specific statuses, or branding elements.
+
+\section{Badge Services}
+
+\subsection{Shields.io}
+
+Shields.io is the primary service for generating GitHub badges \cite{ShieldsIO:2024}. It provides:
+
+\textbf{Static Badges}: Display fixed text and colors
+\begin{verbatim}
+https://img.shields.io/badge/Status-Active-green
+\end{verbatim}
+
+\textbf{Dynamic Badges}: Fetch real-time data from APIs
+\begin{verbatim}
+https://img.shields.io/github/workflow/status/user/repo/workflow
+\end{verbatim}
+
+\textbf{Customization Options}:
+\begin{itemize}
+    \item Style: flat, flat-square, plastic, for-the-badge, social
+    \item Colors: Named colors or hex codes
+    \item Logos: 1000+ brand logos from Simple Icons
+    \item Custom text: Label and message customization
+\end{itemize}
+
+\subsection{GitHub Actions Badges}
+
+GitHub Actions automatically generates badges for workflow status \cite{GitHubActions:2024}. These badges update dynamically based on the latest workflow run.
+
+\textbf{Badge URL Format}:
+\begin{verbatim}
+https://github.com/{owner}/{repo}/actions/workflows/{workflow}.yml/badge.svg
+\end{verbatim}
+
+\textbf{Example}:
+\begin{verbatim}
+https://github.com/Wings-hub/ML26-07-QR-Code-Recognition-with-an-
+Arduino-Portenta-H7/actions/workflows/GitHubActionsTestsCases.yml/
+badge.svg
+\end{verbatim}
+
+\section{Badge Implementation}
+
+\subsection{Markdown Syntax}
+
+Badges use standard Markdown image syntax with optional links:
+
+\textbf{Basic Badge}:
+\begin{verbatim}
+![Badge Alt Text](https://img.shields.io/badge/Label-Message-Color)
+\end{verbatim}
+
+\textbf{Clickable Badge}:
+\begin{verbatim}
+[![Badge Alt Text](badge-url)](link-url)
+\end{verbatim}
+
+\subsection{Badge Styling}
+
+Shields.io supports multiple visual styles \cite{ShieldsIO:2024}:
+
+\begin{itemize}
+    \item \texttt{flat}: Default style with subtle gradients
+    \item \texttt{flat-square}: No gradients, sharp corners
+    \item \texttt{plastic}: Glossy appearance with strong gradients
+    \item \texttt{for-the-badge}: Large, bold style with uppercase text
+    \item \texttt{social}: GitHub-style social counters
+\end{itemize}
+
+\textbf{Style Parameter}:
+\begin{verbatim}
+https://img.shields.io/badge/Label-Message-Color?style=for-the-badge
+\end{verbatim}
+
+\subsection{Logo Integration}
+
+Badges can include brand logos from Simple Icons library \cite{SimpleIcons:2024}:
+
+\textbf{Logo Syntax}:
+\begin{verbatim}
+https://img.shields.io/badge/Python-3776AB?style=for-the-badge
+&logo=python&logoColor=white
+\end{verbatim}
+
+Parameters:
+\begin{itemize}
+    \item \texttt{logo}: Logo name from Simple Icons (e.g., python, arduino, tensorflow)
+    \item \texttt{logoColor}: Logo color (named color or hex)
+\end{itemize}
+
+\section{Project Badge Implementation}
+
+This project uses 7 badges in the README.md file to document status, technology stack, and services.
+
+\subsection{GitHub Actions Status Badge}
+
+\textbf{Purpose}: Display automated test suite status
+
+\textbf{Implementation}:
+\begin{verbatim}
+[![GitHub Actions Test Cases](https://github.com/Wings-hub/ML26-07-QR-
+Code-Recognition-with-an-Arduino-Portenta-H7/actions/workflows/
+GitHubActionsTestsCases.yml/badge.svg)](https://github.com/Wings-hub/
+ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/actions/
+workflows/GitHubActionsTestsCases.yml)
+\end{verbatim}
+
+\textbf{Appearance}: Green "passing" or red "failing" indicator
+
+\textbf{Function}: Links to GitHub Actions workflow page; updates automatically after each push
+
+\subsection{Supabase Badge}
+
+\textbf{Purpose}: Document cloud database platform
+
+\textbf{Implementation}:
+\begin{verbatim}
+[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?
+style=for-the-badge&logo=supabase&logoColor=white)]
+(https://supabase.com)
+\end{verbatim}
+
+\textbf{Parameters}:
+\begin{itemize}
+    \item Label: "Supabase"
+    \item Color: \texttt{3ECF8E} (Supabase brand green)
+    \item Style: \texttt{for-the-badge} (large, bold)
+    \item Logo: Supabase icon from Simple Icons
+    \item Logo Color: White
+    \item Link: \url{https://supabase.com}
+\end{itemize}
+
+\subsection{Arduino Badge}
+
+\textbf{Purpose}: Identify hardware platform (Portenta H7)
+
+\textbf{Implementation}:
+\begin{verbatim}
+[![Arduino](https://img.shields.io/badge/Arduino-009486?
+style=for-the-badge&logo=arduino&logoColor=white)]
+(https://arduino.cc)
+\end{verbatim}
+
+\textbf{Parameters}:
+\begin{itemize}
+    \item Label: "Arduino"
+    \item Color: \texttt{009486} (Arduino teal)
+    \item Logo: Arduino icon
+    \item Link: Arduino official website
+\end{itemize}
+
+\subsection{Supabase DB Badge}
+
+\textbf{Purpose}: Highlight PostgreSQL database backend
+
+\textbf{Implementation}:
+\begin{verbatim}
+[![Supabase DB](https://img.shields.io/badge/Supabase%20DB-3ECF8E?
+style=for-the-badge&logo=postgresql&logoColor=white)]
+(https://supabase.com/database)
+\end{verbatim}
+
+\textbf{Note}: Uses PostgreSQL logo instead of generic database icon, emphasizing the underlying database technology.
+
+\subsection{TinyML Badge}
+
+\textbf{Purpose}: Identify embedded machine learning category
+
+\textbf{Implementation}:
+\begin{verbatim}
+[![TinyML](https://img.shields.io/badge/TinyML-FF6F00?
+style=for-the-badge&logo=tensorflow&logoColor=white)]
+(https://www.tinyml.org)
+\end{verbatim}
+
+\textbf{Parameters}:
+\begin{itemize}
+    \item Label: "TinyML"
+    \item Color: \texttt{FF6F00} (TensorFlow orange)
+    \item Logo: TensorFlow icon (representing ML framework)
+    \item Link: TinyML Foundation website
+\end{itemize}
+
+\subsection{Python Badge}
+
+\textbf{Purpose}: Document primary development language
+
+\textbf{Implementation}:
+\begin{verbatim}
+[![Python](https://img.shields.io/badge/Python-3776AB?
+style=for-the-badge&logo=python&logoColor=white)]
+(https://python.org)
+\end{verbatim}
+
+\textbf{Parameters}:
+\begin{itemize}
+    \item Color: \texttt{3776AB} (Python official blue)
+    \item Logo: Python icon (snake logo)
+\end{itemize}
+
+\subsection{MicroPython Badge}
+
+\textbf{Purpose}: Identify embedded Python variant used on OpenMV
+
+\textbf{Implementation}:
+\begin{verbatim}
+[![MicroPython](https://img.shields.io/badge/MicroPython-FFBD33?
+style=for-the-badge&logo=micropython&logoColor=black)]
+(https://micropython.org)
+\end{verbatim}
+
+\textbf{Parameters}:
+\begin{itemize}
+    \item Color: \texttt{FFBD33} (MicroPython yellow)
+    \item Logo Color: Black (for contrast on yellow background)
+    \item Logo: MicroPython icon
+\end{itemize}
+
+\section{Badge Layout}
+
+\subsection{Visual Organization}
+
+The project README organizes badges into two groups:
+
+\textbf{Group 1 - Status}:
+\begin{itemize}
+    \item GitHub Actions (build/test status)
+\end{itemize}
+
+\textbf{Group 2 - Technology Stack}:
+\begin{itemize}
+    \item Supabase (cloud database)
+    \item Arduino (hardware platform)
+    \item Supabase DB (PostgreSQL backend)
+    \item TinyML (embedded ML)
+    \item Python (development language)
+    \item MicroPython (embedded language)
+\end{itemize}
+
+\subsection{README Placement}
+
+Badges appear at the top of README.md immediately after the title and before author information:
+
+\begin{verbatim}
+# ML26-07 QR Code Recognition with Arduino Portenta H7
+
+[![GitHub Actions...](...)]
+[![Supabase...](...)]
+[![Arduino...](...)]
+... (additional badges)
+
+**Authors:** 
+- Hemanth Jadiswami Prabhakaran
+...
+\end{verbatim}
+
+This placement ensures badges are the first visual element visitors see when accessing the repository.
+
+\section{Badge Benefits}
+
+\subsection{Documentation Enhancement}
+
+Badges provide immediate visual documentation without requiring users to read extensive text:
+
+\textbf{Technology Stack at a Glance}: Six technology badges instantly communicate that this project uses Supabase, Arduino, PostgreSQL, TinyML, Python, and MicroPython.
+
+\textbf{Project Health Indicator}: Green GitHub Actions badge confirms the codebase passes all automated tests.
+
+\textbf{Platform Identification}: Arduino and MicroPython badges immediately identify this as an embedded systems project.
+
+\subsection{Professional Presentation}
+
+Well-designed badges enhance repository professionalism:
+
+\textbf{Visual Appeal}: Colorful, branded badges make README files more engaging than plain text.
+
+\textbf{Standardization}: Using official brand colors and logos maintains visual consistency with documented technologies.
+
+\textbf{Credibility}: Passing test badges demonstrate code quality and active maintenance.
+
+\subsection{Navigation Shortcuts}
+
+Clickable badges serve as quick navigation links:
+
+\textbf{GitHub Actions Badge}: Links directly to test results and workflow history
+\begin{verbatim}
+Users can click to view:
+- Latest test run results
+- Historical build status
+- Workflow configuration
+- Test logs and outputs
+\end{verbatim}
+
+\textbf{Technology Badges}: Link to official documentation for each technology, helping users quickly access reference materials.
+
+\section{Best Practices}
+
+\subsection{Badge Selection}
+
+\textbf{Relevance}: Only include badges for technologies actively used in the project. Avoid cluttering README with tangentially related badges.
+
+\textbf{Accuracy}: Ensure badge colors and logos match official branding. Use brand guidelines when available.
+
+\textbf{Quantity}: Limit to 5-10 badges maximum. Too many badges reduce visual impact and overwhelm users.
+
+\subsection{Badge Maintenance}
+
+\textbf{Link Validation}: Periodically verify badge URLs remain accessible. Shields.io occasionally deprecates old badge formats.
+
+\textbf{Status Updates}: Ensure dynamic badges (CI/CD status) correctly reflect current project state. Misconfigured badges can display incorrect information.
+
+\textbf{Version Consistency}: Update version badges when releasing new versions to maintain accuracy.
+
+\subsection{Accessibility}
+
+\textbf{Alt Text}: Always provide descriptive alt text for screen readers:
+\begin{verbatim}
+![GitHub Actions Test Cases](badge-url)
+       â†'^-- Alt text for accessibility
+\end{verbatim}
+
+\textbf{Color Contrast}: Choose badge colors with sufficient contrast for visibility. Shields.io defaults generally meet accessibility standards.
+
+\textbf{Meaningful Labels}: Use clear, descriptive labels that communicate purpose without requiring visual inspection.
+
+\section{Advanced Badge Techniques}
+
+\subsection{Custom Badge Colors}
+
+Create custom color schemes matching project branding:
+\begin{verbatim}
+https://img.shields.io/badge/Custom-Message-ff69b4?
+style=for-the-badge
+\end{verbatim}
+
+\textbf{Hex Color Codes}: Use 6-digit hex codes without \# symbol
+
+\textbf{Named Colors}: Shields.io supports standard CSS color names (red, blue, green, etc.)
+
+\subsection{Dynamic Data Badges}
+
+Display dynamic information from APIs or repository data:
+
+\textbf{GitHub Release Version}:
+\begin{verbatim}
+https://img.shields.io/github/v/release/owner/repo
+\end{verbatim}
+
+\textbf{GitHub Stars Count}:
+\begin{verbatim}
+https://img.shields.io/github/stars/owner/repo?style=social
+\end{verbatim}
+
+\textbf{Code Coverage}:
+\begin{verbatim}
+https://img.shields.io/codecov/c/github/owner/repo
+\end{verbatim}
+
+\subsection{Badge Grouping}
+
+Organize related badges using HTML or Markdown spacing:
+
+\textbf{Vertical Spacing}:
+\begin{verbatim}
+[![Badge1](url1)](link1)
+[![Badge2](url2)](link2)
+
+[![Badge3](url3)](link3)
+     â†'^-- Blank line creates visual group separation
+\end{verbatim}
+
+\textbf{Horizontal Grouping}:
+\begin{verbatim}
+[![Badge1](url1)](link1) [![Badge2](url2)](link2)
+     â†'^-- Space keeps badges on same line
+\end{verbatim}
+
+\section{Further Reading}
+
+\textbf{Badge Services}:
+\begin{itemize}
+    \item Shields.io Documentation: \cite{ShieldsIO:2024}
+    \item Simple Icons Library: \cite{SimpleIcons:2024}
+    \item GitHub Badges Guide: \cite{GitHubBadges:2024}
+\end{itemize}
+
+\textbf{GitHub Actions Integration}:
+\begin{itemize}
+    \item GitHub Actions Documentation: \cite{GitHubActions:2024}
+    \item Workflow Badge Configuration: \cite{GitHubWorkflowBadges:2024}
+\end{itemize}
+
+\textbf{Markdown Best Practices}:
+\begin{itemize}
+    \item GitHub Markdown Guide: \cite{GitHubMarkdown:2024}
+\end{itemize}
+
+\section{Summary}
+
+GitHub badges provide visual documentation of project status, technology stack, and build health through small, dynamic SVG images. This project implements 7 badges: one GitHub Actions status badge confirming passing tests, and six technology badges documenting Supabase, Arduino, PostgreSQL, TinyML, Python, and MicroPython usage.
+
+Badges enhance repository professionalism through visual appeal, instant technology identification, and clickable navigation shortcuts to documentation and test results. Best practices include limiting badges to 5-10 relevant technologies, maintaining accurate links, providing accessibility-friendly alt text, and organizing badges into logical groups.
+
+The \texttt{for-the-badge} style with official brand colors (Supabase \texttt{3ECF8E}, Arduino \texttt{009486}, Python \texttt{3776AB}, MicroPython \texttt{FFBD33}) creates a cohesive, professional README header that immediately communicates project scope and technical foundation to repository visitors.

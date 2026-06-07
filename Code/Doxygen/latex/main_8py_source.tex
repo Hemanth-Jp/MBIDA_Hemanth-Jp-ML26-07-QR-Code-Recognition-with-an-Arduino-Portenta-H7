@@ -1,0 +1,87 @@
+\doxysection{main.\+py}
+\hypertarget{main_8py_source}{}\label{main_8py_source}\index{QRcodeRecognitionCode/main.py@{QRcodeRecognitionCode/main.py}}
+\mbox{\hyperlink{main_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00001}\mbox{\hyperlink{namespacemain}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00002}00002\ \textcolor{stringliteral}{@file\ main.py}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00003}00003\ \textcolor{stringliteral}{@brief\ Main\ application\ entry\ point\ for\ QR\ scanner\ system}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00004}00004\ \textcolor{stringliteral}{@details\ Initializes\ components,\ manages\ WiFi\ connection,\ handles\ main\ scanning\ loop,}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00005}00005\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ controls\ LED\ feedback,\ and\ manages\ upload\ lockout\ period}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00006}00006\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00008}00008\ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00009}00009\ \textcolor{keyword}{from}\ binaryCnnScanner\ \textcolor{keyword}{import}\ BinaryCnnScanner}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00010}00010\ \textcolor{keyword}{from}\ networkManager\ \textcolor{keyword}{import}\ NetworkManager}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00011}00011\ \textcolor{keyword}{from}\ ledController\ \textcolor{keyword}{import}\ LedController}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00012}00012\ \textcolor{keyword}{from}\ config\ \textcolor{keyword}{import}\ lockoutPeriodMs,\ statusUpdateInterval,\ uploadIndicatorDelay}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00014}00014\ \textcolor{comment}{\#\ ===\ 1.\ Initialize\ Components\ ===}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00015}\mbox{\hyperlink{namespacemain_a8d93d9f3b0a42f64f479405d86dc5fbe}{00015}}\ leds\ =\ \mbox{\hyperlink{classled_controller_1_1_led_controller}{LedController}}()\ \ \textcolor{comment}{\#\ LED\ feedback\ controller\ (initialize\ first)}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00016}\mbox{\hyperlink{namespacemain_a2ec6714a27907327d3976d53c04ab3b8}{00016}}\ scanner\ =\ \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner}{BinaryCnnScanner}}(leds)\ \ \textcolor{comment}{\#\ QR\ scanner\ with\ optional\ CNN\ (pass\ LED\ controller)}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00017}\mbox{\hyperlink{namespacemain_a7f4be21204dea54c4473a98e26afa886}{00017}}\ net\_manager\ =\ \mbox{\hyperlink{classnetwork_manager_1_1_network_manager}{NetworkManager}}()\ \ \textcolor{comment}{\#\ WiFi\ and\ Supabase\ manager}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00019}00019\ \textcolor{comment}{\#\ ===\ 2.\ Connect\ WiFi\ (LED\ will\ blink\ throughout\ the\ process)\ ===}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00020}00020\ \textcolor{keywordflow}{if}\ net\_manager.connectWifi(leds):}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00021}00021\ \ \ \ \ \textcolor{comment}{\#\ WiFi\ connection\ successful}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00022}00022\ \ \ \ \ leds.ready()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00023}00023\ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00024}00024\ \ \ \ \ \textcolor{comment}{\#\ WiFi\ connection\ failed\ -\/\ enter\ permanent\ error\ state}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00025}00025\ \ \ \ \ print(\textcolor{stringliteral}{"{}WiFi\ connection\ failed\ -\/\ System\ halted"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00026}00026\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00027}00027\ \ \ \ \ \textcolor{comment}{\#\ Turn\ off\ all\ LEDs\ first}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00028}00028\ \ \ \ \ leds.turnOffAll()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00029}00029\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00030}00030\ \ \ \ \ \textcolor{comment}{\#\ Turn\ on\ Red\ +\ Blue\ for\ permanent\ purple\ (error\ state)}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00031}00031\ \ \ \ \ leds.ledRed.on()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00032}00032\ \ \ \ \ leds.ledBlue.on()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00033}00033\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00034}00034\ \ \ \ \ \textcolor{keywordflow}{while}\ \textcolor{keyword}{True}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00035}00035\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ System\ halted\ -\/\ stay\ in\ error\ state\ forever}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00036}00036\ \ \ \ \ \ \ \ \ time.sleep(1)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00038}00038\ \textcolor{comment}{\#\ ===\ 3.\ Main\ Loop\ Variables\ ===}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00039}\mbox{\hyperlink{namespacemain_a7d1069595a435427827cb73dfe8052ed}{00039}}\ last\_upload\_time\ =\ 0\ \ \textcolor{comment}{\#\ Timestamp\ of\ last\ successful\ upload}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00040}\mbox{\hyperlink{namespacemain_a18230a6c5c5abe98d38f69b0148f07fd}{00040}}\ frame\_count\ =\ 0\ \ \textcolor{comment}{\#\ Frame\ counter\ for\ status\ updates}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00042}00042\ \textcolor{comment}{\#\ ===\ 4.\ Main\ Scanning\ Loop\ ===}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00043}00043\ \textcolor{keywordflow}{while}\ \textcolor{keyword}{True}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00044}00044\ \ \ \ \ \textcolor{comment}{\#\ Capture\ new\ frame}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00045}\mbox{\hyperlink{namespacemain_ac42fa4e2ae668390fb9733572e6f45ad}{00045}}\ \ \ \ \ img\ =\ scanner.captureImage()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00046}00046\ \ \ \ \ frame\_count\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00048}00048\ \ \ \ \ \textcolor{comment}{\#\ Check\ if\ we\ are\ in\ lockout\ period}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00049}\mbox{\hyperlink{namespacemain_a29cdf5a6de1e46e4afceb8f4a27460cc}{00049}}\ \ \ \ \ current\_time\ =\ time.ticks\_ms()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00050}00050\ \ \ \ \ \textcolor{keywordflow}{if}\ (current\_time\ -\/\ last\_upload\_time)\ <\ lockoutPeriodMs:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Still\ in\ lockout\ -\/\ show\ cyan\ LED\ and\ skip\ detection}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ leds.locked()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00053}00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue}\ \ \textcolor{comment}{\#\ Skip\ detection\ during\ lockout}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00054}00054\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00055}00055\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Lockout\ ended\ -\/\ ready\ to\ scan\ again}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00056}00056\ \ \ \ \ \ \ \ \ leds.ready()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00058}00058\ \ \ \ \ \textcolor{comment}{\#\ Attempt\ QR\ Detection}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00059}\mbox{\hyperlink{namespacemain_a34b67cec4c4f37f486695c0218b0e17d}{00059}}\ \ \ \ \ code\ =\ scanner.detectQr(img)}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00061}00061\ \ \ \ \ \textcolor{keywordflow}{if}\ code:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ QR\ code\ found!}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00063}00063\ \ \ \ \ \ \ \ \ scanner.drawQrVisual(img,\ code)\ \ \textcolor{comment}{\#\ Draw\ rectangle\ on\ display}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}QR\ Found:"{}},\ code.payload())}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Format\ and\ Upload}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00067}00067\ \ \ \ \ \ \ \ \ leds.uploading()\ \ \textcolor{comment}{\#\ Show\ white\ LED\ during\ upload}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00068}\mbox{\hyperlink{namespacemain_a9582bd76fa0468c20a318f771203f2f6}{00068}}\ \ \ \ \ \ \ \ \ data\ =\ scanner.prepareScanData(code,\ net\_manager.getCameraIp())}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00070}00070\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Attempt\ upload\ to\ Supabase}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00071}00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ net\_manager.uploadToSupabase(data):}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}Upload\ Success!"{}})}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ last\_upload\_time\ =\ time.ticks\_ms()\ \ \textcolor{comment}{\#\ Record\ upload\ time\ for\ lockout}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep\_ms(uploadIndicatorDelay)\ \ \textcolor{comment}{\#\ Keep\ yellow\ LED\ visible}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Upload\ failed\ -\/\ show\ error\ LED}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ leds.error()}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00079}00079\ \ \ \ \ \textcolor{comment}{\#\ Print\ Status\ occasionally\ (every\ N\ frames)}}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00080}00080\ \ \ \ \ \textcolor{keywordflow}{if}\ frame\_count\ \%\ statusUpdateInterval\ ==\ 0:}
+\DoxyCodeLine{\Hypertarget{main_8py_source_l00081}00081\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}FPS:"{}},\ scanner.getFps(),\ \textcolor{stringliteral}{"{}\ |\ WiFi:"{}},\ net\_manager.isConnected())}
+
+\end{DoxyCode}

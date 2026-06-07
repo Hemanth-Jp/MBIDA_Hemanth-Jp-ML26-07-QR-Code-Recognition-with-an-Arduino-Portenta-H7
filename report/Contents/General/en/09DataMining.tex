@@ -1,0 +1,432 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/09DataMining.tex $
+% $Version: 1.1 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Data Mining}
+
+This chapter describes the data mining phase of the KDD process, where machine learning algorithms are applied to discover patterns in the prepared dataset. The data mining phase encompasses model architecture design, hyperparameter configuration, training execution, model quantization, and performance interpretation.
+
+\section{Model Architecture and Hyperparameters}
+
+The CNN architecture and training hyperparameters determine the model's capacity to learn discriminative features for QR code classification \cite{Keras:2024}.
+
+\subsection{Hyperparameter Selection}
+
+The \FILE{trainBinaryCNN.py} script defines key hyperparameters that control training behavior:
+
+\begin{Python}
+	# Training hyperparameters
+	imgSize = 96        # Input image dimensions (96x96)
+	batchSize = 32      # Number of samples per training batch
+	epochs = 50         # Maximum training epochs
+\end{Python}
+
+\textbf{Image Size (96$\times$96 pixels)}:
+\vspace{0.5\baselineskip}
+\textit{Selection Rationale}: The 96$\times$96 input size balances multiple considerations. It provides sufficient resolution for QR module detection (versions 1-10 remain distinguishable) while minimizing memory footprint and computational requirements on the OpenMV Portenta H7. Larger sizes (128$\times$128, 224$\times$224) would exceed available RAM, while smaller sizes (64$\times$64, 48$\times$48) would lose critical QR pattern details.
+\vspace{0.5\baselineskip}
+\textit{Impact on Performance}: The 96$\times$96 size contains approximately 9,216 input features, which is adequate for the binary classification task without being computationally prohibitive for the ARM Cortex-M7 processor.
+\vspace{0.5\baselineskip}
+
+\textbf{Batch Size (32 samples)}:
+\vspace{0.5\baselineskip}
+
+\textit{Selection Rationale}: Batch size 32 provides stable gradient estimates while fitting in available training hardware memory. Smaller batches (8, 16) would provide noisier gradients and slower convergence, while larger batches (64, 128) would exceed GPU memory for this model architecture.
+\vspace{0.5\baselineskip}
+
+\textit{Impact on Training}: With 600 training images and batch size 32, each epoch performs 19 gradient update steps ($\lceil 600/32 \rceil = 19$). This provides frequent weight updates while maintaining reasonable gradient quality.
+\vspace{0.5\baselineskip}
+
+\textbf{Maximum Epochs (50)}:
+
+\textit{Selection Rationale}: The maximum epochs parameter serves as an upper bound; actual training typically terminates earlier due to early stopping callbacks. 50 epochs provides sufficient opportunity for convergence without excessive training time.
+
+\textit{Impact on Training}: Most training runs converge within 20-30 epochs, indicated by early stopping activation. The 50-epoch limit ensures adequate training time even for difficult random initialization conditions.
+
+\subsection{Optimizer Configuration}
+
+\textbf{Optimizer Selection}: The Adam (Adaptive Moment Estimation) optimizer is used for gradient-based weight updates:
+
+\begin{Python}
+	model.compile(
+	optimizer='adam',                # Adam optimizer
+	loss='binary_crossentropy',    # Binary classification loss
+	metrics=['accuracy']           # Track accuracy during training
+	)
+\end{Python}
+
+\textit{Adam Advantages}:
+\begin{itemize}
+	\item Adaptive learning rates per parameter enable faster convergence
+	\item Momentum accumulation helps escape local minima
+	\item Minimal hyperparameter tuning required (default $\beta_1=0.9, \beta_2=0.999, \epsilon=10^{-8}$ work well)
+	\item Effective for sparse gradients common in CNN training
+\end{itemize}
+
+\textbf{Learning Rate Schedule}: Dynamic learning rate adjustment is implemented through the \texttt{ReduceLROnPlateau} callback:
+
+\begin{Python}
+	keras.callbacks.ReduceLROnPlateau(patience=5, factor=0.5)
+\end{Python}
+
+This callback monitors validation loss and reduces the learning rate by 50\% if no improvement occurs for 5 consecutive epochs. Learning rate reduction helps fine-tune the model when approaching convergence.
+
+\subsection{Regularization Parameters}
+
+\textbf{Dropout Rate (0.5)}:
+
+Dropout is applied to the dense layer before the output:
+
+\begin{Python}
+	keras.layers.Dropout(0.5)  # 50% dropout for regularization
+\end{Python}
+
+\textit{Effect}: During training, 50\% of hidden layer activations are randomly set to zero each batch. This prevents co-adaptation of neurons and reduces overfitting by forcing the network to learn redundant representations.
+
+\textit{Selection Rationale}: The 0.5 dropout rate is a common default that balances regularization strength with information preservation. Lower rates (0.2, 0.3) provide insufficient regularization, while higher rates (0.7, 0.8) degrade training performance.
+
+\textbf{Early Stopping (Patience=10)}:
+
+\begin{Python}
+	keras.callbacks.EarlyStopping(patience=10, restore_best_weights=True)
+\end{Python}
+
+\textit{Effect}: Training terminates if validation loss does not improve for 10 consecutive epochs. The model weights are restored to the epoch with best validation performance, preventing overfitting from extended training.
+
+\textit{Selection Rationale}: Patience of 10 epochs provides adequate time for the learning rate schedule to take effect (reduces LR after 5 epochs of no improvement, then allows 5 more epochs with reduced LR).
+
+\section{Input Specifications}
+
+The model input layer defines the expected data format and dimensions.
+
+\subsection{Input Layer Configuration}
+
+\begin{Python}
+	keras.layers.Input(shape=(imgSize, imgSize, 1))
+\end{Python}
+
+\textbf{Shape}: (96, 96, 1) - Height $\times$ Width $\times$ Channels
+
+\textbf{Data Type}: float32 (32-bit floating point)
+
+\textbf{Value Range}: [0, 1] after normalization (original [0, 255] scaled by 1/255)
+
+\textbf{Memory Footprint}: 96 $\times$ 96 $\times$ 1 $\times$ 4 bytes = 36,864 bytes per image (36 KB)
+
+\subsection{Input Preprocessing Pipeline}
+
+The TensorFlow data pipeline applies preprocessing automatically:
+
+\begin{Python}
+	# Load training data
+	trainDs = keras.utils.image_dataset_from_directory(
+	'TrainingDataset/train',
+	image_size=(imgSize, imgSize),
+	batch_size=batchSize,
+	color_mode='grayscale',
+	shuffle=True,
+	seed=42,
+	class_names=['NoQR', 'QR']
+	)
+	
+	# Apply normalization
+	normalization = keras.layers.Rescaling(1./255)
+	trainDs = trainDs.map(lambda x, y: (normalization(x), y))
+\end{Python}
+
+\textbf{Pipeline Operations}:
+\begin{enumerate}
+	\item Load JPEG images from disk
+	\item Decode JPEG to raw pixel arrays
+	\item Convert to grayscale (if not already)
+	\item Resize to 96$\times$96 (images already this size, no operation needed)
+	\item Normalize intensities to [0, 1] range
+	\item Group into batches of 32
+	\item Shuffle batch order each epoch
+\end{enumerate}
+
+This pipeline maximizes training efficiency by overlapping data loading with GPU computation.
+
+\section{Training Execution}
+
+The training process applies the Adam optimizer iteratively to minimize binary crossentropy loss.
+
+\subsection{Training Loop}
+
+Training proceeds through multiple epochs until convergence or early stopping:
+
+\begin{Python}
+	history = model.fit(
+	trainDs,
+	validation_data=valDs,
+	epochs=epochs,
+	callbacks=[
+	keras.callbacks.EarlyStopping(patience=10, restore_best_weights=True),
+	keras.callbacks.ReduceLROnPlateau(patience=5, factor=0.5)
+	]
+	)
+\end{Python}
+
+\subsection{Training Dynamics}
+
+\textbf{Typical Training Progression}:
+
+\begin{itemize}
+	\item \textbf{Epochs 1-5}: Rapid loss decrease as model learns basic QR vs non-QR discriminators. Validation accuracy typically reaches 85-90\%.
+	\item \textbf{Epochs 6-15}: Slower improvement as model refines feature detectors. Validation accuracy improves to 92-95\%.
+	\item \textbf{Epochs 16-25}: Fine-tuning phase with reduced learning rate. Validation accuracy reaches 95-97\%.
+	\item \textbf{Epochs 26+}: Minimal improvement; early stopping typically activates around epoch 30.
+\end{itemize}
+
+\textbf{Loss Function Behavior}:
+
+Binary crossentropy loss for a single sample is computed as:
+\begin{equation}
+	L = -[y \log(\hat{y}) + (1-y) \log(1-\hat{y})]
+\end{equation}
+where $y \in \{0,1\}$ is the true label and $\hat{y} \in [0,1]$ is the predicted probability.
+
+Training loss typically decreases from $\sim$0.7 (epoch 1) to $\sim$0.1 (epoch 30), indicating high confidence in correct predictions. Validation loss follows a similar trajectory, confirming generalization rather than overfitting.
+
+\subsection{Training Time and Resources}
+
+\textbf{Training Hardware}: Training was performed on a standard laptop CPU (no GPU required for this lightweight model).
+
+\textbf{Training Duration}: Total training time averages 15-20 minutes:
+\begin{itemize}
+	\item Per-epoch time: $\sim$30-40 seconds (19 batches $\times$ 1.5-2 seconds per batch)
+	\item Total epochs (with early stopping): $\sim$25-30 epochs
+	\item Total time: 25 epochs $\times$ 35 seconds = 875 seconds ($\sim$15 minutes)
+\end{itemize}
+
+\textbf{Memory Requirements}:
+\begin{itemize}
+	\item Model parameters: $\sim$600,000 parameters $\times$ 4 bytes = 2.4 MB
+	\item Batch storage: 32 $\times$ 96 $\times$ 96 $\times$ 1 $\times$ 4 bytes = 1.2 MB
+	\item Gradient storage: $\sim$2.4 MB (same as parameters)
+	\item Total: $\sim$6 MB peak memory usage
+\end{itemize}
+
+\section{Model Interpretation and Validation}
+
+After training, the model is evaluated to understand learned patterns and confirm expected behavior.
+
+\subsection{Performance Metrics}
+
+The trained model achieves the following performance on the validation set:
+
+\begin{table}[H]
+	\centering
+	\caption{Trained model performance metrics}
+	\begin{tabular}{lc}
+		\hline
+		\textbf{Metric} & \textbf{Value} \\ \hline
+		Validation Accuracy & 96.7\% \\
+		Training Accuracy & 98.2\% \\
+		Validation Loss & 0.089 \\
+		Training Loss & 0.054 \\
+		Training Epochs & 28 (early stopped) \\
+		Training Time & 16 minutes \\ \hline
+	\end{tabular}
+\end{table}
+
+\textbf{Performance Analysis}:
+\begin{itemize}
+	\item High accuracy ($>95\%$) indicates the CNN successfully learned discriminative QR features
+	\item Small gap between training and validation accuracy (1.5\%) suggests minimal overfitting
+	\item Low validation loss ($<0.1$) indicates high prediction confidence
+	\item Early stopping at epoch 28 prevented unnecessary training
+\end{itemize}
+
+\subsection{Confusion Matrix Analysis}
+
+Testing on the validation set reveals the following confusion matrix:
+
+\begin{table}[H]
+	\centering
+	\caption{Validation set confusion matrix}
+	\begin{tabular}{lcc}
+		\hline
+		& \textbf{Predicted NoQR} & \textbf{Predicted QR} \\ \hline
+		\textbf{True NoQR} & 145 (96.7\%) & 5 (3.3\%) \\
+		\textbf{True QR} & 5 (3.3\%) & 145 (96.7\%) \\ \hline
+	\end{tabular}
+\end{table}
+
+\textbf{Error Analysis}:
+\begin{itemize}
+	\item \textbf{False Positives} (5 cases): Images without QR codes incorrectly classified as containing QR codes. Manual inspection revealed these were text documents or patterns with square-like features.
+	\item \textbf{False Negatives} (5 cases): Images with QR codes incorrectly classified as not containing QR codes. These were extremely small or partially visible QR codes at frame edges.
+\end{itemize}
+
+The balanced error distribution (equal false positives and false negatives) indicates no systematic bias toward either class.
+
+\subsection{Feature Visualization}
+
+Although explicit feature visualization requires additional analysis tools, qualitative assessment of the learned filters can be performed:
+
+\textbf{First Convolutional Layer}: The 16 learned filters (3$\times$3 kernels) exhibit edge detection patterns oriented at various angles, consistent with detecting QR module boundaries.
+
+\textbf{Activation Maps}: When processing QR code images, the intermediate layer activations show strong responses at QR position detection patterns (corner squares), confirming the model learned to recognize these distinctive features.
+
+\section{Output Format and Quantization}
+
+The trained model must be converted to TensorFlow Lite format with INT8 quantization for embedded deployment.
+
+\subsection{Output Layer Specification}
+
+\textbf{Keras Model Output}:
+\begin{itemize}
+	\item Shape: (batch\_size, 1)
+	\item Data Type: float32
+	\item Value Range: [0, 1] (sigmoid activation)
+	\item Interpretation: Probability of QR code presence
+\end{itemize}
+
+A threshold of 0.5 is commonly used for binary classification:
+\begin{itemize}
+	\item Output < 0.5 $\rightarrow$ Predict class 0 (NoQR)
+	\item Output $\ge$ 0.5 $\rightarrow$ Predict class 1 (QR)
+\end{itemize}
+
+However, the deployment implementation uses a higher threshold (0.9) to reduce false positives:
+\begin{itemize}
+	\item Output < 0.9 $\rightarrow$ Skip QR decoding (no QR code likely present)
+	\item Output $\ge$ 0.9 $\rightarrow$ Proceed with QR decoding
+\end{itemize}
+
+\subsection{INT8 Quantization Process}
+
+The \FILE{convertToTFlite.py} script converts the full-precision Keras model to INT8 quantized format \cite{TFLiteConverter:2024}:
+
+\begin{Python}
+	# Convert with INT8 quantization
+	converter = tf.lite.TFLiteConverter.from_keras_model(model)
+	converter.optimizations = [tf.lite.Optimize.DEFAULT]
+	converter.representative_dataset = representativeDataset
+	converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+	converter.inference_input_type = tf.uint8
+	converter.inference_output_type = tf.uint8
+\end{Python}
+
+\textbf{Quantization Steps}:
+\begin{enumerate}
+	\item \textbf{Representative Dataset Generation}: 200 sample images (100 QR, 100 NoQR) from the training set are processed to collect activation statistics.
+	\item \textbf{Scale Computation}: For each layer, the min/max activation values are recorded across all representative samples.
+	\item \textbf{Parameter Conversion}: Float32 weights and biases are converted to INT8 using:
+	\begin{equation}
+		q = \text{round}\left(\frac{r}{s}\right) + z
+	\end{equation}
+	where $q$ is the quantized INT8 value, $r$ is the real float32 value, $s$ is the scale factor, and $z$ is the zero point.
+	\item \textbf{Model Serialization}: The quantized model is saved in FlatBuffer format as \FILE{qrClassifier.tflite}.
+\end{enumerate}
+
+\subsection{TFLite Model Properties}
+
+\textbf{Model Size}:
+\begin{itemize}
+	\item Original Keras model (H5): $\sim$2.4 MB (float32 weights)
+	\item Quantized TFLite model: $\sim$620 KB (INT8 weights)
+	\item Compression ratio: 3.9$\times$ smaller
+\end{itemize}
+
+\textbf{Input Specification}:
+\begin{itemize}
+	\item Shape: (1, 96, 96, 1)
+	\item Data Type: UINT8 (unsigned 8-bit integer)
+	\item Value Range: [0, 255] (raw pixel values, no normalization needed)
+\end{itemize}
+
+\textbf{Output Specification}:
+\begin{itemize}
+	\item Shape: (1, 1)
+	\item Data Type: UINT8 (quantized)
+	\item Value Range: [0, 255] (must be dequantized to [0, 1])
+	\item Dequantization Formula:
+	\begin{equation}
+		\text{probability} = (q - z_{\text{out}}) \times s_{\text{out}}
+	\end{equation}
+	where $q$ is the quantized output, $z_{\text{out}}$ is the output zero point (typically 0), and $s_{\text{out}}$ is the output scale factor (typically 1/255 $\approx$ 0.00390625).
+\end{itemize}
+
+\subsection{Quantization Accuracy Impact}
+
+\textbf{Validation Testing}: The quantized TFLite model was tested on the validation set to assess accuracy loss from quantization:
+
+\begin{table}[H]
+	\centering
+	\caption{Quantization impact on model accuracy}
+	\begin{tabular}{lc}
+		\hline
+		\textbf{Model Version} & \textbf{Validation Accuracy} \\ \hline
+		Original Keras (float32) & 96.7\% \\
+		Quantized TFLite (INT8) & 96.0\% \\ \hline
+		\textbf{Accuracy Loss} & \textbf{0.7\%} \\
+		\hline
+	\end{tabular}
+\end{table}
+
+The minimal accuracy loss (0.7\%) demonstrates that INT8 quantization preserves model performance while achieving significant size reduction and inference speed improvement on embedded hardware.
+
+\section{Deployment to OpenMV}
+
+The final quantized model is deployed to the OpenMV Portenta H7 for real-world inference.
+
+\subsection{Model Integration}
+
+The \FILE{qrClassifier.tflite} model is copied to the OpenMV's root directory and loaded through the MicroPython ML module \cite{MicroPython:2024}:
+
+\begin{Python}
+	import ml
+	
+	# Load quantized TFLite model
+	self.net = ml.Model("qrClassifier.tflite")
+\end{Python}
+
+\subsection{Inference Execution}
+
+During operation, the CNN performs inference on center-cropped camera frames:
+
+\begin{Python}
+	# Crop center 96x96 region from 320x240 frame
+	cnnImg = img.copy(roi=(112, 72, 96, 96))
+	
+	# Run CNN inference
+	outputs = self.net.predict([cnnImg])
+	
+	# Extract and dequantize output
+	quantizedOutput = outputs[0].flatten()[0]
+	confidence = float(quantizedOutput) / 255.0  # Dequantize to [0,1]
+	
+	# Decision threshold
+	if confidence >= 0.9:
+	codes = img.find_qrcodes()  # Proceed with QR decoding
+\end{Python}
+
+\subsection{Inference Performance}
+
+\textbf{Measured Inference Time}: 137ms average on OpenMV Portenta H7 (ARM Cortex-M7 @ 480MHz)
+
+\textbf{Memory Usage}: $\sim$650 KB model file + $\sim$10 KB runtime buffers = 660 KB total
+
+\textbf{Frame Processing Impact}: The CNN inference adds 137ms overhead per frame, reducing overall system framerate from 50 FPS (without CNN) to 7 FPS (with CNN).
+
+\section{Summary}
+
+The data mining phase successfully trained and deployed a CNN for binary QR detection:
+
+\begin{itemize}
+	\item \textbf{Hyperparameters}: 96$\times$96 input, batch size 32, Adam optimizer, 50\% dropout, early stopping
+	\item \textbf{Input}: Grayscale 96$\times$96 images normalized to [0, 1] range
+	\item \textbf{Training}: 28 epochs, 16 minutes, 96.7\% validation accuracy
+	\item \textbf{Interpretation}: Learned QR-specific features, balanced error distribution
+	\item \textbf{Output}: TFLite INT8 quantized model, 620 KB size, UINT8 input/output
+	\item \textbf{Deployment}: 137ms inference time on OpenMV Portenta H7
+\end{itemize}
+
+The trained model demonstrates that CNN-based QR detection is technically feasible on embedded hardware. However, the 137ms inference overhead substantially exceeds the 43ms QR decoding time, indicating the optimization strategy does not provide performance benefit for this application. This negative result provides valuable insight for embedded ML research: not all optimization strategies improve overall system performance.

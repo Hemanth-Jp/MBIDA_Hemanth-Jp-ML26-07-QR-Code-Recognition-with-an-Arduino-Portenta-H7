@@ -1,0 +1,429 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/16QRCodeDomain.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{QR Codes}
+
+This chapter provides foundational knowledge about QR (Quick Response) codes, their applications, technical specifications, and quality considerations in real-world deployment.
+
+\section{Application}
+
+QR codes are two-dimensional barcodes designed for fast readability and large data capacity \cite{ISO18004:2015}. Originally developed by Denso Wave in 1994 for automotive manufacturing \cite{DensoWave:2024}, QR codes now serve diverse applications across industries.
+
+\subsection{Common Applications}
+
+\textbf{Mobile Payments}: QR codes enable contactless payments in retail environments. Payment platforms like WeChat Pay, Alipay, and UPI generate dynamic QR codes containing transaction information.
+
+\textbf{URL Redirection}: Marketing materials use QR codes to direct users to websites, product pages, or promotional content without manual URL entry.
+
+\textbf{Inventory Management}: Warehouses and logistics systems use QR codes for tracking products, shipments, and equipment throughout supply chains.
+
+\textbf{Authentication}: Two-factor authentication systems display QR codes for secure login credential transfer to mobile authenticator apps.
+
+\textbf{Ticketing}: Event tickets, boarding passes, and public transportation passes embed verification data in QR codes for fast scanning at entry points.
+
+\textbf{Document Tracking}: Government services, healthcare systems, and legal documents use QR codes for verification and record retrieval.
+
+\subsection{Application in This Project}
+
+This project develops an embedded QR scanner for automated inventory tracking using OpenMV Portenta H7 hardware. The system must detect and decode QR codes in  (>5 FPS) under varying lighting conditions without manual intervention.
+
+\section{Problem}
+
+QR codes solve several data transfer and identification challenges that traditional barcodes cannot address.
+
+\subsection{Problems Solved by QR Codes}
+
+\textbf{Large Data Capacity}: QR codes store significantly more data than 1D barcodes. A standard UPC barcode holds only 12 digits, while QR codes can store up to 4,296 alphanumeric characters \cite{ISO18004:2015}.
+
+\textbf{Error Correction}: Built-in Reed-Solomon error correction allows QR codes to remain readable even when partially damaged or obscured. Error correction levels (L, M, Q, H) enable recovery of 7\%, 15\%, 25\%, or 30\% of data respectively \cite{Rouillard:2008}.
+
+\textbf{Omnidirectional Scanning}: Unlike 1D barcodes requiring horizontal alignment, QR codes can be scanned from any angle due to position detection patterns in three corners.
+
+\textbf{Compact Physical Size}: QR codes encode more information in less space. A URL requiring 50 characters fits in a small QR code scannable from several meters away.
+
+\textbf{Fast Recognition}: Position markers enable rapid detection. The "Quick Response" name reflects sub-second decode times compared to multi-second manual data entry.
+
+\subsection{Problem Addressed in This Project}
+
+The project addresses the computational bottleneck of QR detection on resource-constrained embedded systems. Standard QR detection algorithms require 43ms per frame on OpenMV hardware. The research question asks whether CNN pre-filtering can reduce overall processing time by identifying frames likely to contain QR codes before attempting expensive decoding operations.
+
+\section{Data Acquisition}
+
+QR code data acquisition involves optical scanning and image processing to extract encoded information.
+
+\subsection{Acquisition Methods}
+
+\textbf{Mobile Phone Cameras}: Modern smartphones include native QR scanning in camera applications. High-resolution sensors (12+ megapixels) enable scanning from various distances.
+
+\textbf{Dedicated Scanners}: Retail and industrial environments use dedicated 2D barcode scanners with optimized optics, illumination, and processing for rapid throughput.
+
+\textbf{Embedded Image Sensors}: IoT devices and embedded systems use low-power CMOS sensors (VGA to 5MP resolution) for automated QR detection in kiosks, vending machines, and access control systems.
+
+\textbf{Webcams and PC Cameras}: Desktop applications use webcams for QR-based authentication and document verification.
+
+\subsection{Acquisition Pipeline}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={rectangle, draw, minimum width=2.5cm, minimum height=0.8cm, text centered},
+    arrow/.style={->, >=stealth, thick}
+]
+    \node[box] (capture) {Image Capture};
+    \node[box, below of=capture] (preprocess) {Preprocessing};
+    \node[box, below of=preprocess] (detect) {Detection};
+    \node[box, below of=detect] (decode) {Decoding};
+    \node[box, below of=decode] (output) {Data Output};
+    
+    \draw[arrow] (capture) -- (preprocess);
+    \draw[arrow] (preprocess) -- (detect);
+    \draw[arrow] (detect) -- (decode);
+    \draw[arrow] (decode) -- (output);
+    
+    \node[right=0.3cm of capture, text width=3cm, font=\small] {Sensor captures frame};
+    \node[right=0.3cm of preprocess, text width=3cm, font=\small] {Grayscale, resize, enhance};
+    \node[right=0.3cm of detect, text width=3cm, font=\small] {Locate position markers};
+    \node[right=0.3cm of decode, text width=3cm, font=\small] {Extract \& error-correct};
+    \node[right=0.3cm of output, text width=3cm, font=\small] {ASCII/binary payload};
+\end{tikzpicture}
+\caption{QR code data acquisition pipeline}
+\end{figure}
+
+\subsection{Acquisition in This Project}
+
+This project uses the Himax HM01B0 QVGA sensor (320×240 grayscale) on OpenMV Portenta H7. Images are captured at 50 FPS, center-cropped to 96×96 pixels for CNN input, and processed through OpenMV's \texttt{img.find\_qrcodes()} function based on the quirc library.
+
+\section{Data Quantity}
+
+QR code data capacity varies by version, error correction level, and encoding mode \cite{ISO18004:2015}.
+
+\subsection{QR Code Versions}
+
+QR codes range from Version 1 to Version 40, with each version adding 4 modules per side:
+
+\begin{itemize}
+    \item Version 1: 21×21 modules
+    \item Version 2: 25×25 modules
+    \item Version 10: 57×57 modules
+    \item Version 40: 177×177 modules
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.8]
+    % Version 1 (21x21)
+    \draw[thick] (0,0) rectangle (2.1,2.1);
+    \draw[fill=black] (0,0) rectangle (0.7,0.7);
+    \draw[fill=black] (1.4,0) rectangle (2.1,0.7);
+    \draw[fill=black] (0,1.4) rectangle (0.7,2.1);
+    \node[below] at (1.05,-0.3) {Version 1};
+    \node[below] at (1.05,-0.6) {21×21};
+    
+    % Version 5 (37x37)
+    \draw[thick] (3.5,0) rectangle (7.2,3.7);
+    \draw[fill=black] (3.5,0) rectangle (4.6,1.1);
+    \draw[fill=black] (6.1,0) rectangle (7.2,1.1);
+    \draw[fill=black] (3.5,2.6) rectangle (4.6,3.7);
+    \node[below] at (5.35,-0.3) {Version 5};
+    \node[below] at (5.35,-0.6) {37×37};
+    
+    % Version 10 (57x57)
+    \draw[thick] (8.5,0) rectangle (14.2,5.7);
+    \draw[fill=black] (8.5,0) rectangle (10.0,1.5);
+    \draw[fill=black] (12.7,0) rectangle (14.2,1.5);
+    \draw[fill=black] (8.5,4.2) rectangle (10.0,5.7);
+    \node[below] at (11.35,-0.3) {Version 10};
+    \node[below] at (11.35,-0.6) {57×57};
+\end{tikzpicture}
+\caption{QR code size comparison across versions}
+\end{figure}
+
+\subsection{Data Capacity by Version}
+
+\begin{table}[H]
+\centering
+\caption{QR code data capacity (alphanumeric mode, ECC Level M)}
+\begin{tabular}{cccc}
+\hline
+\textbf{Version} & \textbf{Modules} & \textbf{Capacity (chars)} & \textbf{Example Use} \\ \hline
+1 & 21×21 & 20 & Short codes \\
+5 & 37×37 & 108 & URLs \\
+10 & 57×57 & 271 & Long URLs, text \\
+20 & 97×97 & 858 & Paragraphs \\
+40 & 177×177 & 2,953 & Documents \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Error Correction Levels}
+
+Error correction reduces usable capacity but increases reliability:
+
+\begin{table}[H]
+\centering
+\caption{Error correction levels and capacity impact}
+\begin{tabular}{cccc}
+\hline
+\textbf{Level} & \textbf{Recovery} & \textbf{V1 Capacity} & \textbf{V10 Capacity} \\ \hline
+L (Low) & 7\% & 25 chars & 346 chars \\
+M (Medium) & 15\% & 20 chars & 271 chars \\
+Q (Quartile) & 25\% & 16 chars & 213 chars \\
+H (High) & 30\% & 10 chars & 154 chars \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Data Quantity in This Project}
+
+This project tests QR codes from Version 1 to Version 10, covering typical use cases. Test payloads follow the format "V[version][ECC]:[data]" (e.g., "V05M:AAABBBCCC"). Higher versions (>10) exceed the 320×240 sensor resolution, resulting in detection failures.
+
+\section{Data Quality}
+
+QR code readability depends on multiple quality factors affecting optical recognition \cite{Tribak:2018}.
+
+\subsection{Quality Factors}
+
+\textbf{Print Quality}: Sharp module boundaries and uniform black/white contrast ensure reliable detection. Minimum recommended module size is 4×4 pixels at the sensor.
+
+\textbf{Lighting Conditions}: Adequate illumination without glare or shadows. Overexposure washes out modules, underexposure reduces contrast. Optimal range: 200-800 lux for most sensors.
+
+\textbf{Viewing Angle}: QR codes tolerate angles up to 45° from perpendicular. Extreme angles cause perspective distortion, making position markers difficult to detect.
+
+\textbf{Distance}: Scanning distance must match sensor resolution and QR code physical size. Too close causes blur, too far reduces module resolution below detection threshold.
+
+\textbf{Surface Condition}: Flat, matte surfaces provide best results. Curved, glossy, or reflective surfaces cause distortion and glare.
+
+\textbf{Damage and Occlusion}: Error correction handles partial damage, but only up to the specified percentage. Multiple damaged areas may exceed recovery limits.
+
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{../../Images/16QRCodeDomain/QRqualityComparison}
+	\caption{QR code quality variations}
+	\label{fig:qrqualitycomparison}
+\end{figure}
+
+\subsection{Quality Assessment Metrics}
+
+\textbf{Module Size}: Measured in pixels, minimum 4×4 for reliable detection
+
+\textbf{Contrast Ratio}: Intensity difference between black and white modules, minimum 40\% recommended
+
+\textbf{Edge Sharpness}: Blur metric, affects position marker detection
+
+\textbf{Decode Success Rate}: Percentage of successful reads across multiple scan attempts
+
+\subsection{Quality Considerations in This Project}
+
+Training data quality was verified through manual inspection of 50 random samples. Images with excessive blur (>20 pixels edge blur), insufficient contrast (<100 intensity difference), or ambiguous QR presence were excluded. The 96×96 center crop ensures QR codes occupy 70-90\% of the frame for optimal detection.
+
+\section{Data Relevance}
+
+QR code data relevance depends on appropriate version selection and error correction for the intended use case.
+
+\subsection{Version Selection}
+
+\textbf{Payload Size Matching}: Select minimum version that accommodates data. Oversized versions waste space and reduce physical readability.
+
+\textbf{Physical Constraints}: Consider printing size and scanning distance. Version 40 QR codes require either large print size or high-resolution scanners.
+
+\textbf{Aesthetic Considerations}: Smaller versions (1-10) integrate better into product packaging and marketing materials.
+
+\subsection{Error Correction Selection}
+
+\textbf{ECC Level L (7\%)}: Clean environments with controlled printing and scanning conditions
+
+\textbf{ECC Level M (15\%)}: Standard use cases balancing capacity and reliability (recommended default)
+
+\textbf{ECC Level Q (25\%)}: Outdoor signage, industrial environments with potential contamination
+
+\textbf{ECC Level H (30\%)}: Critical applications where damage likely (construction sites, vehicle tracking)
+
+\subsection{Encoding Mode Selection}
+
+\textbf{Numeric}: 0-9 only, highest density (3.3 bits per char)
+
+\textbf{Alphanumeric}: 0-9, A-Z, space, and symbols, good density (5.5 bits per char)
+
+\textbf{Byte}: Arbitrary binary data, lower density (8 bits per char)
+
+\textbf{Kanji}: Japanese characters, efficient for Kanji text (13 bits per char)
+
+\subsection{Relevance in This Project}
+
+Test QR codes use alphanumeric mode with ECC Level M, representing typical inventory/tracking applications. Versions 1-10 cover the practical range for the 320×240 sensor resolution. Payloads encode version and ECC level explicitly (e.g., "V05M:DATA") for benchmark verification.
+
+\section{Outliers}
+
+QR code outliers represent edge cases that challenge standard detection algorithms.
+
+\subsection{Types of Outliers}
+
+\textbf{Partial Visibility}: QR codes truncated by frame boundaries, requiring detection from incomplete position markers.
+
+\textbf{Extreme Scaling}: Very small QR codes (<30×30 pixels total) or very large codes (>80\% of frame) deviating from typical 50-70\% coverage.
+
+\textbf{Severe Damage}: Physical damage exceeding error correction capacity (>30\% for ECC H) but still containing recognizable patterns.
+
+\textbf{Inverted Colors}: White modules on black background instead of standard black-on-white. Some decoders handle inversion, others fail.
+
+\textbf{Unconventional Placement}: QR codes on curved surfaces, rotated >45°, or embedded in complex backgrounds.
+
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{../../Images/16QRCodeDomain/QRoutlierExamples}
+	\caption{QR code outlier examples}
+	\label{fig:qroutlierexamples}
+\end{figure}
+
+\subsection{Outlier Handling Strategies}
+
+\textbf{Multi-Frame Scanning}: Accumulate data from multiple partial views to reconstruct complete QR code
+
+\textbf{Preprocessing Enhancement}: Apply adaptive thresholding, contrast enhancement, and denoising to improve outlier readability
+
+\textbf{Fallback Decoders}: Use multiple detection algorithms (OpenCV, pyzbar, qreader) as sequential fallbacks
+
+\textbf{User Feedback}: Guide users to reposition or improve lighting when outliers detected
+
+\subsection{Outliers in This Project}
+
+During data collection, approximately 50 outlier images were excluded: 20 with excessive blur (motion blur >30 pixels), 15 with incorrect focus (background sharp, QR blurred), 10 with ambiguous QR presence (partial codes at frame edge), and 5 duplicate captures. These outliers would confuse the CNN classifier and were removed during preprocessing.
+
+\section{Anomalies}
+
+QR code anomalies represent invalid or corrupted data that violates QR specification standards.
+
+\subsection{Types of Anomalies}
+
+\textbf{Invalid Format}: Images containing patterns resembling QR codes but lacking valid structure (missing timing patterns, incorrect alignment patterns).
+
+\textbf{Corrupted Error Correction}: QR codes with valid structure but error correction blocks corrupted beyond recovery, resulting in decode failures despite successful position marker detection.
+
+\textbf{Wrong Encoding}: Data encoded in unexpected format (e.g., Kanji mode when UTF-8 expected), causing decoder misinterpretation.
+
+\textbf{Version Mismatch}: Format information indicating one version while module count matches different version, indicating generation errors.
+
+\textbf{Checksum Failures}: Reed-Solomon error correction detects uncorrectable errors, indicating data corruption exceeding ECC capacity.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.5]
+		% 1. Valid QR structure
+		\draw[thick] (0,0) rectangle (5,5);
+		\draw[fill=black] (0,0) rectangle (1.5,1.5);
+		\draw[fill=black] (3.5,0) rectangle (5,1.5);
+		\draw[fill=black] (0,3.5) rectangle (1.5,5);
+		\node[below] at (2.5,-0.5) {Valid QR};
+		
+		% 2. Anomaly: Missing position marker
+		\draw[thick] (7,0) rectangle (12,5);
+		\draw[fill=black] (7,0) rectangle (8.5,1.5);
+		\draw[fill=black] (10.5,0) rectangle (12,1.5);
+		% Missing top-left marker
+		\node[below] at (9.5,-0.5) {Missing Marker};
+		
+		% 3. Anomaly: Corrupted data area
+		\draw[thick] (14,0) rectangle (19,5);
+		\draw[fill=black] (14,0) rectangle (15.5,1.5);
+		\draw[fill=black] (17.5,0) rectangle (19,1.5);
+		\draw[fill=black] (14,3.5) rectangle (15.5,5);
+		
+		% Manual "Hatching" (No library needed)
+		\begin{scope}
+			\clip (16,1.7) rectangle (18.5,4.2); % Keeps lines inside this box
+			\foreach \i in {-2, -1.6, ..., 3}
+			\draw[thin] (16+\i, 1.7) -- (16+\i+2, 4.2);
+		\end{scope}
+		\draw (16,1.7) rectangle (18.5,4.2); % Draw the border of the corrupted area
+		
+		\node[below] at (16.5,-0.5) {Corrupted Data};
+	\end{tikzpicture}
+	\caption{QR code anomaly patterns}
+\end{figure}
+
+\subsection{Anomaly Detection}
+
+\textbf{Structure Validation}: Verify presence and positioning of required elements (position markers, timing patterns, alignment patterns)
+
+\textbf{Format Information Check}: Validate format bits indicating version and ECC level match actual module count
+
+\textbf{Error Correction Validation}: Attempt Reed-Solomon error correction and report uncorrectable errors
+
+\textbf{Payload Validation}: Check decoded data against expected format (URL regex, numeric-only for codes, etc.)
+
+\subsection{Anomalies in This Project}
+
+Five labeling anomalies were discovered during dataset validation: three images labeled "QR" contained non-QR patterns (DataMatrix codes misidentified as QR), and two images labeled "NoQR" actually contained small QR codes in background. Cross-validation with 100 randomly sampled images from each class identified these errors, which were corrected before training. Additionally, content distribution analysis revealed unusual but valid samples (QR codes on screens, reflective surfaces) that were retained as they represent realistic deployment scenarios.
+
+\section{QR Code Types and Variations}
+
+Beyond standard QR codes, several variations exist for specialized applications.
+
+\subsection{QR Code Model 1 vs Model 2}
+
+\textbf{Model 1 (Original)}: Developed in 1994, supports Versions 1-14 (21×21 to 73×73 modules). Limited adoption due to smaller capacity.
+
+\textbf{Model 2 (Current Standard)}: Introduced in 2000, supports Versions 1-40 (21×21 to 177×177 modules). Includes alignment patterns for improved detection at larger sizes. ISO/IEC 18004 standard \cite{ISO18004:2015}.
+
+\begin{table}[H]
+\centering
+\caption{QR Code Model comparison}
+\begin{tabular}{lcc}
+\hline
+\textbf{Feature} & \textbf{Model 1} & \textbf{Model 2} \\ \hline
+Max Version & 14 & 40 \\
+Max Modules & 73×73 & 177×177 \\
+Max Capacity (alphanumeric) & 468 chars & 2,953 chars \\
+Alignment Patterns & No & Yes \\
+Current Standard & No & Yes (ISO 18004) \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Micro QR Codes}
+
+Smaller QR codes for applications with limited space:
+\begin{itemize}
+    \item Only one position detection pattern (top-left corner)
+    \item Versions M1-M4 (11×11 to 17×17 modules)
+    \item Capacity: 5 to 35 characters (alphanumeric)
+    \item Use cases: Electronic components, small parts tracking
+\end{itemize}
+
+\subsection{Other QR Code Variants}
+
+\textbf{iQR Code}: Rectangular QR codes (not square), optimized for limited width/height
+
+\textbf{SQRC (Secure QR)}: Private data area requiring special reader authentication
+
+\textbf{Frame QR}: QR codes with customizable central canvas area for logos/images
+
+\textbf{LogoQ}: Similar to Frame QR, allows brand logo integration while maintaining readability
+
+\subsection{QR Code Types in This Project}
+
+This project focuses exclusively on QR Code Model 2, the current ISO standard, as it represents 99\% of deployed QR codes. Versions 1-10 are tested as they cover typical applications and match hardware sensor resolution constraints.
+
+\section{Further Reading}
+
+\textbf{Standards and Specifications}:
+\begin{itemize}
+    \item ISO/IEC 18004:2015 - QR Code Bar Code Symbology Specification \cite{ISO18004:2015}
+    \item Denso Wave QR Code Specifications \cite{DensoWave:2024}
+\end{itemize}
+
+\textbf{Technical References}:
+\begin{itemize}
+    \item Rouillard, J. (2008). Contextual QR Codes \cite{Rouillard:2008}
+    \item Tribak, H. et al. (2018). QR Code Recognition Based on Image Processing \cite{Tribak:2018}
+\end{itemize}
+
+\section{Summary}
+
+QR codes provide versatile two-dimensional data encoding with applications spanning mobile payments, inventory management, authentication, and document tracking. Version selection (1-40) and error correction levels (L, M, Q, H) balance capacity and reliability. Quality factors including print resolution, lighting, viewing angle, and damage affect detection success. Outliers (partial visibility, extreme damage) and anomalies (invalid format, corrupted data) require robust handling strategies. This project uses Model 2 QR codes Versions 1-10 with ECC Level M for embedded detection research.

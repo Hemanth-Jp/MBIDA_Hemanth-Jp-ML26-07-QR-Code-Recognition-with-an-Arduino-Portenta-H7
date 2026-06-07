@@ -1,0 +1,61 @@
+\doxysection{Hardware\+Test.\+py}
+\hypertarget{_hardware_test_8py_source}{}\label{_hardware_test_8py_source}\index{Testing/HardwareTest.py@{Testing/HardwareTest.py}}
+\mbox{\hyperlink{_hardware_test_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00001}\mbox{\hyperlink{namespace_hardware_test}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00002}00002\ \textcolor{stringliteral}{Ultra\ Simple\ Portenta\ H7\ Test}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00003}00003\ \textcolor{stringliteral}{Just\ initialize\ and\ verify\ -\/\ no\ saving}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00004}00004\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00006}00006\ \textcolor{keyword}{import}\ sensor}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00007}00007\ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00008}00008\ \textcolor{keyword}{import}\ network}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00009}00009\ \textcolor{keyword}{from}\ pyb\ \textcolor{keyword}{import}\ LED}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00011}00011\ \textcolor{comment}{\#\ UPDATE\ THESE}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00012}\mbox{\hyperlink{namespace_hardware_test_abfc6499e813ad9688528de2ea81ed2e8}{00012}}\ WIFI\_SSID\ =\ \textcolor{stringliteral}{"{}YOUR\_WIFI\_NAME"{}}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00013}\mbox{\hyperlink{namespace_hardware_test_aa358db61bb3d6c878e6fa46f7c62745e}{00013}}\ WIFI\_PASSWORD\ =\ \textcolor{stringliteral}{"{}YOUR\_WIFI\_PASSWORD"{}}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00015}00015\ print(\textcolor{stringliteral}{"{}\(\backslash\)n===\ HARDWARE\ TEST\ ===\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00017}00017\ \textcolor{comment}{\#\ 1.\ LED\ TEST}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00018}00018\ print(\textcolor{stringliteral}{"{}1.\ LED..."{}})}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00019}\mbox{\hyperlink{namespace_hardware_test_a765b45cc02491df61c436820f007562e}{00019}}\ led\_r\ =\ LED(1)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00020}\mbox{\hyperlink{namespace_hardware_test_a3cce78c59950926cc772f6911e1f3b2c}{00020}}\ led\_g\ =\ LED(2)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00021}\mbox{\hyperlink{namespace_hardware_test_a49ca7c70c95e04db6195619a5d55ba5c}{00021}}\ led\_b\ =\ LED(3)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00022}00022\ led\_r.on()}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00023}00023\ time.sleep\_ms(300)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00024}00024\ led\_r.off()}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00025}00025\ led\_g.on()}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00026}00026\ time.sleep\_ms(300)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00027}00027\ led\_g.off()}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00028}00028\ print(\textcolor{stringliteral}{"{}\ \ \ OK\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00030}00030\ \textcolor{comment}{\#\ 2.\ CAMERA\ TEST\ -\/\ just\ init}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00031}00031\ print(\textcolor{stringliteral}{"{}2.\ CAMERA..."{}})}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00032}00032\ sensor.reset()}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00033}00033\ sensor.set\_pixformat(sensor.GRAYSCALE)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00034}00034\ sensor.set\_framesize(sensor.QVGA)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00035}\mbox{\hyperlink{namespace_hardware_test_ab9918277894408f80e698aac4d136d3a}{00035}}\ sensor.skip\_frames(time=500)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00036}00036\ print(\textcolor{stringliteral}{"{}\ \ \ OK\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00038}00038\ \textcolor{comment}{\#\ 3.\ WIFI\ TEST}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00039}00039\ print(\textcolor{stringliteral}{"{}3.\ WIFI..."{}})}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00040}00040\ \textcolor{keywordflow}{if}\ WIFI\_SSID\ !=\ \textcolor{stringliteral}{"{}YOUR\_WIFI\_NAME"{}}:}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00041}\mbox{\hyperlink{namespace_hardware_test_a0d013260165301c53999c8ac8823ed30}{00041}}\ \ \ \ \ wlan\ =\ network.WLAN(network.STA\_IF)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00042}00042\ \ \ \ \ wlan.active(\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00043}00043\ \ \ \ \ wlan.connect(WIFI\_SSID,\ WIFI\_PASSWORD)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00044}00044\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00045}00045\ \ \ \ \ \textcolor{keywordflow}{for}\ i\ \textcolor{keywordflow}{in}\ range(10):}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ wlan.isconnected():}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00047}00047\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ \ OK\ -\/\ \{wlan.ifconfig()[0]\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00048}00048\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break}}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00049}00049\ \ \ \ \ \ \ \ \ time.sleep(1)}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00050}00050\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00051}00051\ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}\ \ \ FAILED\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00052}00052\ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00053}00053\ \ \ \ \ print(\textcolor{stringliteral}{"{}\ \ \ SKIPPED\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{_hardware_test_8py_source_l00055}00055\ print(\textcolor{stringliteral}{"{}===\ DONE\ ==="{}})}
+
+\end{DoxyCode}

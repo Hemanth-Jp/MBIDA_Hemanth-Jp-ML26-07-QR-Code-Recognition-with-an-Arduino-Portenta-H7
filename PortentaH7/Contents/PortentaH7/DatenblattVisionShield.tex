@@ -1,0 +1,31 @@
+%%%%%%
+%
+% $Autor: Wings $
+% $Datum: 2020-01-18 11:15:45Z $
+% $Pfad: WuSt/Skript/Produktspezifikation/powerpoint/ImageProcessing.tex $
+% $Version: 4620 $
+%
+%%%%%%
+
+
+\chapter{Datenblätter Arduino Vision Shield}
+
+
+\newcounter{VScounter}
+\setcounter{VScounter}{1}
+
+\whiledo {\value{VScounter} < 4}
+{
+	\includegraphics[width=1\textwidth,page=\theVScounter]{../../../MLbib/Arduino/PortentaH7/ARD_SHD_ASX0002X_DATASHEET.pdf}
+	\stepcounter{VScounter}
+	\newpage
+}
+
+\setcounter{VScounter}{1}
+
+\whiledo {\value{VScounter} < 18}
+{
+	\includegraphics[width=1\textwidth,page=\theVScounter]{../../../MLbib/Arduino/PortentaH7/ASX00021-ASX00026-DB_EN.pdf}
+	\stepcounter{VScounter}
+	\newpage
+}

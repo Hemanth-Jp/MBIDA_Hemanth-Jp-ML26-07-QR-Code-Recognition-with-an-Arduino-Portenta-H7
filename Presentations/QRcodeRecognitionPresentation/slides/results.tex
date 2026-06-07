@@ -1,0 +1,297 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2026-01-04 15:37:29Z $
+% $Pfad: GitHub/ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/Presentations/QRcodeRecognitionPresentation/slides/results.tex $
+% $Version: 1 $
+%
+% $Project: ML26-07 QR code Recognition with an Arduino Portenta H7 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\Mysection{Results}
+
+\STANDARD{Overall Library Performance Ranking}
+{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{images/results/librarySpeedRanking.png}
+  \end{figure}
+  
+  \vspace{1.5em}
+  
+  \begin{itemize}
+    \item \textbf{Fastest:} OpenCV (36.0 ms) -- but limited version support \cite{OpenCV:2024}
+    \item \textbf{OpenMV Performance:} CNN-OpenMV (40.2 ms) faster than standard OpenMV (43.3 ms) \cite{OpenMV:2024}
+    \item \textbf{Desktop Comparison:} pyzbar (55.9 ms), qreader (271.1 ms) significantly slower \cite{Pyzbar:2024,QReader:2024}
+  \end{itemize}
+}
+
+\STANDARD{CNN Impact on OpenMV: Time Breakdown}
+{
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{figure}[H]
+        \centering
+        \includegraphics[width=1.2\textwidth]{images/results/openmvCnnComparison.png}
+      \end{figure}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \begin{figure}[H]
+        \centering
+        \includegraphics[width=1.2\textwidth]{images/results/openmvTimeBreakdown.png}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  
+  \vspace{0.3em}
+  
+  \textbf{Key Findings:} \cite{TFLite:2024}
+  \begin{itemize}
+    \item \textbf{CNN adds 137ms detection overhead per frame}
+    \item Total time with CNN: 177ms (detection + decode)
+    \item \textbf{Critical Result:} 309\% increase in processing time vs.\ standard mode
+    \item \textbf{Framerate impact:} 50 FPS → 7 FPS (86\% reduction)
+    \item \textbf{Conclusion:} CNN overhead exceeds operation being optimized
+  \end{itemize}
+}
+
+\STANDARD{Success Rate Across QR Versions}
+{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{images/results/performanceSuccessByVersion.png}
+  \end{figure}
+  
+  \vspace{1.5em}
+  
+  \begin{itemize}
+    \item \textbf{pyzbar \& qreader:} Perfect success across all versions 1-40
+    \item \textbf{OpenCV:} Limited to versions 1-31 (fails on higher versions)
+    \item \textbf{OpenMV:} Successfully decodes versions 1-7 (real-world camera constraints)
+  \end{itemize}
+}
+
+\STANDARD{Decode Time Trends by QR Version}
+{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{images/results/performanceTimeByVersion.png}
+  \end{figure}
+  
+  \vspace{-0.5em}
+  
+  \textbf{Observations:}
+  \begin{itemize}
+    \item OpenMV/CNN-OpenMV: Relatively stable (35-50ms) for versions 1-7
+    \item OpenCV \& pyzbar: Gradual increase with version complexity
+    \item qreader: High variability (200-500ms range) across all versions
+  \end{itemize}
+}
+
+\STANDARD{Performance by Error Correction Level}
+{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/results/performanceTimeByEcc.png}
+  \end{figure}
+  
+  \vspace{2.5em}
+  
+  \begin{itemize}
+    \item \textbf{Finding:} ECC level has minimal impact on decode time for most libraries
+    \item OpenMV: Consistent ~40-45ms across all ECC levels (L/M/Q/H)
+    \item qreader: Significantly slower but also unaffected by ECC level
+  \end{itemize}
+}
+
+\STANDARD{Detailed Analysis: pyzbar Heatmap}
+{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/results/heatmapPyzbar.png}
+  \end{figure}
+  
+  \vspace{-0.5em}
+  
+  \begin{itemize}
+    \item Most versions: 10-80ms (fast and consistent)
+    \item Outliers: V21-L (187ms), V31-M (426ms) -- specific version anomalies
+    \item Generally reliable performance across ECC levels
+  \end{itemize}
+}
+
+\STANDARD{Detailed Analysis: qreader Heatmap}
+{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/results/heatmapQreader.png}
+  \end{figure}
+  
+  \vspace{-0.5em}
+  
+  \begin{itemize}
+    \item Slowest overall library (200-800ms range)
+    \item Extreme outliers: V7-H (611ms), V29-L (824ms)
+    \item ML-based approach trades speed for robustness (handles difficult codes)
+  \end{itemize}
+}
+
+\STANDARD{Detailed Analysis: OpenCV Heatmap}
+{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/results/heatmapOpencv.png}
+  \end{figure}
+  
+  \vspace{-0.5em}
+  
+  \begin{itemize}
+    \item \textbf{Fastest library:} Most cells \textless{}  50ms (excellent performance)
+    \item \textbf{Coverage limitation:} Missing data for versions greater than 31
+    \item Sparse failures even in supported version range (reliability concerns)
+  \end{itemize}
+}
+
+\STANDARD{Detailed Analysis: OpenMV Heatmap}
+{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/results/heatmapOpenmv.png}
+  \end{figure}
+  
+  \vspace{-0.5em}
+  
+  \begin{itemize}
+    \item \textbf{Coverage:} Versions 1-7 only (hardware/camera limitations)
+    \item \textbf{Performance:} Consistent 35-50ms across supported versions
+    \item \textbf{Outlier:} V7-H (70ms) -- highest ECC level on largest supported version
+  \end{itemize}
+}
+
+\STANDARD{Detailed Analysis: CNN-OpenMV Heatmap}
+{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{images/results/heatmapCnnOpenmv.png}
+  \end{figure}
+  
+  \vspace{-0.5em}
+  
+  \begin{itemize}
+    \item \textbf{Similar coverage:} Versions 1-6 (CNN doesn't extend version support)
+    \item \textbf{Decode time:} 34-48ms (comparable to standard OpenMV)
+    \item \textbf{Key insight:} CNN adds intelligence (pre-filtering) without degrading decode speed
+  \end{itemize}
+}
+
+\STANDARD{Key Results Summary}
+{
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Performance Hierarchy}
+      \begin{enumerate}
+        \item OpenCV: $\sim$36ms (fastest)
+        \item CNN-OpenMV: $\sim$40.2ms
+        \item OpenMV \texttt{img.find\_qrcodes()} : $\sim$43.3ms
+        \item pyzbar: $\sim$55.9ms
+        \item qreader: $\sim$271.1ms (slowest)
+      \end{enumerate}
+      
+      \vspace{0.5em}
+      
+      \textbf{Version Support}
+      \begin{itemize}
+        \item pyzbar/qreader: V1-40 (full)
+        \item OpenCV: V1-31
+        \item OpenMV \texttt{img.find\_qrcodes()} : V1-7 (camera-limited)
+      \end{itemize}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \textbf{CNN Impact Analysis}
+      \begin{itemize}
+        \item Detection overhead: $\sim$ +137ms
+        \item \textcolor{green}{Benefit:} Skips empty frames
+        \item \textcolor{red}{Cost:} Total $\sim$ 177ms when QR present
+        \item \textbf{Optimal use case:} Intermittent QR scanning
+      \end{itemize}
+      
+      \vspace{0.5em}
+      
+      \textbf{ECC \& Version Effects}
+      \begin{itemize}
+        \item ECC level: Minimal impact
+        \item Version: Gradual increase (desktop)
+        \item OpenMV \texttt{img.find\_qrcodes()} : Stable in V1-7 range
+      \end{itemize}
+    \end{column}
+  \end{columns}
+}
+
+\STANDARD{Conclusions}
+{
+  \textbf{Research Contributions}
+  
+  \vspace{0.5em}
+  
+  \begin{itemize}
+    \item \textbf{Successful CNN deployment} on microcontroller-class hardware
+    \begin{itemize}
+      \item INT8 quantization reduced model to ~600-700KB \cite{TFLite:2024}
+      \item Maintained \textgreater 90\% classification accuracy
+      \item Demonstrates complete embedded ML pipeline
+    \end{itemize}
+    
+    \vspace{0.3em}
+    
+    \item \textbf{Optimization hypothesis NOT validated}
+    \begin{itemize}
+      \item CNN overhead (137ms) exceeds \texttt{img.find\_qrcodes()} time (40ms)
+      \item 309\% increase in total processing time
+      \item 86\% reduction in framerate (50 FPS → 7 FPS)
+      \item \textbf{Key insight:} Pre-filtering fails when inference cost \textgreater\ operation cost
+    \end{itemize}
+    
+    \vspace{0.3em}
+    
+    \item \textbf{Comprehensive benchmarking framework}
+    \begin{itemize}
+      \item 903 test scans across 165 unique QR codes
+      \item Systematic comparison with 4 desktop libraries
+      \item Methodologically rigorous: acknowledges cross-platform testing limitations
+    \end{itemize}
+  \end{itemize}
+  
+  \vspace{0.5em}
+  
+  \textbf{Value of Negative Results}
+  \begin{itemize}
+    \item Demonstrates what does NOT work and why
+    \item Informs future embedded ML optimization strategies
+    \item Emphasizes importance of measuring inference overhead before deployment
+  \end{itemize}
+  
+  \vspace{3.5em}
+  
+  \textbf{Limitations }
+\begin{itemize}
+	\item Version support limited by camera optics (V1-7), not quirc algorithm
+	\item Cross-platform comparisons reflect deployment scenarios, not pure algorithmic efficiency
+	
+	  \vspace{3.5em}
+	  
+	  
+	\item \textbf{Future Work:}
+	\begin{itemize}
+		\item \textbf{Faster CNN Architectures:} Explore ultra-lightweight models (MobileNet-V3, EfficientNet-Lite) to reduce inference time below 40ms threshold
+		\item \textbf{Hardware Acceleration:} Investigate platforms with dedicated NPU/TPU for <10ms CNN inference
+		\item \textbf{ROI Detection Alternative:} Traditional computer vision (edge detection, contour finding) may be faster than CNN for QR localization
+		\item \textbf{Hybrid Approach:} Use CNN only every N frames, not every frame
+		\item \textbf{Alternative Optimization:} Focus on improving \texttt{img.find\_qrcodes()} directly rather than pre-filtering
+	\end{itemize}
+\end{itemize}
+}

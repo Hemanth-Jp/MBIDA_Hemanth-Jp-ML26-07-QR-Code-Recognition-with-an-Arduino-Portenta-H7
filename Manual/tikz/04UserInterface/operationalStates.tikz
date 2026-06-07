@@ -1,0 +1,10 @@
+% Ensure \usetikzlibrary{positioning} is in your preamble
+\begin{tikzpicture}[node distance=2cm, auto]
+	% Define styles to keep the code clean and fix the LR mode error
+	\tikzstyle{state} = [rectangle, draw, minimum width=3cm, minimum height=1cm, text centered, align=center]
+	
+	\node[state, fill=blue!20] (op1) {Operational\\States};
+	\node[state, fill=red!20, right=3cm of op1] (op2) {Error\\States};
+	
+	\draw[->, thick] (op1) -- (op2) node[midway, above, font=\small, align=center] {State\\transitions};
+\end{tikzpicture}

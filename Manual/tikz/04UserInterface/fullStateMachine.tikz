@@ -1,0 +1,13 @@
+\begin{tikzpicture}[node distance=2.5cm, auto,
+    state/.style={circle, draw, minimum size=1.5cm, text centered, font=\small}]
+    
+    \node[state, fill=blue!20] (start) {Start};
+    \node[state, fill=green!20, right=of start] (ready) {Ready};
+    \node[state, fill=white, draw=black, below=of ready] (upload) {Upload};
+    \node[state, fill=cyan!40, left=of upload] (lock) {Lockout};
+    
+    \draw[->, thick] (start) -- (ready);
+    \draw[->, thick] (ready) -- (upload);
+    \draw[->, thick] (upload) -- (lock);
+    \draw[->, thick] (lock) -- (ready);
+\end{tikzpicture}

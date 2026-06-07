@@ -1,0 +1,209 @@
+%%%
+%
+% $Autor: Srikanth $
+% $Datum: 2025-11-14 $
+% $Dateiname: 
+% $Version: 4620 $
+%
+% !TeX spellcheck = GB
+% !TeX program = pdflatex
+% !TeX encoding = utf8
+%
+%%%
+
+\chapter{\textcolor{red}{Package \PYTHON{pyzbar}}}
+
+\index{pyzbar}
+
+% ----------------------------------------------------------
+\section{Introduction}
+\index{pyzbar!Introduction}
+
+\PYTHON{pyzbar} is a Python wrapper around the ZBar library for reading 
+1D barcodes and 2D symbols such as QR codes. It supports multiple image formats 
+and integrates with popular Python imaging frameworks such as PIL, OpenCV, 
+\PYTHON{numpy} ndarrays, and raw byte buffers.
+
+Pyzbar is widely used in QR code detection systems due to its speed and 
+reliability. Studies such as \cite{Ferano:2022} demonstrate its role in image 
+pre-processing workflows for rectifying QR code datasets, while \cite{Deepika:2022} 
+shows its use in automated QR code decoding pipelines integrated with YOLO object 
+detectors. The official package documentation \cite{Hudson:2022} further confirms 
+its compatibility, pure-Python accessibility, and broad platform support.
+
+% ----------------------------------------------------------
+\section{Description}
+\index{pyzbar!Description}
+
+Key features of \PYTHON{pyzbar} include:
+
+\begin{itemize}
+    \item \textbf{Pure Python binding} to the ZBar scanner engine.
+    \item \textbf{Support for multiple image sources:}
+    \begin{itemize}
+        \item \PYTHON{PIL.Image}
+        \item \PYTHON{numpy.ndarray} (e.g., via OpenCV)
+        \item Raw \PYTHON{bytes} with provided width/height
+    \end{itemize}
+    \item \textbf{Automatic decoding of:}
+    \begin{itemize}
+        \item QR Codes
+        \item CODE128
+        \item EAN, UPC
+        \item Other 1D/2D ZBar-supported symbols
+    \end{itemize}
+    \item \textbf{Access to metadata:} bounding box, polygon vertices, orientation, quality.
+    \item \textbf{Cross-platform support} (Windows wheels bundle ZBar).
+\end{itemize}
+
+In QR detection workflows, pyzbar is commonly used after image enhancement and 
+localization steps. For example, preprocessing such as grayscale, binarization, or 
+Gaussian blur significantly improves pyzbar detection accuracy \cite{Ferano:2022} 
+:contentReference[oaicite:3]{index=3}.
+
+% ----------------------------------------------------------
+\section{Installation}
+\index{pyzbar!Installation}
+
+Install pyzbar:
+
+\SHELL{pip install pyzbar}
+
+On macOS, ZBar may be installed via:
+
+\SHELL{brew install zbar}
+
+On Linux:
+
+\SHELL{sudo apt-get install libzbar0}
+
+Windows wheels ship with ZBar pre-bundled \cite{Hudson:2022} :contentReference[oaicite:4]{index=4}.
+
+% ----------------------------------------------------------
+
+\section{Example - Manual}
+
+To run this pyzbar example manually, follow the steps below:
+
+\begin{enumerate}
+	\item \textbf{Create a new Python file} named \PYTHON{PyzbarExample.py}.
+	\item \textbf{Install dependencies:}
+	\begin{itemize}
+		\item Install pyzbar:
+		\SHELL{pip install pyzbar}
+		\item Install Pillow for image handling:
+		\SHELL{pip install pillow}
+		\item (Optional) Install OpenCV if you want to use cv2:
+		\SHELL{pip install opencv-python}
+	\end{itemize}
+	\item \textbf{Place a QR code image} in the same folder  
+	(e.g., \PYTHON{"qrcode.png"}).
+	\item \textbf{Copy the example code} into the Python file.
+	\item \textbf{Run the script:}
+	\SHELL{python PyzbarExample.py}
+	\item \textbf{Check terminal output} for decoded data and symbol type.
+\end{enumerate}
+
+\begin{lstlisting}[language=MyPython]
+	from pyzbar.pyzbar import decode
+	from PIL import Image
+	
+	image = Image.open("qrcode.png")
+	result = decode(image)
+	
+	for barcode in result:
+	print("Data:", barcode.data)
+	print("Type:", barcode.type)
+	print("Bounding Box:", barcode.rect)
+\end{lstlisting}
+
+
+\section{Example}
+
+Using OpenCV input:
+
+\begin{lstlisting}[language=MyPython]
+import cv2
+from pyzbar.pyzbar import decode
+
+img = cv2.imread("qrcode.png")
+codes = decode(img)
+
+for c in codes:
+    print(c.data, c.rect)
+\end{lstlisting}
+
+% ----------------------------------------------------------
+\section{Example - Code}
+
+Decode only QR symbols:
+
+\begin{lstlisting}[language=MyPython]
+from pyzbar.pyzbar import decode, ZBarSymbol
+
+decode(Image.open("input.png"),
+       symbols=[ZBarSymbol.QRCODE])
+\end{lstlisting}
+
+Inline mention of a variable: \PYTHON{ZBarSymbol.QRCODE}.
+
+% ----------------------------------------------------------
+\section{Example - Files}
+
+\FILE{PyzbarExample.py}
+\FILE{input.png}
+\FILE{qrcode.png}
+
+% ----------------------------------------------------------
+\section{TikZ Workflow Diagram}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1cm,
+    box/.style={
+        rectangle,
+        rounded corners,
+        draw=blue!70,
+        thick,
+        fill=blue!5,
+        minimum width=4.5cm,
+        minimum height=1.2cm,
+        text centered,
+        font=\small
+    },
+    arrow/.style={
+        -{Latex[length=3mm]},
+        thick
+    }
+]
+
+\node[box] (input) {Input Image  \footnotesize(PIL / OpenCV / ndarray)};
+\node[box, below=of input] (pre) {Optional Preprocessing 
+\footnotesize(grayscale, thresholding)};
+\node[box, below=of pre] (decode) {Decode with \PYTHON{pyzbar.decode()}};
+\node[box, below=of decode] (meta) {Extract Metadata 
+\footnotesize(data, type, rect, polygon)};
+\node[box, below=of meta] (use) {Application Layer  
+\footnotesize(authentication, cloud pipeline, tracking)};
+
+\draw[arrow] (input) -- (pre);
+\draw[arrow] (pre) -- (decode);
+\draw[arrow] (decode) -- (meta);
+\draw[arrow] (meta) -- (use);
+
+\end{tikzpicture}
+\caption{Workflow of the Pyzbar decoding process.}
+\end{figure}
+
+% ----------------------------------------------------------
+\section{Further Reading}
+
+\nocite{Ferano:2022}
+\nocite{Deepika:2022}
+\nocite{Hudson:2022}
+
+\printbibliography[
+    heading=subbibliography,
+    segment=\therefsegment
+]

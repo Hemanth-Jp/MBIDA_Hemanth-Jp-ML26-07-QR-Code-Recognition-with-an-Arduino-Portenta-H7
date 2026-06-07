@@ -1,0 +1,73 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/14Qreader.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{qreader Package}
+
+\section{Introduction}
+
+qreader is a deep learning-based QR code reader developed by Eric Canas \cite{Qreader:2024}. It uses neural networks for robust QR detection in challenging conditions.
+
+\section{Description}
+
+qreader employs a YOLOv8-based detection model for finding QR codes followed by perspective correction and decoding. Key features include high accuracy in difficult lighting and angles, handles rotated and skewed QR codes, and operates purely in Python without C dependencies. The deep learning approach provides superior detection reliability compared to traditional methods.
+
+\section{Installation}
+
+Install via pip:
+\begin{verbatim}
+pip install qreader
+\end{verbatim}
+
+The package automatically downloads the pre-trained YOLOv8 model on first use.
+
+\section{Example - Description}
+
+This example shows QreaderDetector initialization and basic QR detection, demonstrating the two-step detect-then-decode pattern.
+
+\section{Example - Manual}
+
+\begin{Python}
+from qreader import QReader
+import cv2
+
+# Initialize detector
+detector = QReader()
+
+# Load image and detect
+img = cv2.imread('qr_test.jpg')
+decoded = detector.detect_and_decode(image=img)
+
+# Print result
+if decoded:
+    print(f"Decoded: {decoded}")
+\end{Python}
+
+This initialization pattern matches \FILE{QRbenchmark.py} where QReader processes test images.
+
+\section{Example - Version}
+
+Check version:
+\begin{Python}
+import qreader
+print(qreader.__version__)  # Output: 3.14
+\end{Python}
+
+\section{Example - Files}
+
+\textbf{Input}: NumPy array or image file (BGR format for cv2)
+
+\textbf{Output}: Decoded string or None if detection fails
+
+\textbf{Model file}: YOLOv8 weights downloaded to \texttt{\textasciitilde/.qreader/} on first run
+
+\textbf{Used in project}: \FILE{QRbenchmark.py} benchmarks qreader against other libraries
+
+\section{Further Reading}
+
+Official repository and documentation: \cite{Qreader:2024}

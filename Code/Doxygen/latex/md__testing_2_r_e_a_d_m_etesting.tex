@@ -1,0 +1,477 @@
+\chapter{Testing Guide}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting}{}\label{md__testing_2_r_e_a_d_m_etesting}\index{Testing Guide@{Testing Guide}}
+\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md108}%
+\Hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md108}%
+
+
+Simple pytest setup for the QR Scanner codebase with Git\+Hub Actions automation.\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md109}{}\doxysection{\texorpdfstring{Quick Start}{Quick Start}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md109}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md110}{}\doxysubsection{\texorpdfstring{1. Install Test Dependencies}{1. Install Test Dependencies}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md110}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ Code/Testing}
+\DoxyCodeLine{pip\ install\ -\/r\ requirements-\/test.txt}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md111}{}\doxysubsection{\texorpdfstring{2. Run Tests}{2. Run Tests}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md111}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ From\ Code/Testing\ directory}
+\DoxyCodeLine{cd\ Code/Testing}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ all\ tests}
+\DoxyCodeLine{pytest}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ with\ verbose\ output}
+\DoxyCodeLine{pytest\ -\/v}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ specific\ test\ file}
+\DoxyCodeLine{pytest\ testQRscanner.py}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ specific\ test\ class}
+\DoxyCodeLine{pytest\ testQRscanner.py::TestConfiguration}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ specific\ test}
+\DoxyCodeLine{pytest\ testQRscanner.py::TestConfiguration::test\_config\_imports}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md112}{}\doxysubsection{\texorpdfstring{3. Run Tests with Coverage}{3. Run Tests with Coverage}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md112}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Generate\ coverage\ report\ (from\ Code/Testing\ directory)}
+\DoxyCodeLine{pytest\ -\/-\/cov=..\ -\/-\/cov-\/report=html\ -\/-\/cov-\/report=term}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ View\ coverage\ report}
+\DoxyCodeLine{open\ htmlcov/index.html\ \ \#\ macOS}
+\DoxyCodeLine{xdg-\/open\ htmlcov/index.html\ \ \#\ Linux}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md113}{}\doxysection{\texorpdfstring{Test Categories}{Test Categories}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md113}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md114}{}\doxysubsection{\texorpdfstring{Fast Tests (default)}{Fast Tests (default)}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md114}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pytest\ -\/m\ "{}not\ slow"{}}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md115}{}\doxysubsection{\texorpdfstring{Slow Tests}{Slow Tests}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md115}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pytest\ -\/m\ "{}slow"{}}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md116}{}\doxysubsection{\texorpdfstring{Integration Tests}{Integration Tests}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md116}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pytest\ -\/m\ "{}integration"{}}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md117}{}\doxysubsection{\texorpdfstring{All Tests}{All Tests}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md117}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pytest}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md118}{}\doxysection{\texorpdfstring{Git\+Hub Actions}{Git\+Hub Actions}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md118}
+The test suite runs automatically on\+:
+\begin{DoxyItemize}
+\item {\bfseries{Push}} to {\ttfamily main} or {\ttfamily develop} branches
+\item {\bfseries{Pull requests}} to {\ttfamily main} or {\ttfamily develop} branches
+\end{DoxyItemize}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md119}{}\doxysubsection{\texorpdfstring{Workflow Details}{Workflow Details}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md119}
+
+\begin{DoxyItemize}
+\item {\bfseries{Python version\+:}} 3.\+11
+\item {\bfseries{OS\+:}} Ubuntu latest
+\item {\bfseries{Coverage\+:}} HTML reports uploaded as artifacts on PRs
+\item {\bfseries{Working directory\+:}} {\ttfamily Code/\+Testing}
+\end{DoxyItemize}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md120}{}\doxysubsection{\texorpdfstring{Setup Git\+Hub Actions}{Setup Git\+Hub Actions}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md120}
+
+\begin{DoxyEnumerate}
+\item Ensure {\ttfamily .github/workflows/test.\+yml} (or {\ttfamily Git\+Hub\+Actions\+Tests\+Cases.\+yml}) is in your repository
+\item Push to Git\+Hub
+\item Tests run automatically on every push/\+PR
+\end{DoxyEnumerate}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md121}{}\doxysubsection{\texorpdfstring{Optional\+: Add Status Badge}{Optional\+: Add Status Badge}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md121}
+Add to your \doxylink{_r_e_a_d_m_e_8md}{README.\+md}\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{![Tests](https://github.com/YOUR\_USERNAME/YOUR\_REPO/workflows/QR\%20Scanner\%20Tests/badge.svg)}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md122}{}\doxysection{\texorpdfstring{Directory Structure}{Directory Structure}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md122}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{YourRepo/}
+\DoxyCodeLine{├──\ .github/}
+\DoxyCodeLine{│\ \ \ └──\ workflows/}
+\DoxyCodeLine{│\ \ \ \ \ \ \ └──\ test.yml\ (or\ GitHubActionsTestsCases.yml)}
+\DoxyCodeLine{├──\ Code/}
+\DoxyCodeLine{│\ \ \ ├──\ DataSet/}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ cropAndConvertImages.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ convertToTFlite.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ trainBinaryCNN.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ testH5file.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ testTFliteFile.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ └──\ Models/}
+\DoxyCodeLine{│\ \ \ │\ \ \ \ \ \ \ ├──\ qrBinaryCnn.h5}
+\DoxyCodeLine{│\ \ \ │\ \ \ \ \ \ \ └──\ qrClassifier.tflite}
+\DoxyCodeLine{│\ \ \ ├──\ GenerateTestQRcodes/}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ GenTestQRcodes.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ └──\ QRbenchmark.py}
+\DoxyCodeLine{│\ \ \ ├──\ QRcodeRecognitionCode/}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ config.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ main.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ binaryCnnScanner.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ networkManager.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ ├──\ ledController.py}
+\DoxyCodeLine{│\ \ \ │\ \ \ └──\ urequests.py}
+\DoxyCodeLine{│\ \ \ └──\ Testing/}
+\DoxyCodeLine{│\ \ \ \ \ \ \ ├──\ testQRscanner.py}
+\DoxyCodeLine{│\ \ \ \ \ \ \ ├──\ pytest.ini}
+\DoxyCodeLine{│\ \ \ \ \ \ \ ├──\ requirements-\/test.txt}
+\DoxyCodeLine{│\ \ \ \ \ \ \ └──\ README\_Testing.md\ (this\ file)}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md123}{}\doxysection{\texorpdfstring{Test Structure}{Test Structure}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md123}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{testQRscanner.py}
+\DoxyCodeLine{├──\ TestConfiguration\ \ \ \ \ \ \ \#\ Config\ validation}
+\DoxyCodeLine{├──\ TestDataProcessing\ \ \ \ \ \#\ Image\ processing\ utilities}
+\DoxyCodeLine{├──\ TestQRGeneration\ \ \ \ \ \ \ \#\ QR\ code\ generation}
+\DoxyCodeLine{├──\ TestModel\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Model\ file\ validation}
+\DoxyCodeLine{├──\ TestBenchmark\ \ \ \ \ \ \ \ \ \ \#\ Benchmark\ utilities}
+\DoxyCodeLine{├──\ TestIntegration\ \ \ \ \ \ \ \ \#\ End-\/to-\/end\ workflows}
+\DoxyCodeLine{├──\ TestFileValidation\ \ \ \ \ \#\ Required\ files\ check}
+\DoxyCodeLine{├──\ TestEdgeCases\ \ \ \ \ \ \ \ \ \ \#\ Error\ handling}
+\DoxyCodeLine{└──\ TestPerformance\ \ \ \ \ \ \ \ \#\ Speed\ tests\ (slow)}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md124}{}\doxysection{\texorpdfstring{What Gets Tested}{What Gets Tested}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md124}
+✅ {\bfseries{Configuration}}
+\begin{DoxyItemize}
+\item All config fields exist
+\item Correct data types
+\item Valid value ranges
+\end{DoxyItemize}
+
+✅ {\bfseries{Data Processing}}
+\begin{DoxyItemize}
+\item Image cropping (320x240 → 96x96)
+\item Format conversion (BMP → JPG)
+\item Normalization (0-\/255 → 0-\/1)
+\end{DoxyItemize}
+
+✅ {\bfseries{QR Code Generation}}
+\begin{DoxyItemize}
+\item Payload generation
+\item QR code creation
+\item Label addition
+\end{DoxyItemize}
+
+✅ {\bfseries{Model Files}}
+\begin{DoxyItemize}
+\item H5 model exists
+\item TFLite model exists
+\item Reasonable file sizes
+\end{DoxyItemize}
+
+✅ {\bfseries{Benchmarking}}
+\begin{DoxyItemize}
+\item Metadata extraction
+\item Payload parsing
+\end{DoxyItemize}
+
+✅ {\bfseries{Integration}}
+\begin{DoxyItemize}
+\item Dataset structure
+\item Complete preprocessing pipeline
+\end{DoxyItemize}
+
+✅ {\bfseries{File Validation}}
+\begin{DoxyItemize}
+\item All required files exist
+\item Open\+MV files present
+\end{DoxyItemize}
+
+✅ {\bfseries{Edge Cases}}
+\begin{DoxyItemize}
+\item Invalid thresholds
+\item Empty directories
+\item Boundary conditions
+\end{DoxyItemize}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md125}{}\doxysection{\texorpdfstring{Local Testing Commands}{Local Testing Commands}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md125}
+{\bfseries{Important\+:}} Always run tests from the {\ttfamily Code/\+Testing} directory!\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md126}{}\doxysubsection{\texorpdfstring{Minimal test run (fast)}{Minimal test run (fast)}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md126}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ Code/Testing}
+\DoxyCodeLine{pytest\ -\/v\ -\/m\ "{}not\ slow"{}\ -\/-\/tb=short}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md127}{}\doxysubsection{\texorpdfstring{Full test run with coverage}{Full test run with coverage}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md127}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ Code/Testing}
+\DoxyCodeLine{pytest\ -\/-\/cov=..\ -\/-\/cov-\/report=html\ -\/-\/cov-\/report=term}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md128}{}\doxysubsection{\texorpdfstring{Test specific functionality}{Test specific functionality}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md128}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Test\ only\ configuration}
+\DoxyCodeLine{pytest\ -\/k\ "{}config"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Test\ only\ data\ processing}
+\DoxyCodeLine{pytest\ -\/k\ "{}processing"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Test\ only\ QR\ generation}
+\DoxyCodeLine{pytest\ -\/k\ "{}qr"{}}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md129}{}\doxysection{\texorpdfstring{How Tests Find Modules}{How Tests Find Modules}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md129}
+The test suite uses dynamic path resolution to find modules in the parent {\ttfamily Code} directory\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{\#\ testQRscanner.py\ automatically\ adds\ these\ paths:}}
+\DoxyCodeLine{CODE\_DIR/DataSet/}
+\DoxyCodeLine{CODE\_DIR/GenerateTestQRcodes/}
+\DoxyCodeLine{CODE\_DIR/QRcodeRecognitionCode/}
+
+\end{DoxyCode}
+
+
+This means tests will\+:
+\begin{DoxyItemize}
+\item ✅ Find modules correctly when run from {\ttfamily Code/\+Testing}
+\item ✅ Skip gracefully if modules don\textquotesingle{}t exist yet
+\item ✅ Work in both local and CI/\+CD environments
+\end{DoxyItemize}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md130}{}\doxysection{\texorpdfstring{CI/\+CD Integration}{CI/\+CD Integration}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md130}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md131}{}\doxysubsection{\texorpdfstring{Prerequisites}{Prerequisites}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md131}
+Your repository should have\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{.github/workflows/test.yml\ \ \ \ \ \ \ \ \ \ \ \#\ GitHub\ Actions\ workflow}
+\DoxyCodeLine{Code/Testing/pytest.ini\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Pytest\ configuration}
+\DoxyCodeLine{Code/Testing/requirements-\/test.txt\ \ \ \#\ Test\ dependencies}
+\DoxyCodeLine{Code/Testing/testQRscanner.py\ \ \ \ \ \ \ \ \#\ Test\ suite}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md132}{}\doxysubsection{\texorpdfstring{Git\+Hub Actions Workflow}{Git\+Hub Actions Workflow}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md132}
+The workflow automatically\+:
+\begin{DoxyEnumerate}
+\item Checks out your code
+\item Sets up Python 3.\+11
+\item Installs system dependencies (libzbar0)
+\item Installs Python dependencies
+\item Runs tests from {\ttfamily Code/\+Testing} directory
+\item Generates coverage reports on PRs
+\end{DoxyEnumerate}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md133}{}\doxysubsection{\texorpdfstring{Environment Variables (Optional)}{Environment Variables (Optional)}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md133}
+For Supabase tests (if needed)\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Add\ to\ GitHub\ Secrets}
+\DoxyCodeLine{SUPABASE\_URL:\ your-\/project.supabase.co}
+\DoxyCodeLine{SUPABASE\_KEY:\ your-\/key}
+
+\end{DoxyCode}
+
+
+Then use in tests\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{import}\ os}
+\DoxyCodeLine{supabase\_url\ =\ os.getenv(\textcolor{stringliteral}{'SUPABASE\_URL'})}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md134}{}\doxysection{\texorpdfstring{Graceful Test Skipping}{Graceful Test Skipping}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md134}
+Tests now skip gracefully when modules aren\textquotesingle{}t available\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{\#\ If\ module\ doesn't\ exist,\ test\ is\ skipped\ with\ informative\ message}}
+\DoxyCodeLine{\textcolor{keyword}{def\ }test\_qr\_generation(self):}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ GenTestQRcodes\ \textcolor{keyword}{import}\ generateTestPayload}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{except}\ ImportError:}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ pytest.skip(\textcolor{stringliteral}{"{}GenTestQRcodes\ module\ not\ found"{}})}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{\#\ ...\ rest\ of\ test}}
+
+\end{DoxyCode}
+
+
+This means\+:
+\begin{DoxyItemize}
+\item ✅ Tests won\textquotesingle{}t fail if you\textquotesingle{}re still developing modules
+\item ✅ Clear skip messages explain what\textquotesingle{}s missing
+\item ✅ Easy to see progress as you add modules
+\end{DoxyItemize}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md135}{}\doxysection{\texorpdfstring{Troubleshooting}{Troubleshooting}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md135}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md136}{}\doxysubsection{\texorpdfstring{"{}\+No module named \textquotesingle{}config\textquotesingle{}"{} or similar}{"{}\+No module named \textquotesingle{}config\textquotesingle{}"{} or similar}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md136}
+{\bfseries{Solution\+:}} Ensure you\textquotesingle{}re running tests from the {\ttfamily Code/\+Testing} directory 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ Code/Testing}
+\DoxyCodeLine{pytest}
+
+\end{DoxyCode}
+
+
+The test file automatically resolves paths to parent modules.\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md137}{}\doxysubsection{\texorpdfstring{"{}libzbar.\+so.\+0\+: cannot open shared object file"{}}{"{}libzbar.\+so.\+0\+: cannot open shared object file"{}}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md137}
+{\bfseries{Solution\+:}} Install system dependencies 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Ubuntu/Debian}
+\DoxyCodeLine{sudo\ apt-\/get\ install\ libzbar0}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ macOS}
+\DoxyCodeLine{brew\ install\ zbar}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md138}{}\doxysubsection{\texorpdfstring{"{}\+No tests found"{}}{"{}\+No tests found"{}}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md138}
+{\bfseries{Solution\+:}} Check test discovery 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ Code/Testing}
+\DoxyCodeLine{pytest\ -\/-\/collect-\/only}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md139}{}\doxysubsection{\texorpdfstring{Tests fail on imports even from correct directory}{Tests fail on imports even from correct directory}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md139}
+{\bfseries{Solution\+:}} Verify your directory structure matches the expected layout 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ From\ repository\ root}
+\DoxyCodeLine{ls\ Code/DataSet/}
+\DoxyCodeLine{ls\ Code/GenerateTestQRcodes/}
+\DoxyCodeLine{ls\ Code/QRcodeRecognitionCode/}
+\DoxyCodeLine{ls\ Code/Testing/}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md140}{}\doxysubsection{\texorpdfstring{Git\+Hub Actions failing}{Git\+Hub Actions failing}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md140}
+{\bfseries{Solution\+:}} Check these common issues\+:
+\begin{DoxyEnumerate}
+\item Workflow file is in {\ttfamily .github/workflows/}
+\item {\ttfamily working-\/directory\+: ./\+Code/\+Testing} is set correctly
+\item All dependencies are in {\ttfamily requirements-\/test.\+txt}
+\item Branch names match (main/develop)
+\end{DoxyEnumerate}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md141}{}\doxysection{\texorpdfstring{Best Practices}{Best Practices}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md141}
+
+\begin{DoxyEnumerate}
+\item {\bfseries{Always run from Code/\+Testing directory}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ Code/Testing}
+\DoxyCodeLine{pytest\ -\/v\ -\/m\ "{}not\ slow"{}}
+
+\end{DoxyCode}
+
+\item {\bfseries{Check coverage regularly}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pytest\ -\/-\/cov=..\ -\/-\/cov-\/report=term}
+
+\end{DoxyCode}
+ Aim for \texorpdfstring{$>$}{>}80\% coverage
+\item {\bfseries{Test before committing}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Quick\ test\ run}
+\DoxyCodeLine{pytest\ -\/v\ -\/m\ "{}not\ slow"{}\ -\/-\/tb=short}
+
+\end{DoxyCode}
+
+\item {\bfseries{Keep tests fast}}
+\begin{DoxyItemize}
+\item Mark slow tests with {\ttfamily @pytest.\+mark.\+slow}
+\item Use mocks for external dependencies
+\item Keep test data minimal
+\end{DoxyItemize}
+\item {\bfseries{Write descriptive test names}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{def\ }test\_cnn\_threshold\_validation():\ \ \textcolor{comment}{\#\ Good}}
+\DoxyCodeLine{def\ test\_1():\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Bad}}
+
+\end{DoxyCode}
+
+\end{DoxyEnumerate}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md142}{}\doxysection{\texorpdfstring{Adding New Tests}{Adding New Tests}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md142}
+
+\begin{DoxyEnumerate}
+\item Add test function to appropriate class in {\ttfamily \doxylink{test_q_rscanner_8py}{test\+QRscanner.\+py}}
+\item Use descriptive name starting with {\ttfamily test\+\_\+}
+\item Add docstring explaining what\textquotesingle{}s tested
+\item Wrap imports in try/except for graceful skipping
+\item Run locally to verify
+\item Commit and push (CI runs automatically)
+\end{DoxyEnumerate}
+
+Example\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{class\ }TestMyFeature:}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ my\ new\ feature"{}"{}"{}}}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{def\ }test\_feature\_works\_correctly(self):}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ feature\ produces\ expected\ output"{}"{}"{}}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ myModule\ \textcolor{keyword}{import}\ myFeature}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ ImportError:}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ pytest.skip(\textcolor{stringliteral}{"{}myModule\ not\ found"{}})}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \ \ \ \ result\ =\ myFeature()}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ result\ ==\ expected\_value}
+
+\end{DoxyCode}
+\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md143}{}\doxysection{\texorpdfstring{Coverage Goals}{Coverage Goals}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md143}
+Target coverage by module\+:
+\begin{DoxyItemize}
+\item {\ttfamily \doxylink{config_8py}{config.\+py}}\+: 100\%
+\item {\ttfamily \doxylink{crop_and_convert_images_8py}{crop\+And\+Convert\+Images.\+py}}\+: \texorpdfstring{$>$}{>}90\%
+\item {\ttfamily Gen\+Test\+QRcodes.\+py}\+: \texorpdfstring{$>$}{>}80\%
+\item {\ttfamily \doxylink{_q_rbenchmark_8py}{QRbenchmark.\+py}}\+: \texorpdfstring{$>$}{>}70\%
+\item Overall\+: \texorpdfstring{$>$}{>}80\%
+\end{DoxyItemize}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md144}{}\doxysection{\texorpdfstring{Test Results Interpretation}{Test Results Interpretation}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md144}
+When you run {\ttfamily pytest -\/v}, you\textquotesingle{}ll see\+:
+\begin{DoxyItemize}
+\item ✅ {\bfseries{PASSED}}\+: Test ran successfully
+\item ⏭️ {\bfseries{SKIPPED}}\+: Module not found (this is OK during development)
+\item ❌ {\bfseries{FAILED}}\+: Actual test failure (needs attention)
+\end{DoxyItemize}
+
+Example output\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{testQRscanner.py::TestConfiguration::test\_config\_imports\ PASSED\ \ \ \ \ \ [4\%]}
+\DoxyCodeLine{testQRscanner.py::TestQRGeneration::test\_create\_qr\_code\ SKIPPED\ \ \ \ \ [28\%]}
+\DoxyCodeLine{}
+\DoxyCodeLine{14\ passed,\ 7\ skipped\ in\ 0.37s}
+
+\end{DoxyCode}
+
+
+This shows 14 tests are working, 7 are waiting for modules to be added.\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md145}{}\doxysection{\texorpdfstring{Continuous Improvement}{Continuous Improvement}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md145}
+
+\begin{DoxyItemize}
+\item Review test failures in Git\+Hub Actions
+\item Add tests for bugs before fixing them
+\item Keep test suite fast (\texorpdfstring{$<$}{<}60 seconds)
+\item Update tests when adding features
+\item Remove obsolete tests
+\item Aim to reduce skipped tests over time
+\end{DoxyItemize}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md146}{}\doxysection{\texorpdfstring{Resources}{Resources}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md146}
+
+\begin{DoxyItemize}
+\item \href{https://docs.pytest.org/}{\texttt{ pytest documentation}}
+\item \href{https://pytest-cov.readthedocs.io/}{\texttt{ pytest-\/cov plugin}}
+\item \href{https://docs.github.com/en/actions}{\texttt{ Git\+Hub Actions docs}}
+\item \href{https://docs.python-guide.org/writing/tests/}{\texttt{ Python testing best practices}}
+\end{DoxyItemize}\hypertarget{md__testing_2_r_e_a_d_m_etesting_autotoc_md147}{}\doxysection{\texorpdfstring{Quick Reference Card}{Quick Reference Card}}\label{md__testing_2_r_e_a_d_m_etesting_autotoc_md147}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ From\ repository\ root,\ navigate\ to\ tests}
+\DoxyCodeLine{cd\ Code/Testing}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ all\ tests}
+\DoxyCodeLine{pytest\ -\/v}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ fast\ tests\ only}
+\DoxyCodeLine{pytest\ -\/v\ -\/m\ "{}not\ slow"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ with\ coverage}
+\DoxyCodeLine{pytest\ -\/-\/cov=..\ -\/-\/cov-\/report=html}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Test\ specific\ module}
+\DoxyCodeLine{pytest\ -\/k\ "{}config"{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ See\ what\ tests\ are\ available}
+\DoxyCodeLine{pytest\ -\/-\/collect-\/only}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ See\ detailed\ output}
+\DoxyCodeLine{pytest\ -\/vv}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Stop\ at\ first\ failure}
+\DoxyCodeLine{pytest\ -\/x}
+
+\end{DoxyCode}
+ 

@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['generate_20qr_20code_20test_20set_0',['2. Generate QR Code Test Set',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md30',1,'']]],
+  ['generateanalysisplots_1',['generateAnalysisPlots',['../namespacegenerate_analysis_plots.html',1,'']]],
+  ['generateanalysisplots_2epy_2',['generateAnalysisPlots.py',['../generate_analysis_plots_8py.html',1,'']]],
+  ['generated_20plots_3',['Generated Plots',['../md__project_analysis_visualizations_2_r_e_a_d_m_e.html#autotoc_md56',1,'']]],
+  ['generatetestpayload_4',['generateTestPayload',['../namespace_generate_test_q_rcodes.html#aab270fe2b2caf0e3c1653466f4fd5c79',1,'GenerateTestQRcodes']]],
+  ['generatetestqrcodes_5',['GenerateTestQRcodes',['../namespace_generate_test_q_rcodes.html',1,'']]],
+  ['generatetestqrcodes_20py_6',['GenerateTestQRcodes py',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md26',1,'GenerateTestQRcodes.py'],['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md33',1,'GenerateTestQRcodes.py']]],
+  ['generatetestqrcodes_20py_20issues_7',['GenerateTestQRcodes.py Issues',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md43',1,'']]],
+  ['generatetestqrcodes_2epy_8',['GenerateTestQRcodes.py',['../_generate_test_q_rcodes_8py.html',1,'']]],
+  ['generator_9',['QR Code Performance Analysis - Visualization Generator',['../md__project_analysis_visualizations_2_r_e_a_d_m_e.html',1,'']]],
+  ['generator_20benchmark_20suite_10',['QR Code Test Generator &amp; Benchmark Suite',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html',1,'']]],
+  ['get_11',['get',['../namespaceurequests.html#ad13746de7466b854842e484ba266885f',1,'urequests']]],
+  ['getcameraip_12',['getCameraIp',['../classnetwork_manager_1_1_network_manager.html#aa56b8ef3bf87ec6af2f2c3fd2af77235',1,'networkManager::NetworkManager']]],
+  ['getfps_13',['getFps',['../classbinary_cnn_scanner_1_1_binary_cnn_scanner.html#a3e794aec0c1ea2d46fe149c8b1ffa9d9',1,'binaryCnnScanner::BinaryCnnScanner']]],
+  ['gets_20tested_14',['What Gets Tested',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md124',1,'']]],
+  ['getscancount_15',['getScanCount',['../classnetwork_manager_1_1_network_manager.html#ae14fce74ced6cfb0c0bbfad71552d8bb',1,'networkManager::NetworkManager']]],
+  ['getting_20help_16',['Getting Help',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md52',1,'🆘 Getting Help'],['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md106',1,'🆘 Getting Help']]],
+  ['getuserinput_17',['getUserInput',['../namespace_generate_test_q_rcodes.html#ae3bd311f5df7b686635b7c3aa9bfc6e5',1,'GenerateTestQRcodes']]],
+  ['github_20actions_18',['GitHub Actions',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md118',1,'GitHub Actions'],['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md120',1,'Setup GitHub Actions']]],
+  ['github_20actions_20failing_19',['GitHub Actions failing',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md140',1,'']]],
+  ['github_20actions_20workflow_20',['GitHub Actions Workflow',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md132',1,'']]],
+  ['goals_21',['Coverage Goals',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md143',1,'']]],
+  ['graceful_20test_20skipping_22',['Graceful Test Skipping',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md134',1,'']]],
+  ['guide_23',['Testing Guide',['../md__testing_2_r_e_a_d_m_etesting.html',1,'']]]
+];

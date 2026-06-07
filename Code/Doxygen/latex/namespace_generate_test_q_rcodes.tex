@@ -1,0 +1,105 @@
+\doxysection{Generate\+Test\+QRcodes Namespace Reference}
+\hypertarget{namespace_generate_test_q_rcodes}{}\label{namespace_generate_test_q_rcodes}\index{GenerateTestQRcodes@{GenerateTestQRcodes}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespace_generate_test_q_rcodes_aab270fe2b2caf0e3c1653466f4fd5c79}{generate\+Test\+Payload}} (target\+Version, ecc\+Level)
+\item 
+\mbox{\hyperlink{namespace_generate_test_q_rcodes_a8617cb04e542f808b2ea74d92417187b}{create\+Qr\+Code}} (version, ecc\+Level=\textquotesingle{}M\textquotesingle{}, box\+Size=10)
+\item 
+\mbox{\hyperlink{namespace_generate_test_q_rcodes_a743bc038bcd8efc962b5bd0c4d706c73}{add\+Label}} (img, text, subtext="{}"{})
+\item 
+\mbox{\hyperlink{namespace_generate_test_q_rcodes_ae3bd311f5df7b686635b7c3aa9bfc6e5}{get\+User\+Input}} ()
+\item 
+\mbox{\hyperlink{namespace_generate_test_q_rcodes_aebc5bf7e510b16bdb948e7f3e133a07e}{main}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file GenTestQRcodes.py
+@brief QR Code Version Test Generator
+@details Interactive script to generate custom QR test sets with configurable
+         version ranges and error correction levels. Creates labeled QR codes
+         for benchmarking and testing purposes.
+\end{DoxyVerb}
+ 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespace_generate_test_q_rcodes_a743bc038bcd8efc962b5bd0c4d706c73}\index{GenerateTestQRcodes@{GenerateTestQRcodes}!addLabel@{addLabel}}
+\index{addLabel@{addLabel}!GenerateTestQRcodes@{GenerateTestQRcodes}}
+\doxysubsubsection{\texorpdfstring{addLabel()}{addLabel()}}
+{\footnotesize\ttfamily \label{namespace_generate_test_q_rcodes_a743bc038bcd8efc962b5bd0c4d706c73} 
+Generate\+Test\+QRcodes.\+add\+Label (\begin{DoxyParamCaption}\item[{}]{img}{, }\item[{}]{text}{, }\item[{}]{subtext}{ = {\ttfamily "{}"{}}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Add label to QR code
+@details Adds text labels below the QR code image for identification
+@param img PIL Image object (QR code)
+@param text Main label text
+@param subtext Optional secondary text
+@return New PIL Image with labels added
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_generate_test_q_rcodes_8py_source_l00102}{102}} of file \mbox{\hyperlink{_generate_test_q_rcodes_8py_source}{Generate\+Test\+QRcodes.\+py}}.
+
+\Hypertarget{namespace_generate_test_q_rcodes_a8617cb04e542f808b2ea74d92417187b}\index{GenerateTestQRcodes@{GenerateTestQRcodes}!createQrCode@{createQrCode}}
+\index{createQrCode@{createQrCode}!GenerateTestQRcodes@{GenerateTestQRcodes}}
+\doxysubsubsection{\texorpdfstring{createQrCode()}{createQrCode()}}
+{\footnotesize\ttfamily \label{namespace_generate_test_q_rcodes_a8617cb04e542f808b2ea74d92417187b} 
+Generate\+Test\+QRcodes.\+create\+Qr\+Code (\begin{DoxyParamCaption}\item[{}]{version}{, }\item[{}]{ecc\+Level}{ = {\ttfamily \textquotesingle{}M\textquotesingle{}}, }\item[{}]{box\+Size}{ = {\ttfamily 10}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Create QR code with specified version and ECC
+@details Generates a QR code image with forced version and error correction level
+@param version QR code version (1-40)
+@param eccLevel Error correction level ('L', 'M', 'Q', 'H')
+@param boxSize Size of each QR code module in pixels
+@return Tuple of (QR code image, payload string)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_generate_test_q_rcodes_8py_source_l00065}{65}} of file \mbox{\hyperlink{_generate_test_q_rcodes_8py_source}{Generate\+Test\+QRcodes.\+py}}.
+
+\Hypertarget{namespace_generate_test_q_rcodes_aab270fe2b2caf0e3c1653466f4fd5c79}\index{GenerateTestQRcodes@{GenerateTestQRcodes}!generateTestPayload@{generateTestPayload}}
+\index{generateTestPayload@{generateTestPayload}!GenerateTestQRcodes@{GenerateTestQRcodes}}
+\doxysubsubsection{\texorpdfstring{generateTestPayload()}{generateTestPayload()}}
+{\footnotesize\ttfamily \label{namespace_generate_test_q_rcodes_aab270fe2b2caf0e3c1653466f4fd5c79} 
+Generate\+Test\+QRcodes.\+generate\+Test\+Payload (\begin{DoxyParamCaption}\item[{}]{target\+Version}{, }\item[{}]{ecc\+Level}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Generate payload to force specific QR version and ECC level
+@details Creates a payload string of appropriate length to ensure the QR code
+         generator uses the target version and ECC level
+@param targetVersion QR code version (1-40)
+@param eccLevel Error correction level ('L', 'M', 'Q', 'H')
+@return Generated payload string
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_generate_test_q_rcodes_8py_source_l00018}{18}} of file \mbox{\hyperlink{_generate_test_q_rcodes_8py_source}{Generate\+Test\+QRcodes.\+py}}.
+
+\Hypertarget{namespace_generate_test_q_rcodes_ae3bd311f5df7b686635b7c3aa9bfc6e5}\index{GenerateTestQRcodes@{GenerateTestQRcodes}!getUserInput@{getUserInput}}
+\index{getUserInput@{getUserInput}!GenerateTestQRcodes@{GenerateTestQRcodes}}
+\doxysubsubsection{\texorpdfstring{getUserInput()}{getUserInput()}}
+{\footnotesize\ttfamily \label{namespace_generate_test_q_rcodes_ae3bd311f5df7b686635b7c3aa9bfc6e5} 
+Generate\+Test\+QRcodes.\+get\+User\+Input (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get user preferences for QR generation
+@details Interactive prompts to configure version range and ECC levels
+@return Tuple of (minVersion, maxVersion, eccLevels list)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_generate_test_q_rcodes_8py_source_l00146}{146}} of file \mbox{\hyperlink{_generate_test_q_rcodes_8py_source}{Generate\+Test\+QRcodes.\+py}}.
+
+\Hypertarget{namespace_generate_test_q_rcodes_aebc5bf7e510b16bdb948e7f3e133a07e}\index{GenerateTestQRcodes@{GenerateTestQRcodes}!main@{main}}
+\index{main@{main}!GenerateTestQRcodes@{GenerateTestQRcodes}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespace_generate_test_q_rcodes_aebc5bf7e510b16bdb948e7f3e133a07e} 
+Generate\+Test\+QRcodes.\+main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Generate QR codes based on user input
+@details Main entry point - gets user preferences and generates all QR codes
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{_generate_test_q_rcodes_8py_source_l00187}{187}} of file \mbox{\hyperlink{_generate_test_q_rcodes_8py_source}{Generate\+Test\+QRcodes.\+py}}.
+

@@ -1,0 +1,94 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: QRcodeRecognitionReport.aux
+The style file: biblatex.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated field_info (elt_size=4) to 14380 items from 5000.
+Database file #1: QRcodeRecognitionReport-blx.bib
+Database file #2: ../../../MLbib/Jetson.bib
+Database file #3: ../../../MLbib/literature.bib
+Database file #4: ../../../MLbib/MyLiterature.bib
+Repeated entry---line 28 of file ../../../MLbib/MyLiterature.bib
+ : @article{Banbury:2021
+ :                      ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 114 of file ../../../MLbib/MyLiterature.bib
+ : @book{Goodfellow:2016
+ :                      ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 219 of file ../../../MLbib/MyLiterature.bib
+ : @article{LeCun:2015
+ :                    ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 326 of file ../../../MLbib/MyLiterature.bib
+ : @misc{PortentaH7:2024
+ :                      ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 354 of file ../../../MLbib/MyLiterature.bib
+ : @misc{Qreader:2024
+ :                   ,
+I'm skipping whatever remains of this entry
+Warning--I didn't find a database entry for "arduino_portenta_h7_datasheet:2025"
+Warning--I didn't find a database entry for "ArduinoTTN:2024"
+Warning--I didn't find a database entry for "openmv_docs:2024"
+Warning--I didn't find a database entry for "Wirth:2000"
+Warning--I didn't find a database entry for "MobileNets:2017"
+Biblatex version: 3.20
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 62 entries,
+            6402 wiz_defined-function locations,
+            1559 strings with 20437 characters,
+and the built_in function-call counts, 352547 in all, are:
+= -- 23515
+> -- 7673
+< -- 2505
++ -- 8960
+- -- 3274
+* -- 24221
+:= -- 35431
+add.period$ -- 0
+call.type$ -- 62
+change.case$ -- 63
+chr.to.int$ -- 210
+cite$ -- 124
+duplicate$ -- 38526
+empty$ -- 32862
+format.name$ -- 3770
+if$ -- 72965
+int.to.chr$ -- 0
+int.to.str$ -- 219
+missing$ -- 0
+newline$ -- 1654
+num.names$ -- 3172
+pop$ -- 21358
+preamble$ -- 1
+purify$ -- 1203
+quote$ -- 0
+skip$ -- 12469
+stack$ -- 0
+substring$ -- 38773
+swap$ -- 9072
+text.length$ -- 2161
+text.prefix$ -- 113
+top$ -- 1
+type$ -- 2086
+warning$ -- 0
+while$ -- 4511
+width$ -- 0
+write$ -- 1593
+(There were 5 error messages)

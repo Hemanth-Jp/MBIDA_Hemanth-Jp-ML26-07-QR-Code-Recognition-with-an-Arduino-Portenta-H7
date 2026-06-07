@@ -1,0 +1,501 @@
+\doxysection{generate\+Analysis\+Plots.\+py}
+\hypertarget{generate_analysis_plots_8py_source}{}\label{generate_analysis_plots_8py_source}\index{ProjectAnalysisVisualizations/generateAnalysisPlots.py@{ProjectAnalysisVisualizations/generateAnalysisPlots.py}}
+\mbox{\hyperlink{generate_analysis_plots_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00001}\mbox{\hyperlink{namespacegenerate_analysis_plots}{00001}}\ \textcolor{comment}{\#!/usr/bin/env\ python3}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00002}00002\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00003}00003\ \textcolor{stringliteral}{QR\ Code\ Scanner\ Performance\ Analysis\ -\/\ Plot\ Generation}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00004}00004\ \textcolor{stringliteral}{Generates\ comprehensive\ visualizations\ comparing\ desktop\ libraries\ }}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00005}00005\ \textcolor{stringliteral}{(OpenCV,\ pyzbar,\ qreader)\ with\ embedded\ OpenMV\ img.find\_qrcodes()\ (quirc\ firmware)}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00006}00006\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00007}00007\ \textcolor{stringliteral}{Author:\ Hemanth\ Jadiswami\ Prabhakaran}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00008}00008\ \textcolor{stringliteral}{Date:\ 2025-\/01-\/11}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00009}00009\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00011}00011\ \textcolor{keyword}{import}\ pandas\ \textcolor{keyword}{as}\ pd}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00012}00012\ \textcolor{keyword}{import}\ matplotlib.pyplot\ \textcolor{keyword}{as}\ plt}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00013}00013\ \textcolor{keyword}{import}\ seaborn\ \textcolor{keyword}{as}\ sns}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00014}00014\ \textcolor{keyword}{import}\ numpy\ \textcolor{keyword}{as}\ np}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00015}00015\ \textcolor{keyword}{from}\ supabase\ \textcolor{keyword}{import}\ create\_client}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00016}00016\ \textcolor{keyword}{import}\ warnings}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00017}00017\ \textcolor{keyword}{import}\ os}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00019}00019\ warnings.filterwarnings(\textcolor{stringliteral}{'ignore'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00021}00021\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00022}00022\ \textcolor{comment}{\#\ CONFIGURATION}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00023}00023\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00025}00025\ \textcolor{comment}{\#\ Create\ plots\ directory}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00026}\mbox{\hyperlink{namespacegenerate_analysis_plots_aeab073240e1eca434a756bb3b102e0a8}{00026}}\ PLOTS\_DIR\ =\ \textcolor{stringliteral}{'plots'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00027}\mbox{\hyperlink{namespacegenerate_analysis_plots_a74bee187f1a268a57a942f22b53a56af}{00027}}\ os.makedirs(PLOTS\_DIR,\ exist\_ok=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00029}00029\ \textcolor{comment}{\#\ Supabase\ credentials}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00030}\mbox{\hyperlink{namespacegenerate_analysis_plots_af0f679bc54025d053edf1bbeca9b2c2d}{00030}}\ SUPABASE\_URL\ =\ \textcolor{stringliteral}{"{}https://zqgbeykfgfuxviyiwqbk.supabase.co"{}}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00031}\mbox{\hyperlink{namespacegenerate_analysis_plots_a4cc97461b47a40dd00abf037342a7f24}{00031}}\ SUPABASE\_KEY\ =\ \textcolor{stringliteral}{"{}sb\_publishable\_ZMEOi8Lk\_GNFVtdT8Ssnsg\_5Dc5UPxT"{}}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00033}00033\ \textcolor{comment}{\#\ Visualization\ settings}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00034}00034\ sns.set\_style(\textcolor{stringliteral}{"{}whitegrid"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00035}00035\ sns.set\_palette(\textcolor{stringliteral}{"{}husl"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00036}00036\ plt.rcParams[\textcolor{stringliteral}{'figure.figsize'}]\ =\ (14,\ 10)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00037}00037\ plt.rcParams[\textcolor{stringliteral}{'font.size'}]\ =\ 10}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00038}00038\ plt.rcParams[\textcolor{stringliteral}{'axes.titlesize'}]\ =\ 14}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00039}00039\ plt.rcParams[\textcolor{stringliteral}{'axes.labelsize'}]\ =\ 11}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00041}00041\ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00042}00042\ print(\textcolor{stringliteral}{"{}QR\ Code\ Performance\ Analysis\ -\/\ Plot\ Generation"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00043}00043\ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00045}00045\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00046}00046\ \textcolor{comment}{\#\ DATA\ LOADING}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00047}00047\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00049}00049\ print(\textcolor{stringliteral}{"{}\(\backslash\)n[1/8]\ Loading\ data\ from\ Supabase..."{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00050}\mbox{\hyperlink{namespacegenerate_analysis_plots_a69482bd4fb28931d2879220001db8d89}{00050}}\ supabase\ =\ create\_client(SUPABASE\_URL,\ SUPABASE\_KEY)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00051}\mbox{\hyperlink{namespacegenerate_analysis_plots_a372d885f2165de7114e2d2b52678140f}{00051}}\ response\ =\ supabase.table(\textcolor{stringliteral}{'qrscansbkp'}).select(\textcolor{stringliteral}{'*'}).execute()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00052}\mbox{\hyperlink{namespacegenerate_analysis_plots_a20f1b37adbc0c85b7c0f02b42a2d4526}{00052}}\ df\ =\ pd.DataFrame(response.data)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00054}00054\ \textcolor{comment}{\#\ Rename\ CNN-\/OpenMV\ to\ CNN+OpenMV\ for\ consistent\ display}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00055}\mbox{\hyperlink{namespacegenerate_analysis_plots_a6943c8a4c30df200966b97fabdef1b72}{00055}}\ df[\textcolor{stringliteral}{'decode\_method'}]\ =\ df[\textcolor{stringliteral}{'decode\_method'}].str.replace(\textcolor{stringliteral}{'CNN-\/OpenMV'},\ \textcolor{stringliteral}{'CNN+OpenMV'},\ regex=\textcolor{keyword}{False})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00057}00057\ print(f\textcolor{stringliteral}{"{}✓\ Loaded\ \{len(df):,\}\ scan\ records"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00058}00058\ print(f\textcolor{stringliteral}{"{}\(\backslash\)n📊\ Dataset\ Overview:"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00059}00059\ print(f\textcolor{stringliteral}{"{}\ \ Libraries:\ \{',\ '.join(df['decode\_method'].unique())\}"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00060}00060\ print(f\textcolor{stringliteral}{"{}\ \ QR\ Versions:\ \{min(df['qr\_version'])\}\ to\ \{max(df['qr\_version'])\}"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00061}00061\ print(f\textcolor{stringliteral}{"{}\ \ ECC\ Levels:\ \{',\ '.join(sorted(df['qr\_ecc\_level'].unique()))\}"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00062}00062\ print(f\textcolor{stringliteral}{"{}\ \ Total\ unique\ QR\ codes:\ \{df['qr\_payload'].nunique()\}"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00064}00064\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00065}00065\ \textcolor{comment}{\#\ PLOT\ 1:\ STATISTICAL\ ANALYSIS}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00066}00066\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00068}00068\ print(\textcolor{stringliteral}{"{}\(\backslash\)n[2/8]\ Generating\ statistical\ analysis\ plots..."{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00070}\mbox{\hyperlink{namespacegenerate_analysis_plots_ac8c20f22f42ed71afe65043b05fc65a1}{00070}}\ fig,\ axes\ =\ plt.subplots(1,\ 2,\ figsize=(16,\ 8))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00072}00072\ \textcolor{comment}{\#\ Left\ plot:\ Sample\ size\ by\ library}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00073}\mbox{\hyperlink{namespacegenerate_analysis_plots_a9c335f223321bef58f5885834c1065f3}{00073}}\ ax1\ =\ axes[0]}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00074}\mbox{\hyperlink{namespacegenerate_analysis_plots_ad684957b2f34943a4e7ea1de90155375}{00074}}\ sample\_sizes\ =\ df[\textcolor{stringliteral}{'decode\_method'}].value\_counts().sort\_values(ascending=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00075}\mbox{\hyperlink{namespacegenerate_analysis_plots_abfec6ec296baa1f86dda7758d44820b4}{00075}}\ colors\_sample\ =\ plt.cm.viridis(np.linspace(0.3,\ 0.9,\ len(sample\_sizes)))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00076}\mbox{\hyperlink{namespacegenerate_analysis_plots_acba83f6141ae54a188c5cf7ff066bd00}{00076}}\ bars\ =\ ax1.barh(range(len(sample\_sizes)),\ sample\_sizes.values,\ color=colors\_sample,}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ edgecolor=\textcolor{stringliteral}{'black'},\ linewidth=1.2)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00079}00079\ \textcolor{comment}{\#\ Create\ y-\/axis\ labels\ with\ platform\ annotations}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00080}\mbox{\hyperlink{namespacegenerate_analysis_plots_a120b0197224352388f8f083ddcb836c7}{00080}}\ yaxis\_labels\ =\ []}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00081}00081\ \textcolor{keywordflow}{for}\ lib\ \textcolor{keywordflow}{in}\ sample\_sizes.index:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00082}00082\ \ \ \ \ \textcolor{keywordflow}{if}\ lib\ \textcolor{keywordflow}{in}\ [\textcolor{stringliteral}{'OpenMV'},\ \textcolor{stringliteral}{'CNN-\/OpenMV'}]:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ yaxis\_labels.append(f\textcolor{stringliteral}{'\{lib\}\(\backslash\)n(Portenta\ H7)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00084}00084\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ yaxis\_labels.append(f\textcolor{stringliteral}{'\{lib\}\(\backslash\)n(MacBook\ Air)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00087}00087\ ax1.set\_yticks(range(len(sample\_sizes)))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00088}\mbox{\hyperlink{namespacegenerate_analysis_plots_a48a3ffc1595b4f2d9749763270a41bcb}{00088}}\ ax1.set\_yticklabels(yaxis\_labels,\ fontsize=9)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00089}\mbox{\hyperlink{namespacegenerate_analysis_plots_a49c0587a598ce1297b4767949a8efabe}{00089}}\ ax1.set\_title(\textcolor{stringliteral}{'Dataset\ Size\ by\ Implementation'},\ fontsize=14,\ fontweight=\textcolor{stringliteral}{'bold'},\ pad=15)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00090}00090\ ax1.set\_xlabel(\textcolor{stringliteral}{'Number\ of\ Scans'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00091}00091\ ax1.set\_ylabel(\textcolor{stringliteral}{'Implementation\ (Platform)'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00092}\mbox{\hyperlink{namespacegenerate_analysis_plots_a08113bf8c3230c5f3404d9a054f98df9}{00092}}\ ax1.grid(axis=\textcolor{stringliteral}{'x'},\ alpha=0.3,\ linestyle=\textcolor{stringliteral}{':'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00094}00094\ \textcolor{comment}{\#\ Add\ value\ labels}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00095}00095\ \textcolor{keywordflow}{for}\ i,\ (bar,\ val)\ \textcolor{keywordflow}{in}\ enumerate(zip(bars,\ sample\_sizes.values)):}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00096}00096\ \ \ \ \ ax1.text(val\ +\ max(sample\_sizes)*0.02,\ i,\ f\textcolor{stringliteral}{'\{val:,\}'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00097}\mbox{\hyperlink{namespacegenerate_analysis_plots_a31b0fd2842ae6de3276fef5340975b8e}{00097}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ va=\textcolor{stringliteral}{'center'},\ fontweight=\textcolor{stringliteral}{'bold'},\ fontsize=11)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00099}00099\ \textcolor{comment}{\#\ Right\ plot:\ Test\ coverage\ heatmap}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00100}\mbox{\hyperlink{namespacegenerate_analysis_plots_a72922628dd29f7fe7364ce700b3abfc9}{00100}}\ ax2\ =\ axes[1]}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00101}\mbox{\hyperlink{namespacegenerate_analysis_plots_a2b99504621127d00abff9b8ccfcf60cf}{00101}}\ success\_matrix\ =\ df.groupby([\textcolor{stringliteral}{'qr\_version'},\ \textcolor{stringliteral}{'qr\_ecc\_level'}]).size().unstack(fill\_value=0)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00102}00102\ success\_matrix\ =\ success\_matrix.reindex(columns=[\textcolor{stringliteral}{'L'},\ \textcolor{stringliteral}{'M'},\ \textcolor{stringliteral}{'Q'},\ \textcolor{stringliteral}{'H'}])}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00103}\mbox{\hyperlink{namespacegenerate_analysis_plots_a7cd3b9c7a1e7c1199be3ee481c36b9b1}{00103}}\ sns.heatmap(success\_matrix,\ annot=\textcolor{keyword}{True},\ fmt=\textcolor{stringliteral}{'d'},\ cmap=\textcolor{stringliteral}{'Greens'},\ ax=ax2,}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00104}\mbox{\hyperlink{namespacegenerate_analysis_plots_a2314568257dcba02199130600566187f}{00104}}\ \ \ \ \ \ \ \ \ \ \ \ \ cbar\_kws=\{\textcolor{stringliteral}{'label'}:\ \textcolor{stringliteral}{'Total\ Scans\ (All\ Implementations)'}\},\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00105}\mbox{\hyperlink{namespacegenerate_analysis_plots_a748752a8ed3d4b03631712746344388d}{00105}}\ \ \ \ \ \ \ \ \ \ \ \ \ linewidths=0.5)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00106}00106\ ax2.set\_title(\textcolor{stringliteral}{'Test\ Coverage:\ Total\ Scans\ per\ QR\ Type\(\backslash\)n'}\ +}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Desktop:\ 320\ scans\ |\ Embedded:\ 25-\/30\ scans\ (version\ ≤7)'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00108}00108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fontsize=13,\ fontweight=\textcolor{stringliteral}{'bold'},\ pad=15)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00109}00109\ ax2.set\_xlabel(\textcolor{stringliteral}{'ECC\ Level'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00110}00110\ ax2.set\_ylabel(\textcolor{stringliteral}{'QR\ Version'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00112}00112\ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00113}\mbox{\hyperlink{namespacegenerate_analysis_plots_a1e0e951d2e0a36abce8cdb4cd7c77442}{00113}}\ plt.savefig(f\textcolor{stringliteral}{'\{PLOTS\_DIR\}/statisticalAnalysis.png'},\ dpi=300,\ bbox\_inches=\textcolor{stringliteral}{'tight'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00114}00114\ plt.close()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00115}00115\ print(f\textcolor{stringliteral}{"{}\ \ ✓\ Saved:\ \{PLOTS\_DIR\}/statisticalAnalysis.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00117}00117\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00118}00118\ \textcolor{comment}{\#\ PLOT\ 2:\ OPENMV\ CNN\ IMPACT\ -\/\ TIME\ COMPARISON}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00119}00119\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00121}00121\ print(\textcolor{stringliteral}{"{}\(\backslash\)n[3/8]\ Generating\ OpenMV\ CNN\ impact\ analysis..."{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00122}00122\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00123}00123\ \textcolor{comment}{\#\ Filter\ for\ OpenMV\ data}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00124}\mbox{\hyperlink{namespacegenerate_analysis_plots_aa82774fe06b547e456affdeb5dfb8a80}{00124}}\ openmvData\ =\ df[df[\textcolor{stringliteral}{'decode\_method'}].str.contains(\textcolor{stringliteral}{'OpenMV\ img.find\_qrcodes()'},\ regex=\textcolor{keyword}{False})]}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00125}00125\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00126}00126\ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ openmvData.empty\ \textcolor{keywordflow}{and}\ \textcolor{stringliteral}{'cnn\_enabled'}\ \textcolor{keywordflow}{in}\ openmvData.columns:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00127}00127\ \ \ \ \ fig,\ ax\ =\ plt.subplots(figsize=(12,\ 6))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00128}00128\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00129}\mbox{\hyperlink{namespacegenerate_analysis_plots_a4734a58ea94275f757c789266616e8ed}{00129}}\ \ \ \ \ cnnComparison\ =\ openmvData.groupby(\textcolor{stringliteral}{'cnn\_enabled'}).agg(\{}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00130}00130\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'qr\_decoding\_time\_ms'}:\ \textcolor{stringliteral}{'mean'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00131}00131\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'cnn\_detection\_time\_ms'}:\ \textcolor{stringliteral}{'mean'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00132}00132\ \ \ \ \ \})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00133}00133\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00134}\mbox{\hyperlink{namespacegenerate_analysis_plots_a55c052817457d125ce0a589f818195d9}{00134}}\ \ \ \ \ x\ =\ np.arange(len(cnnComparison))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00135}\mbox{\hyperlink{namespacegenerate_analysis_plots_a4d99aaa5765495a8cf807d0dcdc7a425}{00135}}\ \ \ \ \ width\ =\ 0.35}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00136}\mbox{\hyperlink{namespacegenerate_analysis_plots_aa5b5be0f6489348415a17480cd61c47a}{00136}}\ \ \ \ \ bars1\ =\ ax.bar(x\ -\/\ width/2,\ cnnComparison[\textcolor{stringliteral}{'qr\_decoding\_time\_ms'}],\ width,}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00137}00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ label=\textcolor{stringliteral}{'OpenMV\ img.find\_qrcodes()\ Time'},\ color=\textcolor{stringliteral}{'\#3498db'},\ edgecolor=\textcolor{stringliteral}{'black'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00138}\mbox{\hyperlink{namespacegenerate_analysis_plots_a9e518031d143cbb9364368aa55d9c89d}{00138}}\ \ \ \ \ bars2\ =\ ax.bar(x\ +\ width/2,\ cnnComparison[\textcolor{stringliteral}{'cnn\_detection\_time\_ms'}],\ width,}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ label=\textcolor{stringliteral}{'CNN\ Detection\ Time'},\ color=\textcolor{stringliteral}{'\#e74c3c'},\ edgecolor=\textcolor{stringliteral}{'black'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00140}00140\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00141}00141\ \ \ \ \ ax.set\_title(\textcolor{stringliteral}{'CNN\ Impact\ on\ OpenMV\ img.find\_qrcodes()\ Performance'},\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00142}00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fontsize=14,\ fontweight=\textcolor{stringliteral}{'bold'},\ pad=15)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00143}00143\ \ \ \ \ ax.set\_xlabel(\textcolor{stringliteral}{'CNN\ Status'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00144}00144\ \ \ \ \ ax.set\_ylabel(\textcolor{stringliteral}{'Time\ (ms)'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00145}00145\ \ \ \ \ ax.set\_xticks(x)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00146}00146\ \ \ \ \ ax.set\_xticklabels([\textcolor{stringliteral}{'CNN\ Disabled'},\ \textcolor{stringliteral}{'CNN\ Enabled'}])}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00147}00147\ \ \ \ \ ax.legend(fontsize=11)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00148}00148\ \ \ \ \ ax.grid(axis=\textcolor{stringliteral}{'y'},\ alpha=0.3,\ linestyle=\textcolor{stringliteral}{':'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00149}00149\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00150}00150\ \ \ \ \ \textcolor{comment}{\#\ Add\ value\ labels}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00151}00151\ \ \ \ \ \textcolor{keywordflow}{for}\ bars\ \textcolor{keywordflow}{in}\ [bars1,\ bars2]:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00152}00152\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ bar\ \textcolor{keywordflow}{in}\ bars:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00153}\mbox{\hyperlink{namespacegenerate_analysis_plots_a671c78b0c379fe67e95a8c1b37c6f973}{00153}}\ \ \ \ \ \ \ \ \ \ \ \ \ height\ =\ bar.get\_height()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00154}00154\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ np.isnan(height):}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00155}00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ax.text(bar.get\_x()\ +\ bar.get\_width()/2.,\ height,}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00156}\mbox{\hyperlink{namespacegenerate_analysis_plots_a6ed305c9cbc6e90f469952d29d53876d}{00156}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ f\textcolor{stringliteral}{'\{height:.1f\}'},\ ha=\textcolor{stringliteral}{'center'},\ va=\textcolor{stringliteral}{'bottom'},\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00157}00157\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00158}00158\ \ \ \ \ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00159}00159\ \ \ \ \ plt.savefig(f\textcolor{stringliteral}{'\{PLOTS\_DIR\}/openmvCnnComparison.png'},\ dpi=300,\ bbox\_inches=\textcolor{stringliteral}{'tight'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00160}00160\ \ \ \ \ plt.close()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00161}00161\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ ✓\ Saved:\ \{PLOTS\_DIR\}/openmvCnnComparison.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00162}00162\ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00163}00163\ \ \ \ \ print(\textcolor{stringliteral}{"{}\ \ ⚠\ Skipped:\ openmvCnnComparison.png\ (no\ OpenMV\ data\ or\ missing\ cnn\_enabled\ column)"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00164}00164\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00165}00165\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00166}00166\ \textcolor{comment}{\#\ PLOT\ 3:\ OPENMV\ TIME\ BREAKDOWN}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00167}00167\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00168}00168\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00169}00169\ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ openmvData.empty\ \textcolor{keywordflow}{and}\ \textcolor{stringliteral}{'cnn\_enabled'}\ \textcolor{keywordflow}{in}\ openmvData.columns:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00170}00170\ \ \ \ \ fig,\ ax\ =\ plt.subplots(figsize=(12,\ 6))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00171}00171\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00172}\mbox{\hyperlink{namespacegenerate_analysis_plots_a593bc36fe512da8a3c1f1e5e449eb473}{00172}}\ \ \ \ \ breakdown\ =\ openmvData.groupby(\textcolor{stringliteral}{'cnn\_enabled'})[[\textcolor{stringliteral}{'cnn\_detection\_time\_ms'},\ \textcolor{stringliteral}{'qr\_decoding\_time\_ms'}]].mean()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00173}\mbox{\hyperlink{namespacegenerate_analysis_plots_a2176d23fb16993be18d3a0392d8b116a}{00173}}\ \ \ \ \ breakdown.plot(kind=\textcolor{stringliteral}{'bar'},\ stacked=\textcolor{keyword}{True},\ ax=ax,}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00174}\mbox{\hyperlink{namespacegenerate_analysis_plots_a6354db06b0e04c688899c8964d0f363f}{00174}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ color=[\textcolor{stringliteral}{'\#ff7f0e'},\ \textcolor{stringliteral}{'\#1f77b4'}],\ edgecolor=\textcolor{stringliteral}{'black'},\ linewidth=1.2)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00175}00175\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00176}00176\ \ \ \ \ ax.set\_title(\textcolor{stringliteral}{'Total\ Time\ Breakdown\ (Detection\ +\ Decoding)'},\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00177}00177\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fontsize=14,\ fontweight=\textcolor{stringliteral}{'bold'},\ pad=15)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00178}00178\ \ \ \ \ ax.set\_xlabel(\textcolor{stringliteral}{'CNN\ Status'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00179}00179\ \ \ \ \ ax.set\_ylabel(\textcolor{stringliteral}{'Total\ Time\ (ms)'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00180}\mbox{\hyperlink{namespacegenerate_analysis_plots_a024995d53d6000cc20d14de747e7c1df}{00180}}\ \ \ \ \ ax.set\_xticklabels([\textcolor{stringliteral}{'CNN\ Disabled'},\ \textcolor{stringliteral}{'CNN\ Enabled'}],\ rotation=0)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00181}00181\ \ \ \ \ ax.legend([\textcolor{stringliteral}{'CNN\ Detection'},\ \textcolor{stringliteral}{'OpenMV\ img.find\_qrcodes()'}],\ fontsize=11)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00182}00182\ \ \ \ \ ax.grid(axis=\textcolor{stringliteral}{'y'},\ alpha=0.3,\ linestyle=\textcolor{stringliteral}{':'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00183}00183\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00184}00184\ \ \ \ \ \textcolor{comment}{\#\ Add\ value\ labels\ on\ stacked\ bars}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00185}00185\ \ \ \ \ \textcolor{keywordflow}{for}\ container\ \textcolor{keywordflow}{in}\ ax.containers:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00186}\mbox{\hyperlink{namespacegenerate_analysis_plots_aa67b4ed8bcec047bc317220372e982f2}{00186}}\ \ \ \ \ \ \ \ \ ax.bar\_label(container,\ fmt=\textcolor{stringliteral}{'\%.1f'},\ label\_type=\textcolor{stringliteral}{'center'},\ fontsize=10,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00187}00187\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00188}00188\ \ \ \ \ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00189}00189\ \ \ \ \ plt.savefig(f\textcolor{stringliteral}{'\{PLOTS\_DIR\}/openmvTimeBreakdown.png'},\ dpi=300,\ bbox\_inches=\textcolor{stringliteral}{'tight'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00190}00190\ \ \ \ \ plt.close()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00191}00191\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ ✓\ Saved:\ \{PLOTS\_DIR\}/openmvTimeBreakdown.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00192}00192\ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00193}00193\ \ \ \ \ print(\textcolor{stringliteral}{"{}\ \ ⚠\ Skipped:\ openmvTimeBreakdown.png\ (no\ OpenMV\ data\ or\ missing\ cnn\_enabled\ column)"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00194}00194\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00195}00195\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00196}00196\ \textcolor{comment}{\#\ PLOT\ 4:\ OPENMV\ SPECIFICATION\ SUMMARY}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00197}00197\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00198}00198\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00199}00199\ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ openmvData.empty:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00200}00200\ \ \ \ \ fig,\ ax\ =\ plt.subplots(figsize=(10,\ 6))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00201}00201\ \ \ \ \ ax.axis(\textcolor{stringliteral}{'off'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00202}00202\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00203}\mbox{\hyperlink{namespacegenerate_analysis_plots_adb865882d4c49d5464414e637ef98e92}{00203}}\ \ \ \ \ summaryStats\ =\ [}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00204}00204\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{'Max\ QR\ Version\ Detected'},\ f\textcolor{stringliteral}{"{}\{openmvData['qr\_version'].max()\}"{}}),}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00205}00205\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{'Total\ Successful\ Scans'},\ f\textcolor{stringliteral}{"{}\{len(openmvData):,\}"{}}),}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00206}00206\ \ \ \ \ \ \ \ \ (\textcolor{stringliteral}{'Average\ Decode\ Time'},\ f\textcolor{stringliteral}{"{}\{openmvData['qr\_decoding\_time\_ms'].mean():.1f\}\ ms"{}}),}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00207}00207\ \ \ \ \ ]}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00208}00208\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00209}\mbox{\hyperlink{namespacegenerate_analysis_plots_ab36a5590f5b1c119d03e032af82bb377}{00209}}\ \ \ \ \ tableData\ =\ [[stat[0],\ stat[1]]\ \textcolor{keywordflow}{for}\ stat\ \textcolor{keywordflow}{in}\ summaryStats]}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00210}\mbox{\hyperlink{namespacegenerate_analysis_plots_a98fb3a93d65048a8bfd4e2deb1cd1897}{00210}}\ \ \ \ \ table\ =\ ax.table(cellText=tableData,}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00211}00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ colLabels=[\textcolor{stringliteral}{'Metric'},\ \textcolor{stringliteral}{'Value'}],}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00212}00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cellLoc=\textcolor{stringliteral}{'left'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00213}00213\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ loc=\textcolor{stringliteral}{'center'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00214}00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ colWidths=[0.6,\ 0.4])}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00215}00215\ \ \ \ \ table.auto\_set\_font\_size(\textcolor{keyword}{False})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00216}00216\ \ \ \ \ table.set\_fontsize(12)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00217}00217\ \ \ \ \ table.scale(1,\ 3)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00218}00218\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00219}00219\ \ \ \ \ \textcolor{comment}{\#\ Style\ header}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00220}00220\ \ \ \ \ \textcolor{keywordflow}{for}\ i\ \textcolor{keywordflow}{in}\ range(2):}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00221}00221\ \ \ \ \ \ \ \ \ table[(0,\ i)].set\_facecolor(\textcolor{stringliteral}{'\#34495e'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00222}\mbox{\hyperlink{namespacegenerate_analysis_plots_a252fd6ddaf7b93726d0a40f2914335fc}{00222}}\ \ \ \ \ \ \ \ \ table[(0,\ i)].set\_text\_props(weight=\textcolor{stringliteral}{'bold'},\ color=\textcolor{stringliteral}{'white'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00223}00223\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00224}00224\ \ \ \ \ \textcolor{comment}{\#\ Alternate\ row\ colors}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00225}00225\ \ \ \ \ \textcolor{keywordflow}{for}\ i\ \textcolor{keywordflow}{in}\ range(1,\ len(summaryStats)\ +\ 1):}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00226}00226\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ j\ \textcolor{keywordflow}{in}\ range(2):}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00227}00227\ \ \ \ \ \ \ \ \ \ \ \ \ table[(i,\ j)].set\_facecolor(\textcolor{stringliteral}{'\#ecf0f1'}\ \textcolor{keywordflow}{if}\ i\ \%\ 2\ ==\ 0\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{'white'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00228}00228\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00229}00229\ \ \ \ \ ax.set\_title(\textcolor{stringliteral}{'OpenMV\ img.find\_qrcodes()\ Performance\ Summary\(\backslash\)n'}\ +}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00230}00230\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Platform:\ Portenta\ H7\ |\ Camera:\ Himax\ HM01B0\(\backslash\)n'}\ +}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00231}00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Version\ limit:\ Sensor\ resolution,\ not\ quirc\ firmware'},\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00232}00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'},\ pad=20)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00233}00233\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00234}00234\ \ \ \ \ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00235}00235\ \ \ \ \ plt.savefig(f\textcolor{stringliteral}{'\{PLOTS\_DIR\}/openmvSpecificationSummary.png'},\ dpi=300,\ bbox\_inches=\textcolor{stringliteral}{'tight'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00236}00236\ \ \ \ \ plt.close()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00237}00237\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ ✓\ Saved:\ \{PLOTS\_DIR\}/openmvSpecificationSummary.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00238}00238\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00239}00239\ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00240}00240\ \ \ \ \ print(\textcolor{stringliteral}{"{}\ \ ⚠\ Skipped:\ openmvSpecificationSummary.png\ (no\ OpenMV\ data\ available)"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00241}00241\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00242}00242\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00243}00243\ \textcolor{comment}{\#\ PLOT\ 5:\ LIBRARY\ PERFORMANCE\ RANKING}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00244}00244\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00245}00245\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00246}00246\ print(\textcolor{stringliteral}{"{}\(\backslash\)n[4/8]\ Generating\ implementation\ performance\ ranking..."{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00247}00247\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00248}00248\ fig,\ ax\ =\ plt.subplots(figsize=(12,\ 7))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00249}00249\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00250}\mbox{\hyperlink{namespacegenerate_analysis_plots_ad921daf07ec336f2b6ac28abfc7314eb}{00250}}\ speedRanking\ =\ df.groupby(\textcolor{stringliteral}{'decode\_method'})[\textcolor{stringliteral}{'qr\_decoding\_time\_ms'}].agg([\textcolor{stringliteral}{'mean'},\ \textcolor{stringliteral}{'std'}])}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00251}00251\ speedRanking\ =\ speedRanking.sort\_values(\textcolor{stringliteral}{'mean'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00252}00252\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00253}00253\ \textcolor{comment}{\#\ Color\ code:\ Green\ (fast),\ Orange\ (medium),\ Red\ (slow)}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00254}\mbox{\hyperlink{namespacegenerate_analysis_plots_a75d30e7353097479dde130e09cf5b005}{00254}}\ colors\ =\ [\textcolor{stringliteral}{'\#2ecc71'}\ \textcolor{keywordflow}{if}\ x\ <\ 50\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{'\#f39c12'}\ \textcolor{keywordflow}{if}\ x\ <\ 100\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{'\#e74c3c'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00255}00255\ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ x\ \textcolor{keywordflow}{in}\ speedRanking[\textcolor{stringliteral}{'mean'}]]}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00256}00256\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00257}\mbox{\hyperlink{namespacegenerate_analysis_plots_a31fdab8e07de14c1fff5f60526136c72}{00257}}\ speedRanking[\textcolor{stringliteral}{'mean'}].plot(kind=\textcolor{stringliteral}{'barh'},\ xerr=speedRanking[\textcolor{stringliteral}{'std'}],}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00258}00258\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ color=colors,\ ax=ax,\ alpha=0.85,\ edgecolor=\textcolor{stringliteral}{'black'},\ linewidth=1.2)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00259}00259\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00260}00260\ \textcolor{comment}{\#\ Create\ y-\/axis\ labels\ with\ platform\ context}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00261}00261\ yaxis\_labels\ =\ []}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00262}00262\ \textcolor{keywordflow}{for}\ lib\ \textcolor{keywordflow}{in}\ speedRanking.index:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00263}00263\ \ \ \ \ \textcolor{keywordflow}{if}\ lib\ \textcolor{keywordflow}{in}\ [\textcolor{stringliteral}{'OpenMV'},\ \textcolor{stringliteral}{'CNN-\/OpenMV'}]:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00264}00264\ \ \ \ \ \ \ \ \ yaxis\_labels.append(f\textcolor{stringliteral}{'\{lib\}\(\backslash\)n(Portenta\ H7\ +\ Camera)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00265}00265\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00266}00266\ \ \ \ \ \ \ \ \ yaxis\_labels.append(f\textcolor{stringliteral}{'\{lib\}\(\backslash\)n(MacBook\ Air\ +\ PNG\ files)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00267}00267\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00268}00268\ ax.set\_yticklabels(yaxis\_labels,\ fontsize=9)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00269}00269\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00270}00270\ ax.set\_title(\textcolor{stringliteral}{'Implementation\ Performance\ Ranking\(\backslash\)n(Lower\ decode\ time\ =\ Better)\(\backslash\)n'}\ +}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00271}00271\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Note:\ Times\ reflect\ platform\ capabilities\ +\ algorithm\ efficiency'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00272}00272\ \ \ \ \ \ \ \ \ \ \ \ \ \ fontsize=14,\ fontweight=\textcolor{stringliteral}{'bold'},\ pad=20)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00273}00273\ ax.set\_xlabel(\textcolor{stringliteral}{'Average\ Decode\ Time\ (ms)'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00274}00274\ ax.set\_ylabel(\textcolor{stringliteral}{'Implementation\ (Platform\ +\ Input)'},\ fontsize=11,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00275}00275\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00276}00276\ \textcolor{comment}{\#\ Reference\ lines}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00277}\mbox{\hyperlink{namespacegenerate_analysis_plots_ac3ec3b047cf5ba4cbb04602e0b346246}{00277}}\ ax.axvline(x=50,\ color=\textcolor{stringliteral}{'green'},\ linestyle=\textcolor{stringliteral}{'-\/-\/'},\ alpha=0.6,\ linewidth=2,\ label=\textcolor{stringliteral}{'Fast\ (<50ms)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00278}00278\ ax.axvline(x=100,\ color=\textcolor{stringliteral}{'orange'},\ linestyle=\textcolor{stringliteral}{'-\/-\/'},\ alpha=0.6,\ linewidth=2,\ label=\textcolor{stringliteral}{'Medium\ (<100ms)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00279}\mbox{\hyperlink{namespacegenerate_analysis_plots_ab601e0f9b26aa7407278803884ac8f2e}{00279}}\ ax.legend(fontsize=11,\ loc=\textcolor{stringliteral}{'lower\ right'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00280}00280\ ax.grid(axis=\textcolor{stringliteral}{'x'},\ alpha=0.3,\ linestyle=\textcolor{stringliteral}{':'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00281}00281\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00282}00282\ \textcolor{comment}{\#\ Add\ value\ labels}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00283}00283\ \textcolor{keywordflow}{for}\ i,\ (v,\ std)\ \textcolor{keywordflow}{in}\ enumerate(zip(speedRanking[\textcolor{stringliteral}{'mean'}],\ speedRanking[\textcolor{stringliteral}{'std'}])):}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00284}00284\ \ \ \ \ ax.text(v\ +\ std\ +\ 5,\ i,\ f\textcolor{stringliteral}{'\{v:.1f\}\ ms'},\ va=\textcolor{stringliteral}{'center'},\ fontsize=11,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00285}00285\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00286}00286\ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00287}00287\ plt.savefig(f\textcolor{stringliteral}{'\{PLOTS\_DIR\}/librarySpeedRanking.png'},\ dpi=300,\ bbox\_inches=\textcolor{stringliteral}{'tight'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00288}00288\ plt.close()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00289}00289\ print(f\textcolor{stringliteral}{"{}\ \ ✓\ Saved:\ \{PLOTS\_DIR\}/librarySpeedRanking.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00290}00290\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00291}00291\ print(\textcolor{stringliteral}{"{}\(\backslash\)n📈\ Performance\ Ranking\ (Fastest\ to\ Slowest):"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00292}00292\ \textcolor{keywordflow}{for}\ lib,\ row\ \textcolor{keywordflow}{in}\ speedRanking.iterrows():}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00293}\mbox{\hyperlink{namespacegenerate_analysis_plots_a9ee6840f695241e8692b1c34dc5aefc1}{00293}}\ \ \ \ \ platform\ =\ \textcolor{stringliteral}{"{}(Portenta\ H7)"{}}\ \textcolor{keywordflow}{if}\ lib\ \textcolor{keywordflow}{in}\ [\textcolor{stringliteral}{'OpenMV'},\ \textcolor{stringliteral}{'CNN-\/OpenMV'}]\ \textcolor{keywordflow}{else}\ \textcolor{stringliteral}{"{}(MacBook\ Air)"{}}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00294}00294\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ \{lib\}\ \{platform\}:\ \{row['mean']:.1f\}\ ±\ \{row['std']:.1f\}\ ms"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00295}00295\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00296}00296\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00297}00297\ \textcolor{comment}{\#\ PLOT\ 6:\ SUCCESS\ RATE\ BY\ VERSION}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00298}00298\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00299}00299\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00300}00300\ print(\textcolor{stringliteral}{"{}\(\backslash\)n[5/8]\ Generating\ success\ rate\ analysis..."{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00301}00301\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00302}00302\ fig,\ ax\ =\ plt.subplots(figsize=(16,\ 7))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00303}00303\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00304}\mbox{\hyperlink{namespacegenerate_analysis_plots_afd7b0fe797e500e56729ca9092ac9b98}{00304}}\ versionSuccess\ =\ df.groupby([\textcolor{stringliteral}{'qr\_version'},\ \textcolor{stringliteral}{'decode\_method'}]).size().unstack(fill\_value=0)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00305}00305\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00306}\mbox{\hyperlink{namespacegenerate_analysis_plots_a8f0c7e3e6ea130d266034ccf71a5c044}{00306}}\ colors\_lib\ =\ [\textcolor{stringliteral}{'\#e74c3c'},\ \textcolor{stringliteral}{'\#3498db'},\ \textcolor{stringliteral}{'\#2ecc71'},\ \textcolor{stringliteral}{'\#f39c12'},\ \textcolor{stringliteral}{'\#9b59b6'},\ \textcolor{stringliteral}{'\#1abc9c'}]}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00307}00307\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00308}00308\ versionSuccess.plot(kind=\textcolor{stringliteral}{'bar'},\ ax=ax,\ width=0.85,\ edgecolor=\textcolor{stringliteral}{'black'},\ linewidth=0.8,\ color=colors\_lib)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00309}00309\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00310}00310\ ax.set\_title(\textcolor{stringliteral}{'Detection\ Success\ Rate\ by\ QR\ Version\(\backslash\)n'}\ +}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00311}00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'OpenMV\ limited\ to\ version\ ≤7\ (Himax\ HM01B0\ camera\ sensor)'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00312}00312\ \ \ \ \ \ \ \ \ \ \ \ \ \ fontsize=13,\ fontweight=\textcolor{stringliteral}{'bold'},\ pad=15)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00313}00313\ ax.set\_xlabel(\textcolor{stringliteral}{'QR\ Version'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00314}00314\ ax.set\_ylabel(\textcolor{stringliteral}{'Number\ of\ Successful\ Detections'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00315}\mbox{\hyperlink{namespacegenerate_analysis_plots_ae72f0d5dd26d19e78f6f875020272e38}{00315}}\ ax.legend(title=\textcolor{stringliteral}{'Implementation'},\ bbox\_to\_anchor=(1.05,\ 1),\ fontsize=9,\ title\_fontsize=10)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00316}00316\ ax.grid(axis=\textcolor{stringliteral}{'y'},\ alpha=0.3,\ linestyle=\textcolor{stringliteral}{':'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00317}00317\ ax.tick\_params(axis=\textcolor{stringliteral}{'x'},\ rotation=0)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00318}00318\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00319}00319\ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00320}00320\ plt.savefig(f\textcolor{stringliteral}{'\{PLOTS\_DIR\}/performanceSuccessByVersion.png'},\ dpi=300,\ bbox\_inches=\textcolor{stringliteral}{'tight'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00321}00321\ plt.close()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00322}00322\ print(f\textcolor{stringliteral}{"{}\ \ ✓\ Saved:\ \{PLOTS\_DIR\}/performanceSuccessByVersion.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00323}00323\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00324}00324\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00325}00325\ \textcolor{comment}{\#\ PLOT\ 7:\ DECODE\ TIME\ BY\ VERSION}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00326}00326\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00327}00327\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00328}00328\ print(\textcolor{stringliteral}{"{}\(\backslash\)n[6/8]\ Generating\ decode\ time\ by\ version\ analysis..."{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00329}00329\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00330}00330\ fig,\ ax\ =\ plt.subplots(figsize=(14,\ 7))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00331}00331\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00332}\mbox{\hyperlink{namespacegenerate_analysis_plots_aa169db6e19c4d792429d7f9c25398312}{00332}}\ avgTime\ =\ df.groupby([\textcolor{stringliteral}{'qr\_version'},\ \textcolor{stringliteral}{'decode\_method'}])[\textcolor{stringliteral}{'qr\_decoding\_time\_ms'}].mean().unstack()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00333}\mbox{\hyperlink{namespacegenerate_analysis_plots_a8a099fd73054ac0582159b0dea747025}{00333}}\ avgTime.plot(kind=\textcolor{stringliteral}{'line'},\ marker=\textcolor{stringliteral}{'o'},\ ax=ax,\ linewidth=2.5,\ markersize=8)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00334}00334\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00335}00335\ ax.set\_title(\textcolor{stringliteral}{'Average\ Decode\ Time\ by\ QR\ Version\(\backslash\)n'}\ +}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00336}00336\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Desktop:\ MacBook\ Air\ +\ PNG\ files\ |\ Embedded:\ Portenta\ H7\ +\ Live\ Camera'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00337}00337\ \ \ \ \ \ \ \ \ \ \ \ \ \ fontsize=13,\ fontweight=\textcolor{stringliteral}{'bold'},\ pad=15)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00338}00338\ ax.set\_xlabel(\textcolor{stringliteral}{'QR\ Version'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00339}00339\ ax.set\_ylabel(\textcolor{stringliteral}{'Average\ Decode\ Time\ (ms)'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00340}00340\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00341}00341\ \textcolor{comment}{\#\ Update\ legend\ to\ include\ platform\ info}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00342}\mbox{\hyperlink{namespacegenerate_analysis_plots_a06dd71c2375fa1fc58b01c14920010f7}{00342}}\ handles,\ labels\ =\ ax.get\_legend\_handles\_labels()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00343}\mbox{\hyperlink{namespacegenerate_analysis_plots_ac5abae129aaa53f179cc299069753778}{00343}}\ new\_labels\ =\ []}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00344}00344\ \textcolor{keywordflow}{for}\ label\ \textcolor{keywordflow}{in}\ labels:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00345}00345\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{stringliteral}{'img.find\_qrcodes()'}\ \textcolor{keywordflow}{in}\ label:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00346}00346\ \ \ \ \ \ \ \ \ new\_labels.append(f\textcolor{stringliteral}{'\{label\}\ (Portenta\ H7)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00347}00347\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00348}00348\ \ \ \ \ \ \ \ \ new\_labels.append(f\textcolor{stringliteral}{'\{label\}\ (MacBook\ Air)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00349}00349\ ax.legend(handles,\ new\_labels,\ title=\textcolor{stringliteral}{'Implementation\ (Platform)'},\ fontsize=9,\ title\_fontsize=10)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00350}00350\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00351}00351\ ax.grid(\textcolor{keyword}{True},\ alpha=0.3,\ linestyle=\textcolor{stringliteral}{':'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00352}00352\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00353}00353\ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00354}00354\ plt.savefig(f\textcolor{stringliteral}{'\{PLOTS\_DIR\}/performanceTimeByVersion.png'},\ dpi=300,\ bbox\_inches=\textcolor{stringliteral}{'tight'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00355}00355\ plt.close()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00356}00356\ print(f\textcolor{stringliteral}{"{}\ \ ✓\ Saved:\ \{PLOTS\_DIR\}/performanceTimeByVersion.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00357}00357\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00358}00358\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00359}00359\ \textcolor{comment}{\#\ PLOT\ 8:\ DECODE\ TIME\ BY\ ECC\ LEVEL}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00360}00360\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00361}00361\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00362}00362\ print(\textcolor{stringliteral}{"{}\(\backslash\)n[7/8]\ Generating\ decode\ time\ by\ ECC\ level\ analysis..."{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00363}00363\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00364}00364\ fig,\ ax\ =\ plt.subplots(figsize=(12,\ 7))}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00365}00365\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00366}\mbox{\hyperlink{namespacegenerate_analysis_plots_adbba2b4b21ad877736da9525676ff77b}{00366}}\ eccImpact\ =\ df.groupby([\textcolor{stringliteral}{'qr\_ecc\_level'},\ \textcolor{stringliteral}{'decode\_method'}])[\textcolor{stringliteral}{'qr\_decoding\_time\_ms'}].mean().unstack()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00367}00367\ eccImpact\ =\ eccImpact.reindex([\textcolor{stringliteral}{'L'},\ \textcolor{stringliteral}{'M'},\ \textcolor{stringliteral}{'Q'},\ \textcolor{stringliteral}{'H'}])\ \ \textcolor{comment}{\#\ Order\ by\ ECC\ level}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00368}00368\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00369}00369\ eccImpact.plot(kind=\textcolor{stringliteral}{'bar'},\ ax=ax,\ width=0.85,\ edgecolor=\textcolor{stringliteral}{'black'},\ linewidth=1.2)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00370}00370\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00371}00371\ ax.set\_title(\textcolor{stringliteral}{'Decode\ Time\ by\ ECC\ Level\(\backslash\)n(L=7\%,\ M=15\%,\ Q=25\%,\ H=30\%\ error\ correction)\(\backslash\)n'}\ +}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00372}00372\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Desktop:\ MacBook\ Air\ +\ PNG\ |\ Embedded:\ Portenta\ H7\ +\ Camera'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00373}00373\ \ \ \ \ \ \ \ \ \ \ \ \ \ fontsize=13,\ fontweight=\textcolor{stringliteral}{'bold'},\ pad=15)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00374}00374\ ax.set\_xlabel(\textcolor{stringliteral}{'ECC\ Level'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00375}00375\ ax.set\_ylabel(\textcolor{stringliteral}{'Average\ Decode\ Time\ (ms)'},\ fontsize=12,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00376}00376\ ax.set\_xticklabels(ax.get\_xticklabels(),\ rotation=0)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00377}00377\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00378}00378\ \textcolor{comment}{\#\ Update\ legend\ to\ include\ platform\ info}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00379}00379\ handles,\ labels\ =\ ax.get\_legend\_handles\_labels()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00380}00380\ new\_labels\ =\ []}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00381}00381\ \textcolor{keywordflow}{for}\ label\ \textcolor{keywordflow}{in}\ labels:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00382}00382\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{stringliteral}{'img.find\_qrcodes()'}\ \textcolor{keywordflow}{in}\ label:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00383}00383\ \ \ \ \ \ \ \ \ new\_labels.append(f\textcolor{stringliteral}{'\{label\}\ (Portenta\ H7)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00384}00384\ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00385}00385\ \ \ \ \ \ \ \ \ new\_labels.append(f\textcolor{stringliteral}{'\{label\}\ (MacBook\ Air)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00386}00386\ ax.legend(handles,\ new\_labels,\ title=\textcolor{stringliteral}{'Implementation\ (Platform)'},\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00387}00387\ \ \ \ \ \ \ \ \ \ \ bbox\_to\_anchor=(1.05,\ 1),\ fontsize=9,\ title\_fontsize=10)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00388}00388\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00389}00389\ ax.grid(axis=\textcolor{stringliteral}{'y'},\ alpha=0.3,\ linestyle=\textcolor{stringliteral}{':'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00390}00390\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00391}00391\ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00392}00392\ plt.savefig(f\textcolor{stringliteral}{'\{PLOTS\_DIR\}/performanceTimeByEcc.png'},\ dpi=300,\ bbox\_inches=\textcolor{stringliteral}{'tight'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00393}00393\ plt.close()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00394}00394\ print(f\textcolor{stringliteral}{"{}\ \ ✓\ Saved:\ \{PLOTS\_DIR\}/performanceTimeByEcc.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00395}00395\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00396}00396\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00397}00397\ \textcolor{comment}{\#\ PLOT\ 9:\ HEATMAPS\ FOR\ EACH\ LIBRARY}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00398}00398\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00399}00399\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00400}00400\ print(\textcolor{stringliteral}{"{}\(\backslash\)n[8/8]\ Generating\ individual\ heatmaps\ for\ each\ implementation..."{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00401}00401\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00402}\mbox{\hyperlink{namespacegenerate_analysis_plots_a39d759b380547b51a373d7323c3c3437}{00402}}\ libraries\ =\ df[\textcolor{stringliteral}{'decode\_method'}].unique()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00403}00403\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00404}00404\ \textcolor{keywordflow}{for}\ library\ \textcolor{keywordflow}{in}\ libraries:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00405}\mbox{\hyperlink{namespacegenerate_analysis_plots_a6e941c9c5fd407402ee109cdf8c155ac}{00405}}\ \ \ \ \ libData\ =\ df[df[\textcolor{stringliteral}{'decode\_method'}]\ ==\ library].copy()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00406}00406\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00407}00407\ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ libData.empty:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00408}00408\ \ \ \ \ \ \ \ \ fig,\ ax\ =\ plt.subplots(figsize=(10,\ 9))\ \ \textcolor{comment}{\#\ Increased\ height\ for\ subtitle}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00409}00409\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00410}\mbox{\hyperlink{namespacegenerate_analysis_plots_a3d41b37bd1f75666cc0b1c6cbbe320b5}{00410}}\ \ \ \ \ \ \ \ \ pivot\ =\ libData.pivot\_table(}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00411}00411\ \ \ \ \ \ \ \ \ \ \ \ \ values=\textcolor{stringliteral}{'qr\_decoding\_time\_ms'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00412}00412\ \ \ \ \ \ \ \ \ \ \ \ \ index=\textcolor{stringliteral}{'qr\_version'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00413}00413\ \ \ \ \ \ \ \ \ \ \ \ \ columns=\textcolor{stringliteral}{'qr\_ecc\_level'},}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00414}00414\ \ \ \ \ \ \ \ \ \ \ \ \ aggfunc=\textcolor{stringliteral}{'mean'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00415}00415\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00416}00416\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00417}00417\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Reorder\ columns\ to\ L,\ M,\ Q,\ H}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00418}00418\ \ \ \ \ \ \ \ \ pivot\ =\ pivot.reindex(columns=[\textcolor{stringliteral}{'L'},\ \textcolor{stringliteral}{'M'},\ \textcolor{stringliteral}{'Q'},\ \textcolor{stringliteral}{'H'}])}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00419}00419\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00420}00420\ \ \ \ \ \ \ \ \ sns.heatmap(pivot,\ annot=\textcolor{keyword}{True},\ fmt=\textcolor{stringliteral}{'.1f'},\ cmap=\textcolor{stringliteral}{'YlOrRd'},\ ax=ax,}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00421}00421\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cbar\_kws=\{\textcolor{stringliteral}{'label'}:\ \textcolor{stringliteral}{'Decode\ Time\ (ms)'}\},\ linewidths=0.5)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00422}00422\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00423}00423\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Create\ titles\ with\ platform\ and\ input\ method\ context}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00424}00424\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ library\ ==\ \textcolor{stringliteral}{'OpenMV\ img.find\_qrcodes()'}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00425}00425\ \ \ \ \ \ \ \ \ \ \ \ \ title\ =\ (\textcolor{stringliteral}{'OpenMV\ img.find\_qrcodes()\ Decode\ Time\ (Version\ ×\ ECC)\(\backslash\)n'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00426}00426\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Platform:\ Portenta\ H7\ |\ Input:\ Himax\ HM01B0\ Camera\ (Live)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00427}00427\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ library\ ==\ \textcolor{stringliteral}{'CNN-\/OpenMV\ img.find\_qrcodes()'}:\ \ \textcolor{comment}{\#\ Legacy:\ Database\ with\ hyphen}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00428}00428\ \ \ \ \ \ \ \ \ \ \ \ \ title\ =\ (\textcolor{stringliteral}{'CNN+OpenMV\ img.find\_qrcodes()\ Decode\ Time\ (Version\ ×\ ECC)\(\backslash\)n'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00429}00429\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Platform:\ Portenta\ H7\ |\ Input:\ Himax\ HM01B0\ Camera\ (Live)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00430}00430\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ library\ ==\ \textcolor{stringliteral}{'CNN+OpenMV\ img.find\_qrcodes()'}:\ \ \textcolor{comment}{\#\ Current:\ Database\ with\ plus}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00431}00431\ \ \ \ \ \ \ \ \ \ \ \ \ title\ =\ (\textcolor{stringliteral}{'CNN+OpenMV\ img.find\_qrcodes()\ Decode\ Time\ (Version\ ×\ ECC)\(\backslash\)n'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00432}00432\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Platform:\ Portenta\ H7\ |\ Input:\ Himax\ HM01B0\ Camera\ (Live)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00433}00433\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ library\ ==\ \textcolor{stringliteral}{'opencv'}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00434}00434\ \ \ \ \ \ \ \ \ \ \ \ \ title\ =\ (\textcolor{stringliteral}{'OpenCV\ Decode\ Time\ (Version\ ×\ ECC)\(\backslash\)n'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00435}00435\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Platform:\ MacBook\ Air\ |\ Input:\ PNG\ Files\ (Pre-\/captured)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00436}00436\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ library\ ==\ \textcolor{stringliteral}{'pyzbar'}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00437}00437\ \ \ \ \ \ \ \ \ \ \ \ \ title\ =\ (\textcolor{stringliteral}{'pyzbar\ Decode\ Time\ (Version\ ×\ ECC)\(\backslash\)n'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00438}00438\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Platform:\ MacBook\ Air\ |\ Input:\ PNG\ Files\ (Pre-\/captured)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00439}00439\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ library\ ==\ \textcolor{stringliteral}{'qreader'}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00440}00440\ \ \ \ \ \ \ \ \ \ \ \ \ title\ =\ (\textcolor{stringliteral}{'qreader\ Decode\ Time\ (Version\ ×\ ECC)\(\backslash\)n'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00441}00441\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'Platform:\ MacBook\ Air\ |\ Input:\ PNG\ Files\ (Pre-\/captured)'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00442}00442\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00443}00443\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Fallback\ for\ unknown\ libraries}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00444}00444\ \ \ \ \ \ \ \ \ \ \ \ \ title\ =\ f\textcolor{stringliteral}{'\{library\}\ Decode\ Time\ (Version\ ×\ ECC)'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00445}00445\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00446}00446\ \ \ \ \ \ \ \ \ ax.set\_title(title,\ fontsize=11,\ fontweight=\textcolor{stringliteral}{'bold'},\ pad=20)\ \ \textcolor{comment}{\#\ Increased\ pad}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00447}00447\ \ \ \ \ \ \ \ \ ax.set\_xlabel(\textcolor{stringliteral}{'ECC\ Level'},\ fontsize=11,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00448}00448\ \ \ \ \ \ \ \ \ ax.set\_ylabel(\textcolor{stringliteral}{'QR\ Version'},\ fontsize=11,\ fontweight=\textcolor{stringliteral}{'bold'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00449}00449\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00450}00450\ \ \ \ \ \ \ \ \ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00451}00451\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00452}00452\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Hardcode\ filenames\ -\/\ check\ for\ both\ original\ and\ renamed\ library\ names}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00453}00453\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ library\ \textcolor{keywordflow}{in}\ [\textcolor{stringliteral}{'OpenMV'},\ \textcolor{stringliteral}{'OpenMV\ img.find\_qrcodes()'}]:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00454}\mbox{\hyperlink{namespacegenerate_analysis_plots_ac10762021bc4fce56273f1eeb5a41706}{00454}}\ \ \ \ \ \ \ \ \ \ \ \ \ filename\ =\ \textcolor{stringliteral}{'heatmapOpenmv.png'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00455}00455\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ library\ \textcolor{keywordflow}{in}\ [\textcolor{stringliteral}{'CNN-\/OpenMV'},\ \textcolor{stringliteral}{'CNN-\/OpenMV\ img.find\_qrcodes()'},\ \textcolor{stringliteral}{'CNN+OpenMV\ img.find\_qrcodes()'}]:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00456}00456\ \ \ \ \ \ \ \ \ \ \ \ \ filename\ =\ \textcolor{stringliteral}{'heatmapCnnOpenmv.png'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00457}00457\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ library\ ==\ \textcolor{stringliteral}{'opencv'}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00458}00458\ \ \ \ \ \ \ \ \ \ \ \ \ filename\ =\ \textcolor{stringliteral}{'heatmapOpencv.png'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00459}00459\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ library\ ==\ \textcolor{stringliteral}{'pyzbar'}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00460}00460\ \ \ \ \ \ \ \ \ \ \ \ \ filename\ =\ \textcolor{stringliteral}{'heatmapPyzbar.png'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00461}00461\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ library\ ==\ \textcolor{stringliteral}{'qreader'}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00462}00462\ \ \ \ \ \ \ \ \ \ \ \ \ filename\ =\ \textcolor{stringliteral}{'heatmapQreader.png'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00463}00463\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00464}00464\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Fallback\ -\/\ sanitize\ the\ library\ name}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00465}\mbox{\hyperlink{namespacegenerate_analysis_plots_a670faaca1451edbc39b16b7f79808446}{00465}}\ \ \ \ \ \ \ \ \ \ \ \ \ safe\_name\ =\ library.replace(\textcolor{stringliteral}{'\ '},\ \textcolor{stringliteral}{''}).replace(\textcolor{stringliteral}{'.'},\ \textcolor{stringliteral}{''}).replace(\textcolor{stringliteral}{'('},\ \textcolor{stringliteral}{''}).replace(\textcolor{stringliteral}{')'},\ \textcolor{stringliteral}{''}).replace(\textcolor{stringliteral}{'+'},\ \textcolor{stringliteral}{''}).replace(\textcolor{stringliteral}{'-\/'},\ \textcolor{stringliteral}{''})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00466}00466\ \ \ \ \ \ \ \ \ \ \ \ \ filename\ =\ f\textcolor{stringliteral}{'heatmap\{safe\_name\}.png'}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00467}00467\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ ⚠\ Warning:\ Unknown\ library\ '\{library\}',\ using\ fallback\ filename"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00468}00468\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00469}00469\ \ \ \ \ \ \ \ \ plt.savefig(f\textcolor{stringliteral}{'\{PLOTS\_DIR\}/\{filename\}'},\ dpi=300,\ bbox\_inches=\textcolor{stringliteral}{'tight'})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00470}00470\ \ \ \ \ \ \ \ \ plt.close()}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00471}00471\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}\ \ ✓\ Saved:\ \{PLOTS\_DIR\}/\{filename\}"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00472}00472\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00473}00473\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00474}00474\ \textcolor{comment}{\#\ COMPLETION\ SUMMARY}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00475}00475\ \textcolor{comment}{\#\ =============================================================================}}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00476}00476\ }
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00477}00477\ print(\textcolor{stringliteral}{"{}\(\backslash\)n"{}}\ +\ \textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00478}00478\ print(\textcolor{stringliteral}{"{}✅\ All\ visualizations\ generated\ successfully!"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00479}00479\ print(\textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00480}00480\ print(f\textcolor{stringliteral}{"{}\(\backslash\)n📁\ Plots\ saved\ to:\ \{PLOTS\_DIR\}/"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00481}00481\ print(\textcolor{stringliteral}{"{}\(\backslash\)nGenerated\ files:"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00482}00482\ print(\textcolor{stringliteral}{"{}\ \ 1.\ statisticalAnalysis.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00483}00483\ print(\textcolor{stringliteral}{"{}\ \ 2.\ openmvCnnComparison.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00484}00484\ print(\textcolor{stringliteral}{"{}\ \ 3.\ openmvTimeBreakdown.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00485}00485\ print(\textcolor{stringliteral}{"{}\ \ 4.\ openmvSpecificationSummary.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00486}00486\ print(\textcolor{stringliteral}{"{}\ \ 5.\ librarySpeedRanking.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00487}00487\ print(\textcolor{stringliteral}{"{}\ \ 6.\ performanceSuccessByVersion.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00488}00488\ print(\textcolor{stringliteral}{"{}\ \ 7.\ performanceTimeByVersion.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00489}00489\ print(\textcolor{stringliteral}{"{}\ \ 8.\ performanceTimeByEcc.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00490}00490\ print(\textcolor{stringliteral}{"{}\ \ 9.\ heatmapPyzbar.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00491}00491\ print(\textcolor{stringliteral}{"{}\ 10.\ heatmapQreader.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00492}00492\ print(\textcolor{stringliteral}{"{}\ 11.\ heatmapOpencv.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00493}00493\ print(\textcolor{stringliteral}{"{}\ 12.\ heatmapOpenmv.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00494}00494\ print(\textcolor{stringliteral}{"{}\ 13.\ heatmapCnnOpenmv.png"{}})}
+\DoxyCodeLine{\Hypertarget{generate_analysis_plots_8py_source_l00495}00495\ print(\textcolor{stringliteral}{"{}\(\backslash\)n"{}}\ +\ \textcolor{stringliteral}{"{}="{}}\ *\ 80)}
+
+\end{DoxyCode}

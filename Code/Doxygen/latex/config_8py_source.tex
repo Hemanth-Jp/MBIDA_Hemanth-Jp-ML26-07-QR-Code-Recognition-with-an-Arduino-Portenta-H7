@@ -1,0 +1,65 @@
+\doxysection{config.\+py}
+\hypertarget{config_8py_source}{}\label{config_8py_source}\index{QRcodeRecognitionCode/config.py@{QRcodeRecognitionCode/config.py}}
+\mbox{\hyperlink{config_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00001}\mbox{\hyperlink{namespaceconfig}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00002}00002\ \textcolor{stringliteral}{@file\ config.py}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00003}00003\ \textcolor{stringliteral}{@brief\ Configuration\ module\ for\ QR\ scanner\ system}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00004}00004\ \textcolor{stringliteral}{@details\ Centralized\ configuration\ for\ WiFi,\ CNN,\ Supabase,\ camera\ settings,}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00005}00005\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ system\ behavior,\ and\ LED\ pins.\ All\ settings\ in\ one\ place.}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00006}00006\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00008}00008\ \textcolor{comment}{\#\ ===================================}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00009}00009\ \textcolor{comment}{\#\ config.py}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00010}00010\ \textcolor{comment}{\#\ Configuration\ Module}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00011}00011\ \textcolor{comment}{\#\ All\ settings\ in\ one\ place}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00012}00012\ \textcolor{comment}{\#\ ===================================}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00014}00014\ \textcolor{comment}{\#\ ===\ WIFI\ CONFIGURATION\ ===}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00015}00015\ \textcolor{comment}{\#\ Alternative\ SSID:\ "{}KBWIOMHP"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00016}00016\ \textcolor{comment}{\#\ Alternative\ password:\ "{}16239810896754561797"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00017}\mbox{\hyperlink{namespaceconfig_a8c667775dbaef8a1f173f90df3ebb6ff}{00017}}\ wifiSsid\ =\ \textcolor{stringliteral}{"{}FRITZ!Box\ 6660\ Cable\ HN"{}}\ \ \textcolor{comment}{\#\ WiFi\ network\ name}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00018}\mbox{\hyperlink{namespaceconfig_a253fb211228ab6fe2620b78ca18b7735}{00018}}\ wifiPassword\ =\ \textcolor{stringliteral}{"{}16239810896754561797"{}}\ \ \textcolor{comment}{\#\ WiFi\ network\ password}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00019}00019\ \textcolor{comment}{\#wifiSsid\ =\ "{}iPhone16e"{}\ \ \#\ WiFi\ network\ name}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00020}00020\ \textcolor{comment}{\#wifiPassword\ =\ "{}12mini139"{}\ \ \#\ WiFi\ network\ password}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00021}\mbox{\hyperlink{namespaceconfig_a50688a0bf05f288932938aeb4662a98f}{00021}}\ wifiTimeout\ =\ 30\ \ \textcolor{comment}{\#\ Connection\ timeout\ in\ seconds}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00023}00023\ \textcolor{comment}{\#\ ===\ CNN\ CONFIGURATION\ ===}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00024}\mbox{\hyperlink{namespaceconfig_a7aaa951017d064041eff20e59fbbfd45}{00024}}\ cnnEnabled\ =\ \textcolor{keyword}{True}\ \ \textcolor{comment}{\#\ Set\ to\ False\ to\ disable\ CNN\ pre-\/filtering}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00025}\mbox{\hyperlink{namespaceconfig_a403d0d4494eaee5c80ef50fb1da7a11b}{00025}}\ cnnThreshold\ =\ 0.9\ \ \textcolor{comment}{\#\ Confidence\ threshold\ for\ CNN\ detection\ (0.0-\/1.0)}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00027}00027\ \textcolor{comment}{\#\ ===\ SUPABASE\ CONFIGURATION\ ===}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00028}\mbox{\hyperlink{namespaceconfig_a3fea2006ceaeaa301cb6d459c436be3b}{00028}}\ supabaseUrl\ =\ \textcolor{stringliteral}{"{}zqgbeykfgfuxviyiwqbk.supabase.co"{}}\ \ \textcolor{comment}{\#\ Supabase\ project\ URL}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00029}00029\ \textcolor{comment}{\#\ Alternative\ key\ (anon):\ "{}eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00030}\mbox{\hyperlink{namespaceconfig_ab2b5c3e306fb6b026d0a0e63d75a82ec}{00030}}\ supabaseKey\ =\ \textcolor{stringliteral}{"{}sb\_publishable\_ZMEOi8Lk\_GNFVtdT8Ssnsg\_5Dc5UPxT"{}}\ \ \textcolor{comment}{\#\ Supabase\ secret\ key}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00031}\mbox{\hyperlink{namespaceconfig_a7a0fc1566c19174cf93177e1cefe264f}{00031}}\ tableName\ =\ \textcolor{stringliteral}{"{}qrscans"{}}\ \ \textcolor{comment}{\#\ Database\ table\ name\ for\ scan\ data}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00033}00033\ \textcolor{comment}{\#\ ===\ CAMERA\ CONFIGURATION\ ===}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00034}\mbox{\hyperlink{namespaceconfig_a274860f9a8af9b4c0d65e1a557f89a1c}{00034}}\ cameraPixformat\ =\ \textcolor{stringliteral}{"{}GRAYSCALE"{}}\ \ \textcolor{comment}{\#\ Pixel\ format:\ "{}GRAYSCALE"{}\ or\ "{}RGB565"{}}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00035}\mbox{\hyperlink{namespaceconfig_a67bd2781752dc5820069e23703c8999b}{00035}}\ cameraFramesize\ =\ \textcolor{stringliteral}{"{}QVGA"{}}\ \ \textcolor{comment}{\#\ Frame\ size:\ "{}QVGA"{}\ (320x240)}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00036}\mbox{\hyperlink{namespaceconfig_a65d736b91c55b357a6f9b26cc9d4174b}{00036}}\ cameraSkipFrames\ =\ 2000\ \ \textcolor{comment}{\#\ Milliseconds\ to\ skip\ at\ startup\ for\ sensor\ stabilization}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00037}\mbox{\hyperlink{namespaceconfig_ab7d455542009278c90843491bb900ed9}{00037}}\ cameraAutoGain\ =\ \textcolor{keyword}{False}\ \ \textcolor{comment}{\#\ Automatic\ gain\ control\ (False\ for\ consistent\ lighting)}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00038}\mbox{\hyperlink{namespaceconfig_a9cbcbaf5805efe0f9bbe4c087024a6cb}{00038}}\ cameraLensCorrection\ =\ 1.8\ \ \textcolor{comment}{\#\ Lens\ distortion\ correction\ strength}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00040}00040\ \textcolor{comment}{\#\ ===\ SYSTEM\ CONFIGURATION\ ===}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00041}\mbox{\hyperlink{namespaceconfig_abcef266d469fe54e1afb6045a4305d11}{00041}}\ lockoutPeriodMs\ =\ 6000\ \ \textcolor{comment}{\#\ 6\ seconds\ -\/\ Cooldown\ after\ successful\ scan\ (Cyan\ LED\ during\ lockout)}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00042}\mbox{\hyperlink{namespaceconfig_a0334ffd41c41aa71cb242d12b17b60ab}{00042}}\ statusUpdateInterval\ =\ 30\ \ \textcolor{comment}{\#\ Print\ status\ every\ N\ frames}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00043}\mbox{\hyperlink{namespaceconfig_a8d97f450d401a9de8eb91b55c3c574cc}{00043}}\ uploadIndicatorDelay\ =\ 2000\ \ \textcolor{comment}{\#\ Milliseconds\ -\/\ Duration\ white\ LED\ shows\ during\ upload}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00045}00045\ \textcolor{comment}{\#\ ===\ LED\ PIN\ CONFIGURATION\ ===}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00046}\mbox{\hyperlink{namespaceconfig_aba5274a47b53786434ad73d65b150a97}{00046}}\ ledRedPin\ =\ 1\ \ \textcolor{comment}{\#\ GPIO\ pin\ for\ red\ LED}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00047}\mbox{\hyperlink{namespaceconfig_a7dd37132250d4edfa7aa1a687768b4f8}{00047}}\ ledGreenPin\ =\ 2\ \ \textcolor{comment}{\#\ GPIO\ pin\ for\ green\ LED}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00048}\mbox{\hyperlink{namespaceconfig_afaae19aa8f88e8c5185b1825dcf26b28}{00048}}\ ledBluePin\ =\ 3\ \ \textcolor{comment}{\#\ GPIO\ pin\ for\ blue\ LED}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00050}00050\ \textcolor{comment}{\#\ LED\ Status\ Indicators:}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00051}00051\ \textcolor{comment}{\#\ -\/\ Green\ solid:\ Ready\ to\ scan}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00052}00052\ \textcolor{comment}{\#\ -\/\ Blue\ blinking:\ WiFi\ connecting}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00053}00053\ \textcolor{comment}{\#\ -\/\ White\ (Red\ +\ Green\ +\ Blue):\ Uploading\ to\ Supabase}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00054}00054\ \textcolor{comment}{\#\ -\/\ Cyan\ (Green\ +\ Blue):\ Lockout\ period\ after\ successful\ scan}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00055}00055\ \textcolor{comment}{\#\ -\/\ Red\ blinking:\ Upload\ error\ (recoverable)}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00056}00056\ \textcolor{comment}{\#\ }}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00057}00057\ \textcolor{comment}{\#\ LED\ Error\ States\ (System\ Halts):}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00058}00058\ \textcolor{comment}{\#\ -\/\ Purple\ (Red\ +\ Blue):\ WiFi\ connection\ failed\ -\/\ system\ halted}}
+\DoxyCodeLine{\Hypertarget{config_8py_source_l00059}00059\ \textcolor{comment}{\#\ -\/\ Yellow\ (Red\ +\ Green):\ CNN\ model\ load\ failed\ (when\ cnnEnabled=True)\ -\/\ system\ halted}}
+
+\end{DoxyCode}

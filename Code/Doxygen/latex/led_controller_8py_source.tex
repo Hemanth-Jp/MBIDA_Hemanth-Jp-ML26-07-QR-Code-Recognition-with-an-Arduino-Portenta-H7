@@ -1,0 +1,116 @@
+\doxysection{led\+Controller.\+py}
+\hypertarget{led_controller_8py_source}{}\label{led_controller_8py_source}\index{QRcodeRecognitionCode/ledController.py@{QRcodeRecognitionCode/ledController.py}}
+\mbox{\hyperlink{led_controller_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00001}\mbox{\hyperlink{namespaceled_controller}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00002}00002\ \textcolor{stringliteral}{@file\ ledController.py}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00003}00003\ \textcolor{stringliteral}{@brief\ LED\ Controller\ Module}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00004}00004\ \textcolor{stringliteral}{@details\ Handles\ all\ LED\ visual\ feedback\ for\ system\ states\ including}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00005}00005\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ WiFi\ connection,\ scanning\ readiness,\ upload\ status,\ and\ errors.}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00006}00006\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ Uses\ RGB\ LED\ combinations\ to\ indicate\ different\ states.}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00007}00007\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00009}00009\ \textcolor{comment}{\#\ ===================================}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00010}00010\ \textcolor{comment}{\#\ ledController.py}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00011}00011\ \textcolor{comment}{\#\ LED\ Controller\ Module}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00012}00012\ \textcolor{comment}{\#\ Handles\ all\ LED\ visual\ feedback}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00013}00013\ \textcolor{comment}{\#\ ===================================}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00015}00015\ \textcolor{keyword}{from}\ pyb\ \textcolor{keyword}{import}\ LED}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00016}00016\ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00017}00017\ \textcolor{keyword}{from}\ config\ \textcolor{keyword}{import}\ ledRedPin,\ ledGreenPin,\ ledBluePin}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00019}\mbox{\hyperlink{classled_controller_1_1_led_controller}{00019}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classled_controller_1_1_led_controller}{LedController}}:}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00020}00020\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00021}00021\ \textcolor{stringliteral}{\ \ \ \ @brief\ Controller\ for\ RGB\ LED\ visual\ feedback}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00022}00022\ \textcolor{stringliteral}{\ \ \ \ @details\ Manages\ LED\ states\ to\ provide\ visual\ indication\ of\ system\ status}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00023}00023\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ including\ WiFi\ connection,\ scanning\ states,\ and\ error\ conditions}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00024}00024\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00025}00025\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00026}\mbox{\hyperlink{classled_controller_1_1_led_controller_a58d0aa8e186a8d733ff41e2a689b211f}{00026}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classled_controller_1_1_led_controller_a58d0aa8e186a8d733ff41e2a689b211f}{\_\_init\_\_}}(self):}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00027}00027\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00028}00028\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Initialize\ LED\ controller}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00029}00029\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Sets\ up\ LED\ pins\ and\ ensures\ all\ LEDs\ start\ in\ off\ state}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00030}00030\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00031}\mbox{\hyperlink{classled_controller_1_1_led_controller_a0565b0ed0ca7619bacd3637ff51a8c88}{00031}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a0565b0ed0ca7619bacd3637ff51a8c88}{ledRed}}\ =\ LED(ledRedPin)}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00032}\mbox{\hyperlink{classled_controller_1_1_led_controller_a3aa5551700c7b1201bc6258cfc4f7f0a}{00032}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a3aa5551700c7b1201bc6258cfc4f7f0a}{ledGreen}}\ =\ LED(ledGreenPin)}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00033}\mbox{\hyperlink{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}{00033}}\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}{ledBlue}}\ =\ LED(ledBluePin)}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00034}00034\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{turnOffAll}}()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00036}\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{00036}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{turnOffAll}}(self):}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00037}00037\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00038}00038\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Turn\ off\ all\ LEDs}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00039}00039\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Ensures\ all\ three\ LED\ channels\ (red,\ green,\ blue)\ are\ disabled}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00040}00040\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00041}00041\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a0565b0ed0ca7619bacd3637ff51a8c88}{ledRed}}.off()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00042}00042\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a3aa5551700c7b1201bc6258cfc4f7f0a}{ledGreen}}.off()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00043}00043\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}{ledBlue}}.off()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00045}\mbox{\hyperlink{classled_controller_1_1_led_controller_a5b731ffac4130eac9ebd58e90a0a6902}{00045}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classled_controller_1_1_led_controller_a5b731ffac4130eac9ebd58e90a0a6902}{connecting}}(self):}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00047}00047\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Blue\ blinking\ -\/\ WiFi\ connecting}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00048}00048\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Indicates\ WiFi\ connection\ attempt\ in\ progress}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00049}00049\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Blinks\ blue\ LED\ with\ 200ms\ on/off\ cycle}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00050}00050\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00051}00051\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{turnOffAll}}()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}{ledBlue}}.on()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00053}00053\ \ \ \ \ \ \ \ \ time.sleep\_ms(200)}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}{ledBlue}}.off()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00055}00055\ \ \ \ \ \ \ \ \ time.sleep\_ms(200)}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00057}\mbox{\hyperlink{classled_controller_1_1_led_controller_aea6ec365e12ae4a4fb0cedf432300dbe}{00057}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classled_controller_1_1_led_controller_aea6ec365e12ae4a4fb0cedf432300dbe}{ready}}(self):}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00059}00059\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Green\ solid\ -\/\ Ready\ to\ scan}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00060}00060\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Indicates\ system\ is\ ready\ and\ waiting\ for\ QR\ codes}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00061}00061\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00062}00062\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{turnOffAll}}()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00063}00063\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a3aa5551700c7b1201bc6258cfc4f7f0a}{ledGreen}}.on()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00065}\mbox{\hyperlink{classled_controller_1_1_led_controller_ad85df4e1edaba0d9f0ccda57e9b3d85d}{00065}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classled_controller_1_1_led_controller_ad85df4e1edaba0d9f0ccda57e9b3d85d}{uploading}}(self):}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00067}00067\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ White\ solid\ -\/\ Uploading\ (Red\ +\ Green\ +\ Blue)}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00068}00068\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Indicates\ data\ is\ being\ uploaded\ to\ Supabase}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00069}00069\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Creates\ white\ by\ combining\ all\ three\ LEDs}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00070}00070\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00071}00071\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{turnOffAll}}()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a0565b0ed0ca7619bacd3637ff51a8c88}{ledRed}}.on()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a3aa5551700c7b1201bc6258cfc4f7f0a}{ledGreen}}.on()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}{ledBlue}}.on()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00076}\mbox{\hyperlink{classled_controller_1_1_led_controller_aa7d72e74c176e0eb185ec1c3411932cf}{00076}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classled_controller_1_1_led_controller_aa7d72e74c176e0eb185ec1c3411932cf}{locked}}(self):}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00078}00078\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Cyan\ solid\ -\/\ Locked\ for\ 6\ seconds\ (Green\ +\ Blue)}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00079}00079\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Indicates\ system\ is\ in\ lockout\ period\ after\ successful\ scan}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00080}00080\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Creates\ cyan\ by\ combining\ green\ and\ blue\ LEDs}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00081}00081\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00082}00082\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{turnOffAll}}()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a3aa5551700c7b1201bc6258cfc4f7f0a}{ledGreen}}.on()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00084}00084\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}{ledBlue}}.on()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00086}\mbox{\hyperlink{classled_controller_1_1_led_controller_ac7e456accb3973e57a9dee4efec07e06}{00086}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classled_controller_1_1_led_controller_ac7e456accb3973e57a9dee4efec07e06}{error}}(self,\ blinkCount=3):}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00087}00087\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00088}00088\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Red\ blinking\ -\/\ Upload/code\ error}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00089}00089\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Indicates\ an\ error\ occurred\ during\ upload\ or\ QR\ processing}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00090}00090\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ blinkCount\ Number\ of\ times\ to\ blink\ (default:\ 3)}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00091}00091\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ i\ \textcolor{keywordflow}{in}\ range(blinkCount):}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{turnOffAll}}()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a0565b0ed0ca7619bacd3637ff51a8c88}{ledRed}}.on()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep\_ms(150)}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{turnOffAll}}()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00097}00097\ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep\_ms(150)}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00099}\mbox{\hyperlink{classled_controller_1_1_led_controller_ab83fc10f8178a4562381300207a35530}{00099}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classled_controller_1_1_led_controller_ab83fc10f8178a4562381300207a35530}{wifiError}}(self,\ blinkCount=10):}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00100}00100\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00101}00101\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @brief\ Blue\ fast\ blink\ -\/\ WiFi\ connection\ failed}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00102}00102\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @details\ Indicates\ WiFi\ connection\ could\ not\ be\ established}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00103}00103\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ @param\ blinkCount\ Number\ of\ times\ to\ blink\ (default:\ 10)}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00104}00104\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00105}00105\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ i\ \textcolor{keywordflow}{in}\ range(blinkCount):}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{turnOffAll}}()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}{ledBlue}}.on()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00108}00108\ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep\_ms(100)}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00109}00109\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}{ledBlue}}.off()}
+\DoxyCodeLine{\Hypertarget{led_controller_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep\_ms(100)}
+
+\end{DoxyCode}

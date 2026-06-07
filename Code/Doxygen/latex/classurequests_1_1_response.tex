@@ -1,0 +1,160 @@
+\doxysection{urequests.\+Response Class Reference}
+\hypertarget{classurequests_1_1_response}{}\label{classurequests_1_1_response}\index{urequests.Response@{urequests.Response}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classurequests_1_1_response_a686de7dfa9c0efb8bd4e8096b29eb688}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, s)
+\item 
+\mbox{\hyperlink{classurequests_1_1_response_a896633cf81e4115cbd24fd598cea577d}{text}} (self)
+\item 
+\mbox{\hyperlink{classurequests_1_1_response_a8bdc4c97041cf2e1d8b1f5ca69682315}{close}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classurequests_1_1_response_a69a4c888e908ec9e084e1ab031ad2fc7}{socket}} = s
+\item 
+str \mbox{\hyperlink{classurequests_1_1_response_a9aa2854608f810e6a2fb244c78c3bc35}{encoding}} = "{}utf-\/8"{}
+\item 
+int \mbox{\hyperlink{classurequests_1_1_response_ab338d3b070c7acde43887317cd8c7be6}{status\+\_\+code}} = 0
+\item 
+str \mbox{\hyperlink{classurequests_1_1_response_a704c0a1f2e93ce6701087d237c8497f6}{reason}} = "{}"{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classurequests_1_1_response_a17c18729ca9c9032dc9cbfab4f82ee69}{\+\_\+read\+\_\+status}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classurequests_1_1_response_ad761da7afd590d53177c521526a1fc67}{\+\_\+cached}} = None
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief HTTP response handler
+@details Manages HTTP response parsing, status code extraction,
+         and response body reading
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00011}{11}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classurequests_1_1_response_a686de7dfa9c0efb8bd4e8096b29eb688}\index{urequests.Response@{urequests.Response}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!urequests.Response@{urequests.Response}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{classurequests_1_1_response_a686de7dfa9c0efb8bd4e8096b29eb688} 
+urequests.\+Response.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{s}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Initialize response object
+@param s Socket object containing HTTP response
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00018}{18}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classurequests_1_1_response_a17c18729ca9c9032dc9cbfab4f82ee69}\index{urequests.Response@{urequests.Response}!\_read\_status@{\_read\_status}}
+\index{\_read\_status@{\_read\_status}!urequests.Response@{urequests.Response}}
+\doxysubsubsection{\texorpdfstring{\_read\_status()}{\_read\_status()}}
+{\footnotesize\ttfamily \label{classurequests_1_1_response_a17c18729ca9c9032dc9cbfab4f82ee69} 
+urequests.\+Response.\+\_\+read\+\_\+status (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}@brief Read and parse HTTP status line and headers
+@details Extracts status code and reason phrase, then skips headers
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00030}{30}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+\Hypertarget{classurequests_1_1_response_a8bdc4c97041cf2e1d8b1f5ca69682315}\index{urequests.Response@{urequests.Response}!close@{close}}
+\index{close@{close}!urequests.Response@{urequests.Response}}
+\doxysubsubsection{\texorpdfstring{close()}{close()}}
+{\footnotesize\ttfamily \label{classurequests_1_1_response_a8bdc4c97041cf2e1d8b1f5ca69682315} 
+urequests.\+Response.\+close (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Close the socket connection
+@details Releases socket resources
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00068}{68}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+\Hypertarget{classurequests_1_1_response_a896633cf81e4115cbd24fd598cea577d}\index{urequests.Response@{urequests.Response}!text@{text}}
+\index{text@{text}!urequests.Response@{urequests.Response}}
+\doxysubsubsection{\texorpdfstring{text()}{text()}}
+{\footnotesize\ttfamily \label{classurequests_1_1_response_a896633cf81e4115cbd24fd598cea577d} 
+urequests.\+Response.\+text (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get response body as text
+@details Reads and caches response body, converting to UTF-8 string
+@return Response body as string
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00056}{56}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classurequests_1_1_response_ad761da7afd590d53177c521526a1fc67}\index{urequests.Response@{urequests.Response}!\_cached@{\_cached}}
+\index{\_cached@{\_cached}!urequests.Response@{urequests.Response}}
+\doxysubsubsection{\texorpdfstring{\_cached}{\_cached}}
+{\footnotesize\ttfamily \label{classurequests_1_1_response_ad761da7afd590d53177c521526a1fc67} 
+urequests.\+Response.\+\_\+cached = None\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00025}{25}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+\Hypertarget{classurequests_1_1_response_a9aa2854608f810e6a2fb244c78c3bc35}\index{urequests.Response@{urequests.Response}!encoding@{encoding}}
+\index{encoding@{encoding}!urequests.Response@{urequests.Response}}
+\doxysubsubsection{\texorpdfstring{encoding}{encoding}}
+{\footnotesize\ttfamily \label{classurequests_1_1_response_a9aa2854608f810e6a2fb244c78c3bc35} 
+urequests.\+Response.\+encoding = "{}utf-\/8"{}}
+
+
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00024}{24}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+\Hypertarget{classurequests_1_1_response_a704c0a1f2e93ce6701087d237c8497f6}\index{urequests.Response@{urequests.Response}!reason@{reason}}
+\index{reason@{reason}!urequests.Response@{urequests.Response}}
+\doxysubsubsection{\texorpdfstring{reason}{reason}}
+{\footnotesize\ttfamily \label{classurequests_1_1_response_a704c0a1f2e93ce6701087d237c8497f6} 
+urequests.\+Response.\+reason = "{}"{}}
+
+
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00027}{27}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+\Hypertarget{classurequests_1_1_response_a69a4c888e908ec9e084e1ab031ad2fc7}\index{urequests.Response@{urequests.Response}!socket@{socket}}
+\index{socket@{socket}!urequests.Response@{urequests.Response}}
+\doxysubsubsection{\texorpdfstring{socket}{socket}}
+{\footnotesize\ttfamily \label{classurequests_1_1_response_a69a4c888e908ec9e084e1ab031ad2fc7} 
+urequests.\+Response.\+socket = s}
+
+
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00023}{23}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+\Hypertarget{classurequests_1_1_response_ab338d3b070c7acde43887317cd8c7be6}\index{urequests.Response@{urequests.Response}!status\_code@{status\_code}}
+\index{status\_code@{status\_code}!urequests.Response@{urequests.Response}}
+\doxysubsubsection{\texorpdfstring{status\_code}{status\_code}}
+{\footnotesize\ttfamily \label{classurequests_1_1_response_ab338d3b070c7acde43887317cd8c7be6} 
+int urequests.\+Response.\+status\+\_\+code = 0}
+
+
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00026}{26}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+QRcode\+Recognition\+Code/\mbox{\hyperlink{urequests_8py}{urequests.\+py}}\end{DoxyCompactItemize}

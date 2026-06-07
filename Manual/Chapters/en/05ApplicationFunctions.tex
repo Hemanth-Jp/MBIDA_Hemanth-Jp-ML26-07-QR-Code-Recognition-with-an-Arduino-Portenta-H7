@@ -1,0 +1,331 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-18 $
+% $Pfad: GitHub/ML25-11-QR-Code-Recognition/Manual/Chapters/en/05ApplicationFunctions.tex $
+% $Version: 1.0 $
+%
+% $Project: CNN-Augmented QR Code Scanner $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Application Functions}
+
+\section{Overview}
+
+The CNN-Augmented QR Code Scanner provides multiple integrated functions for QR code detection, classification, decoding, and data management. This chapter describes each function and its operation.
+
+\section{Two-Stage Detection System}
+
+\subsection{CNN Pre-filtering}
+
+The device implements a binary convolutional neural network that analyzes camera frames before QR decoding:
+
+\begin{itemize}
+    \item \textbf{Input Processing}: Extracts the center 96×96 pixel region from each 320×240 frame
+    \item \textbf{CNN Inference}: Processes the extracted region through a three-layer convolutional network
+    \item \textbf{Confidence Output}: Produces a confidence score between 0.0 and 1.0
+    \item \textbf{Threshold Comparison}: Compares confidence score to configured threshold (default: 0.9)
+    \item \textbf{Frame Decision}: Accepts frames exceeding threshold, rejects others
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/05ApplicationFunctions/cnnPipeline.tikz}
+    \caption{CNN Pre-filtering Pipeline}
+    \label{fig:cnn_pipeline}
+\end{figure}
+
+\subsubsection{CNN Operation Modes}
+
+The CNN can be enabled or disabled via configuration:
+
+\textbf{CNN Enabled Mode (cnnEnabled = True)}:
+\begin{itemize}
+    \item Each frame undergoes CNN analysis (approximately 137 ms per frame)
+    \item Only frames exceeding confidence threshold proceed to QR decoding
+    \item Decode method recorded as "CNN-OpenMV img.find\_qrcodes()" in database
+    \item Total processing time: CNN time + decode time (when QR detected)
+\end{itemize}
+
+\textbf{CNN Disabled Mode (cnnEnabled = False)}:
+\begin{itemize}
+    \item Every frame proceeds directly to QR decoding
+    \item No CNN overhead (0 ms CNN time)
+    \item Decode method recorded as "OpenMV img.find\_qrcodes()" in database
+    \item Faster per-frame processing when QR codes are absent
+\end{itemize}
+
+\subsection{QR Code Decoding}
+
+After CNN acceptance (or when CNN is disabled), frames undergo QR code decoding:
+
+\begin{itemize}
+    \item \textbf{Algorithm}: OpenMV built-in QR decoder ( Daniel Beer’s
+    quirc library) [img.find\_qrcodes()]
+    \item \textbf{Version Support}: QR code versions 1 through 40 (specification support)
+    \item \textbf{Practical Range}: Versions 1-7 reliably detected (camera resolution limitation)
+    \item \textbf{Error Correction}: All levels supported (L: 7\%, M: 15\%, Q: 25\%, H: 30\%)
+    \item \textbf{Processing Time}: Approximately 39-43 ms per frame (version dependent)
+\end{itemize}
+
+\subsubsection{QR Detection Process}
+
+\begin{enumerate}
+    \item \textbf{Pattern Recognition}: Identifies QR code finder patterns (three squares)
+    \item \textbf{Alignment Detection}: Locates alignment markers for positioning
+    \item \textbf{Module Extraction}: Reads black/white modules across QR grid
+    \item \textbf{Error Correction}: Applies Reed-Solomon error correction
+    \item \textbf{Data Decoding}: Converts modules to binary data and extracts payload
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/05ApplicationFunctions/qrDecodingStages.tikz}
+    \caption{QR Code Decoding Stages}
+    \label{fig:qr_decoding}
+\end{figure}
+
+\section{Network Communication}
+
+\subsection{WiFi Connectivity}
+
+The device connects to WiFi networks at startup:
+
+\begin{itemize}
+    \item \textbf{Protocol}: IEEE 802.11 b/g/n (2.4 GHz only)
+    \item \textbf{Security}: WPA/WPA2 personal authentication
+    \item \textbf{Connection Mode}: Station mode (STA)
+    \item \textbf{IP Assignment}: Dynamic (DHCP)
+    \item \textbf{Timeout}: 30 seconds maximum connection attempt
+\end{itemize}
+
+\subsubsection{Connection Procedure}
+
+\begin{enumerate}
+    \item \textbf{Configuration Load}: Reads wifiSsid and wifiPassword from config.py
+    \item \textbf{Network Scan}: Scans for available 2.4 GHz networks
+    \item \textbf{Authentication}: Attempts WPA/WPA2 authentication
+    \item \textbf{IP Assignment}: Obtains IP address via DHCP
+    \item \textbf{Status Update}: Records connection status and assigned IP
+\end{enumerate}
+
+\subsection{Cloud Database Integration}
+
+Successfully decoded QR codes trigger automatic upload to Supabase database:
+
+\begin{itemize}
+    \item \textbf{Protocol}: HTTPS (REST API)
+    \item \textbf{Endpoint}: https://bcdctihbesxfyhyegwye.supabase.co/rest/v1/qrscans
+    \item \textbf{Authentication}: Bearer token (configured in firmware)
+    \item \textbf{Data Format}: JSON
+    \item \textbf{Retry Logic}: No automatic retry (user must rescan on failure)
+\end{itemize}
+
+\subsubsection{Upload Data Structure}
+
+Each successful scan uploads the following data:
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|l|p{6cm}|}
+        \hline
+        \textbf{Field} & \textbf{Type} & \textbf{Description} \\
+        \hline
+        qr\_payload & TEXT & QR code content (URL, text, etc.) \\
+        \hline
+        decode\_method & TEXT & "OpenMV img.find\_qrcodes()" or "CNN-OpenMV img.find\_qrcodes()" \\
+        \hline
+        camera\_ip & TEXT & Device IP address on WiFi network \\
+        \hline
+        camera\_fps & REAL & Current frame rate \\
+        \hline
+        qr\_region\_x & INTEGER & QR code X position in frame \\
+        \hline
+        qr\_region\_y & INTEGER & QR code Y position in frame \\
+        \hline
+        qr\_region\_width & INTEGER & QR code width in pixels \\
+        \hline
+        qr\_region\_height & INTEGER & QR code height in pixels \\
+        \hline
+        qr\_version & INTEGER & QR version (1-40) \\
+        \hline
+        qr\_ecc\_level & TEXT & Error correction (L/M/Q/H) \\
+        \hline
+        cnn\_enabled & BOOLEAN & CNN mode status \\
+        \hline
+        cnn\_detection\_time\_ms & INTEGER & CNN inference time \\
+        \hline
+        qr\_decoding\_time\_ms & INTEGER & QR decode time \\
+        \hline
+        created\_at & TIMESTAMP & Auto-generated timestamp \\
+        \hline
+    \end{tabular}
+    \caption{Database Record Structure}
+    \label{tab:database_fields}
+\end{table}
+
+\section{Lockout Period Function}
+
+\subsection{Purpose}
+
+The lockout period prevents duplicate scans of the same QR code:
+
+\begin{itemize}
+    \item \textbf{Duration}: 6 seconds (configurable via lockoutPeriodMs)
+    \item \textbf{Activation}: Triggered after successful upload completion
+    \item \textbf{Indication}: Cyan LED (green + blue)
+    \item \textbf{Behavior}: All QR detection suspended during lockout
+\end{itemize}
+
+\subsection{Operation}
+
+\begin{enumerate}
+    \item \textbf{Scan Success}: QR code decoded and uploaded successfully
+    \item \textbf{Timestamp Record}: System records current time
+    \item \textbf{Lockout Activation}: LED changes to cyan, detection disabled
+    \item \textbf{Frame Processing}: Camera continues capturing, but detection is skipped
+    \item \textbf{Timer Check}: Each frame checks elapsed time since lockout start
+    \item \textbf{Lockout Expiry}: After 6 seconds, LED returns to green, detection resumes
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/05ApplicationFunctions/lockoutTiming.tikz}
+    \caption{Lockout Period Timing Diagram}
+    \label{fig:lockout_timing}
+\end{figure}
+
+\section{Performance Monitoring}
+
+\subsection{Frame Rate Tracking}
+
+The device monitors camera frame rate:
+
+\begin{itemize}
+    \item \textbf{Measurement}: Frames processed per second (FPS)
+    \item \textbf{Calculation}: Based on time between frame captures
+    \item \textbf{Typical Range}: 5-10 FPS with CNN enabled, 30-60 FPS with CNN disabled
+    \item \textbf{Upload}: Current FPS recorded with each scan
+\end{itemize}
+
+\subsection{Timing Metrics}
+
+Processing time is recorded for performance analysis:
+
+\begin{itemize}
+    \item \textbf{CNN Detection Time}: Time for CNN inference (approximately 137 ms)
+    \item \textbf{QR Decoding Time}: Time for QR decode operation (approximately 39-43 ms)
+    \item \textbf{Total Time}: Sum of CNN time + decode time when both are active
+\end{itemize}
+
+\subsection{Status Reporting}
+
+The device prints status updates to serial console:
+
+\begin{verbatim}
+FPS: 35.2  | WiFi: True
+CNN confidence: 0.956 (threshold: 0.9)
+  CNN time: 12ms
+  -> CNN accepted!
+QR Found: https://example.com
+  -> Sending to Supabase...
+  -> Status: 201
+Upload Success!
+\end{verbatim}
+
+Status updates occur every 30 frames (configurable via statusUpdateInterval).
+
+\section{Configuration Management}
+
+\subsection{Runtime Configuration}
+
+The following parameters control device operation:
+
+\textbf{WiFi Configuration}:
+\begin{verbatim}
+wifiSsid = "YOUR_NETWORK_NAME"
+wifiPassword = "YOUR_NETWORK_PASSWORD"
+wifiTimeout = 30
+\end{verbatim}
+
+\textbf{CNN Configuration}:
+\begin{verbatim}
+cnnEnabled = True
+cnnThreshold = 0.9
+\end{verbatim}
+
+\textbf{System Configuration}:
+\begin{verbatim}
+lockoutPeriodMs = 6000
+statusUpdateInterval = 30
+uploadIndicatorDelay = 2000
+\end{verbatim}
+
+\textbf{Camera Configuration}:
+\begin{verbatim}
+cameraPixformat = "GRAYSCALE"
+cameraFramesize = "QVGA"
+cameraAutoGain = False
+cameraLensCorrection = 1.8
+\end{verbatim}
+
+\subsection{Configuration Persistence}
+
+Configuration changes persist across power cycles:
+
+\begin{itemize}
+    \item \textbf{Storage Location}: config.py file on device filesystem
+    \item \textbf{Access Method}: USB mass storage mode
+    \item \textbf{Update Procedure}: Edit file, save, reset device
+    \item \textbf{Validation}: No runtime validation (invalid values may cause errors)
+\end{itemize}
+
+\section{Error Handling}
+
+\subsection{Upload Failure Handling}
+
+When database upload fails:
+
+\begin{enumerate}
+    \item \textbf{Error Detection}: HTTP response code indicates failure (not 200/201/204)
+    \item \textbf{LED Indication}: Red blinking LED (3 blinks)
+    \item \textbf{Data Loss}: Failed upload data is not cached or retried
+    \item \textbf{Recovery}: System returns to ready state automatically
+    \item \textbf{User Action}: QR code must be rescanned for successful upload
+\end{enumerate}
+
+\subsection{Network Disconnection}
+
+WiFi connection is established only at startup:
+
+\begin{itemize}
+    \item \textbf{No Reconnection}: Device does not automatically reconnect if WiFi is lost
+    \item \textbf{Upload Failure}: Lost connection causes upload failures (red blinking LED)
+    \item \textbf{Recovery}: Device must be reset to re-establish WiFi connection
+\end{itemize}
+
+\section{Advanced Functions}
+
+\subsection{Serial Console Access}
+
+The device provides detailed information via USB serial console:
+
+\begin{itemize}
+    \item \textbf{Baud Rate}: 115200
+    \item \textbf{Data Format}: 8 bits, no parity, 1 stop bit (8N1)
+    \item \textbf{Output}: System status, WiFi IP address, CNN confidence values, timing metrics
+    \item \textbf{Access}: Connect via USB, open serial terminal (screen, minicom, PuTTY, etc.)
+\end{itemize}
+
+\subsection{Firmware Updates}
+
+Device firmware can be updated via USB connection:
+
+\begin{itemize}
+    \item \textbf{Update Method}: Replace main.py and supporting modules
+    \item \textbf{Model Update}: Replace qrClassifier.tflite for new CNN model
+    \item \textbf{Bootloader}: OpenMV bootloader remains unchanged
+    \item \textbf{Procedure}: Copy new files via USB mass storage, reset device
+\end{itemize}

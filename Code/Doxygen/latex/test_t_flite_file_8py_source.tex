@@ -1,0 +1,87 @@
+\doxysection{test\+TFlite\+File.\+py}
+\hypertarget{test_t_flite_file_8py_source}{}\label{test_t_flite_file_8py_source}\index{DataSet/testTFliteFile.py@{DataSet/testTFliteFile.py}}
+\mbox{\hyperlink{test_t_flite_file_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00001}\mbox{\hyperlink{namespacetest_t_flite_file}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00002}00002\ \textcolor{stringliteral}{@file\ testTFliteFile.py}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00003}00003\ \textcolor{stringliteral}{@brief\ Test\ TensorFlow\ Lite\ model\ accuracy}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00004}00004\ \textcolor{stringliteral}{@details\ Validates\ that\ the\ quantized\ TFLite\ model\ correctly\ classifies}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00005}00005\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ QR\ and\ non-\/QR\ images\ with\ INT8\ quantization}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00006}00006\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00008}00008\ \textcolor{keyword}{import}\ tensorflow\ \textcolor{keyword}{as}\ tf}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00009}00009\ \textcolor{keyword}{import}\ numpy\ \textcolor{keyword}{as}\ np}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00010}00010\ \textcolor{keyword}{from}\ PIL\ \textcolor{keyword}{import}\ Image}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00011}00011\ \textcolor{keyword}{import}\ glob}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00013}00013\ \textcolor{comment}{\#\ Load\ TFLite\ model}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00014}\mbox{\hyperlink{namespacetest_t_flite_file_ac82d67696cec622cbb55a2e661fb030e}{00014}}\ interpreter\ =\ tf.lite.Interpreter(model\_path=\textcolor{stringliteral}{'Models/qrClassifier.tflite'})}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00015}00015\ interpreter.allocate\_tensors()}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00017}00017\ \textcolor{comment}{\#\ Get\ input\ and\ output\ tensor\ details}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00018}\mbox{\hyperlink{namespacetest_t_flite_file_a47c24896c1ac5f2eabd3180c496ccda8}{00018}}\ inputDetails\ =\ interpreter.get\_input\_details()}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00019}\mbox{\hyperlink{namespacetest_t_flite_file_a26c6469158297f326e8d1bd270cf8a73}{00019}}\ outputDetails\ =\ interpreter.get\_output\_details()}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00021}00021\ \textcolor{comment}{\#\ Get\ quantization\ parameters}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00022}\mbox{\hyperlink{namespacetest_t_flite_file_a24bee8fae191741803f23e5f4373aef7}{00022}}\ inputScale,\ inputZeroPoint\ =\ inputDetails[0][\textcolor{stringliteral}{'quantization'}]}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00023}\mbox{\hyperlink{namespacetest_t_flite_file_a4a1d785a36ce430eb843930dc2d2e35f}{00023}}\ outputScale,\ outputZeroPoint\ =\ outputDetails[0][\textcolor{stringliteral}{'quantization'}]}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00025}00025\ \textcolor{comment}{\#\ Print\ model\ information}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00026}00026\ print(\textcolor{stringliteral}{"{}Testing\ TFLite\ model...\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00027}00027\ print(f\textcolor{stringliteral}{"{}Input:\ \{inputDetails[0]['dtype']\}\ \{inputDetails[0]['shape']\}"{}})}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00028}00028\ print(f\textcolor{stringliteral}{"{}Output:\ \{outputDetails[0]['dtype']\}\ \{outputDetails[0]['shape']\}"{}})}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00029}00029\ print(f\textcolor{stringliteral}{"{}Output\ quantization:\ scale=\{outputScale\},\ zero\_point=\{outputZeroPoint\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00031}00031\ \textcolor{comment}{\#\ ===\ Test\ with\ QR\ images\ (should\ predict\ \string~1.0)\ ===}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00032}00032\ print(\textcolor{stringliteral}{"{}===\ QR\ Images\ (should\ be\ \string~1.0)\ ==="{}})}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00033}\mbox{\hyperlink{namespacetest_t_flite_file_ad1743dfde07f074680f100dcc216243c}{00033}}\ qrImages\ =\ glob.glob(\textcolor{stringliteral}{'TrainingDataset/train/QR/*.jpg'})[:5]}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00035}00035\ \textcolor{keywordflow}{for}\ imgPath\ \textcolor{keywordflow}{in}\ qrImages:}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00036}00036\ \ \ \ \ \textcolor{comment}{\#\ Load\ and\ preprocess\ image}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00037}\mbox{\hyperlink{namespacetest_t_flite_file_a32da73f37b83a859f3b177239606b224}{00037}}\ \ \ \ \ img\ =\ Image.open(imgPath).convert(\textcolor{stringliteral}{'L'})\ \ \textcolor{comment}{\#\ Convert\ to\ grayscale}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00038}00038\ \ \ \ \ img\ =\ img.resize((96,\ 96))\ \ \textcolor{comment}{\#\ Resize\ to\ model\ input}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00039}\mbox{\hyperlink{namespacetest_t_flite_file_ac79a89c52ccbcb9cfd5ab733898c0353}{00039}}\ \ \ \ \ imgArray\ =\ np.array(img,\ dtype=np.uint8)\ \ \textcolor{comment}{\#\ Keep\ as\ uint8\ (0-\/255)}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00040}00040\ \ \ \ \ imgArray\ =\ np.expand\_dims(imgArray,\ axis=(0,\ -\/1))\ \ \textcolor{comment}{\#\ Add\ batch\ and\ channel\ dims}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00041}00041\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00042}00042\ \ \ \ \ \textcolor{comment}{\#\ Set\ input\ tensor}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00043}00043\ \ \ \ \ interpreter.set\_tensor(inputDetails[0][\textcolor{stringliteral}{'index'}],\ imgArray)}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00044}00044\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00045}00045\ \ \ \ \ \textcolor{comment}{\#\ Run\ inference}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00046}00046\ \ \ \ \ interpreter.invoke()}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00047}00047\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00048}00048\ \ \ \ \ \textcolor{comment}{\#\ Get\ output\ tensor\ (quantized)}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00049}\mbox{\hyperlink{namespacetest_t_flite_file_a99426e6332695310c0286948c987772d}{00049}}\ \ \ \ \ output\ =\ interpreter.get\_tensor(outputDetails[0][\textcolor{stringliteral}{'index'}])}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00050}00050\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00051}00051\ \ \ \ \ \textcolor{comment}{\#\ Dequantize\ output\ to\ float}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00052}\mbox{\hyperlink{namespacetest_t_flite_file_a8e04f72c26ea33945de14aea884153ac}{00052}}\ \ \ \ \ outputFloat\ =\ (output.astype(np.float32)\ -\/\ outputZeroPoint)\ *\ outputScale}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00053}00053\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00054}00054\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\{imgPath.split('/')[-\/1]\}:\ \{outputFloat[0][0]:.6f\}"{}})}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00056}00056\ \textcolor{comment}{\#\ ===\ Test\ with\ NO\ QR\ images\ (should\ predict\ \string~0.0)\ ===}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00057}00057\ print(\textcolor{stringliteral}{"{}\(\backslash\)n===\ NO\ QR\ Images\ (should\ be\ \string~0.0)\ ==="{}})}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00058}\mbox{\hyperlink{namespacetest_t_flite_file_aa43272a6864f9ebc9ed9bc43427cdf2d}{00058}}\ noQrImages\ =\ glob.glob(\textcolor{stringliteral}{'TrainingDataset/train/NoQR/*.jpg'})[:5]}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00060}00060\ \textcolor{keywordflow}{for}\ imgPath\ \textcolor{keywordflow}{in}\ noQrImages:}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00061}00061\ \ \ \ \ \textcolor{comment}{\#\ Load\ and\ preprocess\ image}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00062}00062\ \ \ \ \ img\ =\ Image.open(imgPath).convert(\textcolor{stringliteral}{'L'})\ \ \textcolor{comment}{\#\ Convert\ to\ grayscale}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00063}00063\ \ \ \ \ img\ =\ img.resize((96,\ 96))\ \ \textcolor{comment}{\#\ Resize\ to\ model\ input}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00064}00064\ \ \ \ \ imgArray\ =\ np.array(img,\ dtype=np.uint8)\ \ \textcolor{comment}{\#\ Keep\ as\ uint8\ (0-\/255)}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00065}00065\ \ \ \ \ imgArray\ =\ np.expand\_dims(imgArray,\ axis=(0,\ -\/1))\ \ \textcolor{comment}{\#\ Add\ batch\ and\ channel\ dims}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00066}00066\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00067}00067\ \ \ \ \ \textcolor{comment}{\#\ Set\ input\ tensor}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00068}00068\ \ \ \ \ interpreter.set\_tensor(inputDetails[0][\textcolor{stringliteral}{'index'}],\ imgArray)}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00069}00069\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00070}00070\ \ \ \ \ \textcolor{comment}{\#\ Run\ inference}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00071}00071\ \ \ \ \ interpreter.invoke()}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00072}00072\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00073}00073\ \ \ \ \ \textcolor{comment}{\#\ Get\ output\ tensor\ (quantized)}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00074}00074\ \ \ \ \ output\ =\ interpreter.get\_tensor(outputDetails[0][\textcolor{stringliteral}{'index'}])}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00075}00075\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00076}00076\ \ \ \ \ \textcolor{comment}{\#\ Dequantize\ output\ to\ float}}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00077}00077\ \ \ \ \ outputFloat\ =\ (output.astype(np.float32)\ -\/\ outputZeroPoint)\ *\ outputScale}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00078}00078\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00079}00079\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\{imgPath.split('/')[-\/1]\}:\ \{outputFloat[0][0]:.6f\}"{}})}
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{test_t_flite_file_8py_source_l00081}00081\ print(\textcolor{stringliteral}{"{}\(\backslash\)n✓\ If\ QR≈1.0\ and\ NO\_QR≈0.0,\ TFLite\ model\ is\ working\ correctly!"{}})}
+
+\end{DoxyCode}

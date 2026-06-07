@@ -1,0 +1,77 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/15OpenCV.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{OpenCV Package}
+
+\section{Introduction}
+
+OpenCV (Open Source Computer Vision Library) is a comprehensive computer vision library developed by Intel and maintained by the community \cite{OpenCV:2024}. The QRCodeDetector class provides QR code detection functionality.
+
+\section{Description}
+
+OpenCV's QRCodeDetector uses traditional computer vision techniques including edge detection, contour analysis, and pattern matching to locate QR position markers. Key features include fast detection on desktop hardware, no external dependencies beyond OpenCV, and integrated decode functionality. The library provides the fastest detection times among tested libraries but has limited support for newer QR versions.
+
+\section{Installation}
+
+Install via pip:
+\begin{verbatim}
+pip install opencv-python
+\end{verbatim}
+
+For full functionality including GUI features:
+\begin{verbatim}
+pip install opencv-contrib-python
+\end{verbatim}
+
+\section{Example - Description}
+
+This example demonstrates OpenCV's QRCodeDetector for detecting and decoding QR codes in a single operation.
+
+\section{Example - Manual}
+
+\begin{Python}
+import cv2
+
+# Initialize detector
+detector = cv2.QRCodeDetector()
+
+# Load image
+img = cv2.imread('qr_test.jpg')
+
+# Detect and decode
+data, bbox, _ = detector.detectAndDecode(img)
+
+# Print result
+if data:
+    print(f"Decoded: {data}")
+\end{Python}
+
+This simple pattern is the foundation of OpenCV usage in \FILE{QRbenchmark.py}.
+
+\section{Example - Version}
+
+Check version:
+\begin{Python}
+import cv2
+print(cv2.__version__)  # Output: 4.8.1
+\end{Python}
+
+\section{Example - Files}
+
+\textbf{Input}: Image array (BGR color or grayscale)
+
+\textbf{Output}: Decoded string and bounding box coordinates
+
+\textbf{Used in project}: \FILE{QRbenchmark.py} measures OpenCV performance across QR versions 1-40
+
+\section{Further Reading}
+
+Official documentation: \cite{OpenCV:2024}
+
+QRCodeDetector reference: \cite{OpenCVQR:2024}

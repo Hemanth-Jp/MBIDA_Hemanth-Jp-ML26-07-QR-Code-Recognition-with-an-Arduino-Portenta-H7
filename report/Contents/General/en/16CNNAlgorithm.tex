@@ -1,0 +1,266 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/14CNNAlgorithm.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Domain Knowledge - CNN Algorithm}
+
+This chapter introduces Convolutional Neural Networks (CNNs), the machine learning algorithm used for binary QR code classification in this project.
+
+\section{Description}
+
+Convolutional Neural Networks are a class of deep learning algorithms designed for processing grid-structured data such as images. CNNs automatically learn hierarchical feature representations through layers of convolution operations, pooling, and non-linear activations.
+
+A CNN processes images through three main layer types. \textbf{Convolutional layers} apply learnable filters that scan across the image, detecting patterns like edges, corners, and textures. Each filter produces a feature map highlighting where specific patterns appear. \textbf{Pooling layers} reduce spatial dimensions by keeping only the most important information, making the network more efficient and robust to small position changes. \textbf{Dense layers} at the end combine all learned features to make final classification decisions.
+
+The key advantage of CNNs over traditional machine learning is automatic feature learning. Instead of manually designing features like "detect squares" or "count corners," the network discovers optimal features during training by adjusting millions of parameters to minimize classification errors.
+
+\section{Applications}
+
+CNNs are widely used across computer vision tasks:
+
+\textbf{Image Classification}: Identifying what objects appear in images (cats vs dogs, digits, QR codes present vs absent)
+
+\textbf{Object Detection}: Locating objects within images and drawing bounding boxes (face detection, vehicle tracking)
+
+\textbf{Semantic Segmentation}: Classifying every pixel in an image (medical image analysis, autonomous driving)
+
+\textbf{Image Generation}: Creating new images from learned patterns (style transfer, image enhancement)
+
+\textbf{Video Analysis}: Processing video frames for action recognition and scene understanding
+
+\section{Relevance}
+
+This project uses CNNs for binary classification: determining whether a camera frame contains a QR code before attempting expensive QR decoding. The hypothesis is that CNN pre-filtering can improve overall system performance by skipping QR decode operations on frames without QR codes.
+
+The CNN learns to recognize QR code visual patterns including the distinctive position detection markers (corner squares), the regular grid structure of QR modules, and high-contrast black-white patterns. By training on 900 images (500 with QR codes, 400 without), the network learns to distinguish QR-containing frames from random scenes, text, and other patterns.
+
+The binary classification task is simpler than full QR decoding, requiring only a confidence score rather than complete data extraction. This simplicity enables deployment on embedded hardware with limited computational resources.
+
+\section{Hyperparameters}
+
+Key hyperparameters control CNN training and architecture:
+
+\textbf{Image Size} (96×96): Input dimensions balancing detail preservation with memory constraints
+
+\textbf{Batch Size} (32): Number of images processed together, affecting gradient quality and memory usage
+
+\textbf{Epochs} (50): Maximum training iterations, actual training stops earlier via early stopping
+
+\textbf{Learning Rate} (Adam default 0.001): Step size for weight updates, reduced automatically when progress stalls
+
+\textbf{Filters} (16, 32, 64): Number of feature detectors in each convolutional layer, increasing depth captures more complex patterns
+
+\textbf{Kernel Size} (3×3): Size of convolution filters, 3×3 is standard for capturing local patterns
+
+\textbf{Dropout Rate} (0.5): Percentage of neurons randomly disabled during training to prevent overfitting
+
+\textbf{Activation Functions}: ReLU for hidden layers (introduces non-linearity), sigmoid for output (produces probability)
+
+\section{Requirements}
+
+\subsection{Software Requirements}
+
+\textbf{Python}: Version 3.8 or higher
+
+\textbf{TensorFlow}: Version 2.10+ provides Keras API for model building
+
+\textbf{Additional Libraries}:
+\begin{itemize}
+    \item NumPy: Array operations and numerical computing
+    \item Pillow (PIL): Image loading and preprocessing
+    \item Matplotlib: Visualization of training progress
+\end{itemize}
+
+Install requirements:
+\begin{verbatim}
+pip install tensorflow pillow numpy matplotlib
+\end{verbatim}
+
+\subsection{Hardware Requirements}
+
+\textbf{Training} (Desktop):
+\begin{itemize}
+    \item CPU: Modern multi-core processor (training takes 15-20 minutes on CPU)
+    \item RAM: 4 GB minimum (8 GB recommended)
+    \item Storage: 2 GB for dataset and models
+    \item GPU: Optional, significantly speeds up training
+\end{itemize}
+
+\textbf{Deployment} (OpenMV Portenta H7):
+\begin{itemize}
+    \item Processor: ARM Cortex-M7 @ 480 MHz
+    \item RAM: 1 MB (model requires 630 KB)
+    \item Storage: Model file 620 KB
+\end{itemize}
+
+\section{Input}
+
+The CNN expects preprocessed image data in a specific format.
+
+\textbf{Shape}: (batch\_size, 96, 96, 1)
+\begin{itemize}
+    \item batch\_size: Number of images processed together (32 during training, 1 during deployment)
+    \item 96×96: Image dimensions in pixels
+    \item 1: Single grayscale channel
+\end{itemize}
+
+\textbf{Data Type}: float32 (training) or uint8 (deployment after quantization)
+
+\textbf{Value Range}: [0, 1] normalized from original [0, 255] pixel values
+
+\textbf{Preprocessing Steps}:
+\begin{enumerate}
+    \item Capture 320×240 grayscale image from camera
+    \item Crop center 96×96 region
+    \item Convert to float32 and divide by 255
+    \item Add batch and channel dimensions
+\end{enumerate}
+
+Example input preparation:
+\begin{Python}
+import numpy as np
+from PIL import Image
+
+# Load and preprocess image
+img = Image.open('test.jpg').convert('L')  # Grayscale
+img = img.resize((96, 96))  # Ensure correct size
+img_array = np.array(img, dtype=np.float32) / 255.0  # Normalize
+img_array = np.expand_dims(img_array, axis=(0, -1))  # Add dims
+# Shape: (1, 96, 96, 1)
+\end{Python}
+
+\section{Output}
+
+The CNN produces a binary classification decision.
+
+\textbf{Shape}: (batch\_size, 1)
+
+\textbf{Data Type}: float32 (values between 0 and 1)
+
+\textbf{Interpretation}:
+\begin{itemize}
+    \item Output close to 0.0: High confidence NO QR code present
+    \item Output close to 1.0: High confidence QR code present
+\item Threshold 0.9: Only outputs $\geq 0.9$ trigger QR decoding
+\end{itemize}
+
+\textbf{Example Outputs}:
+\begin{itemize}
+    \item 0.03 → No QR code (skip decoding)
+    \item 0.87 → Uncertain (skip decoding, below threshold)
+    \item 0.95 → QR code present (proceed with decoding)
+    \item 0.99 → Very confident QR code (proceed with decoding)
+\end{itemize}
+
+The high threshold (0.9) reduces false positives, ensuring the system only attempts QR decoding when highly confident a QR code is present.
+
+\section{Example with Program}
+
+This simplified example demonstrates the CNN architecture used in \FILE{trainBinaryCNN.py}:
+
+\begin{Python}
+import tensorflow as tf
+from tensorflow import keras
+
+# Load and normalize training data
+trainDs = keras.utils.image_dataset_from_directory(
+    'TrainingDataset/train',
+    image_size=(96, 96),
+    batch_size=32,
+    color_mode='grayscale',
+    class_names=['NoQR', 'QR']  # 0=NoQR, 1=QR
+)
+
+# Normalize pixel values to [0, 1]
+normalization = keras.layers.Rescaling(1./255)
+trainDs = trainDs.map(lambda x, y: (normalization(x), y))
+
+# Build CNN model
+model = keras.Sequential([
+    # Input layer
+    keras.layers.Input(shape=(96, 96, 1)),
+    
+    # First convolutional block
+    keras.layers.Conv2D(16, 3, padding='same', activation='relu'),
+    keras.layers.MaxPooling2D(),  # 96x96 -> 48x48
+    
+    # Second convolutional block
+    keras.layers.Conv2D(32, 3, padding='same', activation='relu'),
+    keras.layers.MaxPooling2D(),  # 48x48 -> 24x24
+    
+    # Third convolutional block
+    keras.layers.Conv2D(64, 3, padding='same', activation='relu'),
+    keras.layers.MaxPooling2D(),  # 24x24 -> 12x12
+    
+    # Dense layers for classification
+    keras.layers.Flatten(),  # 12x12x64 -> 9216
+    keras.layers.Dense(64, activation='relu'),
+    keras.layers.Dropout(0.5),  # Regularization
+    keras.layers.Dense(1, activation='sigmoid')  # Binary output
+])
+
+# Compile model
+model.compile(
+    optimizer='adam',
+    loss='binary_crossentropy',
+    metrics=['accuracy']
+)
+
+# Train model
+history = model.fit(
+    trainDs,
+    epochs=50,
+    callbacks=[
+        keras.callbacks.EarlyStopping(patience=10),
+        keras.callbacks.ReduceLROnPlateau(patience=5)
+    ]
+)
+
+# Save trained model
+model.save('Models/qrBinaryCnn.h5')
+\end{Python}
+
+This code creates a 3-layer CNN that learns to classify images as containing QR codes (output=1) or not (output=0). The model achieves 96.7\% validation accuracy after training on 600 images for approximately 28 epochs (16 minutes).
+
+\textbf{Key Concepts Demonstrated}:
+\begin{itemize}
+    \item \textbf{Sequential architecture}: Layers stack linearly from input to output
+    \item \textbf{Convolution blocks}: Conv2D + MaxPooling2D pattern repeated 3 times
+    \item \textbf{Feature hierarchy}: 16 → 32 → 64 filters learn increasingly complex patterns
+    \item \textbf{Regularization}: Dropout prevents overfitting to training data
+    \item \textbf{Binary classification}: Sigmoid activation outputs probability
+\end{itemize}
+
+The full \FILE{trainBinaryCNN.py} includes additional features like validation data, learning rate scheduling, and detailed logging, but follows this same basic structure.
+
+\section{Further Reading}
+
+\textbf{TensorFlow and Keras Documentation}:
+\begin{itemize}
+    \item TensorFlow Official Guide: \cite{TensorFlow:2024}
+    \item Keras Sequential Model: \cite{KerasSequential:2024}
+    \item Keras Layers Reference: \cite{KerasLayers:2024}
+\end{itemize}
+
+\textbf{CNN Fundamentals}:
+\begin{itemize}
+    \item Convolutional Neural Networks for Visual Recognition (Stanford CS231n): \cite{Stanford:2024}
+    \item Deep Learning Book by Goodfellow et al.: \cite{Goodfellow:2016}
+\end{itemize}
+
+\textbf{Quantization and Deployment}:
+\begin{itemize}
+    \item TensorFlow Lite Converter: \cite{TFLiteConverter:2024}
+    \item Post-training Quantization: \cite{TFLiteQuantization:2024}
+\end{itemize}
+
+\section{Summary}
+
+CNNs provide automatic feature learning for image classification tasks. This project uses a 3-layer CNN for binary QR code detection, achieving 96.7\% accuracy on validation data. The model is quantized to INT8 format (620 KB) for deployment on OpenMV Portenta H7, where it performs inference in 137ms per frame.
+
+While the CNN successfully learns to detect QR codes, performance analysis reveals the 137ms inference time exceeds the 43ms QR decoding time it aims to optimize. This demonstrates that CNN pre-filtering does not improve overall system performance on this embedded platform, providing a valuable negative result for embedded machine learning research.

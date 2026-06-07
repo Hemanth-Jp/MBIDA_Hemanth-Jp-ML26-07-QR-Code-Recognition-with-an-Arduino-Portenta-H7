@@ -1,0 +1,656 @@
+\chapter{QR Code Test Generator \& Benchmark Suite}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen}{}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen}\index{QR Code Test Generator \& Benchmark Suite@{QR Code Test Generator \& Benchmark Suite}}
+\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md23}%
+\Hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md23}%
+
+
+This folder contains tools for generating standardized QR code test sets and benchmarking different QR code detection libraries. Used for testing and validating QR scanner performance across different versions, error correction levels, and detection methods.\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md24}{}\doxysection{\texorpdfstring{📁 Folder Structure}{📁 Folder Structure}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md24}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{GenerateTestQRcodes/}
+\DoxyCodeLine{├──\ GenerateTestQRcodes.py\ \ \ \ \ \ \ \#\ Interactive\ QR\ code\ test\ set\ generator}
+\DoxyCodeLine{├──\ QRbenchmark.py\ \ \ \ \ \ \ \ \ \ \#\ Multi-\/library\ benchmark\ and\ Supabase\ uploader}
+\DoxyCodeLine{└──\ qr-\/test-\/codes/\ \ \ \ \ \ \ \ \ \ \#\ Generated\ QR\ code\ test\ images}
+\DoxyCodeLine{\ \ \ \ ├──\ ECC-\/L/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Low\ error\ correction\ (7\%\ recovery)}
+\DoxyCodeLine{\ \ \ \ ├──\ ECC-\/M/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Medium\ error\ correction\ (15\%\ recovery)}
+\DoxyCodeLine{\ \ \ \ ├──\ ECC-\/Q/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Quartile\ error\ correction\ (25\%\ recovery)}
+\DoxyCodeLine{\ \ \ \ └──\ ECC-\/H/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ High\ error\ correction\ (30\%\ recovery)}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md25}{}\doxysection{\texorpdfstring{🎯 Purpose}{🎯 Purpose}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md25}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md26}{}\doxysubsection{\texorpdfstring{Generate\+Test\+QRcodes.\+py}{Generate\+Test\+QRcodes.\+py}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md26}
+Generates comprehensive test sets of QR codes with\+:
+\begin{DoxyItemize}
+\item Configurable version ranges (1-\/40)
+\item All error correction levels (L, M, Q, H)
+\item Labeled images for easy identification
+\item Organized directory structure
+\end{DoxyItemize}\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md27}{}\doxysubsection{\texorpdfstring{QRbenchmark.\+py}{QRbenchmark.\+py}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md27}
+Benchmarks multiple QR detection libraries\+:
+\begin{DoxyItemize}
+\item {\bfseries{pyzbar}} -\/ Popular Python QR decoder
+\item {\bfseries{qreader}} -\/ ML-\/based QR reader
+\item {\bfseries{Open\+CV}} -\/ cv2.\+QRCode\+Detector
+\end{DoxyItemize}
+
+Uploads results to Supabase for performance analysis and comparison with Open\+MV hardware.\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md28}{}\doxysection{\texorpdfstring{🚀 Quick Start}{🚀 Quick Start}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md28}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md29}{}\doxysubsection{\texorpdfstring{1. Install Dependencies}{1. Install Dependencies}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md29}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ qrcode\ pillow\ opencv-\/python\ pyzbar\ qreader\ requests}
+
+\end{DoxyCode}
+
+
+{\bfseries{requirements.\+txt\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qrcode>=7.3.1}
+\DoxyCodeLine{pillow>=9.0.0}
+\DoxyCodeLine{opencv-\/python>=4.5.0}
+\DoxyCodeLine{pyzbar>=0.1.9}
+\DoxyCodeLine{qreader>=3.0.0}
+\DoxyCodeLine{requests>=2.28.0}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md30}{}\doxysubsection{\texorpdfstring{2. Generate QR Code Test Set}{2. Generate QR Code Test Set}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md30}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ GenerateTestQRcodes.py}
+
+\end{DoxyCode}
+
+
+{\bfseries{Interactive prompts\+:}}
+\begin{DoxyEnumerate}
+\item Minimum version (1-\/40)\+: {\ttfamily 1}
+\item Maximum version (1-\/40)\+: {\ttfamily 8}
+\item ECC levels (L/\+M/\+Q/H)\+: {\ttfamily M} or {\ttfamily LMQH}
+\item Confirm generation\+: {\ttfamily y}
+\end{DoxyEnumerate}
+
+{\bfseries{Example output\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{================================================}
+\DoxyCodeLine{QR\ Code\ Test\ Generator}
+\DoxyCodeLine{================================================}
+\DoxyCodeLine{}
+\DoxyCodeLine{Minimum\ version\ (1-\/40):\ 1}
+\DoxyCodeLine{Maximum\ version\ (1-\/40):\ 8}
+\DoxyCodeLine{}
+\DoxyCodeLine{Error\ Correction\ Levels:}
+\DoxyCodeLine{\ \ L\ =\ Low\ (7\%\ recovery)}
+\DoxyCodeLine{\ \ M\ =\ Medium\ (15\%\ recovery)\ -\/\ recommended}
+\DoxyCodeLine{\ \ Q\ =\ Quartile\ (25\%\ recovery)}
+\DoxyCodeLine{\ \ H\ =\ High\ (30\%\ recovery)}
+\DoxyCodeLine{}
+\DoxyCodeLine{Enter\ ECC\ levels\ (e.g.,\ 'M'\ or\ 'LMQ'\ or\ 'LMQH'):\ M}
+\DoxyCodeLine{}
+\DoxyCodeLine{📊\ Generating\ 8\ QR\ codes:}
+\DoxyCodeLine{\ \ \ Versions:\ 1-\/8\ (8\ versions)}
+\DoxyCodeLine{\ \ \ ECC\ Levels:\ M\ (1\ levels)}
+\DoxyCodeLine{}
+\DoxyCodeLine{Proceed?\ (y/n):\ y}
+\DoxyCodeLine{}
+\DoxyCodeLine{================================================}
+\DoxyCodeLine{ECC\ M:\ 15\%\ recovery}
+\DoxyCodeLine{\ \ V\ 5:\ 37×37\ modules}
+\DoxyCodeLine{\ \ V\ 8:\ 49×49\ modules}
+\DoxyCodeLine{}
+\DoxyCodeLine{================================================}
+\DoxyCodeLine{✓\ Generated\ 8\ QR\ codes}
+\DoxyCodeLine{✓\ Saved\ to\ 'qr-\/test-\/codes/'}
+\DoxyCodeLine{}
+\DoxyCodeLine{📁\ Directory\ structure:}
+\DoxyCodeLine{\ \ \ qr-\/test-\/codes/ECC-\/M/\ (8\ codes)}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md31}{}\doxysubsection{\texorpdfstring{3. Run Benchmark}{3. Run Benchmark}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md31}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ QRbenchmark.py}
+
+\end{DoxyCode}
+
+
+{\bfseries{Interactive prompts\+:}}
+\begin{DoxyEnumerate}
+\item QR codes folder path\+: {\ttfamily qr-\/test-\/codes} (or press Enter for default)
+\end{DoxyEnumerate}
+
+{\bfseries{Example output\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{============================================================}
+\DoxyCodeLine{QR\ Code\ Benchmark}
+\DoxyCodeLine{============================================================}
+\DoxyCodeLine{Images\ found:\ 32}
+\DoxyCodeLine{Libraries:\ pyzbar\ qreader\ opencv}
+\DoxyCodeLine{============================================================}
+\DoxyCodeLine{}
+\DoxyCodeLine{📄\ qr-\/v01-\/eccM.png}
+\DoxyCodeLine{\ \ ✓\ pyzbar:\ 45ms}
+\DoxyCodeLine{\ \ ✓\ qreader:\ 152ms}
+\DoxyCodeLine{\ \ ✓\ opencv:\ 12ms}
+\DoxyCodeLine{\ \ \ \ →\ Uploaded\ to\ Supabase}
+\DoxyCodeLine{\ \ \ \ →\ Uploaded\ to\ Supabase}
+\DoxyCodeLine{\ \ \ \ →\ Uploaded\ to\ Supabase}
+\DoxyCodeLine{}
+\DoxyCodeLine{📄\ qr-\/v02-\/eccM.png}
+\DoxyCodeLine{\ \ ✓\ pyzbar:\ 48ms}
+\DoxyCodeLine{\ \ ✓\ qreader:\ 158ms}
+\DoxyCodeLine{\ \ ✗\ opencv:\ failed\ (35ms)}
+\DoxyCodeLine{\ \ \ \ →\ Uploaded\ to\ Supabase}
+\DoxyCodeLine{\ \ \ \ →\ Uploaded\ to\ Supabase}
+\DoxyCodeLine{}
+\DoxyCodeLine{============================================================}
+\DoxyCodeLine{✓\ Completed\ benchmark\ of\ 32\ images}
+\DoxyCodeLine{============================================================}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md32}{}\doxysection{\texorpdfstring{📖 Detailed Usage}{📖 Detailed Usage}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md32}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md33}{}\doxysubsection{\texorpdfstring{Generate\+Test\+QRcodes.\+py}{Generate\+Test\+QRcodes.\+py}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md33}
+{\bfseries{What it does\+:}}
+\begin{DoxyEnumerate}
+\item Generates QR codes with specific versions and ECC levels
+\item Creates payloads sized to force exact QR version
+\item Adds descriptive labels to each image
+\item Organizes into ECC-\/level subdirectories
+\item Auto-\/adjusts box size for readability
+\end{DoxyEnumerate}
+
+{\bfseries{Payload Format\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{V[VERSION][ECC]:[PADDING]}
+\DoxyCodeLine{}
+\DoxyCodeLine{Examples:}
+\DoxyCodeLine{V01M:AAAA...\ \ \ \ \ \ \#\ Version\ 1,\ ECC\ M}
+\DoxyCodeLine{V05Q:AAAA...\ \ \ \ \ \ \#\ Version\ 5,\ ECC\ Q}
+\DoxyCodeLine{V10H:AAAA...\ \ \ \ \ \ \#\ Version\ 10,\ ECC\ H}
+
+\end{DoxyCode}
+
+
+{\bfseries{QR Code Versions\+:}} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{3}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Version   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Module Size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Typical Use    }\\\cline{1-3}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Version   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Module Size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Typical Use    }\\\cline{1-3}
+\endhead
+1   &21×21   &URLs, small data    \\\cline{1-3}
+2-\/5   &25×37   &URLs, contact info    \\\cline{1-3}
+6-\/10   &41×57   &Longer URLs, paragraphs    \\\cline{1-3}
+11-\/20   &61×97   &Documents, large data    \\\cline{1-3}
+21-\/40   &101×177   &Very large data (rare)   \\\cline{1-3}
+\end{longtabu}
+
+
+{\bfseries{Error Correction Levels\+:}} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{3}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Level   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Recovery   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Use Case    }\\\cline{1-3}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Level   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Recovery   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Use Case    }\\\cline{1-3}
+\endhead
+L   &7\%   &Clean environments, large codes    \\\cline{1-3}
+M   &15\%   &General use (recommended)    \\\cline{1-3}
+Q   &25\%   &Partially obscured codes    \\\cline{1-3}
+H   &30\%   &Damaged/dirty environments   \\\cline{1-3}
+\end{longtabu}
+
+
+{\bfseries{Generated Image Structure\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qr-\/test-\/codes/}
+\DoxyCodeLine{├──\ ECC-\/L/}
+\DoxyCodeLine{│\ \ \ ├──\ qr-\/v01-\/eccL.png}
+\DoxyCodeLine{│\ \ \ ├──\ qr-\/v02-\/eccL.png}
+\DoxyCodeLine{│\ \ \ └──\ ...}
+\DoxyCodeLine{├──\ ECC-\/M/}
+\DoxyCodeLine{│\ \ \ ├──\ qr-\/v01-\/eccM.png}
+\DoxyCodeLine{│\ \ \ ├──\ qr-\/v02-\/eccM.png}
+\DoxyCodeLine{│\ \ \ └──\ ...}
+\DoxyCodeLine{└──\ ...}
+
+\end{DoxyCode}
+
+
+Each image includes\+:
+\begin{DoxyItemize}
+\item QR code with 4-\/module quiet zone
+\item Label\+: "{}\+Version X \texorpdfstring{$\vert$}{|} ECC Y \texorpdfstring{$\vert$}{|} Nx\+N"{}
+\item Subtext\+: Error recovery percentage
+\end{DoxyItemize}
+
+{\bfseries{Advanced Options\+:}}
+
+Generate specific range\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{\#\ In\ script\ or\ modify\ interactively}}
+\DoxyCodeLine{minVersion\ =\ 1}
+\DoxyCodeLine{maxVersion\ =\ 15}
+\DoxyCodeLine{eccLevels\ =\ [\textcolor{stringliteral}{'M'},\ \textcolor{stringliteral}{'H'}]\ \ \textcolor{comment}{\#\ Only\ M\ and\ H}}
+
+\end{DoxyCode}
+
+
+Custom output directory\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{\#\ Modify\ in\ script}}
+\DoxyCodeLine{outputDir\ =\ \textcolor{stringliteral}{"{}custom-\/qr-\/tests"{}}}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md34}{}\doxysubsection{\texorpdfstring{QRbenchmark.\+py}{QRbenchmark.\+py}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md34}
+{\bfseries{What it does\+:}}
+\begin{DoxyEnumerate}
+\item Recursively finds all PNG images in folder
+\item Tests each image with available libraries
+\item Measures decode time for each library
+\item Extracts QR version and ECC from payload
+\item Uploads results to Supabase for analysis
+\end{DoxyEnumerate}
+
+{\bfseries{Configuration\+:}}
+
+Update Supabase credentials in script\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{supabaseUrl\ =\ \textcolor{stringliteral}{"{}yourproject.supabase.co"{}}}
+\DoxyCodeLine{supabaseKey\ =\ \textcolor{stringliteral}{"{}your-\/anon-\/key"{}}}
+\DoxyCodeLine{tableName\ =\ \textcolor{stringliteral}{"{}qrcodes"{}}}
+
+\end{DoxyCode}
+
+
+{\bfseries{Uploaded Data Format\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ "{}qr\_payload"{}:\ "{}V01M:AAAA..."{},}
+\DoxyCodeLine{\ \ "{}decode\_method"{}:\ "{}pyzbar"{},}
+\DoxyCodeLine{\ \ "{}camera\_ip"{}:\ null,}
+\DoxyCodeLine{\ \ "{}camera\_fps"{}:\ null,}
+\DoxyCodeLine{\ \ "{}qr\_region\_x"{}:\ null,}
+\DoxyCodeLine{\ \ "{}qr\_region\_y"{}:\ null,}
+\DoxyCodeLine{\ \ "{}qr\_region\_width"{}:\ null,}
+\DoxyCodeLine{\ \ "{}qr\_region\_height"{}:\ null,}
+\DoxyCodeLine{\ \ "{}qr\_version"{}:\ 1,}
+\DoxyCodeLine{\ \ "{}qr\_ecc\_level"{}:\ "{}M"{},}
+\DoxyCodeLine{\ \ "{}cnn\_enabled"{}:\ false,}
+\DoxyCodeLine{\ \ "{}cnn\_detection\_time\_ms"{}:\ 0,}
+\DoxyCodeLine{\ \ "{}qr\_decoding\_time\_ms"{}:\ 45}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+{\bfseries{Decode Methods\+:}}
+\begin{DoxyItemize}
+\item {\ttfamily pyzbar} -\/ Fast, reliable Python library
+\item {\ttfamily qreader} -\/ ML-\/based, good with difficult codes
+\item {\ttfamily opencv} -\/ Standard Open\+CV detector
+\end{DoxyItemize}
+
+{\bfseries{Performance Comparison\+:}}
+
+Typical benchmark results\+: \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{4}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Library   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Avg Speed   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Success Rate   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Notes    }\\\cline{1-4}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Library   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Avg Speed   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Success Rate   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Notes    }\\\cline{1-4}
+\endhead
+Open\+CV   &10-\/20ms   &70-\/85\%   &Fast but limited version support    \\\cline{1-4}
+pyzbar   &40-\/60ms   &90-\/95\%   &Reliable, good all-\/around    \\\cline{1-4}
+qreader   &150-\/200ms   &85-\/90\%   &Slower but handles difficult codes   \\\cline{1-4}
+\end{longtabu}
+
+
+{\bfseries{Metadata Extraction\+:}}
+
+The benchmark automatically parses QR payloads\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Payload:\ \textcolor{stringliteral}{"{}V05M:AAAA..."{}}}
+\DoxyCodeLine{Extracted:}
+\DoxyCodeLine{\ \ -\/\ qr\_version:\ 5}
+\DoxyCodeLine{\ \ -\/\ qr\_ecc\_level:\ \textcolor{stringliteral}{"{}M"{}}}
+
+\end{DoxyCode}
+
+
+This enables analysis by version and ECC level in Supabase.\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md35}{}\doxysection{\texorpdfstring{🔬 Use Cases}{🔬 Use Cases}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md35}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md36}{}\doxysubsection{\texorpdfstring{1. Testing Open\+MV Performance}{1. Testing Open\+MV Performance}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md36}
+Generate test set → Benchmark on PC → Compare with Open\+MV results in Supabase
+
+{\bfseries{Workflow\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Generate\ test\ set}
+\DoxyCodeLine{python\ GenerateTestQRcodes.py}
+\DoxyCodeLine{\#\ Versions:\ 1-\/10}
+\DoxyCodeLine{\#\ ECC:\ M}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Benchmark\ on\ PC}
+\DoxyCodeLine{python\ QRbenchmark.py}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Display\ QR\ codes\ to\ OpenMV\ camera}
+\DoxyCodeLine{\#\ OpenMV\ uploads\ results\ to\ same\ Supabase\ table}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Query\ Supabase\ to\ compare:}
+\DoxyCodeLine{\#\ -\/\ OpenMV\ vs\ pyzbar\ vs\ qreader\ vs\ opencv}
+\DoxyCodeLine{\#\ -\/\ Which\ versions\ work\ best\ on\ OpenMV?}
+\DoxyCodeLine{\#\ -\/\ Which\ ECC\ levels\ are\ most\ reliable?}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md37}{}\doxysubsection{\texorpdfstring{2. Version Support Testing}{2. Version Support Testing}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md37}
+Test which QR versions your scanner supports
+
+{\bfseries{Example\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ GenerateTestQRcodes.py}
+\DoxyCodeLine{\#\ Versions:\ 1-\/20}
+\DoxyCodeLine{\#\ ECC:\ M}
+\DoxyCodeLine{}
+\DoxyCodeLine{python\ QRbenchmark.py}
+\DoxyCodeLine{\#\ Check\ which\ versions\ failed}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md38}{}\doxysubsection{\texorpdfstring{3. ECC Level Comparison}{3. ECC Level Comparison}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md38}
+Compare error correction performance
+
+{\bfseries{Example\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ GenerateTestQRcodes.py}
+\DoxyCodeLine{\#\ Versions:\ 1-\/5}
+\DoxyCodeLine{\#\ ECC:\ LMQH\ (all\ levels)}
+\DoxyCodeLine{}
+\DoxyCodeLine{python\ QRbenchmark.py}
+\DoxyCodeLine{\#\ Analyze:\ Does\ higher\ ECC\ =\ slower\ decode?}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md39}{}\doxysubsection{\texorpdfstring{4. Library Performance Analysis}{4. Library Performance Analysis}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md39}
+Compare decode speeds across libraries
+
+{\bfseries{Supabase Query Example\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ }
+\DoxyCodeLine{\ \ decode\_method,}
+\DoxyCodeLine{\ \ AVG(qr\_decoding\_time\_ms)\ \textcolor{keyword}{as}\ avg\_time,}
+\DoxyCodeLine{\ \ COUNT(*)\ \textcolor{keyword}{as}\ total\_scans}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ qrcodes}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ decode\_method\ \textcolor{keyword}{IN}\ (\textcolor{stringliteral}{'pyzbar'},\ \textcolor{stringliteral}{'qreader'},\ \textcolor{stringliteral}{'opencv'})}
+\DoxyCodeLine{\textcolor{keyword}{GROUP}\ \textcolor{keyword}{BY}\ decode\_method;}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md40}{}\doxysubsection{\texorpdfstring{5. Open\+MV CNN Validation}{5. Open\+MV CNN Validation}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md40}
+Test CNN model accuracy
+
+{\bfseries{Workflow\+:}}
+\begin{DoxyEnumerate}
+\item Generate diverse test set (V1-\/\+V10, all ECC)
+\item Display codes to Open\+MV with CNN enabled
+\item Check CNN detection rate in Supabase
+\item Retrain if low accuracy
+\end{DoxyEnumerate}\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md41}{}\doxysection{\texorpdfstring{📊 Analyzing Results in Supabase}{📊 Analyzing Results in Supabase}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md41}
+{\bfseries{Useful queries\+:}}
+
+{\bfseries{1. Success rate by QR version\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ }
+\DoxyCodeLine{\ \ qr\_version,}
+\DoxyCodeLine{\ \ decode\_method,}
+\DoxyCodeLine{\ \ COUNT(*)\ \textcolor{keyword}{as}\ successes}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ qrcodes}
+\DoxyCodeLine{\textcolor{keyword}{GROUP}\ \textcolor{keyword}{BY}\ qr\_version,\ decode\_method}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ qr\_version;}
+
+\end{DoxyCode}
+
+
+{\bfseries{2. Average decode time by method\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ }
+\DoxyCodeLine{\ \ decode\_method,}
+\DoxyCodeLine{\ \ AVG(qr\_decoding\_time\_ms)\ \textcolor{keyword}{as}\ avg\_ms,}
+\DoxyCodeLine{\ \ MIN(qr\_decoding\_time\_ms)\ \textcolor{keyword}{as}\ min\_ms,}
+\DoxyCodeLine{\ \ MAX(qr\_decoding\_time\_ms)\ \textcolor{keyword}{as}\ max\_ms}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ qrcodes}
+\DoxyCodeLine{\textcolor{keyword}{GROUP}\ \textcolor{keyword}{BY}\ decode\_method;}
+
+\end{DoxyCode}
+
+
+{\bfseries{3. Open\+MV vs PC comparison\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ }
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{CASE}\ }
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{WHEN}\ decode\_method\ =\ \textcolor{stringliteral}{'CNN-\/OpenMV'}\ \textcolor{keyword}{THEN}\ \textcolor{stringliteral}{'OpenMV'}}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{WHEN}\ decode\_method\ =\ \textcolor{stringliteral}{'OpenMV'}\ \textcolor{keyword}{THEN}\ \textcolor{stringliteral}{'OpenMV'}}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{ELSE}\ \textcolor{stringliteral}{'PC'}}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{END}\ \textcolor{keyword}{as}\ platform,}
+\DoxyCodeLine{\ \ AVG(qr\_decoding\_time\_ms)\ \textcolor{keyword}{as}\ avg\_time}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ qrcodes}
+\DoxyCodeLine{\textcolor{keyword}{GROUP}\ \textcolor{keyword}{BY}\ platform;}
+
+\end{DoxyCode}
+
+
+{\bfseries{4. ECC level performance\+:}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{SELECT}\ }
+\DoxyCodeLine{\ \ qr\_ecc\_level,}
+\DoxyCodeLine{\ \ decode\_method,}
+\DoxyCodeLine{\ \ COUNT(*)\ \textcolor{keyword}{as}\ total,}
+\DoxyCodeLine{\ \ AVG(qr\_decoding\_time\_ms)\ \textcolor{keyword}{as}\ avg\_ms}
+\DoxyCodeLine{\textcolor{keyword}{FROM}\ qrcodes}
+\DoxyCodeLine{\textcolor{keyword}{WHERE}\ qr\_ecc\_level\ \textcolor{keyword}{IS}\ \textcolor{keyword}{NOT}\ \textcolor{stringliteral}{NULL}}
+\DoxyCodeLine{\textcolor{keyword}{GROUP}\ \textcolor{keyword}{BY}\ qr\_ecc\_level,\ decode\_method}
+\DoxyCodeLine{\textcolor{keyword}{ORDER}\ \textcolor{keyword}{BY}\ qr\_ecc\_level;}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md42}{}\doxysection{\texorpdfstring{🚨 Troubleshooting}{🚨 Troubleshooting}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md42}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md43}{}\doxysubsection{\texorpdfstring{Generate\+Test\+QRcodes.\+py Issues}{Generate\+Test\+QRcodes.\+py Issues}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md43}
+{\bfseries{Problem\+: "{}\+No module named qrcode"{}}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip\ install\ qrcode[pil]}
+
+\end{DoxyCode}
+
+
+{\bfseries{Problem\+: Generated QR codes are too small/large}}
+
+Modify box size in script\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{\#\ For\ versions\ 1-\/5}}
+\DoxyCodeLine{boxSize\ =\ 15\ \ \textcolor{comment}{\#\ Larger\ boxes}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{\#\ For\ versions\ 20+}}
+\DoxyCodeLine{boxSize\ =\ 4\ \ \ \textcolor{comment}{\#\ Smaller\ boxes}}
+
+\end{DoxyCode}
+
+
+{\bfseries{Problem\+: QR codes don\textquotesingle{}t encode to correct version}}
+
+The script calculates payload length to force specific versions. If incorrect\+:
+\begin{DoxyEnumerate}
+\item Increase/decrease payload safety margin
+\item Check capacity table accuracy
+\item Verify QR library behavior
+\end{DoxyEnumerate}\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md44}{}\doxysubsection{\texorpdfstring{QRbenchmark.\+py Issues}{QRbenchmark.\+py Issues}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md44}
+{\bfseries{Problem\+: "{}\+No module named pyzbar"{}}}
+
+Install dependencies\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ macOS}
+\DoxyCodeLine{brew\ install\ zbar}
+\DoxyCodeLine{pip\ install\ pyzbar}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Ubuntu/Debian}
+\DoxyCodeLine{sudo\ apt-\/get\ install\ libzbar0}
+\DoxyCodeLine{pip\ install\ pyzbar}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Windows}
+\DoxyCodeLine{pip\ install\ pyzbar}
+
+\end{DoxyCode}
+
+
+{\bfseries{Problem\+: "{}\+No PNG images found"{}}}
+
+Check folder path\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ QRbenchmark.py}
+\DoxyCodeLine{\#\ Enter\ full\ path:\ /GenerateTestQRcodes/qr-\/test-\/codes}
+
+\end{DoxyCode}
+
+
+{\bfseries{Problem\+: Upload fails}}
+
+
+\begin{DoxyEnumerate}
+\item Check Supabase credentials
+\item Verify table schema matches expected format
+\item Check API key has write permissions
+\item Test with simple request\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{import}\ requests}
+\DoxyCodeLine{response\ =\ requests.get(f\textcolor{stringliteral}{"{}https://\{supabaseUrl\}/rest/v1/\{tableName\}?limit=1"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ headers=\{\textcolor{stringliteral}{"{}apikey"{}}:\ supabaseKey\})}
+\DoxyCodeLine{print(response.status\_code)\ \ \textcolor{comment}{\#\ Should\ be\ 200}}
+
+\end{DoxyCode}
+
+\end{DoxyEnumerate}
+
+{\bfseries{Problem\+: Metadata extraction fails}}
+
+Ensure payload format is correct\+:
+\begin{DoxyItemize}
+\item Starts with "{}\+V"{}
+\item Version is 2 digits\+: V01, V10, V25
+\item ECC is single letter\+: L, M, Q, H
+\item Format\+: {\ttfamily V\mbox{[}VV\mbox{]}\mbox{[}E\mbox{]}\+:...} or {\ttfamily V\mbox{[}VV\mbox{]}-\/ECC\mbox{[}E\mbox{]}\+:...}
+\end{DoxyItemize}
+
+{\bfseries{Problem\+: Some libraries fail on all codes}}
+
+Check library installation\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python\ -\/c\ "{}from\ pyzbar\ import\ pyzbar;\ print('pyzbar\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}from\ qreader\ import\ QReader;\ print('qreader\ OK')"{}}
+\DoxyCodeLine{python\ -\/c\ "{}import\ cv2;\ print('opencv\ OK')"{}}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md45}{}\doxysection{\texorpdfstring{🎓 Advanced Topics}{🎓 Advanced Topics}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md45}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md46}{}\doxysubsection{\texorpdfstring{Custom Payload Format}{Custom Payload Format}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md46}
+Modify {\ttfamily generate\+Test\+Payload()} for custom data\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{def\ }generateTestPayload(targetVersion,\ eccLevel):}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{\#\ ...\ capacity\ calculation\ ...}}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{\#\ Custom\ payload}}
+\DoxyCodeLine{\ \ \ \ payload\ =\ f\textcolor{stringliteral}{"{}https://example.com/v\{targetVersion\}/\{eccLevel\}"{}}}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ payload}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md47}{}\doxysubsection{\texorpdfstring{Batch Processing}{Batch Processing}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md47}
+Generate multiple test sets automatically\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{configs\ =\ [}
+\DoxyCodeLine{\ \ \ \ (1,\ 5,\ [\textcolor{stringliteral}{'M'}]),\ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Small\ codes,\ M\ only}}
+\DoxyCodeLine{\ \ \ \ (6,\ 10,\ [\textcolor{stringliteral}{'M'},\ \textcolor{stringliteral}{'H'}]),\ \ \textcolor{comment}{\#\ Medium\ codes,\ M\ and\ H}}
+\DoxyCodeLine{\ \ \ \ (11,\ 15,\ [\textcolor{stringliteral}{'M'}]),\ \ \ \ \ \ \textcolor{comment}{\#\ Large\ codes,\ M\ only}}
+\DoxyCodeLine{]}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordflow}{for}\ min\_v,\ max\_v,\ ecc\_list\ \textcolor{keywordflow}{in}\ configs:}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{\#\ Generate\ each\ set...}}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md48}{}\doxysubsection{\texorpdfstring{Custom Benchmark Metrics}{Custom Benchmark Metrics}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md48}
+Add custom metrics to benchmark\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{class\ }QrBenchmark:}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{def\ }processImage(self,\ imgPath):}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{comment}{\#\ ...\ existing\ code\ ...}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Add\ custom\ metrics}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ scanData[\textcolor{stringliteral}{"{}custom\_metric"{}}]\ =\ calculate\_something()}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ scanData[\textcolor{stringliteral}{"{}image\_size\_kb"{}}]\ =\ os.path.getsize(imgPath)\ /\ 1024}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md49}{}\doxysubsection{\texorpdfstring{Automated Testing Pipeline}{Automated Testing Pipeline}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md49}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#!/bin/bash}
+\DoxyCodeLine{\#\ generate\_and\_test.sh}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Generate\ test\ set}
+\DoxyCodeLine{python\ GenerateTestQRcodes.py\ <<\ EOF}
+\DoxyCodeLine{1}
+\DoxyCodeLine{10}
+\DoxyCodeLine{M}
+\DoxyCodeLine{y}
+\DoxyCodeLine{EOF}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ benchmark}
+\DoxyCodeLine{python\ QRbenchmark.py\ <<\ EOF}
+\DoxyCodeLine{qr-\/test-\/codes}
+\DoxyCodeLine{EOF}
+\DoxyCodeLine{}
+\DoxyCodeLine{echo\ "{}Test\ complete!\ Check\ Supabase\ for\ results."{}}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md50}{}\doxysection{\texorpdfstring{📝 Notes}{📝 Notes}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md50}
+
+\begin{DoxyItemize}
+\item {\bfseries{Image Format\+:}} PNG recommended (lossless)
+\item {\bfseries{Module Size\+:}} Increases by 4 per version (V1=21, V2=25, V3=29...)
+\item {\bfseries{Quiet Zone\+:}} 4 modules border (required by QR spec)
+\item {\bfseries{Capacity\+:}} Varies by version, ECC, and data type
+\item {\bfseries{Labels\+:}} Added for human readability, not scanned
+\item {\bfseries{Supabase\+:}} Requires table with matching schema
+\end{DoxyItemize}\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md51}{}\doxysection{\texorpdfstring{🔄 Workflow Integration}{🔄 Workflow Integration}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md51}
+{\bfseries{Complete testing workflow\+:}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1.\ Generate\ Test\ Set}
+\DoxyCodeLine{\ \ \ ↓}
+\DoxyCodeLine{2.\ Benchmark\ on\ PC\ (baseline)}
+\DoxyCodeLine{\ \ \ ↓}
+\DoxyCodeLine{3.\ Test\ on\ OpenMV\ (display\ codes\ to\ camera)}
+\DoxyCodeLine{\ \ \ ↓}
+\DoxyCodeLine{4.\ Analyze\ Results\ in\ Supabase}
+\DoxyCodeLine{\ \ \ ↓}
+\DoxyCodeLine{5.\ Identify\ Issues\ (low\ success\ versions/ECC)}
+\DoxyCodeLine{\ \ \ ↓}
+\DoxyCodeLine{6.\ Retrain\ CNN\ or\ Adjust\ Thresholds}
+\DoxyCodeLine{\ \ \ ↓}
+\DoxyCodeLine{7.\ Repeat}
+
+\end{DoxyCode}
+\hypertarget{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md52}{}\doxysection{\texorpdfstring{🆘 Getting Help}{🆘 Getting Help}}\label{md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen_autotoc_md52}
+
+\begin{DoxyEnumerate}
+\item Check library documentation\+:
+\begin{DoxyItemize}
+\item qrcode\+: \href{https://github.com/lincolnloop/python-qrcode}{\texttt{ https\+://github.\+com/lincolnloop/python-\/qrcode}}
+\item pyzbar\+: \href{https://github.com/NaturalHistoryMuseum/pyzbar}{\texttt{ https\+://github.\+com/\+Natural\+History\+Museum/pyzbar}}
+\item qreader\+: \href{https://github.com/Eric-Canas/qrdet}{\texttt{ https\+://github.\+com/\+Eric-\/\+Canas/qrdet}}
+\end{DoxyItemize}
+\item Verify QR code specs\+: ISO/\+IEC 18004
+\item Test individual components\+:
+\begin{DoxyItemize}
+\item Generate single QR\+: Works?
+\item Decode with library\+: Works?
+\item Upload to Supabase\+: Works? 
+\end{DoxyItemize}
+\end{DoxyEnumerate}

@@ -1,0 +1,262 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-18 $
+% $Pfad: GitHub/ML25-11-QR-Code-Recognition/Manual/Chapters/en/03FirstStepsGuide.tex $
+% $Version: 1.0 $
+%
+% $Project: CNN-Augmented QR Code Scanner $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{First Steps Guide}
+
+\section{Quick Start}
+
+This chapter provides step-by-step instructions for first-time users to operate the QR code scanner.
+
+\subsection{Prerequisites}
+
+Before beginning, ensure:
+
+\begin{itemize}
+    \item WiFi has been configured (see Chapter 2)
+    \item Device has a power supply connected
+    \item A QR code is available for testing (versions 1-7 recommended)
+\end{itemize}
+
+\section{First Operation}
+
+\subsection{Powering On the Device}
+
+\begin{enumerate}
+    \item \textbf{Connect Power}: Connect the USB-C power adapter to the Portenta H7
+    \item \textbf{Observe LED}: The LED will begin blinking blue immediately after power-on
+    \item \textbf{Wait for Connection}: Blue blinking continues for up to 30 seconds during WiFi connection
+    \item \textbf{Confirm Ready State}: LED changes to solid green when the system is ready to scan
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/03FirstStepsGuide/firstPowerOn.tikz}
+    \caption{First Power-On Sequence}
+    \label{fig:first_power_on}
+\end{figure}
+
+\subsection{Positioning the Camera}
+
+For optimal QR code detection:
+
+\begin{itemize}
+    \item \textbf{Distance}: Position the QR code 10-30 cm from the camera
+    \item \textbf{Alignment}: Center the QR code in the camera's field of view
+    \item \textbf{Lighting}: Ensure adequate ambient lighting without direct glare
+    \item \textbf{Stability}: Hold the device steady or mount it on a stable surface
+\end{itemize}
+
+\section{Scanning Your First QR Code}
+
+\subsection{Scanning Process}
+
+\begin{enumerate}
+    \item \textbf{Verify Ready State}: Confirm the LED is solid green
+    \item \textbf{Present QR Code}: Position a QR code in front of the camera
+    \item \textbf{Wait for Detection}: The device automatically processes camera frames
+    \item \textbf{Observe Upload}: LED changes to white when a QR code is detected and uploading begins
+    \item \textbf{Lockout Period}: LED changes to cyan for 6 seconds after successful upload
+    \item \textbf{Return to Ready}: LED returns to green, ready for the next scan
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/03FirstStepsGuide/scanningWorkflow.tikz}
+    \caption{QR Code Scanning Workflow}
+    \label{fig:scanning_workflow}
+\end{figure}
+
+\subsection{Understanding LED Feedback}
+
+During your first scan, observe the LED color changes:
+
+\begin{itemize}
+    \item \textbf{Green}: System is ready and actively scanning for QR codes
+    \item \textbf{White (All colors on)}: QR code detected, uploading data to database
+    \item \textbf{Cyan (Green + Blue)}: Upload complete, lockout period active (6 seconds)
+    \item \textbf{Red Blinking}: Upload failed, system will retry on next detection
+\end{itemize}
+
+\section{Verifying Successful Operation}
+
+\subsection{Visual Confirmation}
+
+A successful scan sequence displays the following LED pattern:
+
+\begin{enumerate}
+    \item Green (ready state)
+    \item White (upload in progress) - approximately 2 seconds
+    \item Cyan (lockout period) - 6 seconds
+    \item Green (ready for next scan)
+\end{enumerate}
+
+\subsection{Database Verification}
+
+To confirm data was uploaded to the database:
+
+\begin{enumerate}
+    \item \textbf{Access Database}: Navigate to supabase.com
+    \item \textbf{Login}: Use credentials:
+    \begin{itemize}
+        \item Username: qrcodescannerdb@yahoo.com
+        \item Password: QRcodeScannerdb123!
+    \end{itemize}
+    \item \textbf{View Table}: Open the \texttt{qrscans} table
+    \item \textbf{Locate Entry}: Find the most recent entry matching your scanned QR code payload
+\end{enumerate}
+
+The database record contains:
+
+\begin{itemize}
+    \item QR code payload (the data encoded in the QR code)
+    \item Timestamp of the scan
+    \item Decode method (CNN-OpenMV or OpenMV)
+    \item Camera IP address
+    \item QR code version and error correction level
+    \item Processing times for CNN and QR decoding
+\end{itemize}
+
+\section{Common First-Use Scenarios}
+
+\subsection{Testing Different QR Code Versions}
+
+For testing purposes, QR code versions 1 through 7 demonstrate reliable detection:
+
+\begin{itemize}
+    \item \textbf{Version 1 (21×21 modules)}: Smallest QR codes, fastest processing
+    \item \textbf{Version 2-4 (25×37 modules)}: Standard size for URLs and contact information
+    \item \textbf{Version 5-7 (37×49 modules)}: Larger codes, longer processing time
+\end{itemize}
+
+QR codes version 8 and above may not be reliably detected due to camera sensor resolution limitations.
+
+\subsection{Testing Error Correction Levels}
+
+The device supports all QR code error correction levels:
+
+\begin{itemize}
+    \item \textbf{Level L (7\% recovery)}: Fastest decoding, suitable for clean environments
+    \item \textbf{Level M (15\% recovery)}: Standard level, recommended for general use
+    \item \textbf{Level Q (25\% recovery)}: Higher redundancy for partially obscured codes
+    \item \textbf{Level H (30\% recovery)}: Maximum redundancy, slower decoding
+\end{itemize}
+
+\section{Practice Exercises}
+
+\subsection{Exercise 1: Basic Scanning}
+
+\begin{enumerate}
+    \item Power on the device
+    \item Wait for solid green LED
+    \item Present a QR code (version 1-5 recommended)
+    \item Observe the LED sequence: Green → White → Cyan → Green
+    \item Verify the entry appears in the database
+\end{enumerate}
+
+\subsection{Exercise 2: Lockout Period}
+
+\begin{enumerate}
+    \item Scan a QR code successfully
+    \item Observe the cyan LED (lockout period begins)
+    \item Keep the QR code in view during the 6-second lockout
+    \item Note that the device does not scan during cyan LED
+    \item Wait for green LED to return before the next scan
+\end{enumerate}
+
+\subsection{Exercise 3: Multiple Scans}
+
+\begin{enumerate}
+    \item Prepare three different QR codes
+    \item Scan the first code and wait for lockout completion
+    \item Scan the second code after green LED returns
+    \item Scan the third code after the second lockout
+    \item Verify all three entries in the database
+\end{enumerate}
+
+\section{Tips for Optimal Performance}
+
+\subsection{Environmental Considerations}
+
+\begin{itemize}
+    \item \textbf{Lighting}: Use diffuse ambient lighting, avoid direct sunlight or strong shadows
+    \item \textbf{Background}: Position QR codes against contrasting backgrounds (dark QR on light background)
+    \item \textbf{Stability}: Mount the device or use a stand to minimize camera shake
+    \item \textbf{Distance}: Maintain 15-25 cm distance for optimal focus
+\end{itemize}
+
+\subsection{QR Code Quality}
+
+\begin{itemize}
+    \item \textbf{Print Quality}: Use high-resolution printing for small QR codes
+    \item \textbf{Size}: Larger QR codes (versions 1-5) provide better detection reliability
+    \item \textbf{Quiet Zone}: Ensure the white border around the QR code is intact
+    \item \textbf{Damage}: Avoid scanning damaged, wrinkled, or partially obscured codes
+\end{itemize}
+
+\subsection{Device Positioning}
+
+\begin{itemize}
+    \item \textbf{Angle}: Keep the camera parallel to the QR code surface (minimize perspective distortion)
+    \item \textbf{Centering}: Position QR codes in the center of the camera's field of view
+    \item \textbf{Movement}: Hold the device steady during scanning (avoid motion blur)
+\end{itemize}
+
+\section{Next Steps}
+
+After completing your first scans:
+
+\begin{itemize}
+    \item \textbf{Explore Chapter 4}: Learn detailed LED status meanings and system feedback
+    \item \textbf{Read Chapter 5}: Understand all available functions including CNN operation modes
+    \item \textbf{Review Chapter 8}: Familiarize yourself with troubleshooting procedures
+    \item \textbf{Experiment}: Test various QR code versions and error correction levels
+\end{itemize}
+
+\section{When Things Don't Work}
+
+If your first scan is unsuccessful:
+
+\subsection{LED Shows Purple at Startup}
+
+\begin{itemize}
+    \item WiFi connection failed
+    \item Verify credentials in config.py
+    \item Check network is 2.4 GHz
+    \item See Chapter 8 for detailed troubleshooting
+\end{itemize}
+
+\subsection{LED Shows Yellow at Startup}
+
+\begin{itemize}
+    \item CNN model failed to load
+    \item Verify qrClassifier.tflite file is present
+    \item Check OpenMV firmware version (requires v4.7.0+)
+    \item Contact support if issue persists
+\end{itemize}
+
+\subsection{QR Code Not Detected}
+
+\begin{itemize}
+    \item Verify LED is solid green (ready state)
+    \item Check QR code version (1-7 recommended)
+    \item Adjust distance and lighting
+    \item Ensure QR code is centered in view
+    \item Try a larger QR code version
+\end{itemize}
+
+\subsection{Red Blinking After Detection}
+
+\begin{itemize}
+    \item Upload to database failed
+    \item Check WiFi connection remains active
+    \item Verify internet connectivity
+    \item Device will retry on next detection
+\end{itemize}

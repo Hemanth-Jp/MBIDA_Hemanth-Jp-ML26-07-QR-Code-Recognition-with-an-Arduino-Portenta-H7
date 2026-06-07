@@ -1,0 +1,21 @@
+\chapter{WAVE-\/\+Audiodatenverarbeitung -\/ Dokumentation}
+\hypertarget{index}{}\label{index}\index{WAVE-\/Audiodatenverarbeitung -\/ Dokumentation@{WAVE-\/Audiodatenverarbeitung -\/ Dokumentation}}
+\hypertarget{index_intro_sec}{}\doxysection{\texorpdfstring{Einführung}{Einführung}}\label{index_intro_sec}
+Herzlich willkommen zur Dokumentation der MATLAB-\/\+Anwendung zur WAV-\/\+Audiodatenverarbeitung. Dieses Projekt bietet eine umfassende grafische Benutzeroberfläche (GUI) für die Analyse, Bearbeitung und Visualisierung von WAV-\/\+Audiodateien. Es ist darauf ausgelegt, sowohl klassische Audiosignalverarbeitungsaufgaben als auch spezialisierte Merkmalsextraktion für Anwendungen im Bereich Edge Machine Learning (z.\+B. Edge Impulse) zu unterstützen.\hypertarget{index_features_sec}{}\doxysubsection{\texorpdfstring{Hauptfunktionen}{Hauptfunktionen}}\label{index_features_sec}
+Die Anwendung umfasst die folgenden Kernfunktionen\+:
+\begin{DoxyItemize}
+\item {\bfseries{Dateiverwaltung\+:}} Laden und Speichern von WAV-\/\+Audiodateien.
+\item {\bfseries{Audiowiedergabe\+:}} Abspielen der Original-\/ und modifizierten Audiodaten.
+\item {\bfseries{Signalbearbeitung\+:}} Exponentielle Glättung von Audiosignalen.
+\item {\bfseries{Klassische Audioanalysen\+:}}
+\item Zeitverlaufsdarstellung
+\item Spektrogramm
+\item Mel-\/\+Spektrogramm
+\item Mel-\/\+Frequenz-\/\+Kepstrum-\/\+Koeffizienten (MFCC)
+\item 3D-\/\+Frequenzanalyse
+\item {\bfseries{Edge ML Merkmalsextraktion\+:}} Berechnung von MFCC-\/, spektralen, Delta-\/ und Delta-\/\+Delta-\/\+Merkmalen für die Verwendung in Tiny\+ML/\+Edge AI Projekten.
+\item {\bfseries{Interaktive Visualisierung\+:}} Alle Analysen werden in übersichtlichen Plots innerhalb der GUI dargestellt.
+\item {\bfseries{Parameteranpassung\+:}} Flexible Einstellung relevanter Parameter über die Benutzeroberfläche.
+\item {\bfseries{Merkmalsexport\+:}} Export der extrahierten Merkmale als CSV-\/\+Datei für die Weiterverarbeitung.
+\end{DoxyItemize}\hypertarget{index_architecture_sec}{}\doxysubsection{\texorpdfstring{Architektur und Design}{Architektur und Design}}\label{index_architecture_sec}
+Das Projekt ist in einer einzelnen MATLAB-\/\+Funktion strukturiert, die eine GUI implementiert. Die Kernlogik ist in verschachtelten Funktionen organisiert, um Datenkapselung zu gewährleisten und den globalen Variablenraum zu minimieren. 

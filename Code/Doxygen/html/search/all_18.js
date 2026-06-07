@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['object_20file_0',['&quot;libzbar.so.0: cannot open shared object file&quot;',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md137',1,'']]],
+  ['offline_20mode_1',['Offline Mode',['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md104',1,'']]],
+  ['on_20imports_20even_20from_20correct_20directory_2',['Tests fail on imports even from correct directory',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md139',1,'']]],
+  ['open_20shared_20object_20file_3',['&quot;libzbar.so.0: cannot open shared object file&quot;',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md137',1,'']]],
+  ['opencvdetector_4',['opencvDetector',['../class_q_rbenchmark_1_1_qr_benchmark.html#a93fbabc2a8c73b585a4af09ebfab42dc',1,'QRbenchmark::QrBenchmark']]],
+  ['openmv_20cnn_20validation_5',['5. OpenMV CNN Validation',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md40',1,'']]],
+  ['openmv_20performance_6',['1. Testing OpenMV Performance',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md36',1,'']]],
+  ['openmvdata_7',['openmvData',['../namespacegenerate_analysis_plots.html#aa82774fe06b547e456affdeb5dfb8a80',1,'generateAnalysisPlots']]],
+  ['optimizations_8',['optimizations',['../namespaceconvert_to_t_flite.html#aa7db0900dc8ee456a3874d464a4bf72d',1,'convertToTFlite']]],
+  ['optimizer_9',['optimizer',['../namespacetrain_binary_c_n_n.html#af487748b18388858bd6d44b2a2691ab4',1,'trainBinaryCNN']]],
+  ['optional_10',['Environment Variables (Optional)',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md133',1,'']]],
+  ['optional_3a_20add_20status_20badge_11',['Optional: Add Status Badge',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md121',1,'']]],
+  ['options_12',['⚙️ Configuration Options',['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md73',1,'']]],
+  ['or_20similar_13',['&quot;No module named &apos;config&apos;&quot; or similar',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md136',1,'']]],
+  ['organization_14',['3. Dataset Organization',['../md__data_set_2_r_e_a_d_m_e___data_set.html#autotoc_md5',1,'']]],
+  ['output_15',['Output',['../md__project_analysis_visualizations_2_r_e_a_d_m_e.html#autotoc_md60',1,'']]],
+  ['output_16',['output',['../namespaceconvert_to_t_flite.html#af02b67e281d15127b9b4a820cb339e69',1,'convertToTFlite.output'],['../namespacetest_t_flite_file.html#a99426e6332695310c0286948c987772d',1,'testTFliteFile.output']]],
+  ['output2_17',['output2',['../namespaceconvert_to_t_flite.html#af3656131a9224de0f2deea585e083d83',1,'convertToTFlite']]],
+  ['outputdetails_18',['outputDetails',['../namespaceconvert_to_t_flite.html#aaa3cb9e49aee243e479a68312aa21e80',1,'convertToTFlite.outputDetails'],['../namespacetest_t_flite_file.html#a26c6469158297f326e8d1bd270cf8a73',1,'testTFliteFile.outputDetails']]],
+  ['outputfloat_19',['outputFloat',['../namespaceconvert_to_t_flite.html#ae110ff5c31a7dc546141a7c003707d83',1,'convertToTFlite.outputFloat'],['../namespacetest_t_flite_file.html#a8e04f72c26ea33945de14aea884153ac',1,'testTFliteFile.outputFloat']]],
+  ['outputfloat2_20',['outputFloat2',['../namespaceconvert_to_t_flite.html#a333edc06dc152d22f00fa4e3462ee787',1,'convertToTFlite']]],
+  ['outputfolder_21',['outputFolder',['../namespacecrop_and_convert_images.html#a9c6e246642c265995aef0cc48715f102',1,'cropAndConvertImages']]],
+  ['outputscale_22',['outputScale',['../namespaceconvert_to_t_flite.html#a160a113d2b2e4018e2c5b7be72ccfca5',1,'convertToTFlite.outputScale'],['../namespacetest_t_flite_file.html#a4a1d785a36ce430eb843930dc2d2e35f',1,'testTFliteFile.outputScale']]],
+  ['outputzeropoint_23',['outputZeroPoint',['../namespaceconvert_to_t_flite.html#a0182c916691a9faf81459970bc4b074e',1,'convertToTFlite.outputZeroPoint'],['../namespacetest_t_flite_file.html#a67f888a4e76ae49c7b84f85f7eec3c68',1,'testTFliteFile.outputZeroPoint']]]
+];

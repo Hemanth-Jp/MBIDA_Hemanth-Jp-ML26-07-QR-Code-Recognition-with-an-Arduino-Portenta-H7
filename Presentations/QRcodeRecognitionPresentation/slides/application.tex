@@ -1,0 +1,104 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth, Nanda,  Subhsh$
+% $Datum: 2026-01-04 15:40:19Z $
+% $Pfad: GitHub/ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/Presentations/QRcodeRecognitionPresentation/slides/application.tex $
+% $Version: 1 $
+%
+% $Project: ML26-07 QR code Recognition with an Arduino Portenta H7 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+\Mysection{Description of the Application}
+
+\STANDARD{Project Overview}
+{
+  \textbf{Research Investigation: CNN Pre-filtering for QR Detection}
+  
+  \vspace{0.5em}
+  
+  \begin{itemize}
+    \item \textbf{Platform:} Arduino Portenta H7 with OpenMV firmware v4.7.0 \cite{OpenMV:2024}
+    \item \textbf{Research Question:} Can CNN pre-filtering optimize QR detection on embedded systems?
+    \item \textbf{Implementation:} Two-stage detection pipeline
+    \begin{itemize}
+      \item Stage 1: Binary CNN classifier (96×96 pixels, confidence threshold 0.9)
+      \item Stage 2: \texttt{img.find\_qrcodes()} (quirc library in firmware) \cite{OpenMV:QRRelease2016,Beer:quirc}
+    \end{itemize}
+    \item \textbf{Key Finding:} CNN overhead (137ms) exceeds decoding time (40ms)
+    \item \textbf{Contribution:} Complete ML pipeline demonstration with honest performance evaluation
+  \end{itemize}
+}
+
+\STANDARD{System Architecture}
+{
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Hardware Platform} \cite{Arduino:2024}
+      \begin{itemize}
+        \item Dual-core ARM processor
+        \begin{itemize}
+          \item Cortex-M7 @ 480 MHz
+          \item Cortex-M4 @ 240 MHz
+        \end{itemize}
+        \item 1 MB RAM + 8 MB SDRAM
+        \item \textbf{Camera:} Himax HM01B0
+        \begin{itemize}
+          \item 320×320 pixel resolution
+          \item Limits QR detection to V1-7
+        \end{itemize}
+        \item RGB LED feedback
+      \end{itemize}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \textbf{Software Stack}
+      \begin{itemize}
+        \item OpenMV firmware v4.7.0 \cite{OpenMV:2024}
+        \item \texttt{img.find\_qrcodes()} using quirc library \cite{OpenMV:QRRelease2016,Beer:quirc}
+        \item MicroPython implementation \cite{MicroPython:2024}
+        \item TensorFlow Lite (INT8) \cite{TFLite:2024}
+        \item Cloud monitoring: Supabase \cite{Supabase:2024}
+        \item Modular architecture (5 modules)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+}
+
+\STANDARD{Dataset and Testing Framework}
+{
+  \framesubtitle{Comprehensive evaluation across QR code specifications}
+  
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/application/statisticalAnalysis.png}
+  \end{figure}
+  
+  \vspace{2.5em}
+  
+  \begin{itemize}
+    \item \textbf{Test Coverage:} QR versions 1-40, all ECC levels (L/M/Q/H) \cite{ISO:2015}
+    \item \textbf{Comparison:} 5 libraries tested (OpenMV, CNN-OpenMV, opencv, pyzbar, qreader)
+    \item \textbf{Total Dataset:} $\sim$ 910 scan records across $\sim$ 165 unique QR codes
+  \end{itemize}
+}
+
+\STANDARD{OpenMV Platform Specifications}
+{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{images/application/openmvSpecificationSummary.png}
+  \end{figure}
+  
+  \vspace{0.5em}
+  
+  \begin{itemize}
+    \item \textbf{Practical detection:} QR codes up to Version 7 (45×45 modules) \cite{ISO:2015}
+    \item \textbf{Limitation:} Himax HM01B0 camera (320×320 px) limits spatial resolution, not quirc algorithm
+    \item Average decode time: \textbf{$\sim$41.6 ms} across $\sim$ 55 successful scans
+    \item \textbf{Note:} Desktop libraries tested with high-res images support V1-40
+  \end{itemize}
+ }

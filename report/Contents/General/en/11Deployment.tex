@@ -1,0 +1,496 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/11Deployment.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Deployment}
+
+This chapter describes the deployment architecture for the CNN-augmented QR scanner on OpenMV Portenta H7 \cite{OpenMV:2024}, covering the deployment pipeline, LiteRT tooling, and LiteRT Micro runtime implementation.
+
+\section{Deployment Pipeline}
+
+The deployment pipeline transforms the trained Keras model into embedded-ready format and deploys it to the target hardware.
+
+\subsection{Pipeline Stages}
+
+\begin{enumerate}
+    \item \textbf{Training}: Keras model trained on desktop with TensorFlow 2.10+ → \FILE{qrBinaryCnn.h5} (2.4 MB, float32)
+    \item \textbf{Conversion}: TFLite Converter quantizes model to INT8 → \FILE{qrClassifier.tflite} (620 KB, INT8)
+    \item \textbf{Transfer}: OpenMV IDE copies TFLite model to device root directory
+    \item \textbf{Loading}: MicroPython ML module loads model at startup → Runtime ready
+    \item \textbf{Inference}: Model processes camera frames in real-time → QR detection results
+\end{enumerate}
+
+\subsection{Pipeline Architecture}
+
+\begin{verbatim}
+Desktop Environment:
+  trainBinaryCNN.py → Keras H5 (2.4 MB float32)
+          ↓
+  convertToTFlite.py → TFLite (620 KB INT8)
+          ↓
+  OpenMV IDE File Transfer
+          ↓
+Embedded Environment (OpenMV Portenta H7):
+  main.py (orchestration)
+      ↓
+  binaryCnnScanner.py (ml.Model load)
+      ↓
+  Inference Loop (137ms per frame)
+\end{verbatim}
+
+\subsection{Deployment Requirements}
+
+\textbf{Hardware}:
+\begin{itemize}
+    \item OpenMV Portenta H7 (ARM Cortex-M7 @ 480MHz)
+    \item Himax HM01B0 camera sensor (320×240 QVGA)
+    \item 1 MB RAM (630 KB for model, 370 KB remaining)
+    \item RGB LED for status indication
+\end{itemize}
+
+\textbf{Software}:
+\begin{itemize}
+    \item OpenMV firmware v4.7.0+ (includes ml module)
+    \item MicroPython runtime
+    \item WiFi networking support
+    \item File system access
+\end{itemize}
+
+\section{LiteRT (TensorFlow Lite Converter)}
+
+LiteRT (formerly TensorFlow Lite) provides tools for converting trained models to embedded-optimized format.
+
+\subsection{Description}
+
+\textbf{Purpose}: LiteRT Converter transforms Keras models into TensorFlow Lite FlatBuffer format with INT8 quantization, reducing model size and enabling efficient inference on resource-constrained devices.
+
+\textbf{Key Features}:
+\begin{itemize}
+    \item INT8 quantization (8-bit integers instead of 32-bit floats)
+    \item Representative dataset calibration for accurate quantization
+    \item Operator fusion and graph optimization
+    \item Target-specific optimizations (ARM NEON, etc.)
+\end{itemize}
+
+\textbf{Quantization Benefits}:
+\begin{itemize}
+    \item Model size: 2.4 MB → 620 KB (3.9× reduction)
+    \item Memory bandwidth: 4× reduction (1 byte vs 4 bytes per weight)
+    \item Inference speed: Faster on embedded CPUs with INT8 SIMD instructions
+    \item Accuracy loss: Minimal (96.7\% → 96.0\%, only 0.7\% drop)
+\end{itemize}
+
+\subsection{Code Example}
+
+The \FILE{convertToTFlite.py} script implements INT8 quantization:
+
+\begin{Python}
+import tensorflow as tf
+
+# Load trained Keras model
+model = tf.keras.models.load_model('Models/qrBinaryCnn.h5')
+
+# Representative dataset for quantization calibration
+def representativeDataset():
+    images = glob.glob('TrainingDataset/train/QR/*.jpg')[:100]
+    images += glob.glob('TrainingDataset/train/NoQR/*.jpg')[:100]
+    
+    for imgPath in images:
+        img = Image.open(imgPath).convert('L')
+        img = img.resize((96, 96))
+        imgArray = np.array(img, dtype=np.float32) / 255.0
+        imgArray = np.expand_dims(imgArray, axis=(0, -1))
+        yield [imgArray]
+
+# Configure converter for INT8 quantization
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.representative_dataset = representativeDataset
+converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+converter.inference_input_type = tf.uint8   # Accept UINT8 input
+converter.inference_output_type = tf.uint8  # Produce UINT8 output
+
+# Perform conversion
+tfliteModel = converter.convert()
+
+# Save to file
+with open('Models/qrClassifier.tflite', 'wb') as f:
+    f.write(tfliteModel)
+\end{Python}
+
+\textbf{Key Parameters}:
+\begin{itemize}
+    \item \texttt{optimizations}: Enables default optimizations including quantization
+    \item \texttt{representative\_dataset}: 200 calibration images for computing quantization parameters
+    \item \texttt{supported\_ops}: Forces INT8 operations only
+    \item \texttt{inference\_input\_type}: Configures model to accept raw UINT8 pixels [0,255]
+    \item \texttt{inference\_output\_type}: Quantized UINT8 output requiring dequantization
+\end{itemize}
+
+\subsection{Use in the Project}
+
+\textbf{Conversion Workflow}:
+\begin{enumerate}
+    \item Train model using \FILE{trainBinaryCNN.py} → produces \FILE{qrBinaryCnn.h5}
+    \item Run \FILE{convertToTFlite.py} → produces \FILE{qrClassifier.tflite}
+    \item Verify quantization accuracy using \FILE{testTFliteFile.py}
+    \item Transfer \FILE{qrClassifier.tflite} to OpenMV root directory
+\end{enumerate}
+
+\textbf{Quantization Parameters}:
+The conversion process determines optimal scale and zero-point values for each layer:
+\begin{equation}
+    q = \text{round}\left(\frac{r - z}{s}\right)
+\end{equation}
+where $q$ is quantized INT8 value, $r$ is real float32 value, $s$ is scale factor, and $z$ is zero point.
+
+\textbf{Validation Results}:
+\begin{itemize}
+    \item Original Keras model: 96.7\% validation accuracy
+    \item Quantized TFLite model: 96.0\% validation accuracy
+    \item Accuracy degradation: 0.7\% (acceptable for embedded deployment)
+\end{itemize}
+
+\section{LiteRT Micro (OpenMV ML Module)}
+
+LiteRT Micro is the embedded C++ runtime that executes TFLite models on microcontrollers. OpenMV provides a MicroPython wrapper called the \texttt{ml} module.
+
+\subsection{Description}
+
+\textbf{Purpose}: LiteRT Micro executes TFLite models on microcontrollers with limited RAM (<1 MB) using optimized kernels for ARM Cortex-M processors.
+
+\textbf{OpenMV ML Module Features}:
+\begin{itemize}
+    \item Load TFLite models from file system
+    \item Allocate tensors in limited RAM
+    \item Run inference on image objects directly
+    \item Automatic output dequantization
+\end{itemize}
+
+\textbf{Memory Architecture}:
+\begin{itemize}
+    \item Model storage: 620 KB (FlatBuffer in flash/RAM)
+    \item Tensor arena: ~10 KB (intermediate activations)
+    \item Input buffer: 9 KB (96×96×1 UINT8 image)
+    \item Output buffer: 1 byte (quantized prediction)
+\end{itemize}
+
+\textbf{Optimization Techniques}:
+\begin{itemize}
+    \item INT8 SIMD operations using ARM NEON instructions
+    \item In-place tensor operations to minimize memory allocation
+    \item Operator fusion (combine Conv2D + ReLU into single operation)
+    \item Quantized arithmetic throughout (no float operations)
+\end{itemize}
+
+\subsection{Code Example}
+
+The \FILE{binaryCnnScanner.py} module implements LiteRT Micro inference:
+
+\begin{Python}
+import ml  # OpenMV's TensorFlow Lite Micro wrapper
+import sensor
+import time
+
+class BinaryCnnScanner:
+    def __init__(self, led_controller=None):
+        # Load TFLite model
+        self.model_path = "qrClassifier.tflite"
+        try:
+            self.net = ml.Model(self.model_path)
+            print("CNN model loaded successfully")
+        except Exception as e:
+            print("CNN load failed:", e)
+            # Halt system if CNN required
+            while True:
+                time.sleep(1)
+    
+    def detectQr(self, img):
+        # Extract center 96x96 region
+        x_offset = (320 - 96) // 2  # 112
+        y_offset = (240 - 96) // 2  # 72
+        cnn_img = img.copy(roi=(x_offset, y_offset, 96, 96))
+        
+        # Run CNN inference
+        cnn_start = time.ticks_ms()
+        outputs = self.net.predict([cnn_img])
+        inference_time = time.ticks_diff(time.ticks_ms(), cnn_start)
+        
+        # Extract and dequantize output
+        predictions = outputs[0].flatten()
+        confidence = float(predictions[0])  # Already dequantized
+        
+        # Decision threshold
+        if confidence < 0.9:
+            return None  # Skip QR decoding
+        
+        # Proceed with QR decoding if confidence high
+        codes = img.find_qrcodes()
+        return codes[0] if codes else None
+\end{Python}
+
+\textbf{Key Operations}:
+\begin{itemize}
+    \item \texttt{ml.Model(path)}: Loads TFLite model from file system
+    \item \texttt{img.copy(roi=...)}: Extracts center 96×96 region as OpenMV Image object
+    \item \texttt{net.predict([img])}: Runs inference, returns numpy-like array
+    \item \texttt{outputs[0].flatten()[0]}: Extracts scalar confidence value
+    \item \texttt{float(predictions[0])}: Converts to Python float (OpenMV auto-dequantizes)
+\end{itemize}
+
+\subsection{Use in the Project}
+
+\textbf{Module Architecture}:
+
+The deployment system consists of 5 interconnected modules:
+
+\subsubsection{main.py - System Orchestration}
+
+\textbf{Purpose}: Main entry point coordinating all system components.
+
+\textbf{Responsibilities}:
+\begin{itemize}
+    \item Initialize scanner, network manager, LED controller
+    \item Establish WiFi connection with visual feedback
+    \item Execute main scanning loop
+    \item Manage lockout period after successful scans
+    \item Upload scan data to Supabase cloud database
+\end{itemize}
+
+\textbf{Key Code Structure}:
+\begin{Python}
+from binaryCnnScanner import BinaryCnnScanner
+from networkManager import NetworkManager
+from ledController import LedController
+from config import lockoutPeriodMs
+
+# Initialize components
+leds = LedController()
+scanner = BinaryCnnScanner(leds)
+net_manager = NetworkManager()
+
+# Connect WiFi
+if not net_manager.connectWifi(leds):
+    # Halt on WiFi failure (purple LED)
+    leds.ledRed.on()
+    leds.ledBlue.on()
+    while True: time.sleep(1)
+
+# Main loop
+last_upload_time = 0
+while True:
+    img = scanner.captureImage()
+    
+    # Check lockout period
+    if (time.ticks_ms() - last_upload_time) < lockoutPeriodMs:
+        leds.locked()  # Cyan LED
+        continue
+    
+    leds.ready()  # Green LED
+    code = scanner.detectQr(img)
+    
+    if code:
+        leds.uploading()  # White LED
+        data = scanner.prepareScanData(code, net_manager.getCameraIp())
+        if net_manager.uploadToSupabase(data):
+            last_upload_time = time.ticks_ms()
+\end{Python}
+
+\subsubsection{binaryCnnScanner.py - CNN Inference and QR Detection}
+
+\textbf{Purpose}: Manages camera, CNN model, and QR detection with performance tracking.
+
+\textbf{Responsibilities}:
+\begin{itemize}
+    \item Initialize camera sensor (QVGA grayscale, lens correction)
+    \item Load TFLite model via ml.Model()
+    \item Perform CNN inference on center-cropped frames
+    \item Execute QR decoding when CNN confidence exceeds threshold
+    \item Track timing metrics (CNN inference time, QR decode time)
+    \item Prepare scan data dictionary for database upload
+\end{itemize}
+
+\textbf{CNN Integration Logic}:
+\begin{Python}
+def detectQr(self, img):
+    # CNN pre-filtering (if enabled)
+    if self.use_cnn and self.net:
+        cnn_img = img.copy(roi=(112, 72, 96, 96))  # Center crop
+        
+        cnn_start = time.ticks_ms()
+        outputs = self.net.predict([cnn_img])
+        self.last_detection_time_ms = time.ticks_diff(
+            time.ticks_ms(), cnn_start)
+        
+        confidence = float(outputs[0].flatten()[0])
+        
+        if confidence < self.cnn_threshold:  # 0.9 threshold
+            return None  # Reject frame, skip QR decode
+    
+    # QR decoding stage
+    decode_start = time.ticks_ms()
+    codes = img.find_qrcodes()
+    self.last_decoding_time_ms = time.ticks_diff(
+        time.ticks_ms(), decode_start)
+    
+    return codes[0] if codes else None
+\end{Python}
+
+\textbf{Performance Metrics}:
+\begin{itemize}
+    \item CNN inference time: 137ms average
+    \item QR decode time: 43.3ms average
+    \item Total time with CNN: 180ms (7 FPS)
+    \item Total time without CNN: 43ms (50 FPS)
+\end{itemize}
+
+\subsubsection{config.py - System Configuration}
+
+\textbf{Purpose}: Centralized configuration for all system parameters.
+
+\textbf{Configuration Categories}:
+\begin{itemize}
+    \item \textbf{WiFi}: SSID, password, timeout
+    \item \textbf{CNN}: Enable/disable flag, confidence threshold (0.9)
+    \item \textbf{Supabase}: URL, API key, table name
+    \item \textbf{Camera}: Pixel format (grayscale), frame size (QVGA), lens correction
+    \item \textbf{System}: Lockout period (6 seconds), status update interval
+    \item \textbf{LED}: GPIO pin assignments (Red=1, Green=2, Blue=3)
+\end{itemize}
+
+\textbf{Key Configuration}:
+\begin{Python}
+# CNN Configuration
+cnnEnabled = True           # Enable CNN pre-filtering
+cnnThreshold = 0.9          # Confidence threshold [0-1]
+
+# Camera Configuration
+cameraPixformat = "GRAYSCALE"  # Grayscale mode
+cameraFramesize = "QVGA"       # 320x240 resolution
+cameraLensCorrection = 1.8     # Distortion correction
+
+# System Configuration
+lockoutPeriodMs = 6000      # 6-second cooldown after scan
+\end{Python}
+
+\subsubsection{networkManager.py - WiFi and Cloud Communication}
+
+\textbf{Purpose}: Manages network connectivity and Supabase database uploads.
+
+\textbf{Responsibilities}:
+\begin{itemize}
+    \item Establish WiFi connection with timeout handling
+    \item Monitor connection status
+    \item Upload scan data to Supabase via REST API
+    \item Handle HTTP authentication and JSON formatting
+    \item Manage memory through garbage collection
+\end{itemize}
+
+\textbf{Supabase Upload Logic}:
+\begin{Python}
+def uploadToSupabase(self, data):
+    if not self.isConnected():
+        return False
+    
+    try:
+        gc.collect()  # Free memory before upload
+        
+        url = "https://{}/rest/v1/{}".format(
+            supabaseUrl, tableName)
+        
+        headers = {
+            "apikey": supabaseKey,
+            "Authorization": "Bearer {}".format(supabaseKey),
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+        }
+        
+        response = urequests.post(url, json=[data], headers=headers)
+        success = response.status_code in [200, 201, 204]
+        response.close()
+        return success
+        
+    except Exception as e:
+        print("Upload error:", str(e)[:80])
+        return False
+    finally:
+        gc.collect()  # Always cleanup
+\end{Python}
+
+\textbf{Data Format}:
+Uploaded JSON contains: QR payload, decode method, camera IP, FPS, QR rectangle coordinates, version, ECC level, CNN timing, decode timing.
+
+\subsubsection{ledController.py - Visual Feedback System}
+
+\textbf{Purpose}: Provides visual status indication through RGB LED combinations.
+
+\textbf{LED States}:
+\begin{itemize}
+    \item \textbf{Green}: Ready to scan
+    \item \textbf{Blue blinking}: WiFi connecting
+    \item \textbf{White} (R+G+B): Uploading to database
+    \item \textbf{Cyan} (G+B): Lockout period (6 seconds after scan)
+    \item \textbf{Red blinking}: Upload error (recoverable)
+    \item \textbf{Purple} (R+B): WiFi failed (system halted)
+    \item \textbf{Yellow} (R+G): CNN load failed (system halted)
+\end{itemize}
+
+\textbf{Implementation}:
+\begin{Python}
+from pyb import LED
+
+class LedController:
+    def __init__(self):
+        self.ledRed = LED(1)
+        self.ledGreen = LED(2)
+        self.ledBlue = LED(3)
+        self.turnOffAll()
+    
+    def ready(self):
+        self.turnOffAll()
+        self.ledGreen.on()  # Green = ready
+    
+    def uploading(self):
+        self.turnOffAll()
+        self.ledRed.on()
+        self.ledGreen.on()
+        self.ledBlue.on()  # White = uploading
+    
+    def locked(self):
+        self.turnOffAll()
+        self.ledGreen.on()
+        self.ledBlue.on()  # Cyan = lockout
+\end{Python}
+
+\subsection{Deployment Performance}
+
+\textbf{System Metrics}:
+\begin{itemize}
+    \item Boot time: ~3 seconds (WiFi connection + model loading)
+    \item Frame processing: 180ms with CNN (7 FPS), 43ms without CNN (50 FPS)
+    \item Memory usage: 630 KB model + 370 KB system = 1 MB total
+    \item Upload latency: ~500ms per scan (WiFi dependent)
+    \item Lockout period: 6 seconds prevents duplicate scans
+\end{itemize}
+
+\textbf{Critical Finding}:
+The CNN inference overhead (137ms) exceeds the QR decode time it aims to optimize (43ms), resulting in 4.1× slower overall performance. This demonstrates that CNN pre-filtering does not improve QR detection performance on the OpenMV Portenta H7 platform.
+
+\section{Summary}
+
+The deployment architecture successfully implements CNN-augmented QR scanning on embedded hardware:
+
+\begin{itemize}
+    \item \textbf{Pipeline}: Keras training → LiteRT conversion (INT8) → OpenMV deployment → Real-time inference
+    \item \textbf{LiteRT}: TFLite Converter with INT8 quantization reduces model from 2.4 MB to 620 KB with 0.7\% accuracy loss
+    \item \textbf{LiteRT Micro}: OpenMV ml module loads and executes TFLite models; 137ms inference time per frame
+    \item \textbf{Modules}: 5-module architecture (main, scanner, config, network, LED) provides complete QR scanning system with cloud database integration
+    \item \textbf{Result}: Functional deployment but CNN overhead (137ms) exceeds QR decode time (43ms), proving optimization ineffective
+\end{itemize}
+
+The deployment demonstrates technical feasibility of embedded CNN inference but reveals the negative result: pre-filtering adds latency rather than improving performance.

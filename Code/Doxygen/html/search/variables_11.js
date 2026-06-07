@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['safe_5fname_0',['safe_name',['../namespacegenerate_analysis_plots.html#a670faaca1451edbc39b16b7f79808446',1,'generateAnalysisPlots']]],
+  ['sample_5fsizes_1',['sample_sizes',['../namespacegenerate_analysis_plots.html#ad684957b2f34943a4e7ea1de90155375',1,'generateAnalysisPlots']]],
+  ['scancount_2',['scanCount',['../classnetwork_manager_1_1_network_manager.html#a743639d58f35cd865d1c2e8998474890',1,'networkManager::NetworkManager']]],
+  ['scanner_3',['scanner',['../namespacemain.html#a2ec6714a27907327d3976d53c04ab3b8',1,'main']]],
+  ['socket_4',['socket',['../classurequests_1_1_response.html#a69a4c888e908ec9e084e1ab031ad2fc7',1,'urequests::Response']]],
+  ['speedranking_5',['speedRanking',['../namespacegenerate_analysis_plots.html#ad921daf07ec336f2b6ac28abfc7314eb',1,'generateAnalysisPlots']]],
+  ['stacked_6',['stacked',['../namespacegenerate_analysis_plots.html#a7cc9d962f248d9f7a1a6670643b27335',1,'generateAnalysisPlots']]],
+  ['status_5fcode_7',['status_code',['../classurequests_1_1_response.html#ab338d3b070c7acde43887317cd8c7be6',1,'urequests::Response']]],
+  ['statusupdateinterval_8',['statusUpdateInterval',['../namespaceconfig.html#a0334ffd41c41aa71cb242d12b17b60ab',1,'config']]],
+  ['success_5fmatrix_9',['success_matrix',['../namespacegenerate_analysis_plots.html#a2b99504621127d00abff9b8ccfcf60cf',1,'generateAnalysisPlots']]],
+  ['successful_5fdecodes_10',['successful_decodes',['../classbinary_cnn_scanner_1_1_binary_cnn_scanner.html#af10c02b37d72749c516dce1715e2a5b5',1,'binaryCnnScanner::BinaryCnnScanner']]],
+  ['summarystats_11',['summaryStats',['../namespacegenerate_analysis_plots.html#adb865882d4c49d5464414e637ef98e92',1,'generateAnalysisPlots']]],
+  ['supabase_12',['supabase',['../namespacegenerate_analysis_plots.html#a69482bd4fb28931d2879220001db8d89',1,'generateAnalysisPlots']]],
+  ['supabase_5fkey_13',['SUPABASE_KEY',['../namespacegenerate_analysis_plots.html#a4cc97461b47a40dd00abf037342a7f24',1,'generateAnalysisPlots']]],
+  ['supabase_5furl_14',['SUPABASE_URL',['../namespacegenerate_analysis_plots.html#af0f679bc54025d053edf1bbeca9b2c2d',1,'generateAnalysisPlots']]],
+  ['supabasekey_15',['supabaseKey',['../namespace_q_rbenchmark.html#a5150479bc49a76ac55f29e638fb6bbc8',1,'QRbenchmark.supabaseKey'],['../namespaceconfig.html#ab2b5c3e306fb6b026d0a0e63d75a82ec',1,'config.supabaseKey']]],
+  ['supabaseurl_16',['supabaseUrl',['../namespace_q_rbenchmark.html#a7f882449e87bc9c72ae1f55fc75a597d',1,'QRbenchmark.supabaseUrl'],['../namespaceconfig.html#a3fea2006ceaeaa301cb6d459c436be3b',1,'config.supabaseUrl']]],
+  ['supported_5fops_17',['supported_ops',['../namespaceconvert_to_t_flite.html#a8b902e58084bf9571872cd4310fae234',1,'convertToTFlite']]]
+];

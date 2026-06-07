@@ -1,0 +1,84 @@
+\doxysection{crop\+And\+Convert\+Images.\+py}
+\hypertarget{crop_and_convert_images_8py_source}{}\label{crop_and_convert_images_8py_source}\index{DataSet/cropAndConvertImages.py@{DataSet/cropAndConvertImages.py}}
+\mbox{\hyperlink{crop_and_convert_images_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00001}\mbox{\hyperlink{namespacecrop_and_convert_images}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00002}00002\ \textcolor{stringliteral}{@file\ cropAndConvertImages.py}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00003}00003\ \textcolor{stringliteral}{@brief\ Crop\ and\ convert\ training\ images}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00004}00004\ \textcolor{stringliteral}{@details\ Processes\ raw\ camera\ captures\ (320x240\ BMP)\ by\ cropping\ to\ center\ 96x96}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00005}00005\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ and\ converting\ to\ JPG\ format\ for\ CNN\ training}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00006}00006\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00008}00008\ \textcolor{keyword}{from}\ PIL\ \textcolor{keyword}{import}\ Image}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00009}00009\ \textcolor{keyword}{import}\ os}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00010}00010\ \textcolor{keyword}{import}\ glob}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00012}\mbox{\hyperlink{namespacecrop_and_convert_images_a2e038550eaaa4d2e70273b3ee1faacaa}{00012}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacecrop_and_convert_images_a2e038550eaaa4d2e70273b3ee1faacaa}{cropAndConvert}}(inputFolder,\ outputFolder):}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00013}00013\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00014}00014\ \textcolor{stringliteral}{\ \ \ \ @brief\ Crop\ center\ 96x96\ from\ 320x240\ images\ and\ convert\ to\ JPG}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00015}00015\ \textcolor{stringliteral}{\ \ \ \ @details\ Extracts\ the\ center\ region\ of\ interest\ matching\ CNN\ input\ size}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00016}00016\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ \ \ \ \ and\ saves\ in\ compressed\ JPG\ format}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00017}00017\ \textcolor{stringliteral}{\ \ \ \ @param\ inputFolder\ Path\ to\ folder\ containing\ raw\ BMP\ images}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00018}00018\ \textcolor{stringliteral}{\ \ \ \ @param\ outputFolder\ Path\ to\ folder\ where\ processed\ JPGs\ will\ be\ saved}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00019}00019\ \textcolor{stringliteral}{\ \ \ \ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00020}00020\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00021}00021\ \ \ \ \ \textcolor{comment}{\#\ Create\ output\ directory\ if\ it\ doesn't\ exist}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00022}00022\ \ \ \ \ os.makedirs(outputFolder,\ exist\_ok=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00023}00023\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00024}00024\ \ \ \ \ \textcolor{comment}{\#\ Calculate\ crop\ coordinates\ (center\ 96x96\ from\ 320x240)}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00025}00025\ \ \ \ \ xOffset\ =\ (320\ -\/\ 96)\ //\ 2\ \ \textcolor{comment}{\#\ 112\ pixels\ from\ left}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00026}00026\ \ \ \ \ yOffset\ =\ (240\ -\/\ 96)\ //\ 2\ \ \textcolor{comment}{\#\ 72\ pixels\ from\ top}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00027}00027\ \ \ \ \ cropBox\ =\ (xOffset,\ yOffset,\ xOffset\ +\ 96,\ yOffset\ +\ 96)}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00028}00028\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00029}00029\ \ \ \ \ \textcolor{comment}{\#\ Find\ all\ BMP\ images\ in\ input\ folder}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00030}00030\ \ \ \ \ imageFiles\ =\ glob.glob(os.path.join(inputFolder,\ \textcolor{stringliteral}{"{}*.bmp"{}}))}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00031}00031\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00032}00032\ \ \ \ \ \textcolor{comment}{\#\ Print\ processing\ header}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00033}00033\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\(\backslash\)n\{'='*60\}"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00034}00034\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Starting\ image\ processing"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00035}00035\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Source:\ \{inputFolder\}"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00036}00036\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Destination:\ \{outputFolder\}"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00037}00037\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Total\ images\ found:\ \{len(imageFiles)\}"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00038}00038\ \ \ \ \ print(f\textcolor{stringliteral}{"{}Crop\ dimensions:\ 96x96\ (center\ crop\ from\ 320x240)"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00039}00039\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\{'='*60\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00040}00040\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00041}00041\ \ \ \ \ \textcolor{comment}{\#\ Process\ each\ image}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00042}00042\ \ \ \ \ \textcolor{keywordflow}{for}\ i,\ imgPath\ \textcolor{keywordflow}{in}\ enumerate(imageFiles):}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00043}00043\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Load\ image\ and\ convert\ to\ grayscale}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00044}00044\ \ \ \ \ \ \ \ \ img\ =\ Image.open(imgPath).convert(\textcolor{stringliteral}{'L'})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00045}00045\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Crop\ to\ center\ 96x96\ region}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00047}00047\ \ \ \ \ \ \ \ \ imgCropped\ =\ img.crop(cropBox)}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00048}00048\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00049}00049\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Generate\ output\ filename}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00050}00050\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Keep\ original\ filename\ but\ remove\ 'raw'\ and\ change\ extension\ to\ .jpg}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00051}00051\ \ \ \ \ \ \ \ \ originalName\ =\ os.path.basename(imgPath)}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ baseName\ =\ os.path.splitext(originalName)[0]}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00053}00053\ \ \ \ \ \ \ \ \ cleanName\ =\ baseName.replace(\textcolor{stringliteral}{'raw'},\ \textcolor{stringliteral}{''}).replace(\textcolor{stringliteral}{'Raw'},\ \textcolor{stringliteral}{''})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ outputName\ =\ cleanName\ +\ \textcolor{stringliteral}{"{}.jpg"{}}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00055}00055\ \ \ \ \ \ \ \ \ outputPath\ =\ os.path.join(outputFolder,\ outputName)}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00056}00056\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00057}00057\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Save\ as\ JPG\ with\ high\ quality}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ imgCropped.save(outputPath,\ quality=95)}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00059}00059\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00060}00060\ \ \ \ \ \textcolor{comment}{\#\ Print\ completion\ summary}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00061}00061\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\(\backslash\)n\{'='*60\}"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00062}00062\ \ \ \ \ print(f\textcolor{stringliteral}{"{}✓\ Processing\ complete!"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00063}00063\ \ \ \ \ print(f\textcolor{stringliteral}{"{}✓\ Successfully\ saved\ \{len(imageFiles)\}\ images\ to\ \{outputFolder\}"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00064}00064\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\{'='*60\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00066}00066\ \textcolor{comment}{\#\ Usage}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00067}00067\ \textcolor{keywordflow}{if}\ \_\_name\_\_\ ==\ \textcolor{stringliteral}{"{}\_\_main\_\_"{}}:}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00068}00068\ \ \ \ \ \textcolor{comment}{\#\ Crop\ images\ WITH\ QR\ codes}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00069}00069\ \ \ \ \ \mbox{\hyperlink{namespacecrop_and_convert_images_a2e038550eaaa4d2e70273b3ee1faacaa}{cropAndConvert}}(}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00070}\mbox{\hyperlink{namespacecrop_and_convert_images_a44ee46fc16afc4c609f33d4cf906287d}{00070}}\ \ \ \ \ \ \ \ \ inputFolder=\textcolor{stringliteral}{"{}RawDataCapture/QRraw"{}},}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00071}\mbox{\hyperlink{namespacecrop_and_convert_images_a9c6e246642c265995aef0cc48715f102}{00071}}\ \ \ \ \ \ \ \ \ outputFolder=\textcolor{stringliteral}{"{}ProcessedDataset/QR"{}}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00072}00072\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00073}00073\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00074}00074\ \ \ \ \ \textcolor{comment}{\#\ Crop\ images\ WITHOUT\ QR\ codes}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00075}00075\ \ \ \ \ \mbox{\hyperlink{namespacecrop_and_convert_images_a2e038550eaaa4d2e70273b3ee1faacaa}{cropAndConvert}}(}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00076}00076\ \ \ \ \ \ \ \ \ inputFolder=\textcolor{stringliteral}{"{}RawDataCapture/NoQRraw"{}},}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ outputFolder=\textcolor{stringliteral}{"{}ProcessedDataset/NoQR"{}}}
+\DoxyCodeLine{\Hypertarget{crop_and_convert_images_8py_source_l00078}00078\ \ \ \ \ )}
+
+\end{DoxyCode}

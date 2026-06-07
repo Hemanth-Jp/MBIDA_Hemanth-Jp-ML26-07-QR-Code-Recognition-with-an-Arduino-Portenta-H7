@@ -1,0 +1,83 @@
+% KDD Process Diagram
+% Shows the five phases of Knowledge Discovery in Databases
+
+\begin{tikzpicture}[
+    node distance=2cm,
+    box/.style={rectangle, draw, thick, fill=blue!10, text width=3.5cm, align=center, minimum height=1.2cm, rounded corners},
+    arrow/.style={->, thick, >=stealth}
+]
+
+% Phase 1: Selection
+\node[box] (selection) {
+    \textbf{1. Selection}\\
+    \small Raw Data Collection
+};
+
+% Phase 2: Preprocessing
+\node[box, below of=selection] (preprocessing) {
+    \textbf{2. Preprocessing}\\
+    \small Data Cleaning
+};
+
+% Phase 3: Transformation
+\node[box, below of=preprocessing] (transformation) {
+    \textbf{3. Transformation}\\
+    \small Feature Extraction
+};
+
+% Phase 4: Data Mining
+\node[box, below of=transformation] (mining) {
+    \textbf{4. Data Mining}\\
+    \small Pattern Discovery
+};
+
+% Phase 5: Interpretation
+\node[box, below of=mining] (interpretation) {
+    \textbf{5. Interpretation}\\
+    \small Knowledge Deployment
+};
+
+% Project-specific labels on the right
+\node[right=4cm of selection, text width=4cm, align=left] (sel-label) {
+    \small Camera captures\\
+    QR \& Non-QR images
+};
+
+\node[right=4cm of preprocessing, text width=4cm, align=left] (pre-label) {
+    \small Crop center 96×96\\
+    Convert BMP → JPG
+};
+
+\node[right=4cm of transformation, text width=4cm, align=left] (trans-label) {
+    \small Train/Val split (80/20)\\
+    Normalize pixel values
+};
+
+\node[right=4cm of mining, text width=4cm, align=left] (mine-label) {
+    \small Train CNN model\\
+    INT8 quantization
+};
+
+\node[right=4cm of interpretation, text width=4cm, align=left] (int-label) {
+    \small Deploy to OpenMV\\
+    Performance evaluation
+};
+
+% Arrows between phases
+\draw[arrow] (selection) -- (preprocessing);
+\draw[arrow] (preprocessing) -- (transformation);
+\draw[arrow] (transformation) -- (mining);
+\draw[arrow] (mining) -- (interpretation);
+
+% Dotted lines to project examples
+\draw[dotted, gray] (selection.east) -- (sel-label.west);
+\draw[dotted, gray] (preprocessing.east) -- (pre-label.west);
+\draw[dotted, gray] (transformation.east) -- (trans-label.west);
+\draw[dotted, gray] (mining.east) -- (mine-label.west);
+\draw[dotted, gray] (interpretation.east) -- (int-label.west);
+
+% Data flow label on left
+\node[left=0.5cm of selection, rotate=90, anchor=south] {\textbf{Data Flow}};
+\draw[->, very thick, red!50] ([xshift=-2.2cm]selection.north) -- ([xshift=-2.2cm]interpretation.south);
+
+\end{tikzpicture}

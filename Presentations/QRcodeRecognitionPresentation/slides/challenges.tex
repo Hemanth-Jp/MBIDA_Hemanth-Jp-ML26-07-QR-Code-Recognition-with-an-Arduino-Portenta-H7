@@ -1,0 +1,205 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth, Nanda,  Subhsh$
+% $Datum: 2026-01-04 15:41:20Z $
+% $Pfad: GitHub/ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/Presentations/QRcodeRecognitionPresentation/slides/challenges.tex $
+% $Version: 1 $
+%
+% $Project: ML26-07 QR code Recognition with an Arduino Portenta H7 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\Mysection{Challenges}
+
+\STANDARD{Resource Constraints on Embedded Platforms}
+{
+  \begin{itemize}
+    \item \textbf{Limited Memory:} 1 MB internal RAM (+ 8 MB external SDRAM) \cite{Arduino:2024,Lai:2018}
+    \begin{itemize}
+      \item CNN model must fit within tight memory budget
+      \item Traditional desktop algorithms often exceed available resources
+    \end{itemize}
+    
+    \vspace{0.5em}
+    
+    \item \textbf{Processing Power:} Cortex-M7 @ 480 MHz
+    \begin{itemize}
+      \item Significantly slower than desktop processors (GHz range)
+      \item Real-time processing requires careful optimization
+    \end{itemize}
+    
+    \vspace{0.5em}
+    
+    \item \textbf{Power Consumption:} Battery-operated handheld device* (Curretly USB powered)
+    \begin{itemize}
+      \item Must minimize energy usage per scan
+      \item Continuous frame processing drains battery quickly
+    \end{itemize}
+  \end{itemize}
+}
+
+\STANDARD{CNN Model Optimization Challenges}
+{
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Model Compression}
+      \begin{itemize}
+        \item Full precision (FP32) models too large
+        \item Must use INT8 quantization \cite{Jacob:2018,TFLite:2024}
+        \item Quantization introduces accuracy loss
+        \item Trade-off: size vs. performance
+      \end{itemize}
+      
+      \vspace{0.5em}
+      
+      \textbf{Inference Speed}
+      \begin{itemize}
+        \item Must process frames in real-time
+        \item Target: \textless{} 150ms per frame
+        \item Deeper networks = slower inference
+      \end{itemize}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \textbf{Architecture Design}
+      \begin{itemize}
+        \item CNNs process spatial features hierarchically \cite{LeCun:2015,CS231n:2024}
+        \item Differ from traditional ANNs (flat inputs)
+        \item Must balance:
+        \begin{itemize}
+          \item Network depth
+          \item Filter count
+          \item Receptive field size
+        \end{itemize}
+      \end{itemize}
+      
+      \vspace{0.5em}
+      
+      \textbf{Training Constraints}
+      \begin{itemize}
+        \item Requires diverse training data
+        \item Must capture lighting variations
+        \item Class balance critical
+      \end{itemize}
+    \end{column}
+  \end{columns}
+}
+
+\STANDARD{Performance Trade-offs}
+{
+  \textbf{The Critical Challenge: Inference Overhead}
+  
+  \vspace{0.5em}
+  
+  \begin{itemize}
+    \item \textbf{Optimization Requirement:} \cite{Belussi:2011}
+    \begin{itemize}
+      \item For CNN pre-filtering to provide net benefit: CNN inference time \textless\textless\ QR decode time
+      \item If CNN overhead = or \textgreater\ decode time → counterproductive
+    \end{itemize}
+    
+    \vspace{0.5em}
+    
+    \item \textbf{Full Frame Decoding (Standard):}
+    \begin{itemize}
+      \item \textcolor{green}{Pro:} No CNN overhead, faster per-frame processing
+      \item \textcolor{red}{Con:} Processes every frame (including empty ones)
+    \end{itemize}
+    
+    \vspace{0.5em}
+    
+    \item \textbf{CNN Pre-filtering:}
+    \begin{itemize}
+      \item \textcolor{green}{Pro (theoretical):} Could skip empty frames
+      \item \textcolor{red}{Con:} Adds CNN overhead to every frame
+      \item \textcolor{red}{Critical Issue:} Benefit only if inference time \textless\textless\ decode time
+    \end{itemize}
+    
+    \vspace{0.5em}
+    
+    \item \textbf{Research Focus:} Empirically measure whether CNN optimization works on this platform
+  \end{itemize}
+}
+
+\STANDARD{QR Code Specification Variability}
+{
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Version Complexity} \cite{ISO:2015}
+      \begin{itemize}
+        \item Version 1: 21×21 modules
+        \item Version 40: 177×177 modules
+        \item Higher versions = more data
+        \item Computational cost increases \cite{Szentandrasi:2015}
+      \end{itemize}
+      
+      \vspace{0.5em}
+      
+      \textbf{Error Correction Levels} \cite{ISO:2015}
+      \begin{itemize}
+        \item L: 7\% recovery
+        \item M: 15\% recovery
+        \item Q: 25\% recovery  
+        \item H: 30\% recovery
+      \end{itemize}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \textbf{Environmental Challenges}
+      \begin{itemize}
+        \item Lighting variations
+        \begin{itemize}
+          \item Too bright: overexposure
+          \item Too dark: insufficient contrast
+        \end{itemize}
+        \item Perspective distortion
+        \item Motion blur (handheld)
+        \item Partial occlusion
+        \item Surface reflections
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  
+  \vspace{0.5em}
+  
+  \textbf{Challenge:} Robust detection across all conditions with limited resources
+}
+
+\STANDARD{Benchmarking Methodology Constraints}
+{
+  \textbf{Cross-Platform Comparison Challenges}
+  
+  \vspace{0.5em}
+  
+  \begin{itemize}
+    \item \textbf{Fundamentally Different Testing Environments:}
+    \begin{itemize}
+      \item \textcolor{HSELblau}{OpenMV (both modes):} Live camera captures (Himax HM01B0 sensor)
+      \begin{itemize}
+        \item Includes image acquisition overhead
+        \item Subject to sensor noise, lighting, focus variations
+        \item MicroPython interpreter on ARM Cortex-M7 @ 480MHz
+      \end{itemize}
+      \item \textcolor{HSELblau}{Desktop libraries:} Pre-captured PNG images
+      \begin{itemize}
+        \item No acquisition overhead, consistent image quality
+        \item Optimized native libraries on MacBook Air M1/M2
+        \item ~1000× computational power difference
+      \end{itemize}
+    \end{itemize}
+    
+    \vspace{0.5em}
+    
+    \item \textbf{Valid Comparisons:}
+    \begin{itemize}
+      \item \textbf{Within embedded platform:} CNN-enabled vs.\ standard \texttt{img.find\_qrcodes()} (identical conditions)
+      \item \textbf{Cross-platform:} Reflects practical deployment scenarios, NOT pure algorithmic efficiency
+    \end{itemize}
+    
+    \vspace{0.5em}
+    
+    \item \textbf{Interpretation:} Results show real-world performance in different deployment contexts
+  \end{itemize}
+}

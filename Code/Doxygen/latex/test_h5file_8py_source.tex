@@ -1,0 +1,54 @@
+\doxysection{test\+H5file.\+py}
+\hypertarget{test_h5file_8py_source}{}\label{test_h5file_8py_source}\index{DataSet/testH5file.py@{DataSet/testH5file.py}}
+\mbox{\hyperlink{test_h5file_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00001}\mbox{\hyperlink{namespacetest_h5file}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00002}00002\ \textcolor{stringliteral}{@file\ testH5file.py}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00003}00003\ \textcolor{stringliteral}{@brief\ Test\ H5\ Keras\ model\ accuracy}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00004}00004\ \textcolor{stringliteral}{@details\ Validates\ that\ the\ trained\ Keras\ model\ correctly\ classifies}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00005}00005\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ QR\ and\ non-\/QR\ images\ before\ TFLite\ conversion}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00006}00006\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00008}00008\ \textcolor{keyword}{import}\ tensorflow\ \textcolor{keyword}{as}\ tf}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00009}00009\ \textcolor{keyword}{import}\ numpy\ \textcolor{keyword}{as}\ np}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00010}00010\ \textcolor{keyword}{from}\ PIL\ \textcolor{keyword}{import}\ Image}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00011}00011\ \textcolor{keyword}{import}\ glob}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00013}00013\ \textcolor{comment}{\#\ Load\ H5\ model}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00014}\mbox{\hyperlink{namespacetest_h5file_aacc5d613962babefb52ca5c0ff713829}{00014}}\ model\ =\ tf.keras.models.load\_model(\textcolor{stringliteral}{'Models/qrBinaryCnn.h5'})}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00016}00016\ print(\textcolor{stringliteral}{"{}Testing\ H5\ model...\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00018}00018\ \textcolor{comment}{\#\ ===\ Test\ with\ QR\ images\ (should\ predict\ \string~1.0)\ ===}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00019}00019\ print(\textcolor{stringliteral}{"{}===\ QR\ Images\ (should\ be\ \string~1.0)\ ==="{}})}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00020}\mbox{\hyperlink{namespacetest_h5file_a60d3d93a545f3cd3bbcc22cfe16b5fb0}{00020}}\ qrImages\ =\ glob.glob(\textcolor{stringliteral}{'TrainingDataset/train/QR/*.jpg'})[:5]}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00022}00022\ \textcolor{keywordflow}{for}\ imgPath\ \textcolor{keywordflow}{in}\ qrImages:}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00023}00023\ \ \ \ \ \textcolor{comment}{\#\ Load\ and\ preprocess\ image}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00024}\mbox{\hyperlink{namespacetest_h5file_abc1cf08251aa1c2096034b93fba15f1e}{00024}}\ \ \ \ \ img\ =\ Image.open(imgPath).convert(\textcolor{stringliteral}{'L'})\ \ \textcolor{comment}{\#\ Convert\ to\ grayscale}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00025}00025\ \ \ \ \ img\ =\ img.resize((96,\ 96))\ \ \textcolor{comment}{\#\ Resize\ to\ model\ input}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00026}\mbox{\hyperlink{namespacetest_h5file_aaf615cad65cbc6da360e361fbc503cb0}{00026}}\ \ \ \ \ imgArray\ =\ np.array(img,\ dtype=np.float32)\ /\ 255.0\ \ \textcolor{comment}{\#\ Normalize\ to\ 0-\/1}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00027}00027\ \ \ \ \ imgArray\ =\ np.expand\_dims(imgArray,\ axis=(0,\ -\/1))\ \ \textcolor{comment}{\#\ Add\ batch\ and\ channel\ dims}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00028}00028\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00029}00029\ \ \ \ \ \textcolor{comment}{\#\ Get\ prediction}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00030}\mbox{\hyperlink{namespacetest_h5file_a26d26972322a4d3f56775cdc5069ffaa}{00030}}\ \ \ \ \ prediction\ =\ model.predict(imgArray,\ verbose=0)}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00031}00031\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\{imgPath.split('/')[-\/1]\}:\ \{prediction[0][0]:.6f\}"{}})}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00033}00033\ \textcolor{comment}{\#\ ===\ Test\ with\ NO\ QR\ images\ (should\ predict\ \string~0.0)\ ===}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00034}00034\ print(\textcolor{stringliteral}{"{}\(\backslash\)n===\ NO\ QR\ Images\ (should\ be\ \string~0.0)\ ==="{}})}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00035}\mbox{\hyperlink{namespacetest_h5file_ae794c69c0db566600f5ebd1bcb054179}{00035}}\ noQrImages\ =\ glob.glob(\textcolor{stringliteral}{'TrainingDataset/train/NoQR/*.jpg'})[:5]}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00037}00037\ \textcolor{keywordflow}{for}\ imgPath\ \textcolor{keywordflow}{in}\ noQrImages:}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00038}00038\ \ \ \ \ \textcolor{comment}{\#\ Load\ and\ preprocess\ image}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00039}00039\ \ \ \ \ img\ =\ Image.open(imgPath).convert(\textcolor{stringliteral}{'L'})\ \ \textcolor{comment}{\#\ Convert\ to\ grayscale}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00040}00040\ \ \ \ \ img\ =\ img.resize((96,\ 96))\ \ \textcolor{comment}{\#\ Resize\ to\ model\ input}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00041}00041\ \ \ \ \ imgArray\ =\ np.array(img,\ dtype=np.float32)\ /\ 255.0\ \ \textcolor{comment}{\#\ Normalize\ to\ 0-\/1}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00042}00042\ \ \ \ \ imgArray\ =\ np.expand\_dims(imgArray,\ axis=(0,\ -\/1))\ \ \textcolor{comment}{\#\ Add\ batch\ and\ channel\ dims}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00043}00043\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00044}00044\ \ \ \ \ \textcolor{comment}{\#\ Get\ prediction}}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00045}00045\ \ \ \ \ prediction\ =\ model.predict(imgArray,\ verbose=0)}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00046}00046\ \ \ \ \ print(f\textcolor{stringliteral}{"{}\{imgPath.split('/')[-\/1]\}:\ \{prediction[0][0]:.6f\}"{}})}
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{test_h5file_8py_source_l00048}00048\ print(\textcolor{stringliteral}{"{}\(\backslash\)n✓\ If\ QR≈1.0\ and\ NO\_QR≈0.0,\ model\ is\ working\ correctly!"{}})}
+
+\end{DoxyCode}

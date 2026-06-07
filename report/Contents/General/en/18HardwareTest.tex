@@ -1,0 +1,494 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-29 $
+% $Pfad: Contents/General/en/18HardwareTest.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Hardware Testing}
+
+This chapter documents hardware testing procedures for the OpenMV Portenta H7 platform \cite{OpenMV:2024}, ensuring all components function correctly before deploying the QR scanner application.
+
+\section{Hardware Functions}
+
+The OpenMV Portenta H7 hardware test validates three critical subsystems required for QR code detection and cloud connectivity.
+
+\subsection{LED Indicators}
+
+The RGB LED provides visual feedback for system status during operation. Testing verifies all three color channels function independently.
+
+\textbf{Test Procedure}:
+\begin{enumerate}
+    \item Initialize LED objects for red (pin 1), green (pin 2), blue (pin 3)
+    \item Sequentially activate each LED for 300ms
+    \item Verify visual confirmation of each color
+    \item Deactivate all LEDs after test
+\end{enumerate}
+
+\textbf{Implementation}:
+\begin{Python}
+from pyb import LED
+import time
+
+# Initialize LED objects
+led_r = LED(1)  # Red LED
+led_g = LED(2)  # Green LED
+led_b = LED(3)  # Blue LED
+
+# Test red
+led_r.on()
+time.sleep_ms(300)
+led_r.off()
+
+# Test green
+led_g.on()
+time.sleep_ms(300)
+led_g.off()
+
+# Test blue
+led_b.on()
+time.sleep_ms(300)
+led_b.off()
+
+print("LED Test: OK")
+\end{Python}
+
+\textbf{Expected Behavior}:
+\begin{itemize}
+    \item Red LED illuminates for 300ms, then turns off
+    \item Green LED illuminates for 300ms, then turns off
+    \item Blue LED illuminates for 300ms, then turns off
+    \item Total test duration: ~900ms
+\end{itemize}
+
+\textbf{Failure Modes}:
+\begin{itemize}
+    \item No illumination: Check LED connections, verify pin assignments
+    \item Dim illumination: Possible power supply issue
+    \item Wrong color: Verify LED object pin numbers match physical connections
+\end{itemize}
+
+\subsection{Camera Sensor}
+
+The Himax HM01B0 QVGA (320×240) grayscale sensor captures images for QR detection. Testing validates sensor initialization, configuration, and frame capture.
+
+\textbf{Test Procedure}:
+\begin{enumerate}
+    \item Reset camera sensor to default state
+    \item Configure pixel format (grayscale)
+    \item Configure frame size (QVGA 320×240)
+    \item Skip initial frames for sensor stabilization (500ms)
+    \item Verify sensor responds without errors
+\end{enumerate}
+
+\textbf{Implementation}:
+\begin{Python}
+import sensor
+import time
+
+# Reset sensor
+sensor.reset()
+
+# Configure grayscale mode
+sensor.set_pixformat(sensor.GRAYSCALE)
+
+# Configure QVGA resolution (320x240)
+sensor.set_framesize(sensor.QVGA)
+
+# Allow sensor to stabilize
+sensor.skip_frames(time=500)
+
+print("Camera Test: OK")
+\end{Python}
+
+\textbf{Expected Behavior}:
+\begin{itemize}
+    \item Sensor resets without errors
+    \item Pixel format set to grayscale (single channel)
+    \item Frame size configured to 320×240 pixels
+    \item Sensor stabilizes within 500ms
+\end{itemize}
+
+\textbf{Failure Modes}:
+\begin{itemize}
+    \item \texttt{sensor.reset()} fails: Camera hardware not detected, check physical connection
+    \item \texttt{set\_pixformat()} error: Unsupported format for this sensor
+    \item \texttt{set\_framesize()} error: Unsupported resolution
+    \item Timeout during stabilization: Sensor initialization problem, power cycle device
+\end{itemize}
+
+\subsection{WiFi Connectivity}
+
+WiFi enables cloud database uploads for performance monitoring. Testing validates network interface activation, connection establishment, and IP address assignment.
+
+\textbf{Test Procedure}:
+\begin{enumerate}
+    \item Activate WiFi station interface
+    \item Connect to configured access point
+    \item Wait up to 10 seconds for connection
+    \item Retrieve and display assigned IP address
+    \item Report connection status
+\end{enumerate}
+
+\textbf{Implementation}:
+\begin{Python}
+import network
+import time
+
+# Configuration
+WIFI_SSID = "YOUR_WIFI_NAME"
+WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
+
+# Initialize WiFi interface
+wlan = network.WLAN(network.STA_IF)
+wlan.active(True)
+
+# Attempt connection
+wlan.connect(WIFI_SSID, WIFI_PASSWORD)
+
+# Wait for connection (max 10 seconds)
+for i in range(10):
+    if wlan.isconnected():
+        ip_address = wlan.ifconfig()[0]
+        print(f"WiFi Test: OK - {ip_address}")
+        break
+    time.sleep(1)
+else:
+    print("WiFi Test: FAILED")
+\end{Python}
+
+\textbf{Expected Behavior}:
+\begin{itemize}
+    \item Interface activates successfully
+    \item Connection established within 10 seconds
+    \item Valid IP address assigned (e.g., 192.168.1.100)
+    \item Test prints: "WiFi Test: OK - [IP\_ADDRESS]"
+\end{itemize}
+
+\textbf{Failure Modes}:
+\begin{itemize}
+    \item Connection timeout: Verify SSID and password, check WiFi router availability
+    \item Interface activation fails: Firmware issue, reflash OpenMV
+    \item No IP assigned: DHCP server unavailable, check router configuration
+    \item Intermittent connection: Signal strength issue, move closer to access point
+\end{itemize}
+
+\section{Hardware Parts}
+
+The OpenMV Portenta H7 integrates multiple hardware components for embedded machine learning and computer vision applications \cite{MicroPython:2024}.
+
+\subsection{Microcontroller Unit}
+
+\textbf{Processor}: Dual-core STM32H747 \cite{STM32H747:2024} \cite{Arduino:2024}
+\begin{itemize}
+    \item ARM Cortex-M7 @ 480 MHz (main application core)
+    \item ARM Cortex-M4 @ 240 MHz (co-processor for offloading)
+    \item 1 MB RAM (512 KB per core)
+    \item 2 MB Flash memory
+\end{itemize}
+
+\textbf{Relevance to Project}:
+\begin{itemize}
+    \item M7 core executes QR detection and CNN inference
+    \item Limited RAM (1 MB) constrains model size to 620 KB after quantization
+    \item 480 MHz clock sufficient for real-time image processing
+    \item Dual-core architecture enables parallel processing (not utilized in this project)
+\end{itemize}
+
+\subsection{Camera Sensor}
+
+\textbf{Model}: Himax HM01B0 Ultra Low Power CMOS Image Sensor \cite{HimaxHM01B0:2024}
+\begin{itemize}
+    \item Resolution: QVGA (320×240 pixels)
+\item Pixel size: 3.6\,\textmu m $\times$ 3.6\,\textmu m
+    \item Output format: Grayscale (8-bit) or Bayer RGB
+    \item Frame rate: Up to 60 FPS at QVGA
+    \item Power consumption: 1.1 mW active
+\end{itemize}
+
+\textbf{Relevance to Project}:
+\begin{itemize}
+    \item 320×240 resolution limits QR code version support to V1-V10
+    \item Grayscale mode reduces memory usage (1 byte per pixel)
+    \item 60 FPS capability exceeds project requirements (7-50 FPS achieved)
+    \item Low power enables battery-powered deployments
+\end{itemize}
+
+\subsection{LED Indicators}
+
+\textbf{Configuration}: RGB LED (common cathode)
+\begin{itemize}
+    \item Red LED: GPIO pin 1
+    \item Green LED: GPIO pin 2
+    \item Blue LED: GPIO pin 3
+    \item Control: Digital on/off (no PWM dimming in this project)
+\end{itemize}
+
+\textbf{Status Indicators}:
+\begin{itemize}
+    \item Green: Ready to scan
+    \item Blue blinking: WiFi connecting
+    \item White (R+G+B): Uploading to database
+    \item Cyan (G+B): Lockout period (6 seconds)
+    \item Red blinking: Upload error
+    \item Purple (R+B): WiFi failed (system halted)
+    \item Yellow (R+G): CNN load failed (system halted)
+\end{itemize}
+
+\subsection{WiFi Module}
+
+\textbf{Chipset}: Murata 1DX WiFi/Bluetooth module
+\begin{itemize}
+    \item Standard: IEEE 802.11 b/g/n (2.4 GHz)
+    \item Security: WPA/WPA2-PSK
+    \item Bluetooth: BLE 5.1 (not used in this project)
+    \item Antenna: Integrated PCB antenna
+\end{itemize}
+
+\textbf{Relevance to Project}:
+\begin{itemize}
+    \item 2.4 GHz WiFi provides adequate range for indoor deployment
+    \item WPA2 security protects API keys during transmission
+    \item Automatic DHCP simplifies network configuration
+    \item Occasional connection drops handled by retry logic
+\end{itemize}
+
+\subsection{Physical Specifications}
+
+\begin{table}[H]
+\centering
+\caption{OpenMV Portenta H7 physical specifications}
+\begin{tabular}{ll}
+\hline
+\textbf{Property} & \textbf{Value} \\ \hline
+Dimensions & 66.04 mm × 25.4 mm \\
+Weight & ~15 grams \\
+Operating Voltage & 3.3V - 5V \\
+Power Consumption & ~500 mW typical \\
+Operating Temperature & -40°C to 85°C \\
+GPIO Pins & 80 (High-Density connectors) \\
+USB Interface & USB-C (programming + power) \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Documentation}
+
+This section provides complete hardware test code and usage instructions for validating OpenMV Portenta H7 functionality.
+
+\subsection{Complete Test Script}
+
+File: \FILE{20HardwareTest.py}
+
+\begin{Python}
+"""
+Ultra Simple Portenta H7 Test
+Just initialize and verify - no saving
+"""
+
+import sensor
+import time
+import network
+from pyb import LED
+
+# UPDATE THESE
+WIFI_SSID = "YOUR_WIFI_NAME"
+WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
+
+print("\n=== HARDWARE TEST ===\n")
+
+# 1. LED TEST
+print("1. LED...")
+led_r = LED(1)
+led_g = LED(2)
+led_b = LED(3)
+led_r.on()
+time.sleep_ms(300)
+led_r.off()
+led_g.on()
+time.sleep_ms(300)
+led_g.off()
+print("   OK\n")
+
+# 2. CAMERA TEST - just init
+print("2. CAMERA...")
+sensor.reset()
+sensor.set_pixformat(sensor.GRAYSCALE)
+sensor.set_framesize(sensor.QVGA)
+sensor.skip_frames(time=500)
+print("   OK\n")
+
+# 3. WIFI TEST
+print("3. WIFI...")
+if WIFI_SSID != "YOUR_WIFI_NAME":
+    wlan = network.WLAN(network.STA_IF)
+    wlan.active(True)
+    wlan.connect(WIFI_SSID, WIFI_PASSWORD)
+    
+    for i in range(10):
+        if wlan.isconnected():
+            print(f"   OK - {wlan.ifconfig()[0]}\n")
+            break
+        time.sleep(1)
+    else:
+        print("   FAILED\n")
+else:
+    print("   SKIPPED\n")
+
+print("=== DONE ===")
+\end{Python}
+
+\subsection{Usage Instructions}
+
+\textbf{Step 1: Prepare Hardware}
+\begin{enumerate}
+    \item Connect OpenMV Portenta H7 to computer via USB-C cable
+    \item Ensure camera module is properly connected
+    \item Verify power LED is illuminated
+\end{enumerate}
+
+\textbf{Step 2: Configure Test Script}
+\begin{enumerate}
+    \item Open \FILE{20HardwareTest.py} in OpenMV IDE
+    \item Update WiFi credentials:
+    \begin{verbatim}
+    WIFI_SSID = "YourNetworkName"
+    WIFI_PASSWORD = "YourPassword"
+    \end{verbatim}
+    \item Save file
+\end{enumerate}
+
+\textbf{Step 3: Run Test}
+\begin{enumerate}
+    \item Click "Connect" in OpenMV IDE (plug icon)
+    \item Click "Run" (green play button) or press F5
+    \item Observe serial terminal output
+    \item Watch LED indicators on board
+\end{enumerate}
+
+\textbf{Step 4: Verify Results}
+
+Expected serial output:
+\begin{verbatim}
+=== HARDWARE TEST ===
+
+1. LED...
+   OK
+
+2. CAMERA...
+   OK
+
+3. WIFI...
+   OK - 192.168.1.100
+
+=== DONE ===
+\end{verbatim}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{../../Images/18HardwareTest/HWtestResult}
+	\caption{HW test Results}
+	\label{fig:hwtestresult}
+\end{figure}
+
+
+Expected visual behavior:
+\begin{itemize}
+    \item Red LED blinks briefly
+    \item Green LED blinks briefly
+    \item Blue LED blinks briefly (if WiFi test skipped)
+    \item No error messages in serial terminal
+\end{itemize}
+
+\subsection{Troubleshooting}
+
+\textbf{LED Test Fails}:
+\begin{itemize}
+    \item \textbf{Symptom}: No LED illumination
+    \item \textbf{Cause}: Incorrect pin assignment or hardware defect
+    \item \textbf{Solution}: Verify LED object pins match board documentation
+\end{itemize}
+
+\textbf{Camera Test Fails}:
+\begin{itemize}
+    \item \textbf{Symptom}: "Camera not detected" error
+    \item \textbf{Cause}: Camera module disconnected or faulty
+    \item \textbf{Solution}: Check camera cable connection, reseat module
+\end{itemize}
+
+\textbf{WiFi Test Fails}:
+\begin{itemize}
+    \item \textbf{Symptom}: "FAILED" printed, no IP address
+    \item \textbf{Cause}: Incorrect credentials or router unavailable
+    \item \textbf{Solution}: Verify SSID and password, check router status, reduce distance to access point
+\end{itemize}
+
+\textbf{IDE Connection Issues}:
+\begin{itemize}
+    \item \textbf{Symptom}: OpenMV IDE cannot connect to board
+    \item \textbf{Cause}: USB driver issue or firmware corruption
+    \item \textbf{Solution}: Reinstall USB drivers, reflash OpenMV firmware
+\end{itemize}
+
+\subsection{Test Output Interpretation}
+
+\begin{table}[H]
+\centering
+\caption{Hardware test result interpretation}
+\begin{tabular}{lll}
+\hline
+\textbf{Test} & \textbf{Result} & \textbf{Interpretation} \\ \hline
+LED & OK & All color channels functional \\
+LED & FAILED & Pin assignment error or hardware fault \\
+Camera & OK & Sensor initialized, ready for capture \\
+Camera & FAILED & Hardware not detected, check connection \\
+WiFi & OK + IP & Connected, ready for cloud uploads \\
+WiFi & FAILED & Connection timeout, check credentials \\
+WiFi & SKIPPED & Credentials not configured in script \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Hardware Validation Checklist}
+
+Before deploying the QR scanner application, verify all tests pass:
+
+\begin{itemize}
+    \item[$\square$] LED Test: OK
+    \item[$\square$] Camera Test: OK
+    \item[$\square$] WiFi Test: OK with valid IP address
+    \item[$\square$] No error messages in serial output
+    \item[$\square$] Visual LED indicators function correctly
+    \item[$\square$] Total test duration < 15 seconds
+\end{itemize}
+
+Once all tests pass, the hardware is validated for QR scanner deployment.
+
+\subsection{Reference Documentation}
+
+\textbf{OpenMV Portenta H7}:
+\begin{itemize}
+    \item Official Documentation: \cite{OpenMVDocs:2024}
+    \item Portenta H7 Specification: \cite{PortentaH7:2024}
+    \item MicroPython API Reference: \cite{OpenMVAPI:2024}
+\end{itemize}
+
+\textbf{Hardware Datasheets}:
+\begin{itemize}
+    \item STM32H747 Datasheet: \cite{STM32H747:2024}
+    \item Himax HM01B0 Datasheet: \cite{HimaxHM01B0:2024}
+\end{itemize}
+
+\textbf{OpenMV IDE}:
+\begin{itemize}
+    \item Download: \url{https://openmv.io/pages/download}
+    \item IDE Guide: \cite{OpenMVIDE:2024}
+    \item Firmware Update: \url{https://openmv.io/pages/download#firmware}
+\end{itemize}
+
+\section{Summary}
+
+Hardware testing validates three critical subsystems of the OpenMV Portenta H7: RGB LED indicators for visual feedback, Himax HM01B0 camera sensor for image capture, and Murata WiFi module for cloud connectivity. The \FILE{20HardwareTest.py} script provides a simple, automated validation procedure completing in under 15 seconds.
+
+The test confirms the STM32H747 dual-core processor (ARM Cortex-M7 @ 480 MHz) initializes correctly, the 320×240 grayscale camera sensor responds to configuration commands, and WiFi establishes network connectivity with DHCP IP assignment. All three subsystems must pass validation before deploying the QR scanner application.
+
+Hardware constraints identified during testing include 1 MB RAM limiting model size to 620 KB, 320×240 camera resolution restricting QR detection to versions 1-10, and occasional WiFi connection drops requiring retry logic. These constraints informed design decisions throughout the project, particularly the choice of INT8 quantization for model compression and the implementation of robust network error handling.

@@ -1,0 +1,130 @@
+\doxysection{train\+Binary\+CNN.\+py}
+\hypertarget{train_binary_c_n_n_8py_source}{}\label{train_binary_c_n_n_8py_source}\index{DataSet/trainBinaryCNN.py@{DataSet/trainBinaryCNN.py}}
+\mbox{\hyperlink{train_binary_c_n_n_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00001}\mbox{\hyperlink{namespacetrain_binary_c_n_n}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00002}00002\ \textcolor{stringliteral}{@file\ trainBinaryCNN.py}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00003}00003\ \textcolor{stringliteral}{@brief\ Train\ binary\ CNN\ for\ QR\ code\ detection}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00004}00004\ \textcolor{stringliteral}{@details\ Trains\ a\ convolutional\ neural\ network\ to\ classify\ images\ as\ containing}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00005}00005\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ QR\ codes\ or\ not.\ Uses\ data\ augmentation,\ early\ stopping,\ and\ learning}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00006}00006\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ rate\ scheduling\ for\ optimal\ performance.}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00007}00007\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00009}00009\ \textcolor{keyword}{import}\ tensorflow\ \textcolor{keyword}{as}\ tf}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00010}00010\ \textcolor{keyword}{from}\ tensorflow\ \textcolor{keyword}{import}\ keras}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00011}00011\ \textcolor{keyword}{import}\ os}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00013}00013\ \textcolor{comment}{\#\ Training\ hyperparameters}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00014}\mbox{\hyperlink{namespacetrain_binary_c_n_n_a7065c84e4407df11f14579197cc52947}{00014}}\ imgSize\ =\ 96\ \ \textcolor{comment}{\#\ Input\ image\ dimensions\ (96x96)}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00015}\mbox{\hyperlink{namespacetrain_binary_c_n_n_aa354d69263fbb4c67c5960357ebb8690}{00015}}\ batchSize\ =\ 32\ \ \textcolor{comment}{\#\ Number\ of\ samples\ per\ training\ batch}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00016}\mbox{\hyperlink{namespacetrain_binary_c_n_n_a6fd6b8bae0c1a536362aff5b1c379223}{00016}}\ epochs\ =\ 50\ \ \textcolor{comment}{\#\ Maximum\ training\ epochs\ (early\ stopping\ may\ end\ sooner)}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00018}00018\ \textcolor{comment}{\#\ Print\ training\ configuration}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00019}00019\ print(f\textcolor{stringliteral}{"{}\(\backslash\)n\{'='*60\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00020}00020\ print(f\textcolor{stringliteral}{"{}QR\ Code\ Detection\ Model\ Training"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00021}00021\ print(f\textcolor{stringliteral}{"{}\{'='*60\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00022}00022\ print(f\textcolor{stringliteral}{"{}Image\ size:\ \{imgSize\}x\{imgSize\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00023}00023\ print(f\textcolor{stringliteral}{"{}Batch\ size:\ \{batchSize\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00024}00024\ print(f\textcolor{stringliteral}{"{}Epochs:\ \{epochs\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00025}00025\ print(f\textcolor{stringliteral}{"{}\{'='*60\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00027}00027\ \textcolor{comment}{\#\ Load\ training\ data\ with\ EXPLICIT\ class\ order}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00028}00028\ \textcolor{comment}{\#\ IMPORTANT:\ Class\ order\ determines\ output\ mapping\ (0=NoQR,\ 1=QR)}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00029}\mbox{\hyperlink{namespacetrain_binary_c_n_n_a3e2eabd0deed76916289b651f8a0eae2}{00029}}\ trainDs\ =\ keras.utils.image\_dataset\_from\_directory(}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00030}00030\ \ \ \ \ \textcolor{stringliteral}{'TrainingDataset/train'},}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00031}00031\ \ \ \ \ image\_size=(imgSize,\ imgSize),}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00032}00032\ \ \ \ \ batch\_size=batchSize,}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00033}00033\ \ \ \ \ color\_mode=\textcolor{stringliteral}{'grayscale'},\ \ \textcolor{comment}{\#\ Single\ channel\ (grayscale)}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00034}00034\ \ \ \ \ shuffle=\textcolor{keyword}{True},\ \ \textcolor{comment}{\#\ Shuffle\ data\ for\ better\ training}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00035}00035\ \ \ \ \ seed=42,\ \ \textcolor{comment}{\#\ Fixed\ seed\ for\ reproducibility}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00036}00036\ \ \ \ \ class\_names=[\textcolor{stringliteral}{'NoQR'},\ \textcolor{stringliteral}{'QR'}]\ \ \textcolor{comment}{\#\ IMPORTANT:\ Explicit\ order!}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00037}00037\ )}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00039}00039\ \textcolor{comment}{\#\ Load\ validation\ data\ with\ same\ class\ order}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00040}\mbox{\hyperlink{namespacetrain_binary_c_n_n_a7d0e82d46eb62bbaeeb3b66f2260d270}{00040}}\ valDs\ =\ keras.utils.image\_dataset\_from\_directory(}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00041}00041\ \ \ \ \ \textcolor{stringliteral}{'TrainingDataset/val'},}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00042}00042\ \ \ \ \ image\_size=(imgSize,\ imgSize),}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00043}00043\ \ \ \ \ batch\_size=batchSize,}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00044}00044\ \ \ \ \ color\_mode=\textcolor{stringliteral}{'grayscale'},}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00045}00045\ \ \ \ \ seed=42,}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00046}00046\ \ \ \ \ class\_names=[\textcolor{stringliteral}{'NoQR'},\ \textcolor{stringliteral}{'QR'}]\ \ \textcolor{comment}{\#\ IMPORTANT:\ Must\ match\ train!}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00047}00047\ )}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00049}00049\ \textcolor{comment}{\#\ Verify\ class\ mapping}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00050}00050\ print(f\textcolor{stringliteral}{"{}Class\ names:\ \{trainDs.class\_names\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00051}00051\ print(f\textcolor{stringliteral}{"{}Class\ mapping:\ 0=NoQR,\ 1=QR\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00053}00053\ \textcolor{comment}{\#\ Normalize\ pixel\ values\ to\ 0-\/1\ range}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00054}\mbox{\hyperlink{namespacetrain_binary_c_n_n_ac203b5e706225d3d4f6df9ee6a744597}{00054}}\ normalization\ =\ keras.layers.Rescaling(1./255)}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00055}00055\ trainDs\ =\ trainDs.map(\textcolor{keyword}{lambda}\ x,\ y:\ (\mbox{\hyperlink{namespacetrain_binary_c_n_n_ac203b5e706225d3d4f6df9ee6a744597}{normalization}}(x),\ y))}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00056}00056\ valDs\ =\ valDs.map(\textcolor{keyword}{lambda}\ x,\ y:\ (\mbox{\hyperlink{namespacetrain_binary_c_n_n_ac203b5e706225d3d4f6df9ee6a744597}{normalization}}(x),\ y))}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00058}00058\ \textcolor{comment}{\#\ Build\ CNN\ model\ architecture}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00059}00059\ print(f\textcolor{stringliteral}{"{}\{'='*60\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00060}00060\ print(f\textcolor{stringliteral}{"{}Building\ CNN\ model\ architecture..."{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00061}00061\ print(f\textcolor{stringliteral}{"{}\{'='*60\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00063}\mbox{\hyperlink{namespacetrain_binary_c_n_n_a5e2353ac16a21e9b88cec7ab5832abb1}{00063}}\ model\ =\ keras.Sequential([}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00064}00064\ \ \ \ \ \textcolor{comment}{\#\ Input\ layer}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00065}00065\ \ \ \ \ keras.layers.Input(shape=(imgSize,\ imgSize,\ 1)),}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00066}00066\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00067}00067\ \ \ \ \ \textcolor{comment}{\#\ First\ convolutional\ block}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00068}00068\ \ \ \ \ keras.layers.Conv2D(16,\ 3,\ padding=\textcolor{stringliteral}{'same'},\ activation=\textcolor{stringliteral}{'relu'}),\ \ \textcolor{comment}{\#\ 16\ filters,\ 3x3\ kernel}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00069}00069\ \ \ \ \ keras.layers.MaxPooling2D(),\ \ \textcolor{comment}{\#\ 2x2\ pooling\ (reduces\ to\ 48x48)}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00070}00070\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00071}00071\ \ \ \ \ \textcolor{comment}{\#\ Second\ convolutional\ block}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00072}00072\ \ \ \ \ keras.layers.Conv2D(32,\ 3,\ padding=\textcolor{stringliteral}{'same'},\ activation=\textcolor{stringliteral}{'relu'}),\ \ \textcolor{comment}{\#\ 32\ filters}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00073}00073\ \ \ \ \ keras.layers.MaxPooling2D(),\ \ \textcolor{comment}{\#\ Reduces\ to\ 24x24}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00074}00074\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00075}00075\ \ \ \ \ \textcolor{comment}{\#\ Third\ convolutional\ block}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00076}00076\ \ \ \ \ keras.layers.Conv2D(64,\ 3,\ padding=\textcolor{stringliteral}{'same'},\ activation=\textcolor{stringliteral}{'relu'}),\ \ \textcolor{comment}{\#\ 64\ filters}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00077}00077\ \ \ \ \ keras.layers.MaxPooling2D(),\ \ \textcolor{comment}{\#\ Reduces\ to\ 12x12}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00078}00078\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00079}00079\ \ \ \ \ \textcolor{comment}{\#\ Fully\ connected\ layers}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00080}00080\ \ \ \ \ keras.layers.Flatten(),\ \ \textcolor{comment}{\#\ Flatten\ feature\ maps}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00081}00081\ \ \ \ \ keras.layers.Dense(64,\ activation=\textcolor{stringliteral}{'relu'}),\ \ \textcolor{comment}{\#\ Hidden\ layer\ with\ 64\ units}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00082}00082\ \ \ \ \ keras.layers.Dropout(0.5),\ \ \textcolor{comment}{\#\ 50\%\ dropout\ for\ regularization}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00083}00083\ \ \ \ \ keras.layers.Dense(1,\ activation=\textcolor{stringliteral}{'sigmoid'})\ \ \textcolor{comment}{\#\ Output:\ 0=NoQR,\ 1=QR}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00084}00084\ ])}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00086}00086\ \textcolor{comment}{\#\ Compile\ model}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00087}00087\ model.compile(}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00088}\mbox{\hyperlink{namespacetrain_binary_c_n_n_af487748b18388858bd6d44b2a2691ab4}{00088}}\ \ \ \ \ optimizer=\textcolor{stringliteral}{'adam'},\ \ \textcolor{comment}{\#\ Adam\ optimizer}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00089}\mbox{\hyperlink{namespacetrain_binary_c_n_n_a47473c09d63850fdb2411b1843f9af69}{00089}}\ \ \ \ \ loss=\textcolor{stringliteral}{'binary\_crossentropy'},\ \ \textcolor{comment}{\#\ Binary\ classification\ loss}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00090}\mbox{\hyperlink{namespacetrain_binary_c_n_n_ae4d21934486aff281d02ba917eda7330}{00090}}\ \ \ \ \ metrics=[\textcolor{stringliteral}{'accuracy'}]\ \ \textcolor{comment}{\#\ Track\ accuracy\ during\ training}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00091}00091\ )}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00093}00093\ \textcolor{comment}{\#\ Print\ model\ architecture\ summary}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00094}00094\ print(model.summary())}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00096}00096\ \textcolor{comment}{\#\ Start\ training}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00097}00097\ print(f\textcolor{stringliteral}{"{}\(\backslash\)n\{'='*60\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00098}00098\ print(f\textcolor{stringliteral}{"{}Starting\ training..."{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00099}00099\ print(f\textcolor{stringliteral}{"{}\{'='*60\}\(\backslash\)n"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00101}00101\ \textcolor{comment}{\#\ Train\ model\ with\ callbacks}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00102}00102\ history\ =\ model.fit(}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00103}00103\ \ \ \ \ trainDs,}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00104}00104\ \ \ \ \ validation\_data=valDs,}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00105}00105\ \ \ \ \ epochs=epochs,}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00106}00106\ \ \ \ \ callbacks=[}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Stop\ training\ if\ validation\ loss\ doesn't\ improve\ for\ 10\ epochs}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00108}00108\ \ \ \ \ \ \ \ \ keras.callbacks.EarlyStopping(patience=10,\ restore\_best\_weights=\textcolor{keyword}{True}),}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00109}00109\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Reduce\ learning\ rate\ if\ validation\ loss\ plateaus\ for\ 5\ epochs}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ keras.callbacks.ReduceLROnPlateau(patience=5,\ factor=0.5)}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00111}00111\ \ \ \ \ ]}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00112}00112\ )}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00113}00113\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00114}00114\ \textcolor{comment}{\#\ Save\ trained\ model}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00115}00115\ os.makedirs(\textcolor{stringliteral}{'Models'},\ exist\_ok=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00116}00116\ modelPath\ =\ \textcolor{stringliteral}{'Models/qrBinaryCnn.h5'}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00117}00117\ model.save(modelPath)}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00119}00119\ \textcolor{comment}{\#\ Print\ training\ summary}}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00120}00120\ print(f\textcolor{stringliteral}{"{}\(\backslash\)n\{'='*60\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00121}00121\ print(f\textcolor{stringliteral}{"{}✓\ Training\ complete!"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00122}00122\ print(f\textcolor{stringliteral}{"{}✓\ Model\ saved:\ \{modelPath\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00123}00123\ print(f\textcolor{stringliteral}{"{}✓\ Final\ validation\ accuracy:\ \{history.history['val\_accuracy'][-\/1]:.3f\}"{}})}
+\DoxyCodeLine{\Hypertarget{train_binary_c_n_n_8py_source_l00124}00124\ print(f\textcolor{stringliteral}{"{}\{'='*60\}\(\backslash\)n"{}})}
+
+\end{DoxyCode}

@@ -1,0 +1,729 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{anyt/global//global/global/global}
+  \entry{Arduino:2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=A}{%
+         family={{Arduino Team}},
+         familyi={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{A1}
+    \strng{fullhash}{A1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{{Ard}24}
+    \field{sortinit}{A}
+    \field{sortinithash}{A}
+    \field{howpublished}{\url{https://docs.arduino.cc/hardware/portenta-h7}}
+    \field{note}{Official Arduino documentation for Portenta H7 board covering
+  dual-core ARM processors, memory specifications, and peripherals.}
+    \field{title}{Arduino Portenta H7 - High-performance board for AI at the
+  edge}
+    \field{year}{2024}
+  \endentry
+
+  \entry{Banbury:2021}{article}{}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{10}{}{%
+      {{hash=BCR}{%
+         family={Banbury},
+         familyi={B\bibinitperiod},
+         given={Colby\bibnamedelima R.},
+         giveni={C\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+      {{hash=RVJ}{%
+         family={Reddi},
+         familyi={R\bibinitperiod},
+         given={Vijay\bibnamedelima Janapa},
+         giveni={V\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+      {{hash=TP}{%
+         family={Torelli},
+         familyi={T\bibinitperiod},
+         given={Peter},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=HJ}{%
+         family={Holleman},
+         familyi={H\bibinitperiod},
+         given={Jeremy},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=JN}{%
+         family={Jeffries},
+         familyi={J\bibinitperiod},
+         given={Nat},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=KC}{%
+         family={Kiraly},
+         familyi={K\bibinitperiod},
+         given={Csaba},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=MP}{%
+         family={Montino},
+         familyi={M\bibinitperiod},
+         given={Pietro},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=KD}{%
+         family={Kanter},
+         familyi={K\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=AS}{%
+         family={Ahmed},
+         familyi={A\bibinitperiod},
+         given={Sebastian},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=PD}{%
+         family={Pau},
+         familyi={P\bibinitperiod},
+         given={Danilo},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BCR+1}
+    \strng{fullhash}{BCRRVJTPHJJNKCMPKDASPD+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Ban+21}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{note}{Benchmarking framework for ML on embedded devices. Provides
+  context for evaluating ML performance on microcontrollers.}
+    \field{title}{MLPerf Tiny Benchmark}
+    \field{journaltitle}{arXiv preprint arXiv:2106.07597}
+    \field{year}{2021}
+  \endentry
+
+  \entry{Beer:quirc}{software}{}{}
+    \name{author}{1}{}{%
+      {{hash=BD}{%
+         family={Beer},
+         familyi={B\bibinitperiod},
+         given={Daniel},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BD1}
+    \strng{fullhash}{BD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Bee}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{note}{Lightweight QR code decoding library designed for embedded
+  systems}
+    \field{title}{quirc: QR decoder library}
+    \verb{url}
+    \verb https://github.com/dlbeer/quirc
+    \endverb
+    \field{urlday}{11}
+    \field{urlmonth}{01}
+    \field{urlyear}{2025}
+  \endentry
+
+  \entry{Belussi:2011}{inproceedings}{}{}
+    \name{author}{2}{}{%
+      {{hash=BLFF}{%
+         family={Belussi},
+         familyi={B\bibinitperiod},
+         given={Luiz Fernando\bibnamedelima Faina},
+         giveni={L\bibinitperiod\bibinitdelim F\bibinitperiod\bibinitdelim
+  F\bibinitperiod},
+      }}%
+      {{hash=HNST}{%
+         family={Hirata},
+         familyi={H\bibinitperiod},
+         given={Nina Sumiko\bibnamedelima Tomita},
+         giveni={N\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim
+  T\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {IEEE}%
+    }
+    \strng{namehash}{BLFFHNST1}
+    \strng{fullhash}{BLFFHNST1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{BH11}
+    \field{sortinit}{B}
+    \field{sortinithash}{B}
+    \field{booktitle}{2011 24th SIBGRAPI Conference on Graphics, Patterns and
+  Images}
+    \field{note}{Discusses efficient QR code detection algorithms and
+  computational challenges.}
+    \field{pages}{281\bibrangedash 288}
+    \field{title}{Fast QR Code Detection in Arbitrarily Acquired Images}
+    \field{year}{2011}
+  \endentry
+
+  \entry{Goodfellow:2016}{book}{}{}
+    \name{author}{3}{}{%
+      {{hash=GI}{%
+         family={Goodfellow},
+         familyi={G\bibinitperiod},
+         given={Ian},
+         giveni={I\bibinitperiod},
+      }}%
+      {{hash=BY}{%
+         family={Bengio},
+         familyi={B\bibinitperiod},
+         given={Yoshua},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=CA}{%
+         family={Courville},
+         familyi={C\bibinitperiod},
+         given={Aaron},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {MIT Press}%
+    }
+    \strng{namehash}{GIBYCA1}
+    \strng{fullhash}{GIBYCA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{GBC16}
+    \field{sortinit}{G}
+    \field{sortinithash}{G}
+    \field{note}{Comprehensive textbook on deep learning fundamentals. Chapter
+  9 covers CNNs in detail.}
+    \field{title}{Deep Learning}
+    \field{year}{2016}
+  \endentry
+
+  \entry{ISO:2015}{report}{}{}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Iso}
+    \field{sortinit}{I}
+    \field{sortinithash}{I}
+    \field{note}{Official international standard defining QR code structure,
+  versions (1-40), error correction levels (L/M/Q/H), and encoding
+  specifications.}
+    \field{title}{Information technology — Automatic identification and data
+  capture techniques — QR Code bar code symbology specification}
+    \list{institution}{1}{%
+      {International Organization for Standardization}%
+    }
+    \field{type}{Standard}
+    \field{year}{2015}
+  \endentry
+
+  \entry{Jacob:2018}{inproceedings}{}{}
+    \name{author}{8}{}{%
+      {{hash=JB}{%
+         family={Jacob},
+         familyi={J\bibinitperiod},
+         given={Benoit},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=KS}{%
+         family={Kligys},
+         familyi={K\bibinitperiod},
+         given={Skirmantas},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=CB}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Bo},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=ZM}{%
+         family={Zhu},
+         familyi={Z\bibinitperiod},
+         given={Menglong},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=TM}{%
+         family={Tang},
+         familyi={T\bibinitperiod},
+         given={Matthew},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=HA}{%
+         family={Howard},
+         familyi={H\bibinitperiod},
+         given={Andrew},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=AH}{%
+         family={Adam},
+         familyi={A\bibinitperiod},
+         given={Hartwig},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=KD}{%
+         family={Kalenichenko},
+         familyi={K\bibinitperiod},
+         given={Dmitry},
+         giveni={D\bibinitperiod},
+      }}%
+    }
+    \list{organization}{1}{%
+      {IEEE}%
+    }
+    \strng{namehash}{JB+1}
+    \strng{fullhash}{JBKSCBZMTMHAAHKD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{Jac+18}
+    \field{sortinit}{J}
+    \field{sortinithash}{J}
+    \field{booktitle}{2018 IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition}
+    \field{note}{Explains INT8 quantization used by TensorFlow Lite. Describes
+  how floating-point models convert to integer arithmetic for faster inference
+  on embedded devices.}
+    \field{pages}{2704\bibrangedash 2713}
+    \field{title}{Quantization and Training of Neural Networks for Efficient
+  Integer-Arithmetic-Only Inference}
+    \field{year}{2018}
+  \endentry
+
+  \entry{Keras:2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=K}{%
+         family={{Keras Team}},
+         familyi={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{K1}
+    \strng{fullhash}{K1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{{Ker}24}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{howpublished}{\url{https://keras.io/}}
+    \field{note}{Official Keras documentation for building and training neural
+  networks. User-friendly API used for CNN development.}
+    \field{title}{Keras Documentation - Deep Learning for Humans}
+    \field{year}{2024}
+  \endentry
+
+  \entry{CS231n:2024}{misc}{}{}
+    \name{author}{2}{}{%
+      {{hash=KA}{%
+         family={Karpathy},
+         familyi={K\bibinitperiod},
+         given={Andrej},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=FFL}{%
+         family={Fei-Fei},
+         familyi={F\bibinithyphendelim F\bibinitperiod},
+         given={Li},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KAFFL1}
+    \strng{fullhash}{KAFFL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{KFF24}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{howpublished}{\url{http://cs231n.stanford.edu/}}
+    \field{note}{Stanford University course on CNNs with lecture notes and
+  tutorials. Provides beginner-friendly explanations of convolution operations
+  and how CNNs extract hierarchical features.}
+    \field{title}{CS231n: Convolutional Neural Networks for Visual Recognition}
+    \field{year}{2024}
+  \endentry
+
+  \entry{Krizhevsky:2012}{inproceedings}{}{}
+    \name{author}{3}{}{%
+      {{hash=KA}{%
+         family={Krizhevsky},
+         familyi={K\bibinitperiod},
+         given={Alex},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=SI}{%
+         family={Sutskever},
+         familyi={S\bibinitperiod},
+         given={Ilya},
+         giveni={I\bibinitperiod},
+      }}%
+      {{hash=HGE}{%
+         family={Hinton},
+         familyi={H\bibinitperiod},
+         given={Geoffrey\bibnamedelima E.},
+         giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KASIHGE1}
+    \strng{fullhash}{KASIHGE1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{KSH12}
+    \field{sortinit}{K}
+    \field{sortinithash}{K}
+    \field{booktitle}{Advances in Neural Information Processing Systems 25
+  (NIPS 2012)}
+    \field{note}{The famous AlexNet paper that demonstrated CNNs' effectiveness
+  for image classification.}
+    \field{pages}{1097\bibrangedash 1105}
+    \field{title}{ImageNet Classification with Deep Convolutional Neural
+  Networks}
+    \field{year}{2012}
+  \endentry
+
+  \entry{LeCun:2015}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=LY}{%
+         family={LeCun},
+         familyi={L\bibinitperiod},
+         given={Yann},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=BY}{%
+         family={Bengio},
+         familyi={B\bibinitperiod},
+         given={Yoshua},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=HG}{%
+         family={Hinton},
+         familyi={H\bibinitperiod},
+         given={Geoffrey},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Nature Publishing Group}%
+    }
+    \strng{namehash}{LYBYHG1}
+    \strng{fullhash}{LYBYHG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{LBH15}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{note}{Highly cited and accessible review of deep learning
+  fundamentals including CNNs. Explains how CNNs differ from traditional neural
+  networks.}
+    \field{number}{7553}
+    \field{pages}{436\bibrangedash 444}
+    \field{title}{Deep learning}
+    \field{volume}{521}
+    \field{journaltitle}{Nature}
+    \field{year}{2015}
+  \endentry
+
+  \entry{Lai:2018}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=LL}{%
+         family={Lai},
+         familyi={L\bibinitperiod},
+         given={Liangzhen},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=SN}{%
+         family={Suda},
+         familyi={S\bibinitperiod},
+         given={Naveen},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=CV}{%
+         family={Chandra},
+         familyi={C\bibinitperiod},
+         given={Vikas},
+         giveni={V\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LLSNCV1}
+    \strng{fullhash}{LLSNCV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{LSC18}
+    \field{sortinit}{L}
+    \field{sortinithash}{L}
+    \field{note}{Describes neural network optimizations for ARM Cortex-M
+  microcontrollers. Explains memory constraints and optimization strategies for
+  embedded inference.}
+    \field{title}{CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M
+  CPUs}
+    \field{journaltitle}{arXiv preprint arXiv:1801.06601}
+    \field{year}{2018}
+  \endentry
+
+  \entry{MicroPython:2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=M}{%
+         family={{MicroPython Development Team}},
+         familyi={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{M1}
+    \strng{fullhash}{M1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{{Mic}24}
+    \field{sortinit}{M}
+    \field{sortinithash}{M}
+    \field{howpublished}{\url{https://docs.micropython.org/}}
+    \field{note}{Official MicroPython documentation explaining Python
+  implementation for microcontrollers and memory management.}
+    \field{title}{MicroPython Documentation}
+    \field{year}{2024}
+  \endentry
+
+  \entry{OShea:2015}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=OK}{%
+         family={O'Shea},
+         familyi={O\bibinitperiod},
+         given={Keiron},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=NR}{%
+         family={Nash},
+         familyi={N\bibinitperiod},
+         given={Ryan},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{OKNR1}
+    \strng{fullhash}{OKNR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{ON15}
+    \field{sortinit}{O}
+    \field{sortinithash}{O}
+    \field{note}{Accessible introduction to CNN architecture explaining
+  convolutional layers, pooling, and fully connected layers.}
+    \field{title}{An Introduction to Convolutional Neural Networks}
+    \field{journaltitle}{arXiv preprint arXiv:1511.08458}
+    \field{year}{2015}
+  \endentry
+
+  \entry{OpenMV:QRRelease2016}{online}{}{}
+    \name{author}{1}{}{%
+      {{hash=O}{%
+         family={{OpenMV LLC}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{O2}
+    \strng{fullhash}{O2}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{{Ope}16}
+    \field{sortinit}{O}
+    \field{sortinithash}{O}
+    \field{note}{Firmware announcement integrating quirc QR code library}
+    \field{title}{QR Code Detection w/ your OpenMV Cam}
+    \verb{url}
+    \verb https://openmv.io/blogs/news/qr-code-detection-with-your-openmv-cam
+    \endverb
+    \field{year}{2016}
+    \field{urlday}{11}
+    \field{urlmonth}{01}
+    \field{urlyear}{2025}
+  \endentry
+
+  \entry{OpenCV:2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=O}{%
+         family={{OpenCV Team}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{O1}
+    \strng{fullhash}{O1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{{Ope}24}
+    \field{extraalpha}{1}
+    \field{sortinit}{O}
+    \field{sortinithash}{O}
+    \field{howpublished}{\url{https://opencv.org/}}
+    \field{note}{Comprehensive computer vision library including
+  QRCodeDetector. Industry-standard baseline for computer vision performance
+  comparisons.}
+    \field{title}{OpenCV: Open Source Computer Vision Library}
+    \field{year}{2024}
+  \endentry
+
+  \entry{OpenMV:2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=O}{%
+         family={{OpenMV Team}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{O3}
+    \strng{fullhash}{O3}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{{Ope}24}
+    \field{extraalpha}{2}
+    \field{sortinit}{O}
+    \field{sortinithash}{O}
+    \field{howpublished}{\url{https://docs.openmv.io/}}
+    \field{note}{Official documentation for OpenMV embedded vision platform
+  covering Portenta H7 hardware specifications, camera modules, and machine
+  learning capabilities.}
+    \field{title}{OpenMV Documentation - Machine Vision with MicroPython}
+    \field{year}{2024}
+  \endentry
+
+  \entry{Pyzbar:2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=P}{%
+         family={{PyZbar Contributors}},
+         familyi={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{P1}
+    \strng{fullhash}{P1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{{PyZ}24}
+    \field{sortinit}{P}
+    \field{sortinithash}{P}
+    \field{howpublished}{\url{https://github.com/NaturalHistoryMuseum/pyzbar}}
+    \field{note}{Python wrapper for zbar barcode library. One of the desktop
+  libraries used for benchmark comparison.}
+    \field{title}{pyzbar - Read one-dimensional barcodes and QR codes from
+  Python}
+    \field{year}{2024}
+  \endentry
+
+  \entry{QReader:2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=Q}{%
+         family={{QReader Contributors}},
+         familyi={Q\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{Q1}
+    \strng{fullhash}{Q1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{{QRe}24}
+    \field{sortinit}{Q}
+    \field{sortinithash}{Q}
+    \field{howpublished}{\url{https://github.com/Eric-Canas/qreader}}
+    \field{note}{Modern Python QR reading library with ML-based detection. Used
+  as benchmark comparison.}
+    \field{title}{QReader - Robust and Straight-Forward Solution for Reading QR
+  Codes}
+    \field{year}{2024}
+  \endentry
+
+  \entry{Szentandrasi:2015}{article}{}{}
+    \name{author}{3}{}{%
+      {{hash=SI}{%
+         family={Szentandrási},
+         familyi={S\bibinitperiod},
+         given={István},
+         giveni={I\bibinitperiod},
+      }}%
+      {{hash=HA}{%
+         family={Herout},
+         familyi={H\bibinitperiod},
+         given={Adam},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=DM}{%
+         family={Dubská},
+         familyi={D\bibinitperiod},
+         given={Markéta},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer}%
+    }
+    \strng{namehash}{SIHADM1}
+    \strng{fullhash}{SIHADM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{SHD15}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{note}{Presents optimized algorithms for QR detection explaining
+  computational bottlenecks.}
+    \field{number}{4}
+    \field{pages}{329\bibrangedash 349}
+    \field{title}{Fast Detection and Recognition of QR Codes in High-Resolution
+  Images}
+    \field{volume}{18}
+    \field{journaltitle}{International Journal on Document Analysis and
+  Recognition (IJDAR)}
+    \field{year}{2015}
+  \endentry
+
+  \entry{Supabase:2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=S}{%
+         family={{Supabase Team}},
+         familyi={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{S1}
+    \strng{fullhash}{S1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{{Sup}24}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{howpublished}{\url{https://supabase.com/docs}}
+    \field{note}{Documentation for Supabase cloud database platform. Used for
+  performance data collection and storage.}
+    \field{title}{Supabase Documentation - Database and REST API}
+    \field{year}{2024}
+  \endentry
+
+  \entry{TFLite:2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=T}{%
+         family={{TensorFlow Team}},
+         familyi={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{T1}
+    \strng{fullhash}{T1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{labelalpha}{{Ten}24}
+    \field{sortinit}{T}
+    \field{sortinithash}{T}
+  \field{howpublished}{\url{https://www.tensorflow.org/lite/performance/model_optimization}}
+    \field{note}{Official TensorFlow Lite documentation covering INT8
+  quantization, post-training quantization, and model conversion for embedded
+  devices.}
+    \field{title}{TensorFlow Lite Documentation - Model Optimization}
+    \field{year}{2024}
+  \endentry
+\enddatalist
+\endinput

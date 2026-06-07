@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['img_0',['img',['../namespacetest_h5file.html#abc1cf08251aa1c2096034b93fba15f1e',1,'testH5file.img'],['../namespacetest_t_flite_file.html#a32da73f37b83a859f3b177239606b224',1,'testTFliteFile.img'],['../namespacemain.html#ac42fa4e2ae668390fb9733572e6f45ad',1,'main.img']]],
+  ['imgarray_1',['imgArray',['../namespacetest_h5file.html#aaf615cad65cbc6da360e361fbc503cb0',1,'testH5file.imgArray'],['../namespacetest_t_flite_file.html#ac79a89c52ccbcb9cfd5ab733898c0353',1,'testTFliteFile.imgArray']]],
+  ['imgsize_2',['imgSize',['../namespacetrain_binary_c_n_n.html#a7065c84e4407df11f14579197cc52947',1,'trainBinaryCNN']]],
+  ['imports_20even_20from_20correct_20directory_3',['Tests fail on imports even from correct directory',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md139',1,'']]],
+  ['improvement_4',['Continuous Improvement',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md145',1,'']]],
+  ['in_20supabase_5',['📊 Analyzing Results in Supabase',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md41',1,'']]],
+  ['indicators_6',['🎨 LED Status Indicators',['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md72',1,'']]],
+  ['inference_5finput_5ftype_7',['inference_input_type',['../namespaceconvert_to_t_flite.html#a65ade7fab779a0001246606634c6e278',1,'convertToTFlite']]],
+  ['inference_5foutput_5ftype_8',['inference_output_type',['../namespaceconvert_to_t_flite.html#a76172c112df61b8cf8a079522910b2d0',1,'convertToTFlite']]],
+  ['inputdetails_9',['inputDetails',['../namespaceconvert_to_t_flite.html#a89eafab139c118646eddb4f7c9377cfe',1,'convertToTFlite.inputDetails'],['../namespacetest_t_flite_file.html#a47c24896c1ac5f2eabd3180c496ccda8',1,'testTFliteFile.inputDetails']]],
+  ['inputfolder_10',['inputFolder',['../namespacecrop_and_convert_images.html#a44ee46fc16afc4c609f33d4cf906287d',1,'cropAndConvertImages']]],
+  ['inputscale_11',['inputScale',['../namespaceconvert_to_t_flite.html#a20b0cdea4151939323108ebba2fb94cf',1,'convertToTFlite.inputScale'],['../namespacetest_t_flite_file.html#a24bee8fae191741803f23e5f4373aef7',1,'testTFliteFile.inputScale']]],
+  ['inputzeropoint_12',['inputZeroPoint',['../namespaceconvert_to_t_flite.html#a2fedec2db17497bb732970fd1df094e4',1,'convertToTFlite.inputZeroPoint'],['../namespacetest_t_flite_file.html#acc86269b0699b87fe3b592e94666f92b',1,'testTFliteFile.inputZeroPoint']]],
+  ['install_20dependencies_13',['1. Install Dependencies',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md29',1,'']]],
+  ['install_20files_14',['2. Install Files',['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md69',1,'']]],
+  ['install_20test_20dependencies_15',['1. Install Test Dependencies',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md110',1,'']]],
+  ['integration_16',['Integration',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md51',1,'🔄 Workflow Integration'],['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md130',1,'CI/CD Integration']]],
+  ['integration_20tests_17',['Integration Tests',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md116',1,'']]],
+  ['interpretation_18',['Test Results Interpretation',['../md__testing_2_r_e_a_d_m_etesting.html#autotoc_md144',1,'']]],
+  ['interpreter_19',['interpreter',['../namespaceconvert_to_t_flite.html#a25cbf85568808dcf363bea084e1c6a73',1,'convertToTFlite.interpreter'],['../namespacetest_t_flite_file.html#ac82d67696cec622cbb55a2e661fb030e',1,'testTFliteFile.interpreter']]],
+  ['isconnected_20',['isConnected',['../classnetwork_manager_1_1_network_manager.html#a96a730d83db73921f3e5c69475a0992a',1,'networkManager::NetworkManager']]],
+  ['issues_21',['Issues',['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md43',1,'GenerateTestQRcodes.py Issues'],['../md__generate_test_q_rcodes_2_r_e_a_d_m_e___test_gen.html#autotoc_md44',1,'QRbenchmark.py Issues']]],
+  ['it_20does_22',['What It Does',['../md__project_analysis_visualizations_2_r_e_a_d_m_e.html#autotoc_md55',1,'']]],
+  ['it_20works_23',['🔧 How It Works',['../md__q_rcode_recognition_code_2_r_e_a_d_m_e___main.html#autotoc_md80',1,'']]]
+];

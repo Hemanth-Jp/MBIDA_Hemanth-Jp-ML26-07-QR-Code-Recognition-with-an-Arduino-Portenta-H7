@@ -1,0 +1,289 @@
+\chapter{SBOM List for QR-Recognition-System}
+
+\setlength{\LTcapwidth}{\textwidth}%
+\begin{longtable}{|c|p{2.7cm}|c|p{5.6cm}|p{3.9cm}|}
+	\caption{Software Components List for QR-Recognition-System}
+	\label{tab:sbom-qr-recognition} \\
+	
+	\hline
+	\textbf{S.No} & \textbf{Package / Tool} & \textbf{Version} &
+	\textbf{Purpose / Description} & \textbf{Source / Repository} \\
+	\hline
+	\endfirsthead
+	
+	\multicolumn{5}{c}{{\tablename\ \thetable{} -- continued from previous page}}\\
+	\hline
+	\textbf{S.No} & \textbf{Package / Tool} & \textbf{Version} &
+	\textbf{Purpose / Description} & \textbf{Source / Repository} \\
+	\hline
+	\endhead
+	
+	\hline
+	\multicolumn{5}{r}{{Continued on next page}}\\
+	\hline
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	
+	% ========================================
+	% DEEP LEARNING & ML FRAMEWORKS
+	% ========================================
+	
+	1 &
+	\textbf{TensorFlow} &
+	2.13.0 &
+	Deep learning framework for training and deploying binary CNN QR code classifier model. &
+	\href{https://pypi.org/project/tensorflow/}{PyPI (TensorFlow)} \\
+	\hline
+	
+	2 &
+	\textbf{TensorFlow-macOS} &
+	2.13.0 &
+	macOS-optimized TensorFlow build with Metal acceleration for Apple Silicon development. &
+	\href{https://pypi.org/project/tensorflow-macos/}{PyPI (Apple)} \\
+	\hline
+	
+	3 &
+	\textbf{TensorFlow-Estimator} &
+	2.13.0 &
+	High-level TensorFlow API for model training, evaluation, and serving. &
+	\href{https://pypi.org/project/tensorflow-estimator/}{PyPI (TensorFlow)} \\
+	\hline
+	
+	4 &
+	\textbf{Keras} &
+	2.13.x &
+	High-level neural networks API bundled with TensorFlow for CNN model architecture design. &
+	\href{https://keras.io/}{Keras.io} \\
+	\hline
+	
+	% ========================================
+	% COMPUTER VISION & IMAGE PROCESSING
+	% ========================================
+	
+	5 &
+	\textbf{OpenCV-Python} &
+	$\geq$4.5.0 &
+	Computer vision library for image processing, QR code detection (cv2.QRCodeDetector), and camera frame capture. &
+	\href{https://pypi.org/project/opencv-python/}{PyPI (OpenCV)} \\
+	\hline
+	
+	6 &
+	\textbf{Pillow (PIL)} &
+	$\geq$9.0.0 &
+	Python Imaging Library for image loading, cropping, conversion, and QR code generation with labeled overlays. &
+	\href{https://pypi.org/project/Pillow/}{PyPI (Pillow)} \\
+	\hline
+	
+	% ========================================
+	% QR CODE LIBRARIES
+	% ========================================
+	
+	7 &
+	\textbf{qrcode[pil]} &
+	$\geq$7.3.1 &
+	Pure Python QR code generator with PIL backend for creating test QR codes across versions 1-40 and all ECC levels. &
+	\href{https://pypi.org/project/qrcode/}{PyPI (qrcode)} \\
+	\hline
+	
+	8 &
+	\textbf{pyzbar} &
+	$\geq$0.1.9 &
+	Python wrapper for ZBar barcode/QR code decoder library, used for benchmark comparison against embedded OpenMV. &
+	\href{https://pypi.org/project/pyzbar/}{PyPI (pyzbar)} \\
+	\hline
+	
+	9 &
+	\textbf{qreader} &
+	$\geq$3.0.0 &
+	ML-based QR code reader using deep learning for robust detection, included in performance benchmarking suite. &
+	\href{https://pypi.org/project/qreader/}{PyPI (qreader)} \\
+	\hline
+	
+	% ========================================
+	% NUMERICAL COMPUTING
+	% ========================================
+	
+	10 &
+	\textbf{NumPy} &
+	$\geq$1.21.0 &
+	Core numerical computing library for array operations, tensor manipulation, and CNN input preprocessing. &
+	\href{https://pypi.org/project/numpy/}{PyPI (NumPy)} \\
+	\hline
+	
+	11 &
+	\textbf{pandas} &
+	Latest &
+	Data analysis and manipulation framework for processing Supabase scan performance datasets and generating statistics. &
+	\href{https://pypi.org/project/pandas/}{PyPI (Pandas)} \\
+	\hline
+	
+	% ========================================
+	% DATA VISUALIZATION
+	% ========================================
+	
+	12 &
+	\textbf{Matplotlib} &
+	Latest &
+	2D plotting library for generating performance comparison charts, heatmaps, and publication-quality visualizations. &
+	\href{https://pypi.org/project/matplotlib/}{PyPI (Matplotlib)} \\
+	\hline
+	
+	13 &
+	\textbf{seaborn} &
+	Latest &
+	Statistical data visualization library built on Matplotlib for advanced heatmaps and multi-dimensional analysis plots. &
+	\href{https://pypi.org/project/seaborn/}{PyPI (Seaborn)} \\
+	\hline
+	
+	% ========================================
+	% DATABASE & CLOUD SERVICES
+	% ========================================
+	
+	14 &
+	\textbf{supabase} &
+	Latest &
+	Python client for Supabase PostgreSQL database, used for storing and retrieving QR scan performance metrics. &
+	\href{https://pypi.org/project/supabase/}{PyPI (Supabase)} \\
+	\hline
+	
+	15 &
+	\textbf{requests} &
+	$\geq$2.28.0 &
+	HTTP library for making API calls to Supabase and handling network communications in benchmark data upload. &
+	\href{https://pypi.org/project/requests/}{PyPI (Requests)} \\
+	\hline
+	
+	% ========================================
+	% TESTING FRAMEWORKS
+	% ========================================
+	
+	16 &
+	\textbf{pytest} &
+	$\geq$7.0.0 &
+	Python testing framework for unit tests, integration tests, and automated validation of QR scanner modules. &
+	\href{https://pypi.org/project/pytest/}{PyPI (pytest)} \\
+	\hline
+	
+	17 &
+	\textbf{pytest-cov} &
+	$\geq$4.0.0 &
+	Code coverage plugin for pytest to measure test coverage and identify untested code paths. &
+	\href{https://pypi.org/project/pytest-cov/}{PyPI (pytest-dev)} \\
+	\hline
+	
+	18 &
+	\textbf{pytest-mock} &
+	$\geq$3.10.0 &
+	Mock/stub plugin for pytest to simulate hardware interfaces and external dependencies during testing. &
+	\href{https://pypi.org/project/pytest-mock/}{PyPI (pytest-dev)} \\
+	\hline
+	
+	% ========================================
+	% MICROPYTHON / EMBEDDED LIBRARIES
+	% ========================================
+	
+	19 &
+	\textbf{urequests} &
+	--- &
+	MicroPython HTTP client library for making network requests from Arduino Portenta H7 to Supabase backend. &
+	\href{https://github.com/micropython/micropython-lib}{GitHub (MicroPython)} \\
+	\hline
+	
+	20 &
+	\textbf{ujson} &
+	--- &
+	MicroPython JSON encoder/decoder for serializing QR scan data before transmission to cloud database. &
+	\href{https://github.com/micropython/micropython-lib}{GitHub (MicroPython)} \\
+	\hline
+	
+	21 &
+	\textbf{usocket} &
+	--- &
+	MicroPython socket library for low-level network communications on embedded OpenMV platform. &
+	\href{https://github.com/micropython/micropython-lib}{GitHub (MicroPython)} \\
+	\hline
+	
+	22 &
+	\textbf{network} &
+	--- &
+	MicroPython network interface module for WiFi connectivity management on Portenta H7. &
+	\href{https://docs.micropython.org/}{MicroPython Docs} \\
+	\hline
+	
+	23 &
+	\textbf{pyb} &
+	--- &
+	MicroPython hardware abstraction layer providing LED control and GPIO access on Arduino Portenta H7. &
+	\href{https://docs.micropython.org/}{MicroPython Docs} \\
+	\hline
+	
+	24 &
+	\textbf{sensor} &
+	--- &
+	OpenMV camera sensor module for Himax HM01B0 configuration, frame capture, and image preprocessing. &
+	\href{https://docs.openmv.io/}{OpenMV Documentation} \\
+	\hline
+	
+	25 &
+	\textbf{gc} &
+	--- &
+	MicroPython garbage collector module for manual memory management on resource-constrained embedded systems. &
+	Built-in (MicroPython) \\
+	\hline
+	
+	% ========================================
+	% PYTHON STANDARD LIBRARY
+	% ========================================
+	
+	26 &
+	\textbf{os / pathlib} &
+	--- &
+	File system operations, path manipulation, and directory traversal for dataset organization and model loading. &
+	Built-in (Python) \\
+	\hline
+	
+	27 &
+	\textbf{sys} &
+	--- &
+	System-specific parameters and functions for path configuration and runtime environment detection. &
+	Built-in (Python) \\
+	\hline
+	
+	28 &
+	\textbf{tempfile} &
+	--- &
+	Temporary file and directory creation for intermediate processing during model conversion and testing. &
+	Built-in (Python) \\
+	\hline
+	
+	29 &
+	\textbf{shutil} &
+	--- &
+	High-level file operations for copying, moving, and organizing training datasets and model artifacts. &
+	Built-in (Python) \\
+	\hline
+	
+	30 &
+	\textbf{glob} &
+	--- &
+	Unix-style pathname pattern matching for batch processing of image datasets. &
+	Built-in (Python) \\
+	\hline
+	
+	31 &
+	\textbf{warnings} &
+	--- &
+	Warning control for suppressing TensorFlow deprecation messages and optimizing console output. &
+	Built-in (Python) \\
+	\hline
+	
+	32 &
+	\textbf{time} &
+	--- &
+	Time access and conversions for performance benchmarking, timeout management, and lockout period implementation. &
+	Built-in (Python) \\
+	\hline
+	
+\end{longtable}

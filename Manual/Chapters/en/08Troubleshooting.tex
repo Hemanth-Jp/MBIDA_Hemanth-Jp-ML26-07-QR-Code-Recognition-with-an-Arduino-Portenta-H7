@@ -1,0 +1,416 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-18 $
+% $Pfad: GitHub/ML25-11-QR-Code-Recognition/Manual/Chapters/en/08Troubleshooting.tex $
+% $Version: 1.0 $
+%
+% $Project: CNN-Augmented QR Code Scanner $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Troubleshooting}
+
+\section{Overview}
+
+This chapter provides solutions to common problems encountered during operation of the CNN-Augmented QR Code Scanner. Problems are organized by LED indicator status and operational symptoms.
+
+\section{LED Status-Based Troubleshooting}
+
+\subsection{Purple LED at Startup (Red + Blue)}
+
+\textbf{Problem}: WiFi connection failed, device halted
+
+\subsubsection{Possible Causes and Solutions}
+
+\textbf{Incorrect WiFi Credentials}:
+\begin{enumerate}
+    \item Connect device via USB
+    \item Open config.py
+    \item Verify wifiSsid exactly matches network name (case-sensitive)
+    \item Verify wifiPassword is correct
+    \item Save file and reset device
+\end{enumerate}
+
+\textbf{Wrong Network Frequency}:
+\begin{itemize}
+    \item Verify WiFi network is 2.4 GHz (not 5 GHz)
+    \item Check router settings to confirm 2.4 GHz band is enabled
+    \item Select 2.4 GHz network if dual-band SSID is not supported
+\end{itemize}
+
+\textbf{Network Authentication Issues}:
+\begin{itemize}
+    \item Confirm network uses WPA or WPA2 (not WPA3 or enterprise)
+    \item Verify network does not require additional login (captive portal)
+    \item Check MAC address filtering is not blocking device
+\end{itemize}
+
+\textbf{Signal Strength Problems}:
+\begin{itemize}
+    \item Move device closer to WiFi access point
+    \item Remove obstacles between device and router
+    \item Verify router is functioning properly
+\end{itemize}
+
+\subsection{Yellow LED at Startup (Red + Green)}
+
+\textbf{Problem}: CNN model failed to load, device halted
+
+\subsubsection{Possible Causes and Solutions}
+
+\textbf{Missing Model File}:
+\begin{enumerate}
+    \item Connect device via USB
+    \item Check for qrClassifier.tflite in root directory
+    \item If missing, copy model file from backup
+    \item Reset device
+\end{enumerate}
+
+\textbf{Corrupted Model File}:
+\begin{enumerate}
+    \item Delete existing qrClassifier.tflite
+    \item Copy known-good model file from backup
+    \item Verify file size is approximately 600-700 KB
+    \item Reset device
+\end{enumerate}
+
+\textbf{Firmware Incompatibility}:
+\begin{itemize}
+    \item Verify OpenMV firmware is v4.7.0 or newer
+    \item Update firmware via OpenMV IDE if necessary
+    \item Reload application files after firmware update
+\end{itemize}
+
+\textbf{Workaround - Disable CNN}:
+\begin{enumerate}
+    \item Edit config.py
+    \item Set cnnEnabled = False
+    \item Save and reset device
+    \item Device will operate without CNN pre-filtering
+\end{enumerate}
+
+\subsection{Red Blinking LED During Operation}
+
+\textbf{Problem}: Upload failed or QR decode error
+
+\subsubsection{Upload Failure Solutions}
+
+\textbf{WiFi Connection Lost}:
+\begin{itemize}
+    \item Check WiFi router is operational
+    \item Verify network did not disconnect
+    \item Move device closer to access point
+    \item Reset device to re-establish connection
+\end{itemize}
+
+\textbf{Internet Connectivity Issues}:
+\begin{itemize}
+    \item Verify WiFi network has active internet connection
+    \item Test internet on another device
+    \item Check firewall is not blocking HTTPS (port 443)
+    \item Contact network administrator if corporate network
+\end{itemize}
+
+\textbf{Database Service Issues}:
+\begin{itemize}
+    \item Verify Supabase service status at status.supabase.com
+    \item Check database credentials have not changed
+    \item Confirm database table "qrscans" exists
+    \item Wait and retry if temporary service interruption
+\end{itemize}
+
+\subsubsection{QR Decode Error Solutions}
+
+\textbf{QR Code Quality Issues}:
+\begin{itemize}
+    \item Use printed QR codes (not screens if possible)
+    \item Ensure QR code is not damaged or wrinkled
+    \item Verify quiet zone (white border) is intact
+    \item Try a different QR code to isolate issue
+\end{itemize}
+
+\section{Detection Problems}
+
+\subsection{QR Codes Not Detected}
+
+\textbf{Problem}: LED stays green, QR codes not recognized
+
+\subsubsection{Camera Positioning Issues}
+
+\begin{itemize}
+    \item \textbf{Distance}: Adjust to 15-25 cm from QR code
+    \item \textbf{Angle}: Keep camera parallel to QR code surface
+    \item \textbf{Centering}: Position QR code in center of field of view
+    \item \textbf{Stability}: Minimize camera shake and motion blur
+\end{itemize}
+
+\subsubsection{Lighting Problems}
+
+\begin{itemize}
+    \item \textbf{Insufficient Light}: Increase ambient lighting
+    \item \textbf{Glare}: Avoid direct light sources reflecting off QR code
+    \item \textbf{Shadows}: Ensure even lighting across QR code
+    \item \textbf{Contrast}: Use high-contrast backgrounds (dark QR on white)
+\end{itemize}
+
+\subsubsection{QR Code Version Issues}
+
+\begin{itemize}
+    \item \textbf{Large Versions}: QR version 8+ may not be detected reliably
+    \item \textbf{Solution}: Use QR versions 1-7 for reliable detection
+    \item \textbf{Testing}: Generate test QR codes with specific versions
+    \item \textbf{Size}: Physically larger QR codes improve detection
+\end{itemize}
+
+\subsubsection{CNN Threshold Too High}
+
+\begin{enumerate}
+    \item Edit config.py
+    \item Reduce cnnThreshold (try 0.85 or 0.80)
+    \item Save and reset device
+    \item Test detection again
+    \item If still failing, set cnnEnabled = False to bypass CNN
+\end{enumerate}
+
+\subsection{False Detections}
+
+\textbf{Problem}: Device attempts to decode when no QR code is present
+
+\subsubsection{Solutions}
+
+\textbf{Increase CNN Threshold}:
+\begin{enumerate}
+    \item Edit config.py
+    \item Increase cnnThreshold (try 0.95)
+    \item Save and reset device
+    \item Monitor for reduced false positives
+\end{enumerate}
+
+\textbf{Environmental Factors}:
+\begin{itemize}
+    \item Remove patterned objects from camera view
+    \item Avoid high-contrast geometric patterns
+    \item Clear area around device during operation
+\end{itemize}
+
+\subsection{Intermittent Detection}
+
+\textbf{Problem}: Same QR code sometimes detected, sometimes not
+
+\subsubsection{Possible Causes and Solutions}
+
+\begin{itemize}
+    \item \textbf{Lighting Variations}: Ensure consistent lighting
+    \item \textbf{Distance Changes}: Maintain steady distance during detection
+    \item \textbf{Motion Blur}: Hold device and QR code stable
+    \item \textbf{Print Quality}: Replace low-quality printed QR codes
+    \item \textbf{Camera Focus}: Ensure camera lens is clean
+\end{itemize}
+
+\section{Performance Issues}
+
+\subsection{Slow Frame Rate}
+
+\textbf{Problem}: Device processes frames very slowly
+
+\subsubsection{Diagnosis}
+
+Connect via USB serial console (115200 baud) and observe FPS values:
+\begin{itemize}
+    \item \textbf{5-10 FPS}: Normal for CNN-enabled mode
+    \item \textbf{30-60 FPS}: Normal for CNN-disabled mode
+    \item \textbf{Below 5 FPS}: Performance issue present
+\end{itemize}
+
+\subsubsection{Solutions}
+
+\begin{itemize}
+    \item \textbf{Disable CNN}: Set cnnEnabled = False for faster processing
+    \item \textbf{Reset Device}: Power cycle may resolve temporary slowdown
+    \item \textbf{Check Model}: Verify qrClassifier.tflite is not corrupted
+    \item \textbf{Firmware}: Confirm OpenMV firmware v4.7.0 is installed
+\end{itemize}
+
+\subsection{Long Processing Times}
+
+\textbf{Problem}: Detection takes longer than specified times
+
+\subsubsection{Expected Times}
+
+\begin{itemize}
+    \item CNN inference: ~137 ms
+    \item QR decode: ~40 ms
+    \item Total (CNN mode): ~177 ms per frame
+\end{itemize}
+
+\subsubsection{If Times Exceed These Values}
+
+\begin{itemize}
+    \item Check serial console for actual timing values
+    \item Verify no background processes are running
+    \item Ensure device is not thermally throttling (overheating)
+    \item Reset device and re-test
+\end{itemize}
+
+\section{Database Issues}
+
+\subsection{No Data in Database}
+
+\textbf{Problem}: Scans appear successful but no database entries
+
+\subsubsection{Verification Steps}
+
+\begin{enumerate}
+    \item Verify LED shows white then cyan (indicates upload attempt)
+    \item Check for red blinking (upload failure indicator)
+    \item Login to Supabase and check qrscans table
+    \item Verify table exists and has correct schema
+\item Verify database credentials in config.py (supabaseUrl, supabaseKey, tableName)
+
+\end{enumerate}
+
+\subsection{Duplicate Entries}
+
+\textbf{Problem}: Same QR code appears multiple times in database
+
+\subsubsection{Causes and Solutions}
+
+\begin{itemize}
+    \item \textbf{Lockout Too Short}: Increase lockoutPeriodMs in config.py
+    \item \textbf{QR Not Removed}: Remove QR code during cyan LED lockout
+    \item \textbf{Multiple Scans}: Intentional rescans create duplicates (expected)
+\end{itemize}
+
+\section{Hardware Issues}
+
+\subsection{Device Does Not Power On}
+
+\subsubsection{Troubleshooting Steps}
+
+\begin{enumerate}
+    \item \textbf{Check Power Source}: Verify power adapter is plugged in
+    \item \textbf{Test Cable}: Try different USB-C cable
+    \item \textbf{Test Adapter}: Try different 5V power adapter
+    \item \textbf{Check LED}: Verify LED is connected and visible
+    \item \textbf{Inspect Board}: Look for visible damage on Portenta H7
+\end{enumerate}
+
+\subsection{LED Not Working}
+
+\subsubsection{Troubleshooting Steps}
+
+\begin{enumerate}
+    \item Verify LED is properly connected to pins 1, 2, 3
+    \item Check LED polarity (common cathode vs. anode)
+    \item Test LED with multimeter or separate circuit
+    \item Verify ledRedPin, ledGreenPin, ledBluePin in config.py
+    \item Replace LED if defective
+\end{enumerate}
+
+\subsection{Camera Not Functioning}
+
+\subsubsection{Symptoms}
+
+\begin{itemize}
+    \item Device powers on (LED lights) but never detects QR codes
+    \item Serial console shows camera initialization errors
+\end{itemize}
+
+\subsubsection{Solutions}
+
+\begin{enumerate}
+    \item Verify camera module is properly connected
+    \item Check camera cable for damage
+    \item Inspect camera lens for obstructions or damage
+    \item Test with known-good camera module
+    \item Contact support if hardware failure suspected
+\end{enumerate}
+
+\section{Configuration Problems}
+
+\subsection{Configuration Changes Not Applied}
+
+\textbf{Problem}: Edited config.py but changes have no effect
+
+\subsubsection{Solutions}
+
+\begin{enumerate}
+    \item Verify config.py was saved after editing
+    \item Ensure file was properly ejected from USB
+    \item Reset device (power cycle or reset button)
+    \item Check for syntax errors in config.py
+    \item Verify correct parameter names (case-sensitive)
+\end{enumerate}
+
+\subsection{Config File Corrupted}
+
+\textbf{Problem}: config.py unreadable or device fails to boot
+
+\subsubsection{Recovery}
+
+\begin{enumerate}
+    \item Connect via USB
+    \item Delete corrupted config.py
+    \item Copy backup config.py to device
+    \item Edit credentials for current environment
+    \item Reset device
+\end{enumerate}
+
+\section{Advanced Diagnostics}
+
+\subsection{Serial Console Debugging}
+
+To access detailed diagnostic information:
+
+\begin{enumerate}
+    \item Connect device via USB
+    \item Open serial terminal (PuTTY, screen, minicom, etc.)
+    \item Settings: 115200 baud, 8N1
+    \item Reset device to see boot messages
+    \item Observe runtime status messages
+\end{enumerate}
+
+\subsubsection{Key Diagnostic Messages}
+
+\begin{itemize}
+    \item "Camera initialized" - Camera startup successful
+    \item "CNN model loaded" - Model loaded successfully
+    \item "WiFi OK! IP: x.x.x.x" - WiFi connected
+    \item "CNN confidence: 0.xxx" - CNN detection values
+    \item "QR Found: xxx" - QR code detected
+    \item "Upload Success!" - Database upload completed
+\end{itemize}
+
+\subsection{Component Isolation Testing}
+
+To identify failing components:
+
+\begin{enumerate}
+    \item \textbf{Test Without CNN}: Set cnnEnabled = False
+    \item \textbf{Test Without Upload}: Comment out upload code
+    \item \textbf{Test Camera Only}: Use OpenMV IDE camera viewer
+    \item \textbf{Test LED Only}: Modify code to cycle through colors
+    \item \textbf{Test WiFi Only}: Simple connection test script
+\end{enumerate}
+
+\section{When to Contact Support}
+
+Contact technical support if:
+
+\begin{itemize}
+    \item Hardware damage is suspected
+    \item Firmware update fails repeatedly
+    \item Device exhibits undefined LED patterns
+    \item Problems persist after following all troubleshooting steps
+    \item Serial console shows unexpected error messages
+\end{itemize}
+
+Include the following information when contacting support:
+\begin{itemize}
+    \item LED status/color observed
+    \item Serial console output
+    \item Configuration file (config.py)
+    \item OpenMV firmware version
+    \item Steps already attempted
+\end{itemize}

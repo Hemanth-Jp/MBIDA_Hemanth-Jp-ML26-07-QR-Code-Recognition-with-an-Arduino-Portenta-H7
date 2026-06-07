@@ -1,0 +1,27 @@
+\acswitchoff 
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Labled Product}}{1}{figure.1.1}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces System Architecture Overview}}{2}{figure.1.2}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces LED Status Indication System}}{4}{figure.1.3}%
+\contentsline {figure}{\numberline {1.4}{\ignorespaces Detection Pipeline Workflow}}{6}{figure.1.4}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces WiFi Configuration Procedure}}{10}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Device Startup Sequence}}{13}{figure.2.2}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces First Power-On Sequence}}{18}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces QR Code Scanning Workflow}}{20}{figure.3.2}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces LED Hardware Connection Diagram}}{28}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Operational LED State Transitions}}{29}{figure.4.2}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Error LED State Indicators}}{30}{figure.4.3}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Complete LED State Machine Diagram}}{31}{figure.4.4}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces CNN Pre-filtering Pipeline}}{36}{figure.5.1}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces QR Code Decoding Stages}}{38}{figure.5.2}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Lockout Period Timing Diagram}}{40}{figure.5.3}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

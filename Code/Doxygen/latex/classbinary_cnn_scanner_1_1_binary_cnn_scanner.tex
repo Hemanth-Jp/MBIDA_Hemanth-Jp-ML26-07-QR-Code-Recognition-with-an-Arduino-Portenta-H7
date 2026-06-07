@@ -1,0 +1,304 @@
+\doxysection{binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner Class Reference}
+\hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner}{}\label{classbinary_cnn_scanner_1_1_binary_cnn_scanner}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a66354644c906fcd98083437da42c102a}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, led\+\_\+controller=None)
+\item 
+\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aba1758d57996578ef8128119601026af}{setup\+Camera}} (self)
+\item 
+\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a05d2cd387ed5f5b790defc59d244cb72}{capture\+Image}} (self)
+\item 
+\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30c619f895eddbba86570d71a095085e}{detect\+Qr}} (self, img)
+\item 
+\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a3e794aec0c1ea2d46fe149c8b1ffa9d9}{get\+Fps}} (self)
+\item 
+\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a69fbbdcfbe6e7935ec13824a33f0d52c}{draw\+Qr\+Visual}} (self, img, code)
+\item 
+\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aa985babaeced9079370eca9fe3f3480a}{prepare\+Scan\+Data}} (self, code, camera\+Ip)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a4231d662dd793cf226f049073611eb3e}{clock}} = time.\+clock()
+\item 
+bool \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a7f4598745965c44864eeb000346053a1}{use\+\_\+cnn}} = cnn\+Enabled
+\item 
+\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_ab1e601722da7e1044d1d58aa1bdc24f3}{net}} = None
+\item 
+str \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30ff6703fb15b5a8c389c455ad141b72}{model\+\_\+path}} = "{}qr\+Classifier.\+tflite"{}
+\item 
+int \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a2ddd5c4f0cc845fb14e332bda3c54663}{last\+\_\+detection\+\_\+time\+\_\+ms}} = 0
+\item 
+int \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a9717765c51ce36d4abe24364604aca29}{last\+\_\+decoding\+\_\+time\+\_\+ms}} = 0
+\item 
+\mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a21618c88ac20bd98fb450fbd0b9792fe}{cnn\+\_\+threshold}} = cnn\+Threshold
+\item 
+int \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aeb3b3195f01ff7578df40d024bfa7238}{cnn\+\_\+checks}} = 0
+\item 
+int \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a8930bd8056708e227090214ed4bc6bf6}{cnn\+\_\+positives}} = 0
+\item 
+int \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a1162fe93d05babda5270c04f25559b89}{decode\+\_\+attempts}} = 0
+\item 
+int \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_af10c02b37d72749c516dce1715e2a5b5}{successful\+\_\+decodes}} = 0
+\item 
+tuple \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a063567aea0158ed36ea4f889d5e79593}{net}} = (320 -\/ 96) // 2
+\item 
+int \mbox{\hyperlink{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aed663f60955fefeb838d82f757afd0db}{cnn\+\_\+threshold}} = 0\+:
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief QR code scanner with optional CNN pre-filtering
+@details Manages camera initialization, CNN model loading, and QR code detection
+         with performance metrics tracking
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00028}{28}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a66354644c906fcd98083437da42c102a}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a66354644c906fcd98083437da42c102a} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{led\+\_\+controller}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Initialize the binary CNN scanner
+@details Sets up camera, loads CNN model if enabled, and initializes
+         performance tracking variables. Halts system if CNN is required but fails to load.
+@param led_controller Optional LED controller for error indication
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00035}{35}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a05d2cd387ed5f5b790defc59d244cb72}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!captureImage@{captureImage}}
+\index{captureImage@{captureImage}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{captureImage()}{captureImage()}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a05d2cd387ed5f5b790defc59d244cb72} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+capture\+Image (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Capture an image from the camera
+@details Takes a snapshot and applies lens correction
+@return Captured and corrected image object
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00109}{109}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30c619f895eddbba86570d71a095085e}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!detectQr@{detectQr}}
+\index{detectQr@{detectQr}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{detectQr()}{detectQr()}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30c619f895eddbba86570d71a095085e} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+detect\+Qr (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{img}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Detect QR code in image with optional CNN pre-filtering
+@details If CNN is enabled, first checks if image likely contains a QR code
+         before attempting expensive QR decoding. Tracks timing metrics.
+@param img Image object to scan for QR codes
+@return QR code object if found, None otherwise
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00121}{121}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a69fbbdcfbe6e7935ec13824a33f0d52c}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!drawQrVisual@{drawQrVisual}}
+\index{drawQrVisual@{drawQrVisual}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{drawQrVisual()}{drawQrVisual()}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a69fbbdcfbe6e7935ec13824a33f0d52c} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+draw\+Qr\+Visual (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{img}{, }\item[{}]{code}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Draw visual indicator on detected QR code
+@param img Image object to draw on
+@param code QR code object containing rectangle coordinates
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00194}{194}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a3e794aec0c1ea2d46fe149c8b1ffa9d9}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!getFps@{getFps}}
+\index{getFps@{getFps}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{getFps()}{getFps()}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a3e794aec0c1ea2d46fe149c8b1ffa9d9} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+get\+Fps (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Get current frames per second
+@return Current FPS as float
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00187}{187}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aa985babaeced9079370eca9fe3f3480a}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!prepareScanData@{prepareScanData}}
+\index{prepareScanData@{prepareScanData}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{prepareScanData()}{prepareScanData()}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aa985babaeced9079370eca9fe3f3480a} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+prepare\+Scan\+Data (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{code}{, }\item[{}]{camera\+Ip}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Prepare complete scan data for Supabase including all QR metadata and timing
+@param code QR code object containing payload and metadata
+@param cameraIp IP address of the camera
+@return Dictionary containing all scan data for database upload
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00204}{204}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aba1758d57996578ef8128119601026af}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!setupCamera@{setupCamera}}
+\index{setupCamera@{setupCamera}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{setupCamera()}{setupCamera()}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aba1758d57996578ef8128119601026af} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+setup\+Camera (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Configure camera sensor settings
+@details Sets pixel format, frame size, auto-gain, and skip frames
+         according to configuration parameters
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00086}{86}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a4231d662dd793cf226f049073611eb3e}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!clock@{clock}}
+\index{clock@{clock}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{clock}{clock}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a4231d662dd793cf226f049073611eb3e} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+clock = time.\+clock()}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00042}{42}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aeb3b3195f01ff7578df40d024bfa7238}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!cnn\_checks@{cnn\_checks}}
+\index{cnn\_checks@{cnn\_checks}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{cnn\_checks}{cnn\_checks}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aeb3b3195f01ff7578df40d024bfa7238} 
+int binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+cnn\+\_\+checks = 0}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00081}{81}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a8930bd8056708e227090214ed4bc6bf6}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!cnn\_positives@{cnn\_positives}}
+\index{cnn\_positives@{cnn\_positives}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{cnn\_positives}{cnn\_positives}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a8930bd8056708e227090214ed4bc6bf6} 
+int binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+cnn\+\_\+positives = 0}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00082}{82}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a21618c88ac20bd98fb450fbd0b9792fe}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!cnn\_threshold@{cnn\_threshold}}
+\index{cnn\_threshold@{cnn\_threshold}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{cnn\_threshold}{cnn\_threshold}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a21618c88ac20bd98fb450fbd0b9792fe} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+cnn\+\_\+threshold = cnn\+Threshold}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00078}{78}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aed663f60955fefeb838d82f757afd0db}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!cnn\_threshold@{cnn\_threshold}}
+\index{cnn\_threshold@{cnn\_threshold}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{cnn\_threshold}{cnn\_threshold}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_aed663f60955fefeb838d82f757afd0db} 
+int binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+cnn\+\_\+threshold = 0\+:}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00157}{157}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a1162fe93d05babda5270c04f25559b89}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!decode\_attempts@{decode\_attempts}}
+\index{decode\_attempts@{decode\_attempts}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{decode\_attempts}{decode\_attempts}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a1162fe93d05babda5270c04f25559b89} 
+int binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+decode\+\_\+attempts = 0}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00083}{83}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a9717765c51ce36d4abe24364604aca29}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!last\_decoding\_time\_ms@{last\_decoding\_time\_ms}}
+\index{last\_decoding\_time\_ms@{last\_decoding\_time\_ms}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{last\_decoding\_time\_ms}{last\_decoding\_time\_ms}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a9717765c51ce36d4abe24364604aca29} 
+int binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+last\+\_\+decoding\+\_\+time\+\_\+ms = 0}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00050}{50}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a2ddd5c4f0cc845fb14e332bda3c54663}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!last\_detection\_time\_ms@{last\_detection\_time\_ms}}
+\index{last\_detection\_time\_ms@{last\_detection\_time\_ms}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{last\_detection\_time\_ms}{last\_detection\_time\_ms}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a2ddd5c4f0cc845fb14e332bda3c54663} 
+int binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+last\+\_\+detection\+\_\+time\+\_\+ms = 0}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00049}{49}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30ff6703fb15b5a8c389c455ad141b72}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!model\_path@{model\_path}}
+\index{model\_path@{model\_path}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{model\_path}{model\_path}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a30ff6703fb15b5a8c389c455ad141b72} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+model\+\_\+path = "{}qr\+Classifier.\+tflite"{}}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00046}{46}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_ab1e601722da7e1044d1d58aa1bdc24f3}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!net@{net}}
+\index{net@{net}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{net}{net}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_ab1e601722da7e1044d1d58aa1bdc24f3} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+net = None}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00045}{45}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a063567aea0158ed36ea4f889d5e79593}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!net@{net}}
+\index{net@{net}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{net}{net}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a063567aea0158ed36ea4f889d5e79593} 
+tuple binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+net = (320 -\/ 96) // 2}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00134}{134}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_af10c02b37d72749c516dce1715e2a5b5}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!successful\_decodes@{successful\_decodes}}
+\index{successful\_decodes@{successful\_decodes}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{successful\_decodes}{successful\_decodes}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_af10c02b37d72749c516dce1715e2a5b5} 
+int binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+successful\+\_\+decodes = 0}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00084}{84}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+\Hypertarget{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a7f4598745965c44864eeb000346053a1}\index{binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}!use\_cnn@{use\_cnn}}
+\index{use\_cnn@{use\_cnn}!binaryCnnScanner.BinaryCnnScanner@{binaryCnnScanner.BinaryCnnScanner}}
+\doxysubsubsection{\texorpdfstring{use\_cnn}{use\_cnn}}
+{\footnotesize\ttfamily \label{classbinary_cnn_scanner_1_1_binary_cnn_scanner_a7f4598745965c44864eeb000346053a1} 
+binary\+Cnn\+Scanner.\+Binary\+Cnn\+Scanner.\+use\+\_\+cnn = cnn\+Enabled}
+
+
+
+Definition at line \mbox{\hyperlink{binary_cnn_scanner_8py_source_l00044}{44}} of file \mbox{\hyperlink{binary_cnn_scanner_8py_source}{binary\+Cnn\+Scanner.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+QRcode\+Recognition\+Code/\mbox{\hyperlink{binary_cnn_scanner_8py}{binary\+Cnn\+Scanner.\+py}}\end{DoxyCompactItemize}

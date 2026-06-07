@@ -1,0 +1,250 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/08DataTransformation.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Data Transformation}
+
+This chapter describes the data transformation phase of the KDD process, where processed images are organized into training and validation sets and prepared for CNN consumption. Transformation operations convert the cleaned dataset into formats optimized for machine learning training.
+
+\section{Dataset Splitting Strategy}
+
+The transformation phase begins with partitioning the processed dataset into training and validation subsets.
+
+\subsection{Split Rationale}
+
+\textbf{Purpose of Splitting}: Machine learning models require separate datasets for training (parameter learning) and validation (performance assessment). Training on the same data used for validation leads to overly optimistic performance estimates that don't reflect real-world generalization.
+
+\textbf{Split Methodology}: The dataset was manually split by moving files from \FILE{ProcessedDataset/} to \FILE{TrainingDataset/train/} and \FILE{TrainingDataset/val/} directories. Manual splitting rather than automatic random splitting ensures:
+\begin{itemize}
+    \item Control over class balance in each subset
+    \item Ability to reserve specific challenging samples for validation
+    \item Reproducibility without requiring random seed management
+\end{itemize}
+
+\subsection{Split Proportions}
+
+The dataset follows an approximate 70-30 split ratio:
+
+\begin{table}[H]
+    \centering
+    \caption{Training and validation set distribution}
+    \begin{tabular}{lccc}
+        \hline
+        \textbf{Subset} & \textbf{QR Images} & \textbf{NoQR Images} & \textbf{Total} \\ \hline
+        Training Set & 350 (70\%) & 250 (62.5\%) & 600 (66.7\%) \\
+        Validation Set & 150 (30\%) & 150 (37.5\%) & 300 (33.3\%) \\ \hline
+        \textbf{Total} & \textbf{500} & \textbf{400} & \textbf{900} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Training Set Characteristics}:
+\begin{itemize}
+    \item Contains 600 images used for learning CNN weights
+    \item Maintains class imbalance from original dataset (58\% QR, 42\% NoQR)
+    \item Includes diverse examples across all variation dimensions (QR versions, lighting, positions)
+\end{itemize}
+
+\textbf{Validation Set Characteristics}:
+\begin{itemize}
+    \item Contains 300 images reserved for performance evaluation
+    \item Perfectly balanced (50\% QR, 50\% NoQR) to enable unbiased accuracy measurement
+    \item Includes representative samples from all data collection scenarios
+\end{itemize}
+
+\subsection{Split Quality Verification}
+
+\textbf{No Overlap Check}: Verification confirmed no images appear in both training and validation sets. Each file in \FILE{ProcessedDataset/} was moved to exactly one destination directory.
+
+\textbf{Distribution Balance}: The validation set maintains similar distribution of QR code versions compared to the training set:
+
+\begin{table}[H]
+    \centering
+    \caption{QR code version distribution across training and validation sets}
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{QR Version Range} & \textbf{Training \%} & \textbf{Validation \%} \\ \hline
+        Versions 1-3 & 36\% & 34\% \\
+        Versions 4-7 & 44\% & 46\% \\
+        Versions 8-10 & 20\% & 20\% \\ \hline
+    \end{tabular}
+\end{table}
+
+This similar distribution ensures the validation set represents the same problem space as the training set.
+
+\section{Data Normalization}
+
+Normalization transforms raw pixel intensities into ranges suitable for neural network training.
+
+\subsection{Normalization Method}
+
+\textbf{Rescaling Transformation}: Pixel values are linearly scaled from the original \([0, 255]\) integer range to the \([0, 1]\) floating-point range using the transformation:
+
+\begin{equation}
+    x_{\text{normalized}} = \frac{x_{\text{raw}}}{255}
+\end{equation}
+
+\textbf{Implementation}: Normalization is applied during training through TensorFlow's data pipeline rather than preprocessing. The \FILE{trainBinaryCNN.py} script implements normalization as a mapping operation:
+
+\begin{Python}
+# Create normalization layer
+normalization = keras.layers.Rescaling(1./255)
+
+# Apply normalization to training data
+trainDs = trainDs.map(lambda x, y: (normalization(x), y))
+
+# Apply normalization to validation data
+valDs = valDs.map(lambda x, y: (normalization(x), y))
+\end{Python}
+
+\subsection{Normalization Rationale}
+
+\textbf{Neural Network Optimization}: Neural networks train more effectively when input features have similar scales. Pixel values in \([0, 1]\) range work well with common activation functions (sigmoid, ReLU) that expect small input magnitudes.
+
+\textbf{Gradient Stability}: Normalized inputs help prevent gradient exploding or vanishing during backpropagation. Large input values can cause gradients to grow exponentially through network layers, while small normalized values maintain stable gradient magnitudes.
+
+\textbf{Weight Initialization Compatibility}: Standard weight initialization methods (Xavier, He) assume input features are approximately zero-centered or in \([0, 1]\) range. Normalization ensures these assumptions hold, enabling faster convergence.
+
+\subsection{Alternative Normalization Approaches}
+
+\textbf{Z-Score Normalization}: Another common approach normalizes to zero mean and unit variance:
+\begin{equation}
+    x_{\text{normalized}} = \frac{x - \mu}{\sigma}
+\end{equation}
+where $\mu$ is the mean and $\sigma$ is the standard deviation computed across the training set.
+
+\textbf{Why Not Used}: Z-score normalization requires computing dataset statistics ($\mu$, $\sigma$) which adds complexity and must be stored for deployment. Min-max scaling to \([0, 1]\) is simpler and performs equally well for image data where natural intensity ranges are known.
+
+\textbf{Deployment Consideration}: The deployed model on OpenMV must apply the same normalization. Using simple division by 255 is trivial to implement in MicroPython, while z-score normalization would require storing and applying mean/variance values.
+
+\section{Feature Engineering}
+
+Feature engineering creates derived inputs that may improve model performance beyond raw pixel values.
+
+\subsection{Feature Engineering Decision}
+
+\textbf{No Explicit Feature Engineering}: This project uses raw normalized pixel values as input features without additional feature extraction or engineering. The CNN learns relevant features automatically through convolutional layers.
+
+\textbf{Justification}:
+\begin{enumerate}
+    \item \textbf{CNN Feature Learning}: Convolutional layers automatically learn hierarchical features (edges, patterns, shapes) from raw pixels \cite{LeCun:2015}. Manual feature engineering is unnecessary and may limit the model's ability to discover optimal feature representations.
+    
+    \item \textbf{End-to-End Learning}: Raw pixel input enables end-to-end learning where all processing stages (feature extraction, classification) are optimized jointly during training rather than separately.
+    
+    \item \textbf{Deployment Simplicity}: Avoiding manual feature engineering means deployment only requires feeding raw camera pixels to the CNN without preprocessing calculations, reducing embedded CPU overhead.
+\end{enumerate}
+
+\subsection{Implicit Features Learned by CNN}
+
+While no manual feature engineering occurs, the CNN automatically learns relevant features:
+
+\textbf{Low-Level Features} (First Convolutional Layer):
+\begin{itemize}
+    \item Edge detectors responding to intensity transitions
+    \item Corner detectors identifying 90° angle patterns
+    \item Blob detectors responding to circular or square regions
+\end{itemize}
+
+\textbf{Mid-Level Features} (Second Convolutional Layer):
+\begin{itemize}
+    \item QR position detection pattern recognizers (corner squares)
+    \item Module grid pattern detectors
+    \item Texture classifiers distinguishing QR patterns from backgrounds
+\end{itemize}
+
+\textbf{High-Level Features} (Third Convolutional Layer and Dense Layers):
+\begin{itemize}
+    \item Complete QR code presence indicators
+    \item Spatial arrangement verifiers checking for valid QR structure
+    \item Context integrators combining multiple pattern types
+\end{itemize}
+
+\subsection{Comparison to Traditional Computer Vision}
+
+Traditional computer vision approaches to QR detection might engineer features like:
+\begin{itemize}
+    \item Hough transform for line detection
+    \item Connected component analysis for blob detection
+    \item Template matching for position detection patterns
+    \item Frequency domain analysis (FFT) for module period detection
+\end{itemize}
+
+The CNN approach avoids explicit implementation of these techniques, instead learning optimal feature combinations directly from data. This learned representation often outperforms hand-crafted features while requiring less domain expertise.
+
+\section{Data Format Transformation}
+
+The final transformation prepares data for efficient batch loading during training.
+
+\subsection{Directory Structure Organization}
+
+The directory structure follows TensorFlow/Keras conventions where folder names define class labels \cite{TensorFlow:2024}:
+
+\begin{verbatim}
+TrainingDataset/
+  train/
+    QR/       <- Label 1: Contains QR codes
+      QR1.jpg
+      QR2.jpg
+      ...
+    NoQR/     <- Label 0: No QR codes
+      NoQR1.jpg
+      NoQR2.jpg
+      ...
+  val/
+    QR/
+      ...
+    NoQR/
+      ...
+\end{verbatim}
+
+This structure enables automatic label assignment based on parent directory name.
+
+\subsection{Batch Preparation}
+
+\textbf{Batch Size}: Images are grouped into batches of 32 samples during training. This batch size balances:
+\begin{itemize}
+    \item Memory usage (32 × 96 × 96 × 1 = 294,912 values per batch)
+    \item Gradient estimate quality (larger batches provide better gradient estimates)
+    \item Training speed (smaller batches enable more frequent weight updates)
+\end{itemize}
+
+\textbf{Shuffling}: Training data is shuffled before each epoch to prevent the model from learning spurious correlations based on image order. The shuffle operation uses a fixed random seed (42) for reproducibility.
+
+\textbf{Prefetching}: TensorFlow's \texttt{AUTOTUNE} prefetching loads the next batch while the current batch is processing, overlapping data loading with computation to maximize GPU/CPU utilization.
+
+\subsection{Label Encoding}
+
+\textbf{Binary Encoding}: Class labels are encoded as binary values:
+\begin{itemize}
+    \item NoQR class → 0 (negative class)
+    \item QR class → 1 (positive class)
+\end{itemize}
+
+\textbf{Explicit Class Order}: The \FILE{trainBinaryCNN.py} script explicitly defines class order to ensure consistent encoding:
+
+\begin{Python}
+trainDs = keras.utils.image_dataset_from_directory(
+    'TrainingDataset/train',
+    class_names=['NoQR', 'QR']  # Explicit order: 0=NoQR, 1=QR
+)
+\end{Python}
+
+Without explicit ordering, TensorFlow assigns labels alphabetically (NoQR=0, QR=1 by default), but explicit specification eliminates ambiguity and ensures consistency across training runs.
+
+\section{Summary}
+
+The data transformation phase prepared the processed dataset for CNN training:
+
+\begin{itemize}
+    \item \textbf{Dataset Splitting}: 600 training images (350 QR, 250 NoQR) and 300 validation images (150 per class) following 70-30 split
+    \item \textbf{Normalization}: Pixel values rescaled from \([0, 255]\) to \([0, 1]\) range during training
+    \item \textbf{Feature Engineering}: No manual features; CNN learns relevant features automatically from normalized pixels
+    \item \textbf{Format Transformation}: Hierarchical directory structure enables automatic label assignment; batching, shuffling, and prefetching optimize training performance
+\end{itemize}
+
+The transformed dataset provides the foundation for the data mining phase where the CNN model will be trained to classify QR code presence.

@@ -1,0 +1,49 @@
+% Required: \usetikzlibrary{positioning}
+
+\begin{tikzpicture}[node distance=1.8cm and 2.5cm, auto,
+	% Unified style for all LED circles
+	led/.style={circle, draw, minimum size=2.2cm, text centered, font=\small, align=center, thick}]
+	
+	% --- ROW 1: STARTUP (The Happy Path) ---
+	\node[led, fill=blue!20] (power) {Power\\On};
+	\node[led, fill=blue!40, right=of power] (blue) {Blue\\(WiFi)};
+	\node[led, fill=green!30, right=of blue] (green) {Green\\(Ready)};
+	
+	% --- FAILURES ---
+	\node[led, fill=purple!30, above=1.5cm of blue] (purple) {Purple\\(WiFi Fail)};
+	
+	% REDUCED LENGTH: Changed below=2cm to below=1.2cm to shorten the fail arrow
+% MOVED LEFT & SHORTER: Positioned 1.2cm down and 0.8cm to the left of Blue
+\node[led, fill=yellow!30, below left=1cm and 1.5cm of blue] (yellow) {Yellow\\(CNN Fail)};
+	
+	% --- ROW 2: SCANNING & ERRORS ---
+	% Maintained 3.5cm distance to ensure Yellow and Cyan do not overlap
+	\node[led, fill=white, below=3.5cm of green] (white) {White\\(Upload)};
+	\node[led, fill=cyan!30, left=of white] (cyan) {Cyan\\(Lockout)};
+	\node[led, fill=red!30, right=of white] (red) {Red\\(Error)};
+	
+	% --- CONNECTIONS ---
+	% Startup Path
+	\draw[->, thick] (power) -- (blue);
+	\draw[->, thick] (blue) -- (green) node[midway, above] {OK};
+	
+	% Failure Branches (Shortened arrows)
+	\draw[->, thick] (blue) -- (purple) node[midway, left] {30s};
+	\draw[->, thick] (blue) -- (yellow) node[midway, left] {Fail};
+	
+	% The Scanning Loop
+	\draw[->, thick] (green) -- (white) node[midway, right] {QR Detect};
+	\draw[->, thick] (white) -- (cyan) node[midway, above] {Success};
+	
+	% Return Path from Cyan
+	\draw[->, thick, dashed] (cyan.north) -- +(0,1) -| (green.west) 
+	node[near start, above] {6s};
+	
+	% Upload Error
+	\draw[->, thick] (white) -- (red) node[midway, above] {Fail};
+	
+	% Return Path from Red
+	\draw[->, thick, dashed] (red.north) |- (green.east) 
+	node[near end, right] {3 Blinks};
+	
+\end{tikzpicture}

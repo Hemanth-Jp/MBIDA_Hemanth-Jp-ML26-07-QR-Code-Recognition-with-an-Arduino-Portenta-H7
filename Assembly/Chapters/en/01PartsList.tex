@@ -1,0 +1,211 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2026-01-25 22:38:14Z $
+% $Pfad: GitHub/ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/Assembly/Chapters/en/01PartsList.tex $
+% $Version: 1 $
+%
+% $Project: ML26-07 QR code Recognition with an Arduino Portenta H7 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Parts List}
+
+This chapter provides a complete list of all components required for assembling the QR Code Scanner.
+
+\section{Bill of Materials}
+
+\begin{table}[H]
+\centering
+\caption{Complete Bill of Materials}
+\begin{tabular}{|l|p{7cm}|c|}
+\hline
+\textbf{Part Number} & \textbf{Description} & \textbf{Quantity} \\
+\hline
+\hline
+\multicolumn{3}{|c|}{\textbf{3D-Printed Components}} \\
+\hline
+3DP-001 & Main Chassis Frame & 1 \\
+3DP-002 & Front Cover with Camera Opening & 1 \\
+3DP-003 & Back Cover & 1 \\
+\hline
+\hline
+\multicolumn{3}{|c|}{\textbf{Electronics}} \\
+\hline
+ELC-001 & Arduino Portenta H7 with onboard WiFi antenna & 1 \\
+ELC-002 & Portenta Vision Shield - LoRa & 1 \\
+ELC-003 & WiFi Antenna UFL Cable (internal, onboard) & 1 \\
+ELC-004 & LoRa Antenna (White, External) & 1 \\
+\hline
+\hline
+\multicolumn{3}{|c|}{\textbf{Hardware Fasteners}} \\
+\hline
+HW-001 & M2.5 × 6mm Phillips Head Screws & 4 \\
+\hline
+\end{tabular}
+\label{tab:bom}
+\end{table}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{images/01PartsList/LabeledPrd}
+	\caption{}
+	\label{fig:labeledprd}
+\end{figure}
+
+
+\section{Component Details}
+
+\subsection{3D-Printed Enclosure}
+
+The enclosure consists of three components manufactured using FDM 3D printing:
+
+\begin{itemize}
+\item \textbf{Main Chassis (3DP-001):} Open-frame structure with mounting bosses for electronics and snap-fit features for covers. Includes openings for USB-C port access and antenna routing.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.2\linewidth]{images/01PartsList/MainChassis}
+	\caption{Main Chassis}
+	\label{fig:mainchassis}
+\end{figure}
+
+
+\item \textbf{Front Cover (3DP-002):} Cover panel with circular opening aligned to camera position on Vision Shield. Features snap-fit or press-fit attachment to main chassis.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.2\linewidth]{images/01PartsList/FrontCover}
+	\caption{Front Cover }
+	\label{fig:FrontCover}
+\end{figure}
+
+\item \textbf{Back Cover (3DP-003):} Solid panel that closes the rear of the enclosure. Includes cutout for USB-C port access.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.2\linewidth]{images/01PartsList/BackCover}
+	\caption{Back Cover}
+	\label{fig:BackCover}
+\end{figure}
+\end{itemize}
+
+\subsection{Electronics Assembly}
+
+\subsubsection{Arduino Portenta H7 (ELC-001)}
+
+The main microcontroller board featuring:
+\begin{itemize}
+\item STM32H747 dual-core processor (Cortex-M7 480 MHz + Cortex-M4 240 MHz)
+\item 1 MB internal RAM 
+\item UFL connector for WiFi antenna (ELC-003)
+\item High-density connectors for Vision Shield attachment
+\item USB-C port for power and programming
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{images/01PartsList/PortantaH7}
+	\caption{Arduino Portenta H7}
+	\label{fig:Portenta}
+\end{figure}
+
+\end{itemize}
+
+\subsubsection{Portenta Vision Shield - LoRa (ELC-002)}
+
+Expansion board that stacks on top of Portenta H7:
+\begin{itemize}
+\item Himax HM01B0 camera module (320×240 QVGA)
+\item LoRa wireless communication capability
+\item UFL/SMA connector for external LoRa antenna (ELC-004)
+\item High-density connectors for Portenta H7 attachment
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{images/01PartsList/VisionShield}
+	\caption{Portenta Vision Shield}
+	\label{fig:VisionShield}
+\end{figure}
+
+\end{itemize}
+
+\subsubsection{WiFi Antenna (ELC-003)}
+
+Internal antenna integrated into the Portenta H7 board body or case area. Connects to the Portenta H7 via UFL cable connector during assembly. This antenna remains internal to the final assembly and is not visible externally.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.3\linewidth]{images/01PartsList/WifiAntenna}
+	\caption{Wifi Antenna}
+	\label{fig:wifiAntenna}
+\end{figure}
+
+\subsubsection{LoRa Antenna (ELC-004)}
+
+External white whip or dipole antenna. Connects to the Vision Shield via UFL/SMA connector. Routes through the top opening of the chassis and remains visible in the final assembly.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.3\linewidth]{images/01PartsList/LoraAntenna}
+	\caption{Lora Antenna}
+	\label{fig:LoraAntenna}
+\end{figure}
+
+\subsection{Hardware Fasteners}
+
+\textbf{M2.5 × 6mm Phillips Head Screws (HW-001):} Four screws secure the Vision Shield assembly to mounting bosses in the main chassis. Hand-tighten only to avoid damaging plastic screw bosses.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.3\linewidth]{images/01PartsList/screws}
+	\caption{Phillips Head Screws }
+	\label{fig:screws}
+\end{figure}
+
+\section{Tools Required}
+
+\begin{itemize}
+\item Phillips head screwdriver (size PH0 or PH1)
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.3\linewidth]{images/01PartsList/screwdriver}
+	\caption{ Phillips head screwdrive}
+	\label{fig:screwdriver}
+\end{figure}
+
+\item Clean workspace
+\end{itemize}
+
+\section{Exploded View}
+
+Figure~\ref{fig:exploded} shows all components in exploded assembly view for reference.
+
+\begin{figure}[H]
+\centering
+\input{tikz/01PartsList/explodedView.tikz}
+\caption{Exploded view of all assembly components}
+\label{fig:exploded}
+\end{figure}
+
+\section{Antenna Configuration}
+
+The system includes two separate antenna systems:
+
+\begin{table}[H]
+\centering
+\caption{Antenna Configuration Summary}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Antenna Type} & \textbf{Location} & \textbf{Assembly Required} \\
+\hline
+WiFi (ELC-003) & Internal (Portenta H7) & UFL connection to board \\
+LoRa (ELC-004) & External (Vision Shield) & UFL/SMA connection + routing \\
+\hline
+\end{tabular}
+\label{tab:antennas}
+\end{table}
+
+\textbf{Important:} Both antenna connections must be made during assembly. The WiFi antenna remains internal while the LoRa antenna is routed externally through the chassis top opening.

@@ -1,0 +1,524 @@
+%%%%%%
+%$Autor: A25-12$
+%$Projekt: A25-12$
+%$Dateiname: SensorRFIDRC522.tex$
+%$Beschreibung: Erläuterung des verwendeten RFID-Sensors$
+%%%%%%
+
+
+\chapter{\textcolor{black}{RFID-Sensor RC522}}\label{RFID-Sensor RC522}
+
+\section{Einleitung}
+
+RFID-Reader (Radio Frequency Identification) sind zentrale Bestandteile berührungsloser Identifikationssysteme. 
+Zu einem RFID-System gehört neben dem Reader (Empfänger) immer auch ein Sender, in der Regel ist dies die Schlüsselkarte. 
+Die Kommunikation erfolgt über elektromagnetische Felder. 
+Der Reader erzeugt ein hochfrequentes Wechselfeld, das in der Antenne des Tags eine Spannung induziert und so die Schl\"usselkarte mit Energie versorgt (passive Tags). 
+
+Gleichzeitig \"uberträgt der Reader über modulierte Signale Informationen, z. B. ein Lesebefehl.
+Die Schlüsselkarte antwortet, indem sie seine Antennenschaltung ver\"andert. 
+Das Prinzip wird als „Load Modulation“ bezeichnet.
+Die daraus resultierenden \"Anderungen im elektromagnetischen Feld kann der Reader detektieren und zur\"uck in digitale Daten umwandeln.
+
+Während Systeme wie der RC522 im HF-Bereich mit induktiver Kopplung arbeiten, nutzen moderne UHF-Systeme (z. B. bei 868 MHz) elektromagnetische Wellen im Fernfeld.
+Diese ermöglichen gr\"oßere Reichweiten, erfordern jedoch spezielle Antennentechniken, da sich das Ausbreitungsverhalten mit steigender Frequenz ver\"andert. 
+Reflexionen, D\"ampfungen und Richtwirkungen nehmen zu, was den Einsatz komplexer Filter- und Verst\"arkertechnik notwendig macht.
+
+Der Reader besteht daher oft aus einem analogen Frontend zur Frequenzaufbereitung und einem digitalen Signalprozessor (DSP) zur Verarbeitung und Steuerung der Kommunikation.
+Die Wahl der Frequenz, wie beim RC522 die 13{,}56~MHz, beeinflusst die Reichweite, Kopplungsart und mögliche Anwendungen.
+RFID-Technik hat sich über die Jahre von einfachen Identifikationsl\"osungen mit geringer Reichweite zu leistungsf\"ahigen Kommunikationssystemen entwickelt. 
+RFID-Systeme finden breite Anwendung in der Logistik, Zugangskontrolle, Einzelhandel und im Gesundheitswesen. 
+Sie ermöglichen die kontaktlose Identifikation und Nachverfolgung von Waren, Personen und Tieren. 
+In Bibliotheken und Archiven erleichtern sie die Medienverwaltung, während sie in der Bauindustrie die \"Uberwachung von Werkzeugen und Ausrüstungen unterst\"utzen. 
+RFID-Technologie optimiert Prozesse und steigert die Effizienz in verschiedenen Bereichen.
+
+Für Arduino Anwendungen, die ein sicheres Identifikationsverfahren erfordern, bietet sich RFID an. Mithilfe elektromagnetischer Wellen ermöglicht es eine berührungslose Identifikation. Dieses Verfahren findet auch beim zunehmend beliebten kontaktlosen Bezahlen mit EC- oder Kreditkarten Verwendung. Ein RFID-Modul wird in der Regel mit einer RFID-Karte und einem Schlüsselanhänger geliefert. Es kommt häufig in Anwesenheitssystemen sowie anderen Anwendungen zur Identifikation von Personen oder Objekten zum Einsatz.
+\cite{elektronikpraxisRFID} \cite{Heuermann2023} \cite{AZDelivery2025}
+
+Die folgende Tabelle zeigt die Wichtigsten Spezifikationen des Sensors auf einen Blick. Insbesondere ist die 3.3~V Kompatibilit\"at interessant. Diese Ermöglicht die Nutzung des Sensors ohne weitere Komponenten.
+
+	\begin{center}
+		\captionof{table}{Technische Daten: RFID-RC522 Modul 	\cite{AZDelivery2025}}\label{tab:fgf}
+		\begin{tabular}{|l|p{8cm}|}
+			
+			\hline
+			IC Chip&MFRC522  \\
+			\hline
+			Operating Voltage (logic level)&3,3 V  \\
+			\hline
+			Frequenz& 13,56 MHz \\
+			\hline
+			Stromaufnahme (Betrieb)& 13 - 26 mA  \\
+			\hline
+			Stromaufnahme (Standby)& 10 - 13 mA \\
+			\hline
+			Leseabstand&0 - 60 mm \\
+			\hline
+			unterstützte Kartentypen&Mifare1 S50, Mifare1 S70, Mifare Ultralight, Mifare Pro, Mifare DESFire \\
+			\hline
+			Abmessungen RFID-RC-522 Modul&40 x 60 mm  \\
+			\hline
+			Abmessungen RC522 S50 Karte	& 85,5 x 54 x 0,87 mm  \\
+			\hline
+			Abmessungen S50 Schlüsselanhänger&32 x 40,5 x 4,2 mm \\
+			\hline
+			Betriebstemperatur&-20 bis 80°C  \\
+			\hline
+			
+		\end{tabular}
+	\end{center}
+
+\section{RFID-Frequenzbereiche und internationale Unterschiede}
+
+Bei RFID-Sensoren in Systemen gibt es deutliche Unterschiede in den zugelassenen Frequenzbereichen zwischen verschiedenen Regionen, insbesondere zwischen Europa und den USA. Diese Unterschiede betreffen vor allem den UHF-Bereich, der in der Logistik und vor Allem in der industriellen Kennzeichnung weit verbreitet ist.
+
+\begin{center}
+			\captionof{table}{RFID-Frequenzbereiche und internationale Unterschiede\cite{finkenzeller2019}}\label{tab:TabelleFrequenzbereiche}
+	\begin{tabular}{|l|l|l|l|}
+		\hline
+		\textbf{Frequenzbereich} & \textbf{Europa} & \textbf{Amerika} & \textbf{Typische Anwendung} \\
+		\hline
+		LF (Low Frequency) & 125–134~kHz & 125–134~kHz & Zugangssysteme \\
+		\hline
+		HF (High Frequency) & 13{,}56~MHz & 13{,}56~MHz & NFC, kontaktloses Bezahlen \\
+		\hline
+		UHF (Ultra High Frequency) & 865–868~MHz & 902–928~MHz & Logistik, Lagerhaltung \\
+		\hline
+		Mikrowelle & 2{,}45~GHz & 2{,}45~GHz & Mautsysteme, Industrie \\
+		\hline
+	\end{tabular}
+\end{center}
+
+Die regulatorischen Vorgaben stammen in Europa von der \textbf{ETSI} (European Telecommunications Standards Institute) und in den USA von der \textbf{FCC} (Federal Communications Commission). Geräte, die für den amerikanischen Markt ausgelegt sind, dürfen in Europa oft nicht ohne Anpassung eingesetzt werden. Ein zentrales Problem ist dabei die unterschiedliche Frequenznutzung im UHF-Bereich sowie die erlaubte Sendeleistung \cite{finkenzeller2019}.
+
+Während Schlüsselkarten meist in eine breiten Frequenzbereich arbeiten, müssen Lesegeräte speziell auf das lokale Frequenzband eingestellt sein. Für internationale Anwendungen sind daher Multiregion-Reader nötig.
+
+\section{Funktionsweisel}
+
+RFID-Systeme bestehen aus einem Leseger\"at (z.B. dem RC522-Modul) und einem Transponder (SChlüsselkarte oder -Schl\"usselanh\"anger). Der Datenaustausch erfolgt kontaktlos \"uber ein elektromagnetisches Feld. Die Frequenzbereiche reichen von 125kHz (LF) \"uber 13,56MHz (HF) bis hin zu 868MHz und 2,4GHz (UHF und SHF) \cite{Heuermann2023}.
+
+\subsection{Mifare RC522 RFID-Empf\"anger}
+
+Der Mifare RC522 RFID-Empf\"anger besteht, wie in Abbildung~\ref{fig:rfid-tag} zu sehen, aus einem integrierten Schaltkreis (IC) und einer Kupferspule, die als Antenne fungiert. Der Empf\"anger erzeugt, wie in Abbildung~\ref{fig:rfid-transpondererkennung} zu sehen, ein elektromagnetisches Feld, welches RFID-Tags in der N\"ahe aktiviert. Wenn ein Tag in das Feld gelangt, induziert die Antenne des Tags eine Spannung, die den Chip des Tags aktiviert. Dieser Chip sendet daraufhin eine eindeutige Identifikationsnummer (UID) an den RC522 zur\"uck.
+Der RC522 erfasst diese ID und kommuniziert sie \"uber die SPI-Schnittstelle (Serial Peripheral Interface) an den Arduino zur weiteren Verarbeitung. Der Empf\"anger ist darauf ausgelegt, zuverl\"assig in einem Bereich von 2,5cm bis 10cm zu arbeiten.
+
+    \begin{center}
+        \includegraphics[width=1\linewidth]{Sensor/RfidRC522/RFIDTransponder}
+         \captionof{figure}{RFID-Transpondererkennung\cite{elektrokompendiumRFID}}
+         \label{fig:rfid-transpondererkennung}
+    \end{center}
+
+\subsection{Schlüsselkarte}
+    Eine passive Schlüsselkarte besteht, wie in Abbildung~\ref{fig:rfid-tag} zu sehen, im Wesentlichen aus einem Speicherchip (1), einer Spule (2) und einem Kondensator (3). Diese Kombination bildet einen sogenannten Schwingkreis. Die Spule und der Kondensator bestimmen durch ihre Induktivit\"at und Kapazit\"at die Resonanzfrequenz des Schwingkreises. Die Spule der Schlüsselkarte dient sowohl zur Energieversorgung als auch zum Datenaustausch mit dem RFID-Reader. Das Magnetfeld des Readers induziert eine Spannung in der Spule des Tags, wodurch der Speicherchip aktiviert und die gespeicherten Daten \"ubertragen werden.
+ 
+    \begin{center}
+        	\begin{tikzpicture}
+        	
+        	% Spiral Antenna
+        	\draw (0.7,1.3)arc(60:-240:1.5);
+        	\draw (0.55,1.6)arc(70:-247:1.7);
+        	\draw (0.45,1.8)arc(75:-255	:1.9);
+        	\draw (0.32,2.1)arc(80:-260:2.1);
+        	\draw (0.32,2.3)arc(80:-265:2.3);
+        	\draw (0.18,2.5)arc(85:-265:2.5);
+        	\draw (0.19,2.7)arc(85:-267:2.7);
+        	
+        	\draw (-0.7,1.57)to [bend right](0.7,1.3);
+        	\draw(-0.55,1.8)to [bend right=40](0.57,1.6);
+        	\draw (-0.42,2.1)to [bend right=60](0.47,1.8);
+        	\draw (-0.28,2.33)to [bend right=80](0.33,2.1);
+        	\draw(-0.27,2.5)to [bend right=80](0.32,2.3);
+        	\draw(-0.20,2.7)to [bend right=90](0.20,2.50);
+        	
+        	% RFID Label
+        	\node[text=orange, font=\bfseries\Large] at (0,0) {RFID};
+        	\draw[orange, thick] (1,-0.6)   to [bend right](1,0.6);
+        	\draw[orange, thick] (0.8,-0.4) to [bend right](0.8,0.4); 
+        	\draw[orange, thick] (0.6,-0.2) to [bend right](0.6,0.2); 
+        	\draw[orange, thick] (-1,-0.6)  to [bend left](-1,0.6); 
+        	\draw[orange, thick] (-0.8,-0.4)to [bend left](-0.8,0.4); 
+        	\draw[orange, thick] (-0.6,-0.2)to [bend left](-0.6,0.2);  
+        	
+        	
+        	% RFID Chip
+        	\fill[red] (-0.2,-1.2) rectangle (0.2,-0.8);
+        	
+        	% Substrate
+        	\fill[gray!60] (-0.6,-1.5) -- (-0.6,-0.6) -- (-0.2,-0.6) -- (-0.2,-1.1)
+        	-- (0.2,-1.1) -- (0.2,-0.6) -- (0.6,-0.6) -- (0.6,-1.5) -- cycle;
+        	
+        	% Numbered circles with arrows
+        	\draw[-stealth, thick] (-1.8,-1) -- (-0.2,-1);
+        	\node[draw=black, fill=white, circle] at (-1.8,-1) {\textbf{1}};
+        	
+        	\draw[-stealth, thick] (1.8,1.5) -- (1.0,1.0);
+        	\node[draw=black, fill=white, circle] at (1.8,1.5) {\textbf{2}};
+        	
+        	\draw[-stealth, thick] (1.5,-1.8) -- (0.6,-1.3);
+        	\node[draw=black, fill=white, circle] at (1.5,-1.8) {\textbf{3}};
+        	\fill[gray] (0.11,2.7) circle(0.15);
+        	\fill[gray] (-0.7,1.3) circle(0.15);
+        	\draw[gray, line width=5pt] (-0.7,1.3) -- (0.1,2.7);
+        	
+        	
+        \end{tikzpicture}
+        %\includegraphics[width=1\linewidth]{../../../Manual/Images/Fotos-Hardware/RFID-Tag}
+      \captionof{figure}{Interner Aufbau der Schlüsselkarte nach \cite{conradRFID}}
+      \label{fig:rfid-tag}
+    \end{center}
+
+
+\section{RC522 RFID-Modul}
+
+Das RFID-Modul RC522 ist ein kompaktes, hochintegriertes Leseger\"at für kontaktlose Kommunikation auf Basis des MFRC522-Chips von NXP Semiconductors. Es arbeitet im ISM-Frequenzband bei 13{,}56\,MHz und unterst\"utzt die kontaktlose Daten\"ubertragung mit Transpondern nach dem ISO/IEC 14443A-Standard. Damit ist es insbesondere f\"ur Anwendungen mit MIFARE-Karten und -Tags geeignet, darunter MIFARE Classic 1K und 4K, MIFARE Ultralight sowie weitere kompatible Typen.
+
+Das Modul kommuniziert typischerweise \"uber eine serielle SPI-Schnittstelle mit Mikrocontrollern. Dabei erfolgt die Daten\"ubertragung bidirektional mit einer maximalen Datenrate von bis zu 10~Mbit/s. Die Versorgungsspannung beträgt 3{,}3~V, wobei das Modul im aktiven Betrieb ca. 13 bis 26~mA aufnimmt. Für stromsparende Anwendungen stehen ein Standby-Modus mit ca. 10 bis 13~mA sowie ein Sleep-Modus mit einer Stromaufnahme unter 8~mA zur Verf\"ugung.
+
+Die Reichweite des Moduls liegt in typischen Anwendungsf\"allen bei bis zu 60~mm, abhängig von Antennendesign, Empf\"anger und Umgebungsbedingungen. Das integrierte Antennendesign erm\"oglicht eine kompakte Modulgr\"oße von ca. 40~mm $\times$ 60~mm{,} wodurch es sich besonders für Embedded- und IoT-Anwendungen eignet.
+
+In typischen Einsatzszenarien wird das RC522-Modul in Zutrittskontrollsystemen, Zeiterfassungsl\"osungen oder auch zur drahtlosen Authentifizierung in eingebetteten Systemen verwendet. Die F\"ahigkeit, sowohl Lese- als auch Schreiboperationen auf RFID-Tags durchzuf\"uhren, erlaubt eine flexible Gestaltung von Anwendungen, bei denen geringe Reichweite, niedriger Energiebedarf und einfache Integration im Vordergrund stehen.
+
+Die Signalverarbeitung erfolgt vollst\"andig im Modul, wobei sich durch Konfigurationsregister beispielsweise der automatische Kollisionsschutz aktivieren lässt. Dieser erlaubt den gleichzeitigen Betrieb mit mehreren Transpondern im Feld, ein wichtiges Feature f\"ur Multi-Tag-Umgebungen.
+
+Zus\"atzlich zur eigentlichen Platine umfasst ein typisches Set eine MIFARE-Schlüsselkarte, einen RFID-Schl\"usselanhänger sowie gerade und gewinkelte Stiftleisten zur Integration in Entwicklungsplattformen wie Arduino, ESP32 oder STM32.
+
+Die Kombination aus kosteng\"unstiger Hardware, einfacher Ansteuerung und hoher Kompatibilit\"at macht das RC522-Modul zu einem Standardbaustein in der prototypischen Entwicklung kontaktloser Identifikationssysteme.
+\cite{AZDelivery2025} \cite{nxpMFRC522}
+
+\section{Spezifikation}
+
+\begin{center}
+	\begin{tikzpicture}[scale=1.2]
+		
+		% Vergrößerte Platine
+		\fill [blue!50!black](1,3) rectangle (7,11);
+		
+		% RFID Antennenringe (um 1.5 hoch verschoben)
+		\foreach \r in {0.6, 1.2, 1.8, 2.4} {
+			\draw[white] (4,7.5) circle (\r cm);
+		}
+		
+		% Dreiecke oben/unten (um 1.5 hoch verschoben)
+		\filldraw[fill=blue!50!black, draw=blue!50!black]
+		(4,7.5) -- (2,10.1) -- (6,10.1) -- cycle;
+		\filldraw[fill=blue!50!black, draw=blue!50!black]
+		(4,7.5) -- (2,4.9) -- (6,4.9) -- cycle;
+		
+		% RFID-Zentrum
+		\fill[white] (4,7.5) circle (0.25cm);
+		\node[white] at (4,5) {\textbf{MFRC522 Chip}};
+		
+		% Bohrlöcher
+		\foreach \x/\y in {1.5/3.5, 1.5/10.5, 6.5/3.5, 6.5/10.5} {
+			\fill [white] (\x,\y) circle (0.25cm);
+		}
+		
+		% Zentrierte 8 Pins in einer Reihe
+		% Gesamtlänge: 8 Pins * 0.6 + 7 Abstände * 0.2 = 6.8 cm
+		% Start bei x = 4 - 6.8/2 = 0.6 → x = 0.6
+
+\foreach \i/\name in {
+	0/VCC,
+	1/RST,
+	2/GND,
+	3/MISO,
+	4/MOSI,
+	5/SCK,
+	6/NSS,
+	7/IRQ
+} {
+	% Berechne die x-Koordinate des Mittelpunkts für den Bereich von 2.5 bis 5.5
+	\pgfmathsetmacro\x{2.5 + \i * (3/7)} % Abstand von 2.5 bis 5.5, gleichmäßig verteilt
+	\filldraw[fill=black!70] (\x - 0.2, 3.2) rectangle +(0.4, 0.4); % Rechtecke
+	\node[anchor=center, text=black, rotate=90] at (\x, 2.5) {\name}; % Text vertikal und zentriert
+}
+
+	\end{tikzpicture}
+	\captionof{figure}{MFRC522 RFID Sensor nach \cite{AZDelivery2025}}
+	\label{fig:mfrc522}
+\end{center}
+
+\begin{center}
+	\captionof{table}{Spezifikationen des RC522 \cite{AZDelivery2025}}
+	\label{tab:SpezSensor}
+	\begin{tabular}{|l|l|}
+		\hline
+		\textbf{Eigenschaft} & \textbf{Wert} \\
+		\hline
+		Chip & MFRC522 \\
+		Frequenz & 13{,}56\,MHz (HF) \\
+		Kommunikation & SPI, I\textsuperscript{2}C oder UART \\
+		Betriebsspannung & 3{,}3\,V--5\,V \\
+		Reichweite & ca. 5\,cm \\
+		Maße & 40\,mm × 60\,mm \\
+		Standard & ISO/IEC 14443 A \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\section{Pinbelegung:}
+Die Funktionen der Anschlussm\"oglichkeiten des Sensors werden in folgender Tabelle erläutert:
+
+	 \begin{itemize}
+\item RC522 Pin-Konfiguration~\ref{tab:e}:
+	 \end{itemize}
+
+\begin{center}
+
+	\captionof{figure}{RC522 Pin-Konfiguration \cite{AZDelivery2025}}\label{tab:e}
+	\begin{tabular}{|c|c|p{8cm}|}
+		\hline
+		Pin-Nummer & Pin Name & Beschreibung \\
+		\hline
+		1 & Vcc & Wird zur Stromversorgung des Moduls verwendet, typischerweise werden 3,3 V verwendet \\
+		\hline
+		2 & RST & Reset-Pin – wird zum Zur\"ucksetzen oder Ausschalten des Moduls verwendet \\
+		\hline
+		3 & GND & Verbunden mit der Masse des Systems \\
+		\hline
+		4 & IRQ & Interrupt-Pin – wird verwendet, um das Modul aufzuwecken, wenn ein Ger\"at in Reichweite kommt \\
+		\hline
+		5 & MISO/SCL/Tx & Der MISO-Pin fungiert bei Verwendung f\"ur die SPI-Kommunikation als SCL f\"ur I$^2$C und Tx f\"ur UART. \\
+		\hline
+		6 & MOSI & Master-Out-Slave-In-Pin f\"ur SPI-Kommunikation \\
+		\hline
+		7 & SCK & Serial Clock Pin – wird verwendet, um die Taktquelle bereitzustellen \\
+		\hline
+		8 & SS/SDA/Rx & Fungiert als serieller Eingang (SS) f\"ur die SPI-Kommunikation, SDA f\"ur I$^2$C und Rx w\"ahrend UART \\
+		\hline
+	\end{tabular}
+\end{center}
+
+
+Mithilfe der Tabelle ann die Pinbelegung für den Nano33BLESense festgelegt werden.
+Die folgende Tabelle~\ref{fig:PinbelegungSensor} zeigt eine M\"ogliche Pinbelegung zwischen dem RFID-Modul und dem Arduino. Daraus abgeleitet wurde die Pinbelegung zwischen dem RFID-Modul und dem Nano33BLESense. Das RFID-Modul eignet sich für die Verwendung mit anderen Mikrocontrollern. Die Pins müssen ggf. angepasst werden. F\"ur den Simple Code (Listing:~\ref{lst:simplecode}) und Simple Application (Listing:~\ref{lst:simpleapplication}) sollte die in der Tabelle gezeigte Pinbelegung eingehalten werden.
+Der IQR-Pin des RFID-Moduls wird in diesem Fall nicht verwendet. Bei diesem Projekt wird die Verwendung nicht benötigt und kann daher weggelassen werden.
+
+%Tabelle Pinbelegung Nano33BLESense
+\begin{center}
+	\captionof{figure}{Pinbelegung RC522 mit Arduino Nano BLE Sense nach \cite{AZDelivery2025}\label{fig:PinbelegungSensor}}
+	\begin{tabular}{|l|l|l|l|}
+		\hline
+		\textbf{RFID Sensor Pin} & \textbf{Grove Shield Pin} & \textbf{Arduino Pin} & \textbf{Funktion} \\ \hline
+		SDA  & 5 & D8   & SS / Slave Select 		\\ \hline
+		SCK  & 12& D3   & SCK / Serial Clock 		\\ \hline
+		MISO & 9 & D4   & MISO / Master In Slave Out \\ \hline
+		MOSI & 11& D5   & MOSI / Master Out Slave In \\ \hline
+		RST  & 8 & D9   & Reset 						\\ \hline
+		GND  & 2 & GND  & Masse / Ground 			\\ \hline
+		3.3V & 1 &3.3V & Versorgungsspannung			\\ \hline
+	\end{tabular}
+\end{center}
+
+Das RFID-Modul wird nicht direkt an den Nano33BLESense angeschlossen. Zur Verbindung der Komponenten wird das Shield aus dem TinyML-Kit verwendet. Folgendes Bild \ref{fig:pins_shield} zeigt die Pinbelegung an der KameraSteckverbindung des  machinelearningShields:
+
+\begin{center}
+	\captionof{figure}{Pins des Shields nach  \cite{ArduinoShield:2021} und \ref{TinyMachineLearningShieldPins}}\label{fig:pins_shield}
+	\begin{tikzpicture}[scale=0.7]
+		
+		% Rechteck
+		\draw[thick] (5, 0) rectangle (7, 11);
+		
+		% Linien mit Beschriftung und Innenbeschriftung
+		\foreach \y/\leftlabel/\rightlabel/\leftdesc/\rightdesc in {
+			1/19/20//,
+			2/17/18//,
+			3/15/16//,
+			4/13/14//,
+			5/11/12/ MOSI/SCK,
+			6/9/10/MISO/,
+			7/7/8//Reset,
+			8/5/6/SDA/,
+			9/3/4//,
+			10/1/2/ /
+		} {
+			% Sonderfall: 3 V (Linie 10)
+			\ifnum\y=10
+			\draw[thick] (2.5,\y) -- (5,\y); % linke Linie gekürzt
+			\node[anchor=center] at (6,\y) {\leftlabel\quad\quad\rightlabel}; % Rechteck-Beschriftung
+			\node[anchor=west] at (2.5,\y) {\leftdesc}; % Beschreibung links
+			\node[anchor=east] at (9.5,\y) {\rightdesc}; % Beschreibung rechts
+			\draw[thick] (2.5,9.5) -- (2.5,10.5); % senkrechte 3V Linie
+			\node[left] at (2.5, 10) {3.3~V};
+			\draw[thick] (9.5,9.5) -- (9.5,10.5); % GND Linie
+			\draw[thick] (9.6,9.6) -- (9.6,10.4);
+			\draw[thick] (9.7,9.7) -- (9.7,10.3);
+			\draw[thick] (9.8,9.8) -- (9.8,10.2);
+			\node[right] at (9.8, 10) {GND};
+			\draw[thick] (7,\y) -- (9.5,\y); % rechte Linie ganz
+			% Sonderfall: GND (Linie 9)
+			\else\ifnum\y=9
+			% Sonderfall GND hier behandeln (falls benötigt)
+			\draw[thick] (0,\y) -- (5,\y); % linke Linie
+			\draw[thick] (7,\y) -- (12,\y); % rechte Linie
+			\node[anchor=center] at (6,\y) {\leftlabel\quad\quad\rightlabel}; % Zahlen im Rechteck
+			\node[anchor=west] at (-1,\y) {\leftdesc}; % Beschreibung links
+			\node[anchor=east] at (13,\y) {\rightdesc}; % Beschreibung rechts
+			% Alle anderen Pins
+			\else
+			\draw[thick] (0,\y) -- (5,\y); % linke Linie
+			\draw[thick] (7,\y) -- (12,\y); % rechte Linie
+			% Zahlen im Rechteck (weiter auseinander)
+			\node[anchor=center] at (6,\y) {\leftlabel\quad\quad\rightlabel}; % Zahlen im Rechteck
+			\node[anchor=west] at (-2,\y) {\leftdesc}; % Beschreibung links
+			\node[anchor=east] at (14,\y) {\rightdesc}; % Beschreibung rechts
+			\fi\fi
+		}
+	\end{tikzpicture}
+\end{center}
+
+\subsection{Beschreibung der Bibliotheken}
+
+Um den RFID-Sensor in der Arduino-Umgebung verwenden zu können, muss zunächst die passende Softwarebibliothek eingebunden werden. 
+ \cite{Arduino:2024SPI}
+
+Für dieses Projekt wird die \PYTHON{MFRC522}-Bibliothek von Miguel Balboa genutzt. Diese Bibliothek stellt alle notwendigen Funktionen bereit, um mit dem RFID-Modul des Typs MFRC522 zu kommunizieren – etwa das Auslesen der UID eines RFID-Tags oder das Lesen und Schreiben auf spezifische Speicherbereiche der Karte. 
+
+\subsection{Installation}
+Die Easy MFRC522 Bibliothek ist eine einfach zu verwendende Arduino-Bibliothek zur Kommunikation mit RFID-Karten \"uber das MFRC522-Modul. Sie wurde entwickelt, um das Lesen und Schreiben von Daten auf RFID-Tags m\"oglichst unkompliziert zu gestalten. Dabei legt sie besonderen Wert auf kompakten Code, minimale Anzahl an Funktionsaufrufen und die nahtlose Verarbeitung von Daten beliebiger L\"ange auch über mehrere Speicherbl\"ocke hinweg. Wiederkehrende Protokollschritte, die typischerweise für den Zugriff auf RFID-Karten erforderlich sind, werden automatisch im Hintergrund ausgeführt. Die Bibliothek unterst\"utzt sowohl unlabeled (blockbasierte) als auch labeled (dateibasierte) Datenzugriffe und bietet zusätzlich eine alternative Darstellung der Kartenspeicherung als Dictionary mit Schl\"ussel-Wert-Paaren. Unterst\"utzt werden Arduino, NodeMCU und vergleichbare Mikrocontroller. Die Bibliothek ist auf RFID-Karten der Mifare-Classic-Familie (Mini, 1K, 4K) beschr\"ankt, verwendet ausschließlich Key A zur Authentifizierung und setzt voraus, dass alle beteiligten Bl\"ocke denselben Schlüssel nutzen.\cite{Sampaio2021}
+
+Die SPI-Library ist eine integrierte Bibliothek jeder Arduino-Plattform und ermöglicht die einfache Nutzung des Serial Peripheral Interface (SPI), einem synchronen seriellen Datenprotokoll, das zur schnellen Kommunikation zwischen Mikrocontrollern und einem oder mehreren Peripherieger\"aten \"uber kurze Entfernungen dient. Dabei \"ubernimmt in einer typischen SPI-Verbindung ein Ger\"at die Rolle des Controllers, w\"ahrend die anderen Ger\"ate als Peripherie agieren. Die Kommunikation erfolgt \"uber drei gemeinsame Datenleitungen: CIPO (Controller In Peripheral Out) für Daten vom Peripherieger\"at zum Controller, COPI (Controller Out Peripheral In) für Daten in die entgegengesetzte Richtung sowie SCK (Serial Clock), eine vom Controller erzeugte Taktleitung. Zusätzlich verf\"ugt jedes Peripherieger\"at \"uber eine eigene Chip-Select-Leitung (CS), \"uber die es vom Controller gezielt aktiviert wird.\cite{Söderby:2025}
+
+Die Kommunikation mit SPI-Ger\"aten beginnt in der Regel mit dem Aufruf von \PYTHON{SPI.beginTransaction()}, wobei alle \"Ubertragungsparameter \"ubergeben werden. Anschließend wird das gew\"unschte Peripheriegerät über Setzen der CS-Leitung auf \PYTHON{LOW} aktiviert, die Daten\"Ubertragung erfolgt mit \PYTHON{SPI.transfer()} und wird durch das Zurücksetzen der CS-Leitung auf \PYTHON{HIGH} und den abschließenden Aufruf von \PYTHON{SPI.endTransaction()} beendet. Durch diese Struktur k\"onnen auch mehrere SPI-Ger\"ate über dieselben Datenleitungen betrieben werden, wobei die gezielte Auswahl über die jeweilige CS-Leitung erfolgt.
+
+Die Library bietet eine robuste und dennoch flexible Schnittstelle zur Umsetzung SPI-basierter Kommunikation und ist damit eine essenzielle Grundlage für viele Projekte mit Sensoren, Displays, Speichern oder anderen SPI-f\"ahigen Bauteilen.
+\cite{Söderby:2025}
+
+\subsection{Installation einer Bibliothek am Beispiel der \PYTHON{Easy MFR522} Library} \label{Libraryinstall}
+
+Um die \PYTHON{MFRC522}-Bibliothek von Miguel Balbo zu installieren, wird die Arduino IDE gestartet. Danach klicken Sie auf das Feld mit den B\"uchern, dies ist in der Abbildung \ref{fig:library-open} mit \textbf{(1)} gekennzeichnet.
+
+    \begin{center}
+        \includegraphics[width=1\linewidth]{Sensor/RfidRC522/Library/OeffnenLibrary}
+        \captionof{figure}{\"Offnen der Libary 1 [eigene Darstellung]}
+        \label{fig:library-open}
+    \end{center}
+    
+Geben Sie im Suchfeld \textbf{(2)} den Namen der Bibliothek \textbf{Easy MFRC} ein \ref{fig:Libraryinstallation}. Es erscheint die Bibliothek. Wählen sie die neuste Version aus \textbf{(3)} und klicken Sie dann auf installieren \textbf{(3)}\ref{fig:Libraryinstallation}.
+    \begin{center}
+        \includegraphics[width=1\linewidth]{Sensor/RfidRC522/Library/Installation}
+        \captionof{figure}{\"Offnen der Library 2 [eigene Darstellung]}\label{fig:Libraryinstallation}
+    \end{center}
+Es \"offnet sich das in der Abbildung dargestellte Fenster \ref{fig:LibraryAlleInstallieren}. Klicken Sie auf alle installieren \textbf{(4)}.
+
+  \begin{center}
+        \includegraphics[width=1\linewidth]{Sensor/RfidRC522/Library/AlleInstallieren.png}
+        \captionof{figure}{\"Offnen der Library 3 [eigene Darstellung]}\label{fig:LibraryAlleInstallieren}
+    \end{center}
+
+Die Installation ist abgeschlossen \textbf{(5)} unter \textbf{More info (6)} finden Sie weitere Informationen \ref{fig:LibraryInstallationabgeschlossen}.
+
+  \begin{center}
+        \includegraphics[width=1\linewidth]{Sensor/RfidRC522/Library/Installationabgeschlossen.png}
+        \captionof{figure}{\"Offnen der  Library 4 [eigene Darstellung]}\label{fig:LibraryInstallationabgeschlossen}
+    \end{center}
+
+
+\subsection{Die wichtigsten Funktionen f\"ur die SimpleApplication und den SimpleCode:}
+
+   \begin{itemize}
+    \item \PYTHON{PICC\_IsNewCardPresent()} - Pr\"uft, ob sich ein neuer RFID-Tag im Lesebereich befindet. Verwendung siehe Listing~\ref{lst:simpleapplication}.
+    \item \PYTHON{PICC\_ReadCardSerial()} - Liest die eindeutige Seriennummer (UID) des Tags aus. Verwendung siehe Listing~\ref{lst:simpleapplication}.
+    \item \PYTHON{uid.uidByte[]} - Zugriff auf die UID des zuletzt gelesenen RFID-Tags.
+    \item \PYTHON{MFRC522::haltA()} - Beendet die Kommunikation mit der aktuellen Karte.
+  \end{itemize}
+
+\textbf{SPI.h} 
+  Diese Standardbibliothek stellt die serielle Schnittstelle SPI (Serial Peripheral Interface) bereit, \"uber die das MFRC522-Modul mit dem Mikrocontroller kommuniziert. Wichtige Funktionen:
+
+\PYTHON{SPI.begin()} - Initialisiert die SPI-Schnittstelle. Verwendung siehe Listing~\ref{lst:simpleapplication}.
+
+
+\subsection{Die wichtigsten Funktionen f\"ur die SimpleApplication und den SimpleCode:}
+
+
+\section{Beispiele}
+
+In diesem Abschnitt werden einfache Beispiele beschrieben, die zeigen, wie die 
+Bibliothek \PYTHON{MFRC522} zur Ansteuerung des RFID-Sensors verwendet wird. Mithilfe der Codes kann die Funktionalit\"at des Sensors geprüft werden. Der RFID-Sensor wird angeschlossen wie bereits beschrieben.
+
+\subsection{Einfacher Code}
+Da der RC522 kein analoges Messsignal liefert, ist keine klassische Kalibrierung erforderlich. Die Qualit\"at der Kommunikation kann jedoch durch Abstand, Versorgungsspannung und Ausrichtung der Antenne beeinflusst werden \cite{microchip2056}.
+Der Code ~\ref{lst:simplecode} liest mit dem RFID-Sensor die UID eines RFID-Tags und gibt diese \"uber die serielle Schnittstelle aus. Zun\"achst wird der RFID-Sensor und die serielle Kommunikation initialisiert. In der Hauptschleife wird kontinuierlich \"uberpr\"uft, ob ein neues RFID-Tag in Reichweite ist. Wenn ein Tag erkannt wird, wird die UID des Tags ausgelesen und byteweise in hexadezimaler Form \"uber die serielle Verbindung ausgegeben. Nach jeder Ausgabe folgt eine kurze Pause von einer Sekunde, um die Lesbarkeit zu verbessern.
+
+{
+	\captionof{code}{Erste Anwendung des RFID-Sensors}\label{lst:simplecode}
+	\ArduinoExternal{}{../../Code/Nano33BLESense/SensorRfidRC522/Sample/Sample.ino}
+}
+
+\section{Steuerung der LED des Nano33BLESens}
+\subsection{Beschreibung:}
+Dieser Code ~\refeq{lst:simpleapplication} liest mithilfe des RFID-Sensors RFID-Tags aus und zeigt deren UID (Unique Identifier) im seriellen Monitor an. Sobald ein Tag erkannt wird, schaltet das Programm zus\"atzlich die Onboard-LED des Arduino Nano 33 BLE Sense (Pin 13) ein, um visuell auf den Lesevorgang hinzuweisen. Wird kein Tag erkannt oder l\"asst sich keiner lesen, bleibt die LED aus.
+
+
+{
+	\captionof{code}{Steuerung der LED des Nano33BLESense}\label{lst:simpleapplication}
+	\ArduinoExternal{}{../../Code/Nano33BLESense/SensorRfidRC522/SimpleApp/SimpleApp.ino}
+}
+
+
+\section{Erste Tests}
+
+Das Ziel ist es herauszufinden, ob der RFID-Sensor richtig angeschlossen ist und funktioniert. Wichtig ist dabei auch das Feedback der LED des RFID-Sensors. Diese sollte leuchten, wenn der RFID-Sensor mit GND und 3.3~V verbunden ist. 
+Falls der Sensor den RFID-Tag nicht erkennt, sollte ein anderer RFID-Tag verwendet werden, um diesen als Fehlerquelle auszuschließen.
+\begin{itemize}
+	\item \textbf{Test:} Karte erkannt?
+	\item \textbf{Vorgehen:} Eine beliebige RFID-Karte oder ein Tag wird in die N\"ahe des Lesers gehalten.
+	\item \textbf{Erwartung:} Die UID der Karte wird korrekt und vollst\"andig im Serial Monitor ausgegeben.
+	\item \textbf{Hinweis:} Nach erfolgreicher Erkennung folgt eine Pause von einer Sekunde zur besseren Lesbarkeit.
+\end{itemize}
+
+\subsection{Test der Funktionen}
+
+\begin{itemize}
+	\item \PYTHON{PCD\_Init()} – \textbf{Test:} Initialisiert das MFRC522-Modul korrekt?\\
+	\PYTHON{Erwartung:} Modul reagiert nach dem Start zuverl\"assig auf RFID-Tags.\\
+	\textbf{Verwendete Funktion:} Wie in Listing~\ref{lst:simplecode} gezeigt, wird \PYTHON{PCD\_Init()} verwendet, um das MFRC522-Modul zu initialisieren.
+
+	\item \PYTHON{PICC\_IsNewCardPresent()} – \textbf{Test:} Erkennt das System eine neue Karte?\\
+	\textbf{Erwartung:} R\"uckgabewert ist \texttt{true}, wenn ein neuer Tag im Lesebereich erkannt wird.\\
+	\textbf{Verwendete Funktion:} Wie in Listing~\ref{lst:simpleapplication} gezeigt, wird \PYTHON{PICC\_IsNewCardPresent()} verwendet, um festzustellen, ob eine neue Karte verf\"ugbar ist.
+
+	\item \PYTHON{PICC\_ReadCardSerial()} – \textbf{Test:} Wird die UID korrekt gelesen?\\
+	\textbf{Erwartung:} Die UID wird vollst\"andig ausgelesen und korrekt angezeigt.\\
+	\textbf{Verwendete Funktion:} Wie in Listing~\ref{lst:simpleapplication} gezeigt, wird \PYTHON{PICC\_ReadCardSerial()} genutzt, um die UID der Karte zu lesen.
+
+	\item \PYTHON{unlockDoor()} – \textbf{Test:} \"Offnet und schliesst das Schloss wie erwartet?\\
+	\textbf{Erwartung:} \PYTHON{LOCK\_PIN} wird f\"ur eine definierte Zeit aktiviert (hier: 3000 ms).\\
+	\textbf{Verwendete Funktion:} Wie in Listing~\ref{lst:simpleapplication} gezeigt, wird \PYTHON{unlockDoor()} verwendet, um das T\"ur-Schloss zu steuern.
+
+	\item \PYTHON{MIFARE\_Write()} – \textbf{(optional)} \textbf{Test:} K\"onnen Daten erfolgreich auf eine Karte geschrieben und anschliessend gelesen werden?\\
+	\textbf{Erwartung:} Daten bleiben auf dem Tag gespeichert und sind korrekt lesbar.\\
+	\textbf{Verwendete Funktion:} Wie in Listing~\ref{lst:simpleapplication} gezeigt, k\"onnte \PYTHON{MIFARE\_Write()} verwendet werden, um Daten auf eine RFID-Karte zu schreiben (zus\"atzlicher Code erforderlich).
+\end{itemize}
+
+\section{Weiterführende Literatur}
+
+Für ein vertieftes Verständnis des RFID-Moduls MFRC522 sowie seiner praktischen Anwendung empfiehlt sich die Beschäftigung mit weiterführender Literatur. Im Folgenden sind Quellen aufgeführt, die weiterführende Informationen bieten.
+
+\subsection{Offizielle NXP Dokumentation zum MFRC522}
+
+Die Anlaufstelle für technische Details zum MFRC522 ist die offizielle Dokumentation des Herstellers NXP Semiconductors. Das Datenblatt enthält Informationen über die elektrischen Eigenschaften, Kommunikationsschnittstellen sowie das Protokollhandling des Chips. Die Dokumentation kann direkt auf der Website von NXP heruntergeladen werden und als Grundlage jeder technischen Auseinandersetzung mit dem MFRC522 dienen.
+
+\cite{nxpMFRC522}
+
+\subsection{MFRC522 Arduino-Bibliothek auf GitHub}
+
+Für Anwender, die den MFRC522 in Arduino-Projekten einsetzen möchten, bietet sich die Arduino-Bibliothek \PYTHON{MFRC522} an, die auf GitHub verfügbar ist. Neben der Bibliothek selbst sind zahlreiche Beispielprojekte verfügbar, die den Umgang mit dem Modul erleichtern.
+
+\cite{Github2025Bib}
+
+\subsection{Mikrocontroller.net – Forum für Hardwareprojekte}
+
+Das deutschsprachige Forum \texttt{mikrocontroller.net} ist eine wichtige Plattform für den Austausch. Hier finden sich zahlreiche Diskussionen und Erfahrungsberichte zum MFRC522 und ähnlichen RFID-Modulen. Das Forum eignet sich besonders, um spezifische Fragen zu stellen, sich über Schaltungen zu informieren oder von Lösungen anderer Anwender zu profitieren.
+
+\cite{mcuNetMFRC522}
+
+\subsection{ISO/IEC 14443 – Der RFID-Standard}
+
+Der MFRC522 ist kompatibel mit dem Standard ISO/IEC 14443, der die Kommunikation zwischen kontaktlosen Karten (Transpondern) und Lesegeräten beschreibt. Ein grundlegendes Verständnis dieses Standards ist hilfreich, um die Funktionsweise des Moduls vollständig zu verstehen – insbesondere bei der Arbeit mit anderen Geräten oder bei der Entwicklung von Systemen. Die Norm kann über offizielle Normungsinstitute bezogen werden.
+
+\cite{iso14443}
+
+Diese Ressourcen bilden eine Basis für die weiterführende Beschäftigung mit RFID-Technologie im Allgemeinen und dem MFRC522 im Besonderen. Eine gründliche Auseinandersetzung mit der technischen Dokumentation fördert das Verständnis und ermöglichen die Implementierungen in eigenen Projekten.
+

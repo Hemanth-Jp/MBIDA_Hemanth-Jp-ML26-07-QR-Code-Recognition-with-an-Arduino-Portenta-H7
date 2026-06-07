@@ -1,0 +1,60 @@
+% Preamble: \usetikzlibrary{positioning, shapes.geometric, calc}
+
+\begin{tikzpicture}[node distance=1.1cm, auto,
+	base/.style={rectangle, draw, minimum width=3.5cm, minimum height=0.8cm, text centered, align=center, font=\small},
+	proc/.style={base, fill=blue!10},
+	dec/.style={diamond, draw, fill=yellow!10, aspect=2, text centered, align=center, font=\scriptsize, inner sep=2pt},
+	act/.style={base, fill=green!10},
+	error/.style={base, fill=red!10}]
+	
+	% --- MAIN VERTICAL SPINE ---
+	\node[proc] (cap) {Capture Frame\\320×240};
+	\node[proc, below=of cap] (ext) {Extract Center\\96×96 Region};
+	
+	% CNN Logic
+	\node[dec, below=1.2cm of ext] (isCnn) {CNN\\Enabled?};
+	\node[proc, fill=blue!20, below=1.2cm of isCnn] (infer) {CNN Inference\\($\sim$137 ms)};
+	\node[dec, below=1.2cm of infer] (conf) {Confidence\\> 0.9?};
+	
+	% Decoding Logic
+	\node[proc, fill=blue!20, below=1.2cm of conf] (decod) {QR Decode\\($\sim$40 ms)};
+	\node[dec, below=1.2cm of decod] (found) {QR\\Found?};
+	
+	% --- SIDE BRANCHES ---
+	% Direct path (skips CNN) - Adjusted position to be further right
+	\node[proc, right=0.7cm of infer] (direct) {Direct Mode\\(Skip CNN)};
+	
+	% Failed confidence/scan
+	\node[error, left=1.5cm of conf] (skip) {Skip Frame\\Retry};
+	\node[act, left=1.5cm of found] (noQr) {Ready\\Green LED};
+	
+	% Success
+	\node[act, fill=green!30, below=1.2cm of found] (upload) {Upload Data\\White LED};
+	
+	% --- CONNECTING ARROWS ---
+	\draw[->, thick] (cap) -- (ext);
+	\draw[->, thick] (ext) -- (isCnn);
+	
+	% CNN Path
+	\draw[->, thick] (isCnn) -- node[right] {Yes} (infer);
+	\draw[->, thick] (infer) -- (conf);
+	\draw[->, thick] (conf) -- node[right] {Yes} (decod);
+	
+	% --- FIXED BRANCHES ---
+	% "No" path from CNN Enabled - coming out of the side and into the top
+\draw[->, thick] (isCnn.east) -| node[pos=0.3, above] {No} (direct.north);
+	
+	% Direct path to QR Decode - avoids the "Confidence" node by entering from the side
+	\draw[->, thick] (direct.south) |- (decod.east);
+	
+	\draw[->, thick] (conf.west) -- node[above] {No} (skip.east);
+	\draw[->, thick] (decod) -- (found);
+	\draw[->, thick] (found.west) -- node[above] {No} (noQr.east);
+	\draw[->, thick] (found) -- node[right] {Yes} (upload);
+	
+	% --- CLEAN RETURN PATHS ---
+	\draw[->, thick, dashed] (skip.west) -- ++(-0.5,0) |- (cap.west);
+	\draw[->, thick, dashed] (noQr.west) -- ++(-1.0,0) |- (cap.west);
+	\draw[->, thick, dashed] (upload.east) -- ++(4.5,0) |- node[near start, right, font=\tiny] {Lockout complete} (cap.east);
+	
+\end{tikzpicture}

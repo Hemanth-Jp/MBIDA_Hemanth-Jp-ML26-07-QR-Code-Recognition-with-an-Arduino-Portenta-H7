@@ -1,0 +1,78 @@
+\doxysection{urequests Namespace Reference}
+\hypertarget{namespaceurequests}{}\label{namespaceurequests}\index{urequests@{urequests}}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classurequests_1_1_response}{Response}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespaceurequests_a895413b8e2b45299f43294101460bf63}{request}} (method, url, data=None, json=None, headers=None)
+\item 
+\mbox{\hyperlink{namespaceurequests_a207c9f66edf80b9c271aff5e688d76bc}{post}} (url, \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}kw)
+\item 
+\mbox{\hyperlink{namespaceurequests_ad13746de7466b854842e484ba266885f}{get}} (url, \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}kw)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file urequests.py
+@brief Minimal HTTP client library for MicroPython
+@details Provides HTTP GET and POST functionality with SSL support.
+         Lightweight implementation for resource-constrained devices.
+\end{DoxyVerb}
+ 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{namespaceurequests_ad13746de7466b854842e484ba266885f}\index{urequests@{urequests}!get@{get}}
+\index{get@{get}!urequests@{urequests}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily \label{namespaceurequests_ad13746de7466b854842e484ba266885f} 
+urequests.\+get (\begin{DoxyParamCaption}\item[{}]{url}{, }\item[{\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{kw}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Send HTTP GET request
+@param url URL to send request to
+@param kw Keyword arguments passed to request()
+@return Response object
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00174}{174}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+\Hypertarget{namespaceurequests_a207c9f66edf80b9c271aff5e688d76bc}\index{urequests@{urequests}!post@{post}}
+\index{post@{post}!urequests@{urequests}}
+\doxysubsubsection{\texorpdfstring{post()}{post()}}
+{\footnotesize\ttfamily \label{namespaceurequests_a207c9f66edf80b9c271aff5e688d76bc} 
+urequests.\+post (\begin{DoxyParamCaption}\item[{}]{url}{, }\item[{\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{kw}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Send HTTP POST request
+@param url URL to send request to
+@param kw Keyword arguments passed to request()
+@return Response object
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00165}{165}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+
+\Hypertarget{namespaceurequests_a895413b8e2b45299f43294101460bf63}\index{urequests@{urequests}!request@{request}}
+\index{request@{request}!urequests@{urequests}}
+\doxysubsubsection{\texorpdfstring{request()}{request()}}
+{\footnotesize\ttfamily \label{namespaceurequests_a895413b8e2b45299f43294101460bf63} 
+urequests.\+request (\begin{DoxyParamCaption}\item[{}]{method}{, }\item[{}]{url}{, }\item[{}]{data}{ = {\ttfamily None}, }\item[{}]{json}{ = {\ttfamily None}, }\item[{}]{headers}{ = {\ttfamily None}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Send HTTP request
+@details Creates socket connection, wraps with SSL if HTTPS,
+         sends HTTP request with headers and body
+@param method HTTP method (e.g., "GET", "POST")
+@param url Full URL including protocol (http:// or https://)
+@param data Optional raw request body data
+@param json Optional JSON data (will be serialized)
+@param headers Optional dictionary of HTTP headers
+@return Response object containing server response
+@raises ValueError If protocol is not http or https
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{urequests_8py_source_l00077}{77}} of file \mbox{\hyperlink{urequests_8py_source}{urequests.\+py}}.
+

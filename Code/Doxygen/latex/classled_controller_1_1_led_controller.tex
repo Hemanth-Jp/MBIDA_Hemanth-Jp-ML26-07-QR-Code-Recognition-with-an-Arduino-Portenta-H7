@@ -1,0 +1,194 @@
+\doxysection{led\+Controller.\+Led\+Controller Class Reference}
+\hypertarget{classled_controller_1_1_led_controller}{}\label{classled_controller_1_1_led_controller}\index{ledController.LedController@{ledController.LedController}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_a58d0aa8e186a8d733ff41e2a689b211f}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self)
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}{turn\+Off\+All}} (self)
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_a5b731ffac4130eac9ebd58e90a0a6902}{connecting}} (self)
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_aea6ec365e12ae4a4fb0cedf432300dbe}{ready}} (self)
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_ad85df4e1edaba0d9f0ccda57e9b3d85d}{uploading}} (self)
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_aa7d72e74c176e0eb185ec1c3411932cf}{locked}} (self)
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_ac7e456accb3973e57a9dee4efec07e06}{error}} (self, blink\+Count=3)
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_ab83fc10f8178a4562381300207a35530}{wifi\+Error}} (self, blink\+Count=10)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_a0565b0ed0ca7619bacd3637ff51a8c88}{led\+Red}} = LED(led\+Red\+Pin)
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_a3aa5551700c7b1201bc6258cfc4f7f0a}{led\+Green}} = LED(led\+Green\+Pin)
+\item 
+\mbox{\hyperlink{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}{led\+Blue}} = LED(led\+Blue\+Pin)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@brief Controller for RGB LED visual feedback
+@details Manages LED states to provide visual indication of system status
+         including WiFi connection, scanning states, and error conditions
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00019}{19}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classled_controller_1_1_led_controller_a58d0aa8e186a8d733ff41e2a689b211f}\index{ledController.LedController@{ledController.LedController}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_a58d0aa8e186a8d733ff41e2a689b211f} 
+led\+Controller.\+Led\+Controller.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Initialize LED controller
+@details Sets up LED pins and ensures all LEDs start in off state
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00026}{26}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classled_controller_1_1_led_controller_a5b731ffac4130eac9ebd58e90a0a6902}\index{ledController.LedController@{ledController.LedController}!connecting@{connecting}}
+\index{connecting@{connecting}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{connecting()}{connecting()}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_a5b731ffac4130eac9ebd58e90a0a6902} 
+led\+Controller.\+Led\+Controller.\+connecting (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Blue blinking - WiFi connecting
+@details Indicates WiFi connection attempt in progress
+         Blinks blue LED with 200ms on/off cycle
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00045}{45}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+\Hypertarget{classled_controller_1_1_led_controller_ac7e456accb3973e57a9dee4efec07e06}\index{ledController.LedController@{ledController.LedController}!error@{error}}
+\index{error@{error}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{error()}{error()}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_ac7e456accb3973e57a9dee4efec07e06} 
+led\+Controller.\+Led\+Controller.\+error (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{blink\+Count}{ = {\ttfamily 3}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Red blinking - Upload/code error
+@details Indicates an error occurred during upload or QR processing
+@param blinkCount Number of times to blink (default: 3)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00086}{86}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+\Hypertarget{classled_controller_1_1_led_controller_aa7d72e74c176e0eb185ec1c3411932cf}\index{ledController.LedController@{ledController.LedController}!locked@{locked}}
+\index{locked@{locked}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{locked()}{locked()}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_aa7d72e74c176e0eb185ec1c3411932cf} 
+led\+Controller.\+Led\+Controller.\+locked (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Cyan solid - Locked for 6 seconds (Green + Blue)
+@details Indicates system is in lockout period after successful scan
+         Creates cyan by combining green and blue LEDs
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00076}{76}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+\Hypertarget{classled_controller_1_1_led_controller_aea6ec365e12ae4a4fb0cedf432300dbe}\index{ledController.LedController@{ledController.LedController}!ready@{ready}}
+\index{ready@{ready}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{ready()}{ready()}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_aea6ec365e12ae4a4fb0cedf432300dbe} 
+led\+Controller.\+Led\+Controller.\+ready (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Green solid - Ready to scan
+@details Indicates system is ready and waiting for QR codes
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00057}{57}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+\Hypertarget{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f}\index{ledController.LedController@{ledController.LedController}!turnOffAll@{turnOffAll}}
+\index{turnOffAll@{turnOffAll}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{turnOffAll()}{turnOffAll()}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_a920489847ba66f84d46ccd2723415b6f} 
+led\+Controller.\+Led\+Controller.\+turn\+Off\+All (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Turn off all LEDs
+@details Ensures all three LED channels (red, green, blue) are disabled
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00036}{36}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+\Hypertarget{classled_controller_1_1_led_controller_ad85df4e1edaba0d9f0ccda57e9b3d85d}\index{ledController.LedController@{ledController.LedController}!uploading@{uploading}}
+\index{uploading@{uploading}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{uploading()}{uploading()}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_ad85df4e1edaba0d9f0ccda57e9b3d85d} 
+led\+Controller.\+Led\+Controller.\+uploading (\begin{DoxyParamCaption}\item[{}]{self}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief White solid - Uploading (Red + Green + Blue)
+@details Indicates data is being uploaded to Supabase
+         Creates white by combining all three LEDs
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00065}{65}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+\Hypertarget{classled_controller_1_1_led_controller_ab83fc10f8178a4562381300207a35530}\index{ledController.LedController@{ledController.LedController}!wifiError@{wifiError}}
+\index{wifiError@{wifiError}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{wifiError()}{wifiError()}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_ab83fc10f8178a4562381300207a35530} 
+led\+Controller.\+Led\+Controller.\+wifi\+Error (\begin{DoxyParamCaption}\item[{}]{self}{, }\item[{}]{blink\+Count}{ = {\ttfamily 10}}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Blue fast blink - WiFi connection failed
+@details Indicates WiFi connection could not be established
+@param blinkCount Number of times to blink (default: 10)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00099}{99}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3}\index{ledController.LedController@{ledController.LedController}!ledBlue@{ledBlue}}
+\index{ledBlue@{ledBlue}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{ledBlue}{ledBlue}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_aa989ebebf2cea5ac57f9c5d8774678d3} 
+led\+Controller.\+Led\+Controller.\+led\+Blue = LED(led\+Blue\+Pin)}
+
+
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00033}{33}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+\Hypertarget{classled_controller_1_1_led_controller_a3aa5551700c7b1201bc6258cfc4f7f0a}\index{ledController.LedController@{ledController.LedController}!ledGreen@{ledGreen}}
+\index{ledGreen@{ledGreen}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{ledGreen}{ledGreen}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_a3aa5551700c7b1201bc6258cfc4f7f0a} 
+led\+Controller.\+Led\+Controller.\+led\+Green = LED(led\+Green\+Pin)}
+
+
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00032}{32}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+\Hypertarget{classled_controller_1_1_led_controller_a0565b0ed0ca7619bacd3637ff51a8c88}\index{ledController.LedController@{ledController.LedController}!ledRed@{ledRed}}
+\index{ledRed@{ledRed}!ledController.LedController@{ledController.LedController}}
+\doxysubsubsection{\texorpdfstring{ledRed}{ledRed}}
+{\footnotesize\ttfamily \label{classled_controller_1_1_led_controller_a0565b0ed0ca7619bacd3637ff51a8c88} 
+led\+Controller.\+Led\+Controller.\+led\+Red = LED(led\+Red\+Pin)}
+
+
+
+Definition at line \mbox{\hyperlink{led_controller_8py_source_l00031}{31}} of file \mbox{\hyperlink{led_controller_8py_source}{led\+Controller.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+QRcode\+Recognition\+Code/\mbox{\hyperlink{led_controller_8py}{led\+Controller.\+py}}\end{DoxyCompactItemize}

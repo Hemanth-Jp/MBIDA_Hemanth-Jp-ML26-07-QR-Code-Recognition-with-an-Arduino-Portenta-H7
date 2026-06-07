@@ -1,0 +1,142 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-18 $
+% $Pfad: GitHub/ML25-11-QR-Code-Recognition/Manual/Chapters/en/01IntroductionAndMainFunction.tex $
+% $Version: 1.0 $
+%
+% $Project: CNN-Augmented QR Code Scanner $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Introduction and Main Function}
+
+\section{Overview}
+
+The CNN-Augmented QR Code Scanner is a handheld embedded device designed for QR code detection and decoding. The device operates on the OpenMV Portenta H7 platform and utilizes a two-stage detection system combining a convolutional neural network (CNN) with traditional QR decoding algorithms.
+
+The system captures camera frames at QVGA resolution (320×240 pixels) and processes them through a binary classification CNN that determines whether a frame likely contains a QR code. Frames that exceed the confidence threshold proceed to the QR decoding stage. Successfully decoded QR codes are automatically transmitted to a cloud database via WiFi connectivity.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\linewidth]{General/LabeledPrd}
+	\caption{Labled Product}
+	\label{fig:labeledprd}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \input{tikz/01IntroductionAndMainFunction/systemArchitecture.tikz}
+    \caption{System Architecture Overview}
+    \label{fig:system_architecture}
+\end{figure}
+
+\section{Primary Capabilities}
+
+\subsection{Two-Stage Detection Pipeline}
+
+The device implements a detection system consisting of two sequential stages:
+
+\begin{itemize}
+    \item \textbf{CNN Pre-filtering}: A binary classifier analyzes the center 96×96 pixel region of each frame, outputting a confidence score between 0 and 1. The default threshold is set to 0.9.
+    \item \textbf{QR Decoding}: Frames exceeding the confidence threshold proceed to the OpenMV QR decoder, which supports QR code versions 1 through 40 and all error correction levels (L, M, Q, H).
+\end{itemize}
+
+\subsection{Hardware Platform}
+
+The device is built on the Arduino Portenta H7 board with OpenMV firmware:
+
+\begin{itemize}
+    \item \textbf{Processor}: Dual-core ARM (Cortex-M7 at 480 MHz, Cortex-M4 at 240 MHz)
+    \item \textbf{Memory}: 1 MB internal RAM with 8 MB external SDRAM
+    \item \textbf{Camera}: Himax HM01B0 integrated camera module
+    \item \textbf{Firmware}: OpenMV v4.7.0 with TensorFlow Lite INT8 quantization support
+\end{itemize}
+
+\subsection{Visual Feedback System}
+
+The device provides operational status through an RGB LED indicator connected to the Portenta H7. The LED displays different colors corresponding to system states during operation.
+
+\begin{figure}[h]
+    \centering
+    \input{tikz/01IntroductionAndMainFunction/ledStateMachine.tikz}
+    \caption{LED Status Indication System}
+    \label{fig:led_states}
+\end{figure}
+
+\section{Core Functionality}
+
+\subsection{QR Code Detection}
+
+The device detects QR codes through the following process:
+
+\begin{enumerate}
+    \item Camera captures a frame at QVGA resolution (320×240 pixels, grayscale)
+    \item CNN classifier analyzes the center 96×96 pixel region
+    \item If confidence score exceeds 0.9, the frame proceeds to QR decoding
+    \item OpenMV QR decoder attempts to locate and decode QR codes in the frame
+    \item Detected QR codes trigger the upload sequence
+\end{enumerate}
+
+\subsection{Data Upload}
+
+Upon successful QR code detection, the device performs the following operations:
+
+\begin{itemize}
+    \item \textbf{Data Collection}: Records QR payload, decode method (CNN-OpenMV img.find\_qrcodes() or OpenMV img.find\_qrcodes()), camera IP address, frame rate, QR region coordinates, QR version, error correction level, CNN detection time, and QR decoding time
+    \item \textbf{Network Transmission}: Transmits collected data to Supabase cloud database via WiFi
+    \item \textbf{Status Indication}: LED indicator shows upload progress and completion status
+\end{itemize}
+
+\subsection{Lockout Period}
+
+After a successful scan and upload, the device enters a 6-second lockout period during which QR detection is suspended. This prevents duplicate scans of the same QR code.
+
+\section{Key Performance Characteristics}
+
+The device demonstrates the following performance metrics based on testing with QR code versions 1 through 7:
+
+\begin{itemize}
+    \item \textbf{CNN Inference Time}: Approximately 137 ms per frame
+    \item \textbf{QR Decode Time (CNN-enabled)}: Approximately 39.4 ms when CNN accepts a frame
+    \item \textbf{QR Decode Time (CNN-disabled)}: Approximately 43.3 ms average across all frames
+    \item \textbf{Total Processing Time}: 176.4 ms per frame with CNN enabled (137 ms + 39.4 ms)
+    \item \textbf{Detection Success}: QR codes versions 1-7 detected reliably across all error correction levels
+    \item \textbf{Version Limitation}: Sensor resolution limits reliable detection to QR version 7 and below
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/01IntroductionAndMainFunction/detectionPipeline.tikz}
+    \caption{Detection Pipeline Workflow}
+    \label{fig:detection_pipeline}
+\end{figure}
+
+\section{Target Applications}
+
+The device serves as a research platform for embedded computer vision applications:
+
+\begin{itemize}
+    \item \textbf{Edge AI Research}: Demonstrates CNN deployment on microcontroller-class processors
+    \item \textbf{Performance Benchmarking}: Compares embedded detection against desktop implementations
+    \item \textbf{QR Code Analysis}: Studies detection performance across QR versions and error correction levels
+    \item \textbf{Embedded Vision Education}: Provides hands-on platform for embedded machine learning workflows
+\end{itemize}
+
+Potential practical applications include retail inventory management, warehouse package tracking, and mobile asset verification systems.
+
+\section{Document Structure}
+
+This manual is organized as follows:
+
+\begin{itemize}
+    \item \textbf{Chapter 2 - Installation and Setup}: WiFi configuration and initial device setup procedures
+    \item \textbf{Chapter 3 - First Steps Guide}: Basic operations for first-time users
+    \item \textbf{Chapter 4 - User Interface}: LED status indicator system and visual feedback
+    \item \textbf{Chapter 5 - Application Functions}: Detailed description of all device capabilities
+    \item \textbf{Chapter 6 - System Specifications}: Complete hardware and software specifications
+    \item \textbf{Chapter 7 - Maintenance}: Device care and configuration updates
+    \item \textbf{Chapter 8 - Troubleshooting}: Common issues and resolution procedures
+    \item \textbf{Chapter 9 - Help and Support}: Resources and contact information
+\end{itemize}

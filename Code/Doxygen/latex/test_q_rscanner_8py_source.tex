@@ -1,0 +1,438 @@
+\doxysection{test\+QRscanner.\+py}
+\hypertarget{test_q_rscanner_8py_source}{}\label{test_q_rscanner_8py_source}\index{Testing/testQRscanner.py@{Testing/testQRscanner.py}}
+\mbox{\hyperlink{test_q_rscanner_8py}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00001}\mbox{\hyperlink{namespacetest_q_rscanner}{00001}}\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00002}00002\ \textcolor{stringliteral}{@file\ testQRscanner.py}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00003}00003\ \textcolor{stringliteral}{@brief\ Pytest\ suite\ for\ QR\ scanner\ codebase}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00004}00004\ \textcolor{stringliteral}{@details\ Tests\ configuration,\ model\ files,\ training\ pipeline,\ and\ utilities}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00005}00005\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ Updated\ for\ multi-\/directory\ structure\ (DataSet,\ GenerateTestQRcodes,\ QRcodeRecognitionCode)}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00006}00006\ \textcolor{stringliteral}{\ \ \ \ \ \ \ \ \ Tests\ are\ now\ located\ in\ Code/testing/\ folder}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00007}00007\ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00009}00009\ \textcolor{keyword}{import}\ pytest}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00010}00010\ \textcolor{keyword}{import}\ os}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00011}00011\ \textcolor{keyword}{import}\ sys}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00012}00012\ \textcolor{keyword}{from}\ pathlib\ \textcolor{keyword}{import}\ Path}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00013}00013\ \textcolor{keyword}{import}\ numpy\ \textcolor{keyword}{as}\ np}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00014}00014\ \textcolor{keyword}{from}\ PIL\ \textcolor{keyword}{import}\ Image}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00015}00015\ \textcolor{keyword}{import}\ tempfile}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00016}00016\ \textcolor{keyword}{import}\ shutil}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00018}00018\ \textcolor{comment}{\#\ Add\ subdirectories\ to\ path\ for\ imports}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00019}00019\ \textcolor{comment}{\#\ Since\ we're\ now\ in\ Code/testing/,\ go\ up\ one\ level\ to\ Code/\ then\ into\ subdirectories}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00020}\mbox{\hyperlink{namespacetest_q_rscanner_a908c3c65ef5e7da9b6b4d0210bbed4c0}{00020}}\ BASE\_DIR\ =\ os.path.dirname(os.path.dirname(os.path.abspath(\_\_file\_\_)))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00021}00021\ sys.path.insert(0,\ os.path.join(BASE\_DIR,\ \textcolor{stringliteral}{'DataSet'}))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00022}00022\ sys.path.insert(0,\ os.path.join(BASE\_DIR,\ \textcolor{stringliteral}{'GenerateTestQRcodes'}))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00023}00023\ sys.path.insert(0,\ os.path.join(BASE\_DIR,\ \textcolor{stringliteral}{'QRcodeRecognitionCode'}))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00025}00025\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00026}00026\ \textcolor{comment}{\#\ FIXTURES}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00027}00027\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00029}00029\ \textcolor{preprocessor}{@pytest.fixture}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00030}\mbox{\hyperlink{namespacetest_q_rscanner_a916ff6bafae93cb65c3ad69d03aa8a59}{00030}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacetest_q_rscanner_a916ff6bafae93cb65c3ad69d03aa8a59}{temp\_dir}}():}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00031}00031\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Create\ temporary\ directory\ for\ test\ files"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00032}00032\ \ \ \ \ temp\ =\ tempfile.mkdtemp()}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00033}00033\ \ \ \ \ \textcolor{keywordflow}{yield}\ temp}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00034}00034\ \ \ \ \ shutil.rmtree(temp)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00036}00036\ \textcolor{preprocessor}{@pytest.fixture}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00037}\mbox{\hyperlink{namespacetest_q_rscanner_ac9377bf90a7d65d44927b4191132018f}{00037}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacetest_q_rscanner_ac9377bf90a7d65d44927b4191132018f}{sample\_image}}():}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00038}00038\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Create\ a\ simple\ 96x96\ grayscale\ test\ image"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00039}00039\ \ \ \ \ img\ =\ Image.new(\textcolor{stringliteral}{'L'},\ (96,\ 96),\ color=128)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00040}00040\ \ \ \ \ \textcolor{keywordflow}{return}\ img}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00042}00042\ \textcolor{preprocessor}{@pytest.fixture}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00043}\mbox{\hyperlink{namespacetest_q_rscanner_aadff0cf1c6a16ad33361c56e27746839}{00043}}\ \textcolor{keyword}{def\ }\mbox{\hyperlink{namespacetest_q_rscanner_aadff0cf1c6a16ad33361c56e27746839}{sample\_qr\_dataset}}(temp\_dir):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00044}00044\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Create\ minimal\ dataset\ structure\ for\ testing"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00045}00045\ \ \ \ \ \textcolor{comment}{\#\ Create\ directory\ structure}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00046}00046\ \ \ \ \ train\_qr\ =\ Path(temp\_dir)\ /\ \textcolor{stringliteral}{"{}TrainingDataset"{}}\ /\ \textcolor{stringliteral}{"{}train"{}}\ /\ \textcolor{stringliteral}{"{}QR"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00047}00047\ \ \ \ \ train\_noqr\ =\ Path(temp\_dir)\ /\ \textcolor{stringliteral}{"{}TrainingDataset"{}}\ /\ \textcolor{stringliteral}{"{}train"{}}\ /\ \textcolor{stringliteral}{"{}NoQR"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00048}00048\ \ \ \ \ val\_qr\ =\ Path(temp\_dir)\ /\ \textcolor{stringliteral}{"{}TrainingDataset"{}}\ /\ \textcolor{stringliteral}{"{}val"{}}\ /\ \textcolor{stringliteral}{"{}QR"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00049}00049\ \ \ \ \ val\_noqr\ =\ Path(temp\_dir)\ /\ \textcolor{stringliteral}{"{}TrainingDataset"{}}\ /\ \textcolor{stringliteral}{"{}val"{}}\ /\ \textcolor{stringliteral}{"{}NoQR"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00050}00050\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00051}00051\ \ \ \ \ \textcolor{keywordflow}{for}\ dir\_path\ \textcolor{keywordflow}{in}\ [train\_qr,\ train\_noqr,\ val\_qr,\ val\_noqr]:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ dir\_path.mkdir(parents=\textcolor{keyword}{True},\ exist\_ok=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00053}00053\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00054}00054\ \ \ \ \ \textcolor{comment}{\#\ Create\ dummy\ images}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00055}00055\ \ \ \ \ \textcolor{keywordflow}{for}\ i\ \textcolor{keywordflow}{in}\ range(5):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00056}00056\ \ \ \ \ \ \ \ \ img\ =\ Image.new(\textcolor{stringliteral}{'L'},\ (96,\ 96),\ color=200)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00057}00057\ \ \ \ \ \ \ \ \ img.save(train\_qr\ /\ f\textcolor{stringliteral}{"{}qr\_\{i\}.jpg"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ img.save(val\_qr\ /\ f\textcolor{stringliteral}{"{}qr\_\{i\}.jpg"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ img\ =\ Image.new(\textcolor{stringliteral}{'L'},\ (96,\ 96),\ color=50)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00061}00061\ \ \ \ \ \ \ \ \ img.save(train\_noqr\ /\ f\textcolor{stringliteral}{"{}noqr\_\{i\}.jpg"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00062}00062\ \ \ \ \ \ \ \ \ img.save(val\_noqr\ /\ f\textcolor{stringliteral}{"{}noqr\_\{i\}.jpg"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00063}00063\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00064}00064\ \ \ \ \ \textcolor{keywordflow}{return}\ temp\_dir}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00066}00066\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00067}00067\ \textcolor{comment}{\#\ CONFIGURATION\ TESTS}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00068}00068\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00070}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_configuration}{00070}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_configuration}{TestConfiguration}}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00071}00071\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ configuration\ module"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00072}00072\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00073}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_configuration_a9b0f22d3c83c3a208d48d6d20978251d}{00073}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_configuration_a9b0f22d3c83c3a208d48d6d20978251d}{test\_config\_imports}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ config\ module\ imports\ without\ errors"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{import}\ config}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00078}00078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ ImportError\ \textcolor{keyword}{as}\ e:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ pytest.fail(f\textcolor{stringliteral}{"{}Config\ import\ failed:\ \{e\}"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00080}00080\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00081}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_configuration_a3adccd73ce4a3d060b196910e2f86512}{00081}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_configuration_a3adccd73ce4a3d060b196910e2f86512}{test\_config\_has\_required\_fields}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00082}00082\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ config\ has\ all\ required\ fields"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ \textcolor{keyword}{import}\ config}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00084}00084\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ required\_fields\ =\ [}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00086}00086\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'wifiSsid'},\ \textcolor{stringliteral}{'wifiPassword'},\ \textcolor{stringliteral}{'wifiTimeout'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00087}00087\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'cnnEnabled'},\ \textcolor{stringliteral}{'cnnThreshold'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00088}00088\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'supabaseUrl'},\ \textcolor{stringliteral}{'supabaseKey'},\ \textcolor{stringliteral}{'tableName'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'cameraPixformat'},\ \textcolor{stringliteral}{'cameraFramesize'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00090}00090\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'lockoutPeriodMs'},\ \textcolor{stringliteral}{'statusUpdateInterval'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00091}00091\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'ledRedPin'},\ \textcolor{stringliteral}{'ledGreenPin'},\ \textcolor{stringliteral}{'ledBluePin'}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ ]}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ field\ \textcolor{keywordflow}{in}\ required\_fields:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ hasattr(config,\ field),\ f\textcolor{stringliteral}{"{}Missing\ config\ field:\ \{field\}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00096}00096\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00097}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_configuration_a681487682b774cdd32e5f78eaf2519e2}{00097}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_configuration_a681487682b774cdd32e5f78eaf2519e2}{test\_config\_types}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ config\ values\ have\ correct\ types"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ \textcolor{keyword}{import}\ config}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00100}00100\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00101}00101\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ isinstance(config.wifiSsid,\ str)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00102}00102\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ isinstance(config.wifiPassword,\ str)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00103}00103\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ isinstance(config.wifiTimeout,\ int)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ isinstance(config.cnnEnabled,\ bool)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00105}00105\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ isinstance(config.cnnThreshold,\ (int,\ float))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ 0.0\ <=\ config.cnnThreshold\ <=\ 1.0}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ isinstance(config.lockoutPeriodMs,\ int)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00108}00108\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ config.lockoutPeriodMs\ >\ 0}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00110}00110\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00111}00111\ \textcolor{comment}{\#\ DATA\ PROCESSING\ TESTS}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00112}00112\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00113}00113\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00114}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_data_processing}{00114}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_data_processing}{TestDataProcessing}}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00115}00115\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ data\ processing\ utilities"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00116}00116\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00117}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_data_processing_acce1daeeadf50583ad22748420a2d9a7}{00117}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_data_processing_acce1daeeadf50583ad22748420a2d9a7}{test\_crop\_and\_convert\_function}}(self,\ temp\_dir,\ sample\_image):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ cropAndConvert\ utility"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ cropAndConvertImages\ \textcolor{keyword}{import}\ cropAndConvert}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00120}00120\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00121}00121\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Create\ input\ directory\ with\ test\ image}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ input\_dir\ =\ Path(temp\_dir)\ /\ \textcolor{stringliteral}{"{}input"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00123}00123\ \ \ \ \ \ \ \ \ output\_dir\ =\ Path(temp\_dir)\ /\ \textcolor{stringliteral}{"{}output"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00124}00124\ \ \ \ \ \ \ \ \ input\_dir.mkdir()}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00125}00125\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Save\ test\ BMP}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00127}00127\ \ \ \ \ \ \ \ \ test\_bmp\ =\ input\_dir\ /\ \textcolor{stringliteral}{"{}test\_raw.bmp"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00128}00128\ \ \ \ \ \ \ \ \ img\_320x240\ =\ Image.new(\textcolor{stringliteral}{'L'},\ (320,\ 240),\ color=128)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00129}00129\ \ \ \ \ \ \ \ \ img\_320x240.save(test\_bmp)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00130}00130\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00131}00131\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Run\ crop\ and\ convert}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00132}00132\ \ \ \ \ \ \ \ \ cropAndConvert(str(input\_dir),\ str(output\_dir))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00133}00133\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00134}00134\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ output\ exists}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ output\_files\ =\ list(output\_dir.glob(\textcolor{stringliteral}{"{}*.jpg"{}}))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ len(output\_files)\ ==\ 1}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00137}00137\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00138}00138\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ dimensions}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ output\_img\ =\ Image.open(output\_files[0])}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00140}00140\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ output\_img.size\ ==\ (96,\ 96)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00141}00141\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00142}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_data_processing_a9d16c6390a55a50fe1abaca43697f968}{00142}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_data_processing_a9d16c6390a55a50fe1abaca43697f968}{test\_image\_normalization}}(self,\ sample\_image):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00143}00143\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ image\ normalization\ to\ 0-\/1\ range"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ img\_array\ =\ np.array(sample\_image,\ dtype=np.float32)\ /\ 255.0}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00145}00145\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00146}00146\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ img\_array.min()\ >=\ 0.0}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00147}00147\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ img\_array.max()\ <=\ 1.0}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00148}00148\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ img\_array.shape\ ==\ (96,\ 96)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00149}00149\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00150}00150\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00151}00151\ \textcolor{comment}{\#\ QR\ CODE\ GENERATION\ TESTS}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00152}00152\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00153}00153\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00154}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_q_r_generation}{00154}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_q_r_generation}{TestQRGeneration}}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00155}00155\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ QR\ code\ generation\ utilities"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00156}00156\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00157}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_q_r_generation_a600def85352c42caa302d7c7d15f5c60}{00157}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_q_r_generation_a600def85352c42caa302d7c7d15f5c60}{test\_generate\_test\_payload}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00158}00158\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ QR\ payload\ generation"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00159}00159\ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ GenerateTestQRcodes\ \textcolor{keyword}{import}\ generateTestPayload}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00160}00160\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00161}00161\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Test\ various\ versions\ and\ ECC\ levels}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00162}00162\ \ \ \ \ \ \ \ \ test\_cases\ =\ [}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ (1,\ \textcolor{stringliteral}{'L'}),}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ (1,\ \textcolor{stringliteral}{'M'}),}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ (5,\ \textcolor{stringliteral}{'M'}),}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ (10,\ \textcolor{stringliteral}{'H'}),}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00167}00167\ \ \ \ \ \ \ \ \ ]}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00168}00168\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00169}00169\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ version,\ ecc\ \textcolor{keywordflow}{in}\ test\_cases:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00170}00170\ \ \ \ \ \ \ \ \ \ \ \ \ payload\ =\ generateTestPayload(version,\ ecc)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00171}00171\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00172}00172\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ format\ starts\ correctly}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00173}00173\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ payload.startswith(f\textcolor{stringliteral}{"{}V\{version:02d\}\{ecc\}:"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00174}00174\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00175}00175\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ payload\ has\ the\ prefix\ at\ minimum}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00176}00176\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ len(payload)\ >=\ 5\ \ \textcolor{comment}{\#\ "{}V01L:"{}\ is\ 5\ characters\ minimum}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00177}00177\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00178}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_q_r_generation_a44e718e7d7c96e4b4ef92e84eb65fb66}{00178}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_q_r_generation_a44e718e7d7c96e4b4ef92e84eb65fb66}{test\_create\_qr\_code}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00179}00179\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ QR\ code\ image\ creation"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00180}00180\ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ GenerateTestQRcodes\ \textcolor{keyword}{import}\ createQrCode}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00181}00181\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00182}00182\ \ \ \ \ \ \ \ \ img,\ payload\ =\ createQrCode(version=1,\ eccLevel=\textcolor{stringliteral}{'M'},\ boxSize=10)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00183}00183\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00184}00184\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ image\ was\ created}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00185}00185\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ img\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00186}00186\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ img.mode\ \textcolor{keywordflow}{in}\ [\textcolor{stringliteral}{'1'},\ \textcolor{stringliteral}{'L'},\ \textcolor{stringliteral}{'RGB'}]}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00187}00187\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00188}00188\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ payload\ was\ returned}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00189}00189\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ payload.startswith(\textcolor{stringliteral}{"{}V01M:"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00190}00190\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00191}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_q_r_generation_ab5286956935aa1ae848594d9f5a013ae}{00191}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_q_r_generation_ab5286956935aa1ae848594d9f5a013ae}{test\_add\_label}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00192}00192\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ adding\ labels\ to\ QR\ codes"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00193}00193\ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ GenerateTestQRcodes\ \textcolor{keyword}{import}\ addLabel}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00194}00194\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00195}00195\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Create\ test\ image}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00196}00196\ \ \ \ \ \ \ \ \ img\ =\ Image.new(\textcolor{stringliteral}{'RGB'},\ (100,\ 100),\ \textcolor{stringliteral}{'white'})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00197}00197\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00198}00198\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Add\ label}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00199}00199\ \ \ \ \ \ \ \ \ labeled\_img\ =\ addLabel(img,\ \textcolor{stringliteral}{"{}Test\ Label"{}},\ \textcolor{stringliteral}{"{}Subtext"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00200}00200\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00201}00201\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ image\ size\ increased\ (label\ added)}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00202}00202\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ labeled\_img.size[1]\ >\ img.size[1]}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00203}00203\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00204}00204\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00205}00205\ \textcolor{comment}{\#\ MODEL\ TESTS\ (if\ TensorFlow\ available)}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00206}00206\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00207}00207\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00208}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_model}{00208}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_model}{TestModel}}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00209}00209\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ model-\/related\ functionality"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00210}00210\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00211}00211\ \ \ \ \ \textcolor{preprocessor}{@pytest.mark.skipif}(}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00212}00212\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{not}\ os.path.exists(\textcolor{stringliteral}{'../DataSet/Models/qrBinaryCnn.h5'}),}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00213}00213\ \ \ \ \ \ \ \ \ reason=\textcolor{stringliteral}{"{}Model\ file\ not\ found"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00214}00214\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00215}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_model_ada6036cbf316df9d22d21ef0456e3129}{00215}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_model_ada6036cbf316df9d22d21ef0456e3129}{test\_h5\_model\_exists}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00216}00216\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ H5\ model\ file\ exists"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00217}00217\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ os.path.exists(\textcolor{stringliteral}{'../DataSet/Models/qrBinaryCnn.h5'})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00218}00218\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00219}00219\ \ \ \ \ \textcolor{preprocessor}{@pytest.mark.skipif}(}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00220}00220\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{not}\ os.path.exists(\textcolor{stringliteral}{'../DataSet/Models/qrClassifier.tflite'}),}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00221}00221\ \ \ \ \ \ \ \ \ reason=\textcolor{stringliteral}{"{}TFLite\ model\ not\ found"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00222}00222\ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00223}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_model_ab3b55e2e988fdcef8ef4d38f6aab8445}{00223}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_model_ab3b55e2e988fdcef8ef4d38f6aab8445}{test\_tflite\_model\_exists}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00224}00224\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ TFLite\ model\ file\ exists"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00225}00225\ \ \ \ \ \ \ \ \ model\_path\ =\ \textcolor{stringliteral}{'../DataSet/Models/qrClassifier.tflite'}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00226}00226\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ os.path.exists(model\_path)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00227}00227\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00228}00228\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ file\ size\ (should\ be\ reasonable,\ e.g.,\ 10KB-\/100KB)}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00229}00229\ \ \ \ \ \ \ \ \ file\_size\ =\ os.path.getsize(model\_path)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00230}00230\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ 1000\ <\ file\_size\ <\ 1000000\ \ \textcolor{comment}{\#\ Between\ 1KB\ and\ 1MB}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00231}00231\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00232}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_model_a7b8805c4eeeafa31b42de410cc492e49}{00232}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_model_a7b8805c4eeeafa31b42de410cc492e49}{test\_model\_input\_shape}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00233}00233\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ expected\ model\ input\ shape"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00234}00234\ \ \ \ \ \ \ \ \ expected\_shape\ =\ (96,\ 96,\ 1)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00235}00235\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00236}00236\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Create\ test\ input}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00237}00237\ \ \ \ \ \ \ \ \ test\_input\ =\ np.zeros((1,\ *expected\_shape),\ dtype=np.uint8)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00238}00238\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00239}00239\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ test\_input.shape\ ==\ (1,\ 96,\ 96,\ 1)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00240}00240\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00241}00241\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00242}00242\ \textcolor{comment}{\#\ BENCHMARK\ TESTS}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00243}00243\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00244}00244\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00245}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_benchmark}{00245}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_benchmark}{TestBenchmark}}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00246}00246\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ QR\ benchmark\ utilities"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00247}00247\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00248}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_benchmark_a0d4fd5acb6209d31c7f539f6ba0a4d61}{00248}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_benchmark_a0d4fd5acb6209d31c7f539f6ba0a4d61}{test\_benchmark\_class\_init}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00249}00249\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ QRbenchmark\ class\ initialization"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00250}00250\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Import\ with\ try/except\ since\ libraries\ might\ not\ be\ installed}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00251}00251\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00252}00252\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ QRbenchmark\ \textcolor{keyword}{import}\ QrBenchmark}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00253}00253\ \ \ \ \ \ \ \ \ \ \ \ \ benchmark\ =\ QrBenchmark()}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00254}00254\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ benchmark\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00255}00255\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ ImportError:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00256}00256\ \ \ \ \ \ \ \ \ \ \ \ \ pytest.skip(\textcolor{stringliteral}{"{}Benchmark\ libraries\ not\ installed"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00257}00257\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00258}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_benchmark_a13d18c19d1c09e748d7fba369674402c}{00258}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_benchmark_a13d18c19d1c09e748d7fba369674402c}{test\_extract\_metadata\_from\_payload}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00259}00259\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ metadata\ extraction\ from\ QR\ payload"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00260}00260\ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ QRbenchmark\ \textcolor{keyword}{import}\ QrBenchmark}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00261}00261\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00262}00262\ \ \ \ \ \ \ \ \ benchmark\ =\ QrBenchmark()}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00263}00263\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00264}00264\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Test\ compact\ format}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00265}00265\ \ \ \ \ \ \ \ \ version,\ ecc\ =\ benchmark.extractMetadataFromPayload(\textcolor{stringliteral}{"{}V05M:AAAA"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00266}00266\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ version\ ==\ 5}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00267}00267\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ ecc\ ==\ \textcolor{stringliteral}{"{}M"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00268}00268\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00269}00269\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Test\ verbose\ format}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00270}00270\ \ \ \ \ \ \ \ \ version,\ ecc\ =\ benchmark.extractMetadataFromPayload(\textcolor{stringliteral}{"{}V10-\/ECCH:AAAA"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00271}00271\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ version\ ==\ 10}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00272}00272\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ ecc\ ==\ \textcolor{stringliteral}{"{}H"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00273}00273\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00274}00274\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Test\ invalid\ format}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00275}00275\ \ \ \ \ \ \ \ \ version,\ ecc\ =\ benchmark.extractMetadataFromPayload(\textcolor{stringliteral}{"{}invalid"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00276}00276\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ version\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00277}00277\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ ecc\ \textcolor{keywordflow}{is}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00278}00278\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00279}00279\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00280}00280\ \textcolor{comment}{\#\ INTEGRATION\ TESTS}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00281}00281\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00282}00282\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00283}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_integration}{00283}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_integration}{TestIntegration}}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00284}00284\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Integration\ tests\ for\ complete\ workflows"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00285}00285\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00286}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_integration_ab3a944c9a69877ac69d515fd3f49d6a6}{00286}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_integration_ab3a944c9a69877ac69d515fd3f49d6a6}{test\_dataset\_structure}}(self,\ sample\_qr\_dataset):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00287}00287\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ dataset\ structure\ is\ correct"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00288}00288\ \ \ \ \ \ \ \ \ dataset\_path\ =\ Path(sample\_qr\_dataset)\ /\ \textcolor{stringliteral}{"{}TrainingDataset"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00289}00289\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00290}00290\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ directories\ exist}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00291}00291\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ (dataset\_path\ /\ \textcolor{stringliteral}{"{}train"{}}\ /\ \textcolor{stringliteral}{"{}QR"{}}).exists()}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00292}00292\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ (dataset\_path\ /\ \textcolor{stringliteral}{"{}train"{}}\ /\ \textcolor{stringliteral}{"{}NoQR"{}}).exists()}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00293}00293\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ (dataset\_path\ /\ \textcolor{stringliteral}{"{}val"{}}\ /\ \textcolor{stringliteral}{"{}QR"{}}).exists()}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00294}00294\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ (dataset\_path\ /\ \textcolor{stringliteral}{"{}val"{}}\ /\ \textcolor{stringliteral}{"{}NoQR"{}}).exists()}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00295}00295\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00296}00296\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ images\ exist}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00297}00297\ \ \ \ \ \ \ \ \ train\_qr\_images\ =\ list((dataset\_path\ /\ \textcolor{stringliteral}{"{}train"{}}\ /\ \textcolor{stringliteral}{"{}QR"{}}).glob(\textcolor{stringliteral}{"{}*.jpg"{}}))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00298}00298\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ len(train\_qr\_images)\ >\ 0}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00299}00299\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00300}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_integration_a0ea7830cf4a602a2ad45d470d198c95e}{00300}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_integration_a0ea7830cf4a602a2ad45d470d198c95e}{test\_full\_preprocessing\_pipeline}}(self,\ temp\_dir):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00301}00301\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ complete\ preprocessing\ pipeline"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00302}00302\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Create\ raw\ data}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00303}00303\ \ \ \ \ \ \ \ \ raw\_dir\ =\ Path(temp\_dir)\ /\ \textcolor{stringliteral}{"{}RawDataCapture"{}}\ /\ \textcolor{stringliteral}{"{}QRraw"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00304}00304\ \ \ \ \ \ \ \ \ processed\_dir\ =\ Path(temp\_dir)\ /\ \textcolor{stringliteral}{"{}ProcessedDataset"{}}\ /\ \textcolor{stringliteral}{"{}QR"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00305}00305\ \ \ \ \ \ \ \ \ raw\_dir.mkdir(parents=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00306}00306\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00307}00307\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Create\ test\ 320x240\ image}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00308}00308\ \ \ \ \ \ \ \ \ img\ =\ Image.new(\textcolor{stringliteral}{'L'},\ (320,\ 240),\ color=200)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00309}00309\ \ \ \ \ \ \ \ \ img.save(raw\_dir\ /\ \textcolor{stringliteral}{"{}test\_raw.bmp"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00310}00310\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00311}00311\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Process}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00312}00312\ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ cropAndConvertImages\ \textcolor{keyword}{import}\ cropAndConvert}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00313}00313\ \ \ \ \ \ \ \ \ cropAndConvert(str(raw\_dir),\ str(processed\_dir))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00314}00314\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00315}00315\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Verify\ output}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00316}00316\ \ \ \ \ \ \ \ \ processed\_images\ =\ list(processed\_dir.glob(\textcolor{stringliteral}{"{}*.jpg"{}}))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00317}00317\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ len(processed\_images)\ ==\ 1}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00318}00318\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00319}00319\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Check\ image\ properties}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00320}00320\ \ \ \ \ \ \ \ \ processed\_img\ =\ Image.open(processed\_images[0])}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00321}00321\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ processed\_img.size\ ==\ (96,\ 96)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00322}00322\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ processed\_img.mode\ ==\ \textcolor{stringliteral}{'L'}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00323}00323\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00324}00324\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00325}00325\ \textcolor{comment}{\#\ FILE\ VALIDATION\ TESTS}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00326}00326\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00327}00327\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00328}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_file_validation}{00328}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_file_validation}{TestFileValidation}}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00329}00329\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ all\ required\ files\ exist"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00330}00330\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00331}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_file_validation_a39dfe7cacc97e3b05ed301a8c1efdc89}{00331}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_file_validation_a39dfe7cacc97e3b05ed301a8c1efdc89}{test\_required\_python\_files}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00332}00332\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ all\ main\ Python\ files\ exist\ in\ their\ respective\ directories"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00333}00333\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Paths\ are\ now\ relative\ to\ Code/testing/,\ so\ go\ up\ one\ level}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00334}00334\ \ \ \ \ \ \ \ \ required\_files\ =\ [}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00335}00335\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../QRcodeRecognitionCode/config.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00336}00336\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../DataSet/cropAndConvertImages.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00337}00337\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../GenerateTestQRcodes/GenerateTestQRcodes.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00338}00338\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../GenerateTestQRcodes/QRbenchmark.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00339}00339\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../DataSet/convertToTFlite.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00340}00340\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../DataSet/trainBinaryCNN.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00341}00341\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../DataSet/testH5file.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00342}00342\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../DataSet/testTFliteFile.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00343}00343\ \ \ \ \ \ \ \ \ ]}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00344}00344\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00345}00345\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ filename\ \textcolor{keywordflow}{in}\ required\_files:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00346}00346\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ os.path.exists(filename),\ f\textcolor{stringliteral}{"{}Missing\ required\ file:\ \{filename\}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00347}00347\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00348}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_file_validation_a7feca27746bb57d1580284e925925af4}{00348}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_file_validation_a7feca27746bb57d1580284e925925af4}{test\_required\_openmv\_files}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00349}00349\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ OpenMV\ deployment\ files\ exist"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00350}00350\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Paths\ are\ now\ relative\ to\ Code/testing/,\ so\ go\ up\ one\ level}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00351}00351\ \ \ \ \ \ \ \ \ openmv\_files\ =\ [}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00352}00352\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../QRcodeRecognitionCode/main.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00353}00353\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../QRcodeRecognitionCode/binaryCnnScanner.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00354}00354\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../QRcodeRecognitionCode/networkManager.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00355}00355\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../QRcodeRecognitionCode/ledController.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00356}00356\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'../QRcodeRecognitionCode/urequests.py'},}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00357}00357\ \ \ \ \ \ \ \ \ ]}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00358}00358\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00359}00359\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ filename\ \textcolor{keywordflow}{in}\ openmv\_files:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00360}00360\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ os.path.exists(filename),\ f\textcolor{stringliteral}{"{}Missing\ OpenMV\ file:\ \{filename\}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00361}00361\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00362}00362\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00363}00363\ \textcolor{comment}{\#\ EDGE\ CASE\ TESTS}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00364}00364\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00365}00365\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00366}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_edge_cases}{00366}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_edge_cases}{TestEdgeCases}}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00367}00367\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ edge\ cases\ and\ error\ handling"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00368}00368\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00369}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_edge_cases_a5570e54a7d27b32c9862da9b71782f73}{00369}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_edge_cases_a5570e54a7d27b32c9862da9b71782f73}{test\_invalid\_cnn\_threshold}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00370}00370\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ handling\ of\ invalid\ CNN\ threshold\ values"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00371}00371\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Threshold\ should\ be\ between\ 0\ and\ 1}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00372}00372\ \ \ \ \ \ \ \ \ \textcolor{keyword}{import}\ config}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00373}00373\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00374}00374\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ 0.0\ <=\ config.cnnThreshold\ <=\ 1.0,\ \(\backslash\)}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00375}00375\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}CNN\ threshold\ must\ be\ between\ 0.0\ and\ 1.0"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00376}00376\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00377}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_edge_cases_a00afbb870565c24dab65916c783ba667}{00377}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_edge_cases_a00afbb870565c24dab65916c783ba667}{test\_empty\_directory\_handling}}(self,\ temp\_dir):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00378}00378\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ handling\ of\ empty\ directories"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00379}00379\ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ cropAndConvertImages\ \textcolor{keyword}{import}\ cropAndConvert}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00380}00380\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00381}00381\ \ \ \ \ \ \ \ \ input\_dir\ =\ Path(temp\_dir)\ /\ \textcolor{stringliteral}{"{}empty\_input"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00382}00382\ \ \ \ \ \ \ \ \ output\_dir\ =\ Path(temp\_dir)\ /\ \textcolor{stringliteral}{"{}empty\_output"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00383}00383\ \ \ \ \ \ \ \ \ input\_dir.mkdir()}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00384}00384\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00385}00385\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Should\ handle\ gracefully\ (no\ crash)}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00386}00386\ \ \ \ \ \ \ \ \ cropAndConvert(str(input\_dir),\ str(output\_dir))}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00387}00387\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00388}00388\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Output\ should\ be\ empty}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00389}00389\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ len(list(output\_dir.glob(\textcolor{stringliteral}{"{}*.jpg"{}})))\ ==\ 0}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00390}00390\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00391}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_edge_cases_a54f42b539177f41b23034877ff587ff9}{00391}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_edge_cases_a54f42b539177f41b23034877ff587ff9}{test\_qr\_version\_bounds}}(self):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00392}00392\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ QR\ version\ boundary\ conditions"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00393}00393\ \ \ \ \ \ \ \ \ \textcolor{keyword}{from}\ GenerateTestQRcodes\ \textcolor{keyword}{import}\ generateTestPayload}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00394}00394\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00395}00395\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Version\ 1\ (minimum)}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00396}00396\ \ \ \ \ \ \ \ \ payload\_v1\ =\ generateTestPayload(1,\ \textcolor{stringliteral}{'M'})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00397}00397\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ payload\_v1.startswith(\textcolor{stringliteral}{"{}V01M:"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00398}00398\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00399}00399\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Version\ 40\ (maximum)}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00400}00400\ \ \ \ \ \ \ \ \ payload\_v40\ =\ generateTestPayload(40,\ \textcolor{stringliteral}{'M'})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00401}00401\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ payload\_v40.startswith(\textcolor{stringliteral}{"{}V40M:"{}})}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00402}00402\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00403}00403\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00404}00404\ \textcolor{comment}{\#\ PERFORMANCE\ TESTS\ (optional,\ can\ be\ slow)}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00405}00405\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00406}00406\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00407}00407\ \textcolor{preprocessor}{@pytest.mark.slow}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00408}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_performance}{00408}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_performance}{TestPerformance}}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00409}00409\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Performance\ tests\ (marked\ as\ slow)"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00410}00410\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00411}\mbox{\hyperlink{classtest_q_rscanner_1_1_test_performance_a7bbea08719785434385a8cfb20ee3534}{00411}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtest_q_rscanner_1_1_test_performance_a7bbea08719785434385a8cfb20ee3534}{test\_image\_processing\_speed}}(self,\ sample\_image):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00412}00412\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Test\ that\ image\ processing\ is\ reasonably\ fast"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00413}00413\ \ \ \ \ \ \ \ \ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00414}00414\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00415}00415\ \ \ \ \ \ \ \ \ iterations\ =\ 100}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00416}00416\ \ \ \ \ \ \ \ \ start\ =\ time.time()}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00417}00417\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00418}00418\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ \_\ \textcolor{keywordflow}{in}\ range(iterations):}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00419}00419\ \ \ \ \ \ \ \ \ \ \ \ \ img\_array\ =\ np.array(sample\_image,\ dtype=np.float32)\ /\ 255.0}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00420}00420\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00421}00421\ \ \ \ \ \ \ \ \ duration\ =\ time.time()\ -\/\ start}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00422}00422\ \ \ \ \ \ \ \ \ avg\_time\ =\ duration\ /\ iterations}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00423}00423\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00424}00424\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Should\ process\ image\ in\ under\ 10ms\ on\ average}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00425}00425\ \ \ \ \ \ \ \ \ \textcolor{keyword}{assert}\ avg\_time\ <\ 0.01,\ f\textcolor{stringliteral}{"{}Image\ processing\ too\ slow:\ \{avg\_time*1000:.2f\}ms"{}}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00426}00426\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00427}00427\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00428}00428\ \textcolor{comment}{\#\ MAIN}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00429}00429\ \textcolor{comment}{\#\ ============================================================================}}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00430}00430\ }
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00431}00431\ \textcolor{keywordflow}{if}\ \_\_name\_\_\ ==\ \textcolor{stringliteral}{"{}\_\_main\_\_"{}}:}
+\DoxyCodeLine{\Hypertarget{test_q_rscanner_8py_source_l00432}00432\ \ \ \ \ pytest.main([\_\_file\_\_,\ \textcolor{stringliteral}{"{}-\/v"{}},\ \textcolor{stringliteral}{"{}-\/-\/tb=short"{}}])}
+
+\end{DoxyCode}

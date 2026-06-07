@@ -1,0 +1,325 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/10DevelopmentToDeployment.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Development to Deployment}
+
+This chapter describes the transition from development environment (desktop Python) to deployment environment (embedded MicroPython on OpenMV Portenta H7) \cite{OpenMV:2024}. The deployment process requires careful attention to data structures, tools, model persistence, and loading mechanisms.
+
+\section{Data Structure}
+
+The deployment data structure differs significantly from the training environment due to embedded system constraints.
+
+\subsection{Training Environment Data Structure}
+
+\textbf{Image Representation}:
+\begin{itemize}
+    \item Format: NumPy arrays (float32)
+    \item Shape: (batch\_size, 96, 96, 1)
+    \item Value Range: [0, 1] normalized
+    \item Memory: ~37 KB per image (96 × 96 × 1 × 4 bytes)
+\end{itemize}
+
+\textbf{Model Representation}:
+\begin{itemize}
+    \item Format: Keras H5 file
+    \item Weights: float32 precision
+    \item Size: 2.4 MB
+    \item Layers: Sequential model with named layers
+\end{itemize}
+
+\subsection{Deployment Environment Data Structure}
+
+\textbf{Image Representation}:
+\begin{itemize}
+    \item Format: OpenMV Image object
+    \item Shape: 96 × 96 grayscale
+    \item Value Range: [0, 255] raw pixels (UINT8)
+    \item Memory: ~9 KB per image (96 × 96 × 1 byte)
+\end{itemize}
+
+\textbf{Model Representation}:
+\begin{itemize}
+    \item Format: TensorFlow Lite FlatBuffer
+    \item Weights: INT8 quantized
+    \item Size: 620 KB (3.9× smaller)
+    \item Structure: Optimized operator graph
+\end{itemize}
+
+\subsection{Data Structure Transformation}
+
+The key transformations between environments:
+
+\begin{table}[H]
+    \centering
+    \caption{Data structure comparison: training vs deployment}
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{Aspect} & \textbf{Training} & \textbf{Deployment} \\ \hline
+        Image Type & NumPy float32 & OpenMV Image uint8 \\
+        Pixel Range & [0, 1] & [0, 255] \\
+        Model Format & Keras H5 & TFLite \\
+        Weight Type & float32 & INT8 \\
+        Model Size & 2.4 MB & 620 KB \\
+        Memory/Image & 37 KB & 9 KB \\ \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Critical Difference}: The deployment environment does NOT normalize pixel values to [0, 1]. The TFLite model is configured to accept raw UINT8 pixels [0, 255] directly, eliminating the normalization step on the embedded device.
+
+\section{Tools}
+
+Different tools are required for development and deployment due to platform constraints.
+
+\subsection{Development Tools}
+
+\textbf{TensorFlow/Keras} (v2.10+) \cite{TensorFlow:2024}:
+\begin{itemize}
+    \item Purpose: Model definition, training, evaluation
+    \item Platform: Desktop Python 3.12
+    \item Key Functions: \texttt{model.fit()}, \texttt{model.save()}, \texttt{model.evaluate()}
+\end{itemize}
+
+\textbf{Python PIL (Pillow)}:
+\begin{itemize}
+    \item Purpose: Image preprocessing (crop, convert, resize)
+    \item Used in: \FILE{cropAndConvertImages.py}
+    \item Key Functions: \texttt{Image.open()}, \texttt{img.crop()}, \texttt{img.save()}
+\end{itemize}
+
+\textbf{TensorFlow Lite Converter} \cite{TFLiteConverter:2024}:
+\begin{itemize}
+    \item Purpose: Convert Keras model to TFLite with INT8 quantization
+    \item Used in: \FILE{convertToTFlite.py}
+    \item Key Functions: \texttt{TFLiteConverter.from\_keras\_model()}, \texttt{converter.convert()}
+\end{itemize}
+
+\subsection{Deployment Tools}
+
+\textbf{OpenMV ML Module}:
+\begin{itemize}
+    \item Purpose: Load and run TFLite models on embedded hardware
+    \item Platform: MicroPython on OpenMV Portenta H7
+    \item Key Functions: \texttt{ml.Model()}, \texttt{model.predict()}
+\end{itemize}
+
+\textbf{OpenMV Image Module}:
+\begin{itemize}
+    \item Purpose: Camera capture, image manipulation
+    \item Key Functions: \texttt{sensor.snapshot()}, \texttt{img.copy()}, \texttt{img.find\_qrcodes()}
+\end{itemize}
+
+\textbf{OpenMV IDE}:
+\begin{itemize}
+    \item Purpose: Code editing, file transfer, debugging
+    \item Features: Serial terminal, frame buffer viewer, file manager
+\end{itemize}
+
+\subsection{Tool Workflow}
+
+\begin{verbatim}
+Development (Desktop):
+  1. TensorFlow/Keras → Train model → qrBinaryCnn.h5
+  2. TFLite Converter → Quantize model → qrClassifier.tflite
+  3. OpenMV IDE → Transfer qrClassifier.tflite to device
+
+Deployment (OpenMV):
+  1. OpenMV IDE → Write/upload binaryCnnScanner.py
+  2. OpenMV ML → Load qrClassifier.tflite
+  3. OpenMV Image → Capture frames, run inference
+\end{verbatim}
+
+\section{Saving}
+
+Model persistence ensures the trained model can be transferred to the deployment environment.
+
+\subsection{Keras Model Saving}
+
+The trained model is first saved in Keras H5 format:
+
+\begin{Python}
+# Save trained model (trainBinaryCNN.py)
+os.makedirs('Models', exist_ok=True)
+modelPath = 'Models/qrBinaryCnn.h5'
+model.save(modelPath)
+\end{Python}
+
+\textbf{H5 File Contents}:
+\begin{itemize}
+    \item Model architecture (layer types, connections, parameters)
+    \item Trained weights (float32 values)
+    \item Optimizer state (Adam momentum values)
+    \item Training configuration (loss function, metrics)
+\end{itemize}
+
+\textbf{File Size}: ~2.4 MB
+
+\textbf{Purpose}: Intermediate format for conversion to TFLite; not used directly in deployment.
+
+\subsection{TensorFlow Lite Saving}
+
+The H5 model is converted and saved in TFLite format:
+
+\begin{Python}
+# Convert and save TFLite model (convertToTFlite.py)
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.representative_dataset = representativeDataset
+converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+converter.inference_input_type = tf.uint8
+converter.inference_output_type = tf.uint8
+
+tfliteModel = converter.convert()
+
+with open('Models/qrClassifier.tflite', 'wb') as f:
+    f.write(tfliteModel)
+\end{Python}
+
+\textbf{TFLite File Contents}:
+\begin{itemize}
+    \item Optimized operator graph
+    \item INT8 quantized weights
+    \item Quantization parameters (scale, zero\_point)
+    \item Input/output tensor specifications
+\end{itemize}
+
+\textbf{File Size}: ~620 KB (3.9× reduction from H5)
+
+\textbf{Purpose}: Deployment-ready format for embedded inference.
+
+\subsection{File Transfer to OpenMV}
+
+\textbf{Method 1 - OpenMV IDE File Manager}:
+\begin{enumerate}
+    \item Connect OpenMV Portenta H7 via USB
+    \item Open OpenMV IDE
+    \item Click "Tools" → "Save open script to OpenMV Cam"
+    \item Drag \FILE{qrClassifier.tflite} into IDE window
+    \item File automatically transfers to OpenMV root directory
+\end{enumerate}
+
+\textbf{Method 2 - Manual Copy}:
+\begin{enumerate}
+    \item Mount OpenMV as USB mass storage device
+    \item Copy \FILE{qrClassifier.tflite} to root directory
+    \item Safely eject device
+\end{enumerate}
+
+\textbf{Verification}:
+\begin{Python}
+import os
+print(os.listdir('/'))  # Should show 'qrClassifier.tflite'
+\end{Python}
+
+\section{Loading}
+
+The deployment system loads the TFLite model at runtime for inference.
+
+\subsection{Model Loading Process}
+
+The \FILE{binaryCnnScanner.py} module loads the model during initialization:
+
+\begin{Python}
+import ml
+
+class BinaryCnnScanner:
+    def __init__(self):
+        # Load TFLite model from root directory
+        self.net = ml.Model("qrClassifier.tflite")
+        print("CNN model loaded successfully")
+\end{Python}
+
+\textbf{Loading Steps}:
+\begin{enumerate}
+    \item MicroPython locates \FILE{qrClassifier.tflite} in root directory
+    \item ML module parses FlatBuffer structure
+    \item Model graph is validated
+    \item Memory is allocated for intermediate tensors (~10 KB)
+    \item Model is ready for inference
+\end{enumerate}
+
+\textbf{Loading Time}: ~500ms on OpenMV Portenta H7
+
+\textbf{Memory Footprint}: 620 KB (model file) + 10 KB (runtime buffers) = 630 KB total
+
+\subsection{Inference Execution}
+
+Once loaded, the model performs inference on camera frames:
+
+\begin{Python}
+def detectQR(self, img):
+    # Crop center 96x96 region
+    cnnImg = img.copy(roi=(112, 72, 96, 96))
+    
+    # Run inference (no normalization needed - model expects UINT8)
+    cnnStart = time.ticks_ms()
+    outputs = self.net.predict([cnnImg])
+    cnnTime = time.ticks_diff(time.ticks_ms(), cnnStart)
+    
+    # Extract output (UINT8 quantized)
+    quantizedOutput = outputs[0].flatten()[0]
+    
+    # Dequantize to probability [0, 1]
+    confidence = float(quantizedOutput) / 255.0
+    
+    return confidence, cnnTime
+\end{Python}
+
+\textbf{Key Points}:
+\begin{itemize}
+    \item Input is OpenMV Image object (not NumPy array)
+    \item No normalization required (model configured for UINT8 input)
+    \item Output is UINT8 [0, 255], must be dequantized to [0, 1]
+    \item Inference time: ~137ms average
+\end{itemize}
+
+\subsection{Error Handling}
+
+\textbf{Missing Model File}:
+\begin{Python}
+try:
+    self.net = ml.Model("qrClassifier.tflite")
+except Exception as e:
+    print("Error loading model:", e)
+    print("Ensure qrClassifier.tflite is in root directory")
+\end{Python}
+
+\textbf{Inference Errors}:
+\begin{Python}
+try:
+    outputs = self.net.predict([cnnImg])
+except Exception as e:
+    print("Inference error:", e)
+    return 0.0, 0  # Return zero confidence
+\end{Python}
+
+\subsection{Memory Management}
+
+\textbf{Model Persistence}: The loaded model remains in memory throughout program execution. It is not reloaded for each inference, avoiding repeated 500ms loading overhead.
+
+\textbf{Memory Constraints}: OpenMV Portenta H7 has 1 MB RAM. The 630 KB model footprint leaves ~370 KB for:
+\begin{itemize}
+    \item Frame buffer: ~75 KB (320 × 240 × 1 byte)
+    \item MicroPython runtime: ~200 KB
+    \item User variables: ~95 KB
+\end{itemize}
+
+This tight memory budget makes INT8 quantization essential; a float32 model (2.4 MB) would not fit.
+
+\section{Summary}
+
+The development-to-deployment pipeline transforms the trained model for embedded execution:
+
+\begin{itemize}
+    \item \textbf{Data Structure}: NumPy float32 → OpenMV Image UINT8; Keras H5 → TFLite INT8; 2.4 MB → 620 KB
+    \item \textbf{Tools}: TensorFlow/Keras for training, TFLite Converter for quantization, OpenMV ML for deployment
+    \item \textbf{Saving}: Keras H5 (intermediate) → TFLite (deployment); transfer via OpenMV IDE
+    \item \textbf{Loading}: ML module loads TFLite at initialization; inference on UINT8 images; 137ms per frame
+\end{itemize}
+
+The deployment pipeline successfully bridges the gap between desktop development and embedded execution, though the 137ms inference time demonstrates that CNN pre-filtering does not improve overall QR detection performance on this hardware platform.

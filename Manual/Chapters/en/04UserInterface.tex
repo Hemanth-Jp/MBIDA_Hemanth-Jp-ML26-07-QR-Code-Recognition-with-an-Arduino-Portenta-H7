@@ -1,0 +1,298 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-18 $
+% $Pfad: GitHub/ML25-11-QR-Code-Recognition/Manual/Chapters/en/04UserInterface.tex $
+% $Version: 1.0 $
+%
+% $Project: CNN-Augmented QR Code Scanner $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{User Interface}
+
+\section{Overview}
+
+The CNN-Augmented QR Code Scanner utilizes an RGB LED as the primary user interface. The device has no display screen or physical buttons. All system status information is communicated through LED color combinations and patterns.
+
+The LED is a three-channel RGB indicator capable of displaying eight distinct colors through combination of red, green, and blue channels. Each color or pattern corresponds to a specific system state or operation.
+
+\section{LED Indicator System}
+
+\subsection{Hardware Configuration}
+
+The RGB LED is connected to the Portenta H7 via three GPIO pins:
+
+\begin{itemize}
+    \item \textbf{Red Channel}: GPIO Pin 1
+    \item \textbf{Green Channel}: GPIO Pin 2  
+    \item \textbf{Blue Channel}: GPIO Pin 3
+\end{itemize}
+
+The LED operates in digital on/off mode. Color mixing is achieved by simultaneously activating multiple channels.
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/04UserInterface/ledHardwareConnection.tikz}
+    \caption{LED Hardware Connection Diagram}
+    \label{fig:led_hardware}
+\end{figure}
+
+\section{LED Status Colors}
+
+\subsection{Operational Status Colors}
+
+The following colors indicate normal operational states:
+
+\subsubsection{Green - Ready to Scan}
+
+\begin{itemize}
+    \item \textbf{Color}: Solid green (only green channel active)
+    \item \textbf{Meaning}: System is ready and actively scanning for QR codes
+    \item \textbf{Duration}: Continuous until QR code is detected or error occurs
+    \item \textbf{User Action}: Present QR code to camera for scanning
+\end{itemize}
+
+\subsubsection{White - Uploading}
+
+\begin{itemize}
+    \item \textbf{Color}: Solid white (all three channels active: red + green + blue)
+    \item \textbf{Meaning}: QR code detected, data upload to database in progress
+    \item \textbf{Duration}: Approximately 2 seconds (configurable via uploadIndicatorDelay parameter)
+    \item \textbf{User Action}: Wait for upload completion
+\end{itemize}
+
+\subsubsection{Cyan - Lockout Period}
+
+\begin{itemize}
+    \item \textbf{Color}: Solid cyan (green + blue channels active)
+    \item \textbf{Meaning}: Upload complete, 6-second lockout period preventing duplicate scans
+    \item \textbf{Duration}: 6 seconds (configurable via lockoutPeriodMs parameter)
+    \item \textbf{User Action}: Remove previous QR code, prepare next QR code for scanning
+\end{itemize}
+
+\subsubsection{Blue Blinking - WiFi Connecting}
+
+\begin{itemize}
+    \item \textbf{Pattern}: Blue blinking (200 ms on, 200 ms off)
+    \item \textbf{Meaning}: WiFi connection attempt in progress
+    \item \textbf{Duration}: Up to 30 seconds or until connection established
+    \item \textbf{User Action}: Wait for connection completion (green LED) or failure (purple LED)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/04UserInterface/operationalStates.tikz}
+    \caption{Operational LED State Transitions}
+    \label{fig:operational_states}
+\end{figure}
+
+\subsection{Error Status Colors}
+
+The following colors indicate error conditions:
+
+\subsubsection{Red Blinking - Upload Error}
+
+\begin{itemize}
+    \item \textbf{Pattern}: Red blinking (3 blinks, 150 ms on, 150 ms off per blink)
+    \item \textbf{Meaning}: Database upload failed or QR decoding error occurred
+    \item \textbf{Duration}: Approximately 900 ms total (3 blinks), then returns to green
+    \item \textbf{Recovery}: Automatic - system returns to ready state after error indication
+    \item \textbf{User Action}: Verify WiFi connection, check internet access, retry scan
+\end{itemize}
+
+\subsubsection{Purple Solid - WiFi Connection Failed}
+
+\begin{itemize}
+    \item \textbf{Color}: Solid purple (red + blue channels active)
+    \item \textbf{Meaning}: WiFi connection failed after 30-second timeout, system halted
+    \item \textbf{Duration}: Permanent until device reset
+    \item \textbf{Recovery}: Manual - requires configuration correction and device reset
+    \item \textbf{User Action}: Verify WiFi credentials in config.py, check network availability, reset device
+\end{itemize}
+
+\subsubsection{Yellow Solid - CNN Loading Failed}
+
+\begin{itemize}
+    \item \textbf{Color}: Solid yellow (red + green channels active)
+    \item \textbf{Meaning}: CNN model failed to load when cnnEnabled=True, system halted
+    \item \textbf{Duration}: Permanent until device reset
+    \item \textbf{Recovery}: Manual - requires file verification or firmware update
+    \item \textbf{User Action}: Verify qrClassifier.tflite file exists, check firmware version, contact support
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/04UserInterface/errorStates.tikz}
+    \caption{Error LED State Indicators}
+    \label{fig:error_states}
+\end{figure}
+
+\section{LED State Machine}
+
+The LED system operates as a finite state machine with transitions triggered by system events:
+
+\subsection{State Transitions}
+
+\begin{itemize}
+    \item \textbf{Power-On → Blue Blinking}: Device startup initiates WiFi connection
+    \item \textbf{Blue Blinking → Green}: WiFi connection successful
+    \item \textbf{Blue Blinking → Purple}: WiFi connection timeout (30 seconds)
+    \item \textbf{Green → White}: QR code detected and upload initiated
+    \item \textbf{White → Cyan}: Upload completed successfully
+    \item \textbf{White → Red Blinking}: Upload failed
+    \item \textbf{Cyan → Green}: Lockout period expired (6 seconds)
+    \item \textbf{Red Blinking → Green}: Error indication complete
+\end{itemize}
+
+\subsection{Fatal Error States}
+
+Two LED colors indicate fatal errors requiring device reset:
+
+\begin{itemize}
+    \item \textbf{Purple (Red + Blue)}: WiFi connection failure - device cannot operate without network
+    \item \textbf{Yellow (Red + Green)}: CNN loading failure - indicates missing or corrupted model file
+\end{itemize}
+
+In fatal error states, the device enters an infinite loop displaying the error color. No further operation is possible until the underlying issue is resolved and the device is reset.
+
+\begin{figure}[H]
+    \centering
+    \input{tikz/04UserInterface/fullStateMachine.tikz}
+    \caption{Complete LED State Machine Diagram}
+    \label{fig:full_state_machine}
+\end{figure}
+
+\section{Visual Feedback Patterns}
+
+\subsection{Normal Operation Cycle}
+
+A typical successful scan displays the following sequence:
+
+\begin{enumerate}
+    \item \textbf{Green}: Device ready, user presents QR code
+    \item \textbf{White}: QR detected, data uploading (2 seconds)
+    \item \textbf{Cyan}: Upload complete, lockout active (6 seconds)
+    \item \textbf{Green}: Ready for next scan
+\end{enumerate}
+
+Total cycle time: Approximately 8 seconds per scan.
+
+\subsection{Startup Sequence}
+
+At device power-on, the following sequence occurs:
+
+\begin{enumerate}
+    \item \textbf{Blue Blinking}: WiFi connecting (0-30 seconds)
+    \item \textbf{Green}: Connection successful, system operational
+\end{enumerate}
+
+Alternative startup sequence if errors occur:
+
+\begin{enumerate}
+    \item \textbf{Blue Blinking}: WiFi connecting attempt
+    \item \textbf{Purple}: Connection failed (system halted)
+\end{enumerate}
+
+Or:
+
+\begin{enumerate}
+    \item \textbf{Yellow}: CNN loading failed (system halted)
+\end{enumerate}
+
+\subsection{Error Recovery Sequence}
+
+For recoverable errors (upload failures):
+
+\begin{enumerate}
+    \item \textbf{White}: Upload attempt
+    \item \textbf{Red Blinking}: Upload failed (3 blinks, 0.9 seconds)
+    \item \textbf{Green}: Return to ready state
+\end{enumerate}
+
+The system automatically recovers and continues operation after indicating the error.
+
+\section{User Interpretation Guide}
+
+\subsection{Quick Reference Table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|l|l|}
+        \hline
+        \textbf{LED Color} & \textbf{Pattern} & \textbf{Meaning} & \textbf{User Action} \\
+        \hline
+        Green & Solid & Ready to scan & Present QR code \\
+        \hline
+        White & Solid & Uploading data & Wait \\
+        \hline
+        Cyan & Solid & Lockout period & Wait 6 seconds \\
+        \hline
+        Blue & Blinking & WiFi connecting & Wait up to 30s \\
+        \hline
+        Red & Blinking & Upload error & Check connection \\
+        \hline
+        Purple & Solid & WiFi failed & Fix config, reset \\
+        \hline
+        Yellow & Solid & CNN failed & Check files, reset \\
+        \hline
+    \end{tabular}
+    \caption{LED Status Quick Reference}
+    \label{tab:led_quick_ref}
+\end{table}
+
+\subsection{Diagnostic Procedure}
+
+To diagnose system issues using LED feedback:
+
+\begin{enumerate}
+    \item \textbf{Observe LED at power-on}: Determines if system initializes correctly
+    \item \textbf{Note color and pattern}: Identify operational state or error condition
+    \item \textbf{Refer to quick reference}: Match observed pattern to system state
+    \item \textbf{Take appropriate action}: Follow user action guidance for that state
+\end{enumerate}
+
+\section{Customization}
+
+\subsection{Timing Adjustments}
+
+The following timing parameters can be modified in config.py:
+
+\begin{verbatim}
+lockoutPeriodMs = 6000        # Cyan LED duration (milliseconds)
+uploadIndicatorDelay = 2000   # White LED duration (milliseconds)
+\end{verbatim}
+
+\textbf{Note}: Modifications affect operational timing but not LED colors or patterns.
+
+\subsection{LED Pin Reassignment}
+
+If the LED is connected to different GPIO pins, update config.py:
+
+\begin{verbatim}
+ledRedPin = 1      # Red channel GPIO pin
+ledGreenPin = 2    # Green channel GPIO pin  
+ledBluePin = 3     # Blue channel GPIO pin
+\end{verbatim}
+
+Changes require device reset to take effect.
+
+\section{Interface Limitations}
+
+\subsection{No Textual Feedback}
+
+The device provides no textual error messages or detailed status information via the LED. For detailed diagnostics:
+
+\begin{itemize}
+    \item Connect the device via USB
+    \item Open a serial console on OpenMV IDE(115200 baud)
+    \item View detailed status messages and error logs
+\end{itemize}
+
+\subsection{No Configuration Interface}
+
+The device has no buttons or interactive interface for runtime configuration changes. All configuration must be performed by editing config.py via USB connection.
+
+\subsection{No Visual QR Feedback}
+
+The camera does not provide visual feedback showing what it sees or where QR codes are detected. QR code positioning must be adjusted based on detection success (LED changes to white).

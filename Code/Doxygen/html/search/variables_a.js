@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['label_0',['label',['../namespacegenerate_analysis_plots.html#ac3ec3b047cf5ba4cbb04602e0b346246',1,'generateAnalysisPlots']]],
+  ['label_5ftype_1',['label_type',['../namespacegenerate_analysis_plots.html#a25990172941bee620b3c2624ee07dc18',1,'generateAnalysisPlots']]],
+  ['labels_2',['labels',['../namespacegenerate_analysis_plots.html#ac4f3e35ed04dbca3a8b9eab503436ec3',1,'generateAnalysisPlots']]],
+  ['last_5fdecoding_5ftime_5fms_3',['last_decoding_time_ms',['../classbinary_cnn_scanner_1_1_binary_cnn_scanner.html#a9717765c51ce36d4abe24364604aca29',1,'binaryCnnScanner::BinaryCnnScanner']]],
+  ['last_5fdetection_5ftime_5fms_4',['last_detection_time_ms',['../classbinary_cnn_scanner_1_1_binary_cnn_scanner.html#a2ddd5c4f0cc845fb14e332bda3c54663',1,'binaryCnnScanner::BinaryCnnScanner']]],
+  ['last_5fupload_5ftime_5',['last_upload_time',['../namespacemain.html#a7d1069595a435427827cb73dfe8052ed',1,'main']]],
+  ['led_5fb_6',['led_b',['../namespaceportenta_hardware_test.html#a0b3d8096d15b29008e51e0f6664ee9e4',1,'portentaHardwareTest.led_b'],['../namespace_hardware_test.html#a49ca7c70c95e04db6195619a5d55ba5c',1,'HardwareTest.led_b']]],
+  ['led_5fg_7',['led_g',['../namespaceportenta_hardware_test.html#abfc85971d0c05fa41845d6c6beeb5050',1,'portentaHardwareTest.led_g'],['../namespace_hardware_test.html#a3cce78c59950926cc772f6911e1f3b2c',1,'HardwareTest.led_g']]],
+  ['led_5fr_8',['led_r',['../namespaceportenta_hardware_test.html#a1fd63e50ef89401796eb853edebf9e36',1,'portentaHardwareTest.led_r'],['../namespace_hardware_test.html#a765b45cc02491df61c436820f007562e',1,'HardwareTest.led_r']]],
+  ['ledblue_9',['ledBlue',['../classled_controller_1_1_led_controller.html#aa989ebebf2cea5ac57f9c5d8774678d3',1,'ledController::LedController']]],
+  ['ledbluepin_10',['ledBluePin',['../namespaceconfig.html#afaae19aa8f88e8c5185b1825dcf26b28',1,'config']]],
+  ['ledgreen_11',['ledGreen',['../classled_controller_1_1_led_controller.html#a3aa5551700c7b1201bc6258cfc4f7f0a',1,'ledController::LedController']]],
+  ['ledgreenpin_12',['ledGreenPin',['../namespaceconfig.html#a7dd37132250d4edfa7aa1a687768b4f8',1,'config']]],
+  ['ledred_13',['ledRed',['../classled_controller_1_1_led_controller.html#a0565b0ed0ca7619bacd3637ff51a8c88',1,'ledController::LedController']]],
+  ['ledredpin_14',['ledRedPin',['../namespaceconfig.html#aba5274a47b53786434ad73d65b150a97',1,'config']]],
+  ['leds_15',['leds',['../namespacemain.html#a8d93d9f3b0a42f64f479405d86dc5fbe',1,'main']]],
+  ['libdata_16',['libData',['../namespacegenerate_analysis_plots.html#a6e941c9c5fd407402ee109cdf8c155ac',1,'generateAnalysisPlots']]],
+  ['libraries_17',['libraries',['../namespacegenerate_analysis_plots.html#a39d759b380547b51a373d7323c3c3437',1,'generateAnalysisPlots']]],
+  ['linestyle_18',['linestyle',['../namespacegenerate_analysis_plots.html#ad7fe9e8af4a715eb851fa21d1569dd5e',1,'generateAnalysisPlots']]],
+  ['linewidth_19',['linewidth',['../namespacegenerate_analysis_plots.html#a70020af80a7242cd7eaa5e84ba524241',1,'generateAnalysisPlots']]],
+  ['linewidths_20',['linewidths',['../namespacegenerate_analysis_plots.html#a748752a8ed3d4b03631712746344388d',1,'generateAnalysisPlots']]],
+  ['loc_21',['loc',['../namespacegenerate_analysis_plots.html#ab601e0f9b26aa7407278803884ac8f2e',1,'generateAnalysisPlots']]],
+  ['lockoutperiodms_22',['lockoutPeriodMs',['../namespaceconfig.html#abcef266d469fe54e1afb6045a4305d11',1,'config']]],
+  ['loss_23',['loss',['../namespacetrain_binary_c_n_n.html#a47473c09d63850fdb2411b1843f9af69',1,'trainBinaryCNN']]]
+];

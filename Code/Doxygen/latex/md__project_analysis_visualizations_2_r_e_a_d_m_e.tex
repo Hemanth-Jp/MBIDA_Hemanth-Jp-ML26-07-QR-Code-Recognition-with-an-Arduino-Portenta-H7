@@ -1,0 +1,106 @@
+\chapter{QR Code Performance Analysis -\/ Visualization Generator}
+\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e}{}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e}\index{QR Code Performance Analysis -\/ Visualization Generator@{QR Code Performance Analysis -\/ Visualization Generator}}
+\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md53}%
+\Hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md53}%
+
+
+Automated plot generation script for comprehensive QR code scanner performance analysis comparing desktop Python libraries (Open\+CV, pyzbar, qreader) with embedded Open\+MV {\ttfamily img.\+find\+\_\+qrcodes()} (quirc firmware in Micro\+Python).\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md54}{}\doxysection{\texorpdfstring{Quick Start}{Quick Start}}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md54}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Install\ dependencies}
+\DoxyCodeLine{pip\ install\ pandas\ matplotlib\ seaborn\ numpy\ supabase}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ script}
+\DoxyCodeLine{python\ generateAnalysisPlots.py}
+
+\end{DoxyCode}
+\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md55}{}\doxysection{\texorpdfstring{What It Does}{What It Does}}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md55}
+Connects to Supabase database, loads QR scan performance data, and generates {\bfseries{13 publication-\/ready plots}} in the {\ttfamily plots/} directory.\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md56}{}\doxysection{\texorpdfstring{Generated Plots}{Generated Plots}}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md56}
+\tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{2}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Plot   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Description    }\\\cline{1-2}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Plot   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Description    }\\\cline{1-2}
+\endhead
+{\ttfamily Statistical\+Analysis.\+png}   &Dataset size by implementation + test coverage heatmap    \\\cline{1-2}
+{\ttfamily Open\+Mv\+Cnn\+Comparison.\+png}   &CNN vs non-\/\+CNN performance on Portenta H7    \\\cline{1-2}
+{\ttfamily Open\+Mv\+Time\+Breakdown.\+png}   &Total time breakdown (detection + decoding)    \\\cline{1-2}
+{\ttfamily Open\+Mv\+Specification\+Summary.\+png}   &Open\+MV performance summary table    \\\cline{1-2}
+{\ttfamily Library\+Speed\+Ranking.\+png}   &Speed ranking across all implementations    \\\cline{1-2}
+{\ttfamily Performance\+Success\+By\+Version.\+png}   &Detection success rate by QR version (1-\/40)    \\\cline{1-2}
+{\ttfamily Performance\+Time\+By\+Version.\+png}   &Average decode time by QR version    \\\cline{1-2}
+{\ttfamily Performance\+Time\+By\+Ecc.\+png}   &Decode time by ECC level (L/\+M/\+Q/H)    \\\cline{1-2}
+{\ttfamily Heatmap\+Pyzbar.\+png}   &pyzbar performance heatmap (version × ECC)    \\\cline{1-2}
+{\ttfamily Heatmap\+Qreader.\+png}   &qreader performance heatmap (version × ECC)    \\\cline{1-2}
+{\ttfamily Heatmap\+Open\+Cv.\+png}   &Open\+CV performance heatmap (version × ECC)    \\\cline{1-2}
+{\ttfamily Heatmap\+Open\+Mv.\+png}   &Open\+MV performance heatmap (version × ECC)    \\\cline{1-2}
+{\ttfamily Heatmap\+Cnn\+Open\+Mv.\+png}   &CNN+\+Open\+MV performance heatmap (version × ECC)   \\\cline{1-2}
+\end{longtabu}
+\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md57}{}\doxysection{\texorpdfstring{Key Features}{Key Features}}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md57}
+✅ {\bfseries{Proper Terminology}}\+: Uses full method names ({\ttfamily Open\+MV img.\+find\+\_\+qrcodes()}) ~\newline
+ ✅ {\bfseries{Platform Transparency}}\+: Labels clearly distinguish desktop (Mac\+Book Air + PNG files) vs embedded (Portenta H7 + live camera) ~\newline
+ ✅ {\bfseries{Cross-\/\+Platform Context}}\+: Acknowledges hardware/runtime differences in comparative plots ~\newline
+ ✅ {\bfseries{Publication Quality}}\+: 300 DPI, Camel\+Case filenames, consistent styling ~\newline
+\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md58}{}\doxysection{\texorpdfstring{Testing Environments}{Testing Environments}}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md58}
+{\bfseries{Desktop Libraries}} (Open\+CV, pyzbar, qreader)\+:
+\begin{DoxyItemize}
+\item Platform\+: Mac\+Book Air (M1/\+M2, 8GB RAM)
+\item Runtime\+: Python 3.\+12 with compiled C/\+C++ backends
+\item Input\+: Pre-\/captured PNG files (consistent quality)
+\end{DoxyItemize}
+
+{\bfseries{Embedded Implementation}} (Open\+MV, CNN+\+Open\+MV)\+:
+\begin{DoxyItemize}
+\item Platform\+: Arduino Portenta H7 (ARM Cortex-\/\+M7 @ 480MHz, 1MB RAM)
+\item Runtime\+: Micro\+Python with quirc firmware
+\item Input\+: Himax HM01\+B0 camera (live capture with sensor noise)
+\end{DoxyItemize}\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md59}{}\doxysection{\texorpdfstring{Configuration}{Configuration}}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md59}
+Update Supabase credentials in the script\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{SUPABASE\_URL\ =\ \textcolor{stringliteral}{"{}your-\/url-\/here"{}}}
+\DoxyCodeLine{SUPABASE\_KEY\ =\ \textcolor{stringliteral}{"{}your-\/key-\/here"{}}}
+
+\end{DoxyCode}
+\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md60}{}\doxysection{\texorpdfstring{Output}{Output}}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md60}
+All plots saved to {\ttfamily plots/} directory with progress indicators\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{[1/8]\ Loading\ data\ from\ Supabase...}
+\DoxyCodeLine{✓\ Loaded\ 903\ scan\ records}
+\DoxyCodeLine{}
+\DoxyCodeLine{[2/8]\ Generating\ statistical\ analysis\ plots...}
+\DoxyCodeLine{\ \ ✓\ Saved:\ plots/StatisticalAnalysis.png}
+\DoxyCodeLine{}
+\DoxyCodeLine{[3/8]\ Generating\ OpenMV\ CNN\ impact\ analysis...}
+\DoxyCodeLine{\ \ ✓\ Saved:\ plots/OpenMvCnnComparison.png}
+\DoxyCodeLine{\ \ ✓\ Saved:\ plots/OpenMvTimeBreakdown.png}
+\DoxyCodeLine{\ \ ✓\ Saved:\ plots/OpenMvSpecificationSummary.png}
+\DoxyCodeLine{}
+\DoxyCodeLine{...}
+\DoxyCodeLine{}
+\DoxyCodeLine{✅\ All\ visualizations\ generated\ successfully!}
+
+\end{DoxyCode}
+\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md61}{}\doxysection{\texorpdfstring{Requirements}{Requirements}}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md61}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pandas}
+\DoxyCodeLine{matplotlib}
+\DoxyCodeLine{seaborn}
+\DoxyCodeLine{numpy}
+\DoxyCodeLine{supabase}
+
+\end{DoxyCode}
+\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md62}{}\doxysection{\texorpdfstring{Notes}{Notes}}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md62}
+
+\begin{DoxyItemize}
+\item Dataset\+: 903 total scans (320 desktop, 55 embedded)
+\item QR versions\+: 1-\/40 (desktop), 1-\/7 (embedded -\/ camera sensor limitation)
+\item ECC levels\+: L (7\%), M (15\%), Q (25\%), H (30\%)
+\item Cross-\/platform comparisons reflect {\bfseries{practical deployment scenarios}}, not pure algorithmic efficiency
+\end{DoxyItemize}\hypertarget{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md63}{}\doxysection{\texorpdfstring{Author}{Author}}\label{md__project_analysis_visualizations_2_r_e_a_d_m_e_autotoc_md63}
+Hemanth Jadiswami Prabhakaran ~\newline
+ Date\+: 2025-\/01-\/11 

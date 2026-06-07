@@ -1,0 +1,139 @@
+This is BibTeX, Version 0.99d (TeX Live 2024)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: PortentaH7.aux
+The style file: biblatex.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated field_info (elt_size=4) to 25160 items from 5000.
+Database file #1: PortentaH7-blx.bib
+Database file #2: ../../../MLbib/Jetson.bib
+Warning--I didn't find a database entry for "arduinoLibraries:2025"
+Warning--I didn't find a database entry for "arduinoCloud:2025"
+Warning--I didn't find a database entry for "ArduinoCLIversion:2024"
+Warning--I didn't find a database entry for "ArduinoCLIConfig:2024"
+Warning--I didn't find a database entry for "semtech_sx1276:2025"
+Warning--I didn't find a database entry for "murata_transceiver:2025"
+Warning--I didn't find a database entry for "semtech_lora:2025"
+Warning--I didn't find a database entry for "portentaH7visionshield:2024"
+Warning--I didn't find a database entry for "portentaVisionShieldCamera:2024"
+Warning--I didn't find a database entry for "portentaCameraToBitmap:2024"
+Warning--I didn't find a database entry for "portentaFaceFilter:2024"
+Warning--I didn't find a database entry for "Arduino2024Guide"
+Warning--I didn't find a database entry for "ArduinoPortentaStore:2024"
+Warning--I didn't find a database entry for "ArduinoPortenta:2024"
+Warning--I didn't find a database entry for "ArduinoPortentaSketch:2024"
+Warning--I didn't find a database entry for "arduino_portenta_h7_datasheet:2025"
+Warning--I didn't find a database entry for "st_lsm9ds1:2025"
+Warning--I didn't find a database entry for "analogdevices:2024"
+Warning--I didn't find a database entry for "st_microelectronics:2024"
+Warning--I didn't find a database entry for "STMicroelectronics_LSM9DS1:2024"
+Warning--I didn't find a database entry for "pcb_mem_accelerometer:2024"
+Warning--I didn't find a database entry for "mouser_memssensors:2024"
+Warning--I didn't find a database entry for "st_microelectronics_lsm6dso32x:2024"
+Warning--I didn't find a database entry for "arduino_wire:2024"
+Warning--I didn't find a database entry for "arduino_kalman:2024"
+Warning--I didn't find a database entry for "arduino_lsm9ds1:2024"
+Warning--I didn't find a database entry for "adafruit_lsm9ds1:2024"
+Warning--I didn't find a database entry for "Arduino_IMU_Gyroscope:2024"
+Warning--I didn't find a database entry for "sugunsegu_imu_calibration:2024"
+Warning--I didn't find a database entry for "instructables_reset_arduino:2024"
+Warning--I didn't find a database entry for "arduino_reset:2024"
+Warning--I didn't find a database entry for "stackoverflow_reset_arduino:2025"
+Warning--I didn't find a database entry for "youtube_watchdog_reset:2025"
+Warning--I didn't find a database entry for "hexagon_imu:2025"
+Warning--I didn't find a database entry for "vectornav_random_walk:2025"
+Warning--I didn't find a database entry for "electronics_gyro_drift:2025"
+Warning--I didn't find a database entry for "advanced_nav_gravity:2025"
+Warning--I didn't find a database entry for "researchgate_calibration:2025"
+Warning--I didn't find a database entry for "pmc_kalman_filter:2025"
+Warning--I didn't find a database entry for "BluetoothSIG.2004"
+Warning--I didn't find a database entry for "BluetoothSpecialInterestGroup.2024"
+Warning--I didn't find a database entry for "Tosi.2017"
+Warning--I didn't find a database entry for "Arduino.2025b"
+Warning--I didn't find a database entry for "BluetoothSpecialInterestGroup.2025"
+Warning--I didn't find a database entry for "Kumar.2023"
+Warning--I didn't find a database entry for "Baun2022"
+Warning--I didn't find a database entry for "Sauter2023"
+Warning--I didn't find a database entry for "Arduino2025a"
+Warning--I didn't find a database entry for "Arduino2024b"
+Warning--I didn't find a database entry for "Arduino2025c"
+Warning--I didn't find a database entry for "Ublox:2023"
+Warning--I didn't find a database entry for "Nordic:Mobile"
+Warning--I didn't find a database entry for "Nordic:Mobile:Apple"
+Warning--I didn't find a database entry for "Nordic:Mobile:Android"
+Warning--I didn't find a database entry for "Nordic:2018:Apple"
+Warning--I didn't find a database entry for "Philips:Mobile:Android"
+Warning--I didn't find a database entry for "Nordic:2025"
+Warning--I didn't find a database entry for "NordicApplications:2025"
+Warning--I didn't find a database entry for "NordicBluetooth:2025"
+Warning--I didn't find a database entry for "portentaWifiAccessPoint:2024"
+Warning--I didn't find a database entry for "connecting_to_ttn_portenta_vision_shield:2024"
+Warning--I didn't find a database entry for "ArduinoLoRaWAN101:2024"
+Warning--I didn't find a database entry for "st_connectivity:2025"
+Warning--I didn't find a database entry for "thethingsnetwork_lorawan:2025"
+Warning--I didn't find a database entry for "jooby_lora_features:2025"
+Warning--I didn't find a database entry for "arm_cortex:2025"
+Warning--I didn't find a database entry for "portenta_lora_specifications:2025"
+Warning--I didn't find a database entry for "SeeedP2PLoRa2021"
+Warning--I didn't find a database entry for "ArduinoTTN:2024"
+Warning--I didn't find a database entry for "PortentaLANMAN2022"
+Warning--I didn't find a database entry for "edge_impulse_portenta_lorawan:2025"
+Warning--I didn't find a database entry for "openmv_docs:2024"
+Biblatex version: 3.19
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 72 entries,
+            6399 wiz_defined-function locations,
+            1780 strings with 26107 characters,
+and the built_in function-call counts, 445627 in all, are:
+= -- 30171
+> -- 10586
+< -- 3239
++ -- 12442
+- -- 5335
+* -- 30353
+:= -- 44986
+add.period$ -- 0
+call.type$ -- 72
+change.case$ -- 85
+chr.to.int$ -- 453
+cite$ -- 156
+duplicate$ -- 46748
+empty$ -- 41315
+format.name$ -- 4094
+if$ -- 91664
+int.to.chr$ -- 0
+int.to.str$ -- 217
+missing$ -- 0
+newline$ -- 2064
+num.names$ -- 3626
+pop$ -- 24980
+preamble$ -- 1
+purify$ -- 1642
+quote$ -- 0
+skip$ -- 15123
+stack$ -- 0
+substring$ -- 52485
+swap$ -- 11200
+text.length$ -- 2532
+text.prefix$ -- 120
+top$ -- 1
+type$ -- 2436
+warning$ -- 0
+while$ -- 5508
+width$ -- 0
+write$ -- 1993
+(There were 72 warnings)

@@ -1,0 +1,5 @@
+# macOS: Install zbar via `brew install zbar` for pyzbar/qreader support 
+pyzbar
+qreader
+opencv-python
+requests

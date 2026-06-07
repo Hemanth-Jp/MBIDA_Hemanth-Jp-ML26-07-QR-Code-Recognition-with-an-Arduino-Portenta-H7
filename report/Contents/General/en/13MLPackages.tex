@@ -1,0 +1,257 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/13MLPackages.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Domain Knowledge - Machine Learning Packages}
+
+This chapter introduces the three QR code detection libraries used for performance comparison in this project: pyzbar, qreader, and OpenCV. Each library uses different detection algorithms and performance characteristics.
+
+\section{pyzbar Package}
+
+\subsection{Introduction}
+
+pyzbar is a Python wrapper for the ZBar barcode reading library \cite{Pyzbar:2024}. It provides fast, lightweight QR code and barcode detection using the ZBar C library.
+
+\subsection{Description}
+
+pyzbar decodes QR codes and barcodes from images using the ZBar algorithm. Key features include support for multiple barcode formats (QR codes, EAN, UPC, Code 128), fast detection on desktop hardware, and simple API with minimal configuration. The library returns decoded data along with position coordinates and barcode type information.
+
+\subsection{Installation}
+
+Install via pip package manager:
+\begin{verbatim}
+pip install pyzbar
+\end{verbatim}
+
+On Linux systems, install system dependency:
+\begin{verbatim}
+sudo apt-get install libzbar0
+\end{verbatim}
+
+\subsection{Example - Description}
+
+This example demonstrates basic QR code detection from an image file, showing how to decode and extract payload data.
+
+\subsection{Example - Manual}
+
+\begin{Python}
+from pyzbar.pyzbar import decode
+from PIL import Image
+
+# Load image and decode QR codes
+img = Image.open('qr_test.jpg')
+codes = decode(img)
+
+# Extract payload from first code
+if codes:
+    payload = codes[0].data.decode('utf-8')
+    print(f"Decoded: {payload}")
+\end{Python}
+
+This simple pattern appears throughout \FILE{QRbenchmark.py} where pyzbar scans test QR codes to measure performance.
+
+\subsection{Example - Version}
+
+Check installed version:
+\begin{Python}
+import pyzbar
+print(pyzbar.__version__)  # Output: 0.1.9
+\end{Python}
+
+\subsection{Example - Files}
+
+\textbf{Input}: Image file (JPG, PNG, BMP) containing QR code
+
+\textbf{Output}: Decoded text string and bounding box coordinates
+
+\textbf{Used in project}: \FILE{QRbenchmark.py} loads QR images from \FILE{qr-test-codes/} directory
+
+\subsection{Further Reading}
+
+Official documentation and source code: \cite{Pyzbar:2024}
+
+\section{qreader Package}
+
+\subsection{Introduction}
+
+qreader is a deep learning-based QR code reader developed by Eric Canas \cite{Qreader:2024}. It uses neural networks for robust QR detection in challenging conditions.
+
+\subsection{Description}
+
+qreader employs a YOLOv8-based detection model for finding QR codes followed by perspective correction and decoding. Key features include high accuracy in difficult lighting and angles, handles rotated and skewed QR codes, and operates purely in Python without C dependencies. The deep learning approach provides superior detection reliability compared to traditional methods.
+
+\subsection{Installation}
+
+Install via pip:
+\begin{verbatim}
+pip install qreader
+\end{verbatim}
+
+The package automatically downloads the pre-trained YOLOv8 model on first use.
+
+\subsection{Example - Description}
+
+This example shows QreaderDetector initialization and basic QR detection, demonstrating the two-step detect-then-decode pattern.
+
+\subsection{Example - Manual}
+
+\begin{Python}
+from qreader import QReader
+import cv2
+
+# Initialize detector
+detector = QReader()
+
+# Load image and detect
+img = cv2.imread('qr_test.jpg')
+decoded = detector.detect_and_decode(image=img)
+
+# Print result
+if decoded:
+    print(f"Decoded: {decoded}")
+\end{Python}
+
+This initialization pattern matches \FILE{QRbenchmark.py} where QReader processes test images.
+
+\subsection{Example - Version}
+
+Check version:
+\begin{Python}
+import qreader
+print(qreader.__version__)  # Output: 3.14
+\end{Python}
+
+\subsection{Example - Files}
+
+\textbf{Input}: NumPy array or image file (BGR format for cv2)
+
+\textbf{Output}: Decoded string or None if detection fails
+
+\textbf{Model file}: YOLOv8 weights downloaded to \texttt{\textasciitilde/.qreader/} on first run
+
+\textbf{Used in project}: \FILE{QRbenchmark.py} benchmarks qreader against other libraries
+
+\subsection{Further Reading}
+
+Official repository and documentation: \cite{Qreader:2024}
+
+\section{OpenCV Package}
+
+\subsection{Introduction}
+
+OpenCV (Open Source Computer Vision Library) is a comprehensive computer vision library developed by Intel and maintained by the community \cite{OpenCV:2024}. The QRCodeDetector class provides QR code detection functionality.
+
+\subsection{Description}
+
+OpenCV's QRCodeDetector uses traditional computer vision techniques including edge detection, contour analysis, and pattern matching to locate QR position markers. Key features include fast detection on desktop hardware, no external dependencies beyond OpenCV, and integrated decode functionality. The library provides the fastest detection times among tested libraries but has limited support for newer QR versions.
+
+\subsection{Installation}
+
+Install via pip:
+\begin{verbatim}
+pip install opencv-python
+\end{verbatim}
+
+For full functionality including GUI features:
+\begin{verbatim}
+pip install opencv-contrib-python
+\end{verbatim}
+
+\subsection{Example - Description}
+
+This example demonstrates OpenCV's QRCodeDetector for detecting and decoding QR codes in a single operation.
+
+\subsection{Example - Manual}
+
+\begin{Python}
+import cv2
+
+# Initialize detector
+detector = cv2.QRCodeDetector()
+
+# Load image
+img = cv2.imread('qr_test.jpg')
+
+# Detect and decode
+data, bbox, _ = detector.detectAndDecode(img)
+
+# Print result
+if data:
+    print(f"Decoded: {data}")
+\end{Python}
+
+This simple pattern is the foundation of OpenCV usage in \FILE{QRbenchmark.py}.
+
+\subsection{Example - Version}
+
+Check version:
+\begin{Python}
+import cv2
+print(cv2.__version__)  # Output: 4.8.1
+\end{Python}
+
+\subsection{Example - Files}
+
+\textbf{Input}: Image array (BGR color or grayscale)
+
+\textbf{Output}: Decoded string and bounding box coordinates
+
+\textbf{Used in project}: \FILE{QRbenchmark.py} measures OpenCV performance across QR versions 1-40
+
+\subsection{Further Reading}
+
+Official documentation: \cite{OpenCV:2024}
+
+QRCodeDetector reference: \cite{OpenCVQR:2024}
+
+\section{Package Comparison}
+
+\begin{table}[H]
+    \centering
+    \caption{QR detection library comparison}
+    \begin{tabular}{lccc}
+        \hline
+        \textbf{Feature} & \textbf{pyzbar} & \textbf{qreader} & \textbf{OpenCV} \\ \hline
+        Algorithm & ZBar C library & YOLOv8 + decode & Traditional CV \\
+        Speed & Medium & Slow & Fast \\
+        Accuracy & Good & Excellent & Good \\
+        QR versions & 1-40 & 1-40 & 1-31* \\
+        Dependencies & libzbar & Neural net model & None \\
+        Avg time (project) & 55.9 ms & 271.1 ms & 36.0 ms \\ \hline
+    \end{tabular}
+\end{table}
+
+*OpenCV has reliability issues beyond version 31 in project testing.
+
+\section{Usage in Project}
+
+All three libraries are benchmarked in \FILE{QRbenchmark.py}:
+
+\begin{Python}
+# Simplified benchmark structure
+class QrBenchmark:
+    def __init__(self):
+        self.qreader_detector = QReader()
+        self.opencv_detector = cv2.QRCodeDetector()
+    
+    def benchmarkPyzbar(self, imgPath):
+        img = Image.open(imgPath)
+        codes = decode(img)
+        return codes[0].data.decode() if codes else None
+    
+    def benchmarkQreader(self, imgPath):
+        img = cv2.imread(imgPath)
+        return self.qreader_detector.detect_and_decode(image=img)
+    
+    def benchmarkOpencv(self, imgPath):
+        img = cv2.imread(imgPath)
+        data, _, _ = self.opencv_detector.detectAndDecode(img)
+        return data
+\end{Python}
+
+This benchmark structure enables comparative performance analysis across all three libraries, revealing that OpenCV is fastest (36ms) but less reliable, while qreader is slowest (271ms) but most accurate. pyzbar (56ms) provides balanced performance.

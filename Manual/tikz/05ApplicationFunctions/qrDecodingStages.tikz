@@ -1,0 +1,33 @@
+% Ensure \usetikzlibrary{positioning} is in your preamble
+\begin{tikzpicture}[node distance=1.5cm, auto,
+	% Added align=center to fix the LR mode error
+	stage/.style={
+		rectangle, 
+		draw, 
+		fill=blue!20, 
+		minimum width=4cm, 
+		minimum height=0.9cm, 
+		text centered, 
+		align=center
+	}
+	]
+	
+	\node[stage] (pattern) {Pattern\\Recognition};
+	\node[stage, below=of pattern] (align) {Alignment\\Detection};
+	\node[stage, below=of align] (module) {Module\\Extraction};
+	\node[stage, below=of module] (ecc) {Error\\Correction (Reed-Solomon)};
+	\node[stage, below=of ecc] (decode) {Data\\Decoding};
+	
+	% Arrows
+	\draw[->, thick] (pattern) -- (align);
+	\draw[->, thick] (align) -- (module);
+	\draw[->, thick] (module) -- (ecc);
+	\draw[->, thick] (ecc) -- (decode);
+	
+	% Annotation
+	\node[right=1.5cm of module, text width=2.5cm, font=\scriptsize, align=left] {
+		\textbf{Total processing:}\\
+		$\sim$40 ms on H7 core
+	};
+	
+\end{tikzpicture}

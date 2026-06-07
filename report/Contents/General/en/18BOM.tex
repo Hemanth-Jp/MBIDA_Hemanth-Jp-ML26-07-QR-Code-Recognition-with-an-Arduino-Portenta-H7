@@ -1,0 +1,64 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-29 $
+% $Project: QR Code Recognition with Arduino Portenta H7 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{BOM}
+
+\NewDocumentCommand{\ListOfMaterials}{O{0.9}}{%
+	\begin{table}[ht!]
+		\centering
+		\small
+		\setlength{\tabcolsep}{6pt}
+		\renewcommand{\arraystretch}{1.5}
+		\begin{tabularx}{\textwidth}{|c|>{\centering\arraybackslash}m{2.5cm}|X|r|p{3.2cm}|}
+			\hline
+			\textbf{Qty} & \textbf{Image} & \textbf{Component} & \textbf{Price (€)} & \textbf{Source / Link} \\ \hline
+			
+			1 &
+			\includegraphics[width=#1\linewidth, keepaspectratio]{../../Images/18BOM/Portantah7.jpg} &
+			Arduino Portenta H7 &
+			115.95 &
+			\href{https://www.reichelt.de/de/de/shop/produkt/arduino_pro_portenta_h7_stm32h747_ohne_header-292399}{Reichelt Online Store} \\ \hline
+			
+			1 &
+			\includegraphics[width=#1\linewidth, keepaspectratio]{../../Images/18BOM/VisionShield.jpg} &
+			Arduino Vision Shield (LoRa) &
+			65.80 &
+			\href{https://www.reichelt.de/de/de/shop/produkt/arduino_pro_shield_-_portenta_vision_mit_lora-292404}{Reichelt Online Store} \\ \hline
+			
+			1 &
+			\includegraphics[width=#1\linewidth, keepaspectratio]{../../Images/18BOM/AntennaLoRa.jpg} &
+			LoRa 868 MHz Antenna N Connector &
+			26.20 &
+			\href{https://www.reichelt.de/de/de/shop/produkt/lora_868_mhz_antenne_n_stecker_2_09_dbi_omni_starr_outdoor-224856}{Reichelt Online Store} \\ \hline
+			
+			1 &
+			\includegraphics[width=#1\linewidth, keepaspectratio]{../../Images/18BOM/wifiAnt} &
+			Antenna, WLAN, RP-SMA connector &
+			17.95 &
+			\href{https://www.reichelt.de/de/de/shop/produkt/antenne_wlan_rp-sma_stecker_2_-_4_dbi_15_cm-356071}{Reichelt Online Store} \\ \hline
+			
+			1 &
+			\includegraphics[width=#1\linewidth, keepaspectratio]{../../Images/18BOM/USBaToC.jpg} &
+			USB-A to USB-C Cable &
+			2.39 &
+			\href{https://www.reichelt.de/de/de/shop/produkt/scangrip_usb-ladekabel_usb-a_auf_usb-c-381057}{Reichelt Online Store} \\ \hline
+			
+			1 &
+			\includegraphics[width=#1\linewidth, keepaspectratio]{../../Images/18BOM/SD.jpg} &
+			SanDisk Extreme 32GB microSDHC UHS-I &
+			10.95 &
+			\href{https://www.reichelt.de/de/de/shop/produkt/microsdhc-speicherkarte_32gb_sandisk_extreme_actionsc-298148}{Reichelt Online Store} \\ \hline
+			
+			\multicolumn{3}{|r|}{\textbf{Total:}} & \textbf{239.24} & \\ \hline
+		\end{tabularx}
+		\caption{\textbf{Bill of Materials with Images}}
+	\end{table}
+}
+
+% This line executes the command to display the table
+\ListOfMaterials

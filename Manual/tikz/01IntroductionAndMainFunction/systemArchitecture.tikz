@@ -1,0 +1,40 @@
+% Required: \usetikzlibrary{positioning, shapes.geometric, calc}
+
+\begin{tikzpicture}[node distance=1.1cm, auto,
+	% Standardized width to 2.8cm to keep it "thin"
+	base/.style={rectangle, draw, minimum width=2.8cm, minimum height=1cm, text centered, align=center, font=\small},
+	hardware/.style={base, fill=green!20},
+	process/.style={base, fill=yellow!20},
+	block/.style={base, fill=blue!20, rounded corners},
+	cloud/.style={ellipse, draw, fill=orange!20, minimum width=2.6cm, minimum height=0.9cm, text centered, align=center, font=\small}]
+	
+	% --- VERTICAL SPINE ---
+	\node[hardware] (camera) {Camera\\Himax HM01B0};
+	\node[hardware, below=of camera] (processor) {Processor\\Portenta H7};
+	\node[process, below=of processor] (capture) {Frame Capture\\Grayscale};
+	\node[block, below=of capture] (cnn) {CNN Pre-filter\\96×96 Region};
+	\node[block, below=of cnn] (qrdecode) {QR Decoder\\OpenMV};
+	\node[cloud, below=1.5cm of qrdecode] (wifi) {WiFi\\2.4 GHz};
+	\node[cloud, below=of wifi] (database) {Supabase\\Cloud DB};
+	
+	% --- SIDE COMPONENTS ---
+	% Placed to the right of the processor to keep the spine thin
+	\node[hardware, right=1.5cm of processor] (led) {LED\\RGB Status};
+	
+	% --- MAIN FLOW ARROWS ---
+	\draw[->, thick] (camera) -- (processor);
+	\draw[->, thick] (processor) -- (capture);
+	\draw[->, thick] (capture) -- (cnn);
+	\draw[->, thick] (cnn) -- (qrdecode) node[midway, right, font=\tiny] {If Conf. > Thr};
+	\draw[->, thick] (qrdecode) -- (wifi) node[midway, right, font=\tiny] {QR Data};
+	\draw[->, thick] (wifi) -- (database);
+	
+	% --- HARDWARE CONNECTION ---
+	\draw[->, thick] (processor) -- (led);
+	
+	% --- CLEAN FEEDBACK PATH ---
+	% Routes from the left side of QR decoder back up to the Processor
+	\draw[->, thick, dashed, rounded corners] (qrdecode.west) -- ++(-1,0) |- (processor.west) 
+	node[pos=0.25, left, align=right, font=\tiny] {Status\\Feedback};
+	
+\end{tikzpicture}

@@ -1,0 +1,166 @@
+\doxysection{Project\+Analysis\+Visualizations/generate\+Analysis\+Plots.py File Reference}
+\hypertarget{generate_analysis_plots_8py}{}\label{generate_analysis_plots_8py}\index{ProjectAnalysisVisualizations/generateAnalysisPlots.py@{ProjectAnalysisVisualizations/generateAnalysisPlots.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacegenerate_analysis_plots}{generate\+Analysis\+Plots}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+str \mbox{\hyperlink{namespacegenerate_analysis_plots_aeab073240e1eca434a756bb3b102e0a8}{generate\+Analysis\+Plots.\+PLOTS\+\_\+\+DIR}} = \textquotesingle{}plots\textquotesingle{}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a74bee187f1a268a57a942f22b53a56af}{generate\+Analysis\+Plots.\+exist\+\_\+ok}}
+\item 
+str \mbox{\hyperlink{namespacegenerate_analysis_plots_af0f679bc54025d053edf1bbeca9b2c2d}{generate\+Analysis\+Plots.\+SUPABASE\+\_\+\+URL}} = "{}https\+://zqgbeykfgfuxviyiwqbk.\+supabase.\+co"{}
+\item 
+str \mbox{\hyperlink{namespacegenerate_analysis_plots_a4cc97461b47a40dd00abf037342a7f24}{generate\+Analysis\+Plots.\+SUPABASE\+\_\+\+KEY}} = "{}sb\+\_\+publishable\+\_\+\+ZMEOi8\+Lk\+\_\+\+GNFVtd\+T8\+Ssnsg\+\_\+5\+Dc5\+UPx\+T"{}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a69482bd4fb28931d2879220001db8d89}{generate\+Analysis\+Plots.\+supabase}} = create\+\_\+client(\mbox{\hyperlink{namespacegenerate_analysis_plots_af0f679bc54025d053edf1bbeca9b2c2d}{SUPABASE\+\_\+\+URL}}, \mbox{\hyperlink{namespacegenerate_analysis_plots_a4cc97461b47a40dd00abf037342a7f24}{SUPABASE\+\_\+\+KEY}})
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a372d885f2165de7114e2d2b52678140f}{generate\+Analysis\+Plots.\+response}} = supabase.\+table(\textquotesingle{}qrscansbkp\textquotesingle{}).select(\textquotesingle{}\texorpdfstring{$\ast$}{*}\textquotesingle{}).execute()
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a20f1b37adbc0c85b7c0f02b42a2d4526}{generate\+Analysis\+Plots.\+df}} = pd.\+Data\+Frame(response.\+data)
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a6943c8a4c30df200966b97fabdef1b72}{generate\+Analysis\+Plots.\+regex}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_afc194df3ab6abe4b9b4d950528b1dc08}{generate\+Analysis\+Plots.\+fig}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_ac8c20f22f42ed71afe65043b05fc65a1}{generate\+Analysis\+Plots.\+axes}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a847ab696922c9dd415835a271052e640}{generate\+Analysis\+Plots.\+figsize}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a9c335f223321bef58f5885834c1065f3}{generate\+Analysis\+Plots.\+ax1}} = \mbox{\hyperlink{namespacegenerate_analysis_plots_ac8c20f22f42ed71afe65043b05fc65a1}{axes}}\mbox{[}0\mbox{]}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_ad684957b2f34943a4e7ea1de90155375}{generate\+Analysis\+Plots.\+sample\+\_\+sizes}} = \mbox{\hyperlink{namespacegenerate_analysis_plots_a20f1b37adbc0c85b7c0f02b42a2d4526}{df}}\mbox{[}\textquotesingle{}decode\+\_\+method\textquotesingle{}\mbox{]}.value\+\_\+counts().sort\+\_\+values(ascending=\mbox{\hyperlink{namespacegenerate_analysis_plots_adfc493105151db90ba9e714c966a417a}{True}})
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_abfec6ec296baa1f86dda7758d44820b4}{generate\+Analysis\+Plots.\+colors\+\_\+sample}} = plt.\+cm.\+viridis(np.\+linspace(0.\+3, 0.\+9, len(\mbox{\hyperlink{namespacegenerate_analysis_plots_ad684957b2f34943a4e7ea1de90155375}{sample\+\_\+sizes}})))
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_acba83f6141ae54a188c5cf7ff066bd00}{generate\+Analysis\+Plots.\+bars}}
+\item 
+list \mbox{\hyperlink{namespacegenerate_analysis_plots_a120b0197224352388f8f083ddcb836c7}{generate\+Analysis\+Plots.\+yaxis\+\_\+labels}} = \mbox{[}$\,$\mbox{]}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a48a3ffc1595b4f2d9749763270a41bcb}{generate\+Analysis\+Plots.\+fontsize}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a49c0587a598ce1297b4767949a8efabe}{generate\+Analysis\+Plots.\+fontweight}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a4ac07cb6dc468653471000e501f4da2c}{generate\+Analysis\+Plots.\+pad}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_ac71175516452978de5a830e548f6e651}{generate\+Analysis\+Plots.\+axis}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a08113bf8c3230c5f3404d9a054f98df9}{generate\+Analysis\+Plots.\+alpha}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_ad7fe9e8af4a715eb851fa21d1569dd5e}{generate\+Analysis\+Plots.\+linestyle}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a31b0fd2842ae6de3276fef5340975b8e}{generate\+Analysis\+Plots.\+va}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a72922628dd29f7fe7364ce700b3abfc9}{generate\+Analysis\+Plots.\+ax2}} = \mbox{\hyperlink{namespacegenerate_analysis_plots_ac8c20f22f42ed71afe65043b05fc65a1}{axes}}\mbox{[}1\mbox{]}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a2b99504621127d00abff9b8ccfcf60cf}{generate\+Analysis\+Plots.\+success\+\_\+matrix}} = df.\+groupby(\mbox{[}\textquotesingle{}qr\+\_\+version\textquotesingle{}, \textquotesingle{}qr\+\_\+ecc\+\_\+level\textquotesingle{}\mbox{]}).size().unstack(fill\+\_\+value=0)
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a7cd3b9c7a1e7c1199be3ee481c36b9b1}{generate\+Analysis\+Plots.\+annot}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_adfc493105151db90ba9e714c966a417a}{generate\+Analysis\+Plots.\+True}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a25cd8696bcfc4475aff943ee973bf39c}{generate\+Analysis\+Plots.\+fmt}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_ac3502fb9a531ea245823a689491f8eb3}{generate\+Analysis\+Plots.\+cmap}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_aeb436a5d93cb232d7b7ee165914b7ca1}{generate\+Analysis\+Plots.\+ax}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a2314568257dcba02199130600566187f}{generate\+Analysis\+Plots.\+cbar\+\_\+kws}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a748752a8ed3d4b03631712746344388d}{generate\+Analysis\+Plots.\+linewidths}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a7d4a3fd1e41439b4a005ed731cbd9cc2}{generate\+Analysis\+Plots.\+dpi}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a1e0e951d2e0a36abce8cdb4cd7c77442}{generate\+Analysis\+Plots.\+bbox\+\_\+inches}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_aa82774fe06b547e456affdeb5dfb8a80}{generate\+Analysis\+Plots.\+openmv\+Data}} = \mbox{\hyperlink{namespacegenerate_analysis_plots_a20f1b37adbc0c85b7c0f02b42a2d4526}{df}}\mbox{[}\mbox{\hyperlink{namespacegenerate_analysis_plots_a20f1b37adbc0c85b7c0f02b42a2d4526}{df}}\mbox{[}\textquotesingle{}decode\+\_\+method\textquotesingle{}\mbox{]}.str.\+contains(\textquotesingle{}Open\+MV img.\+find\+\_\+qrcodes()\textquotesingle{}, \mbox{\hyperlink{namespacegenerate_analysis_plots_a6943c8a4c30df200966b97fabdef1b72}{regex}}=False)\mbox{]}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a4734a58ea94275f757c789266616e8ed}{generate\+Analysis\+Plots.\+cnn\+Comparison}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a55c052817457d125ce0a589f818195d9}{generate\+Analysis\+Plots.\+x}} = np.\+arange(len(\mbox{\hyperlink{namespacegenerate_analysis_plots_a4734a58ea94275f757c789266616e8ed}{cnn\+Comparison}}))
+\item 
+float \mbox{\hyperlink{namespacegenerate_analysis_plots_a4d99aaa5765495a8cf807d0dcdc7a425}{generate\+Analysis\+Plots.\+width}} = 0.\+35
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_aa5b5be0f6489348415a17480cd61c47a}{generate\+Analysis\+Plots.\+bars1}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a9e518031d143cbb9364368aa55d9c89d}{generate\+Analysis\+Plots.\+bars2}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a671c78b0c379fe67e95a8c1b37c6f973}{generate\+Analysis\+Plots.\+height}} = bar.\+get\+\_\+height()
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a6ed305c9cbc6e90f469952d29d53876d}{generate\+Analysis\+Plots.\+ha}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a593bc36fe512da8a3c1f1e5e449eb473}{generate\+Analysis\+Plots.\+breakdown}} = openmv\+Data.\+groupby(\textquotesingle{}cnn\+\_\+enabled\textquotesingle{})\mbox{[}\mbox{[}\textquotesingle{}cnn\+\_\+detection\+\_\+time\+\_\+ms\textquotesingle{}, \textquotesingle{}qr\+\_\+decoding\+\_\+time\+\_\+ms\textquotesingle{}\mbox{]}\mbox{]}.mean()
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a2176d23fb16993be18d3a0392d8b116a}{generate\+Analysis\+Plots.\+kind}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a7cc9d962f248d9f7a1a6670643b27335}{generate\+Analysis\+Plots.\+stacked}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a6354db06b0e04c688899c8964d0f363f}{generate\+Analysis\+Plots.\+color}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a3d72a9278ec07db37ff6ca46c72a898d}{generate\+Analysis\+Plots.\+edgecolor}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a70020af80a7242cd7eaa5e84ba524241}{generate\+Analysis\+Plots.\+linewidth}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a024995d53d6000cc20d14de747e7c1df}{generate\+Analysis\+Plots.\+rotation}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_aa67b4ed8bcec047bc317220372e982f2}{generate\+Analysis\+Plots.\+container}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a25990172941bee620b3c2624ee07dc18}{generate\+Analysis\+Plots.\+label\+\_\+type}}
+\item 
+list \mbox{\hyperlink{namespacegenerate_analysis_plots_adb865882d4c49d5464414e637ef98e92}{generate\+Analysis\+Plots.\+summary\+Stats}}
+\item 
+list \mbox{\hyperlink{namespacegenerate_analysis_plots_ab36a5590f5b1c119d03e032af82bb377}{generate\+Analysis\+Plots.\+table\+Data}} = \mbox{[}\mbox{[}stat\mbox{[}0\mbox{]}, stat\mbox{[}1\mbox{]}\mbox{]} for stat in \mbox{\hyperlink{namespacegenerate_analysis_plots_adb865882d4c49d5464414e637ef98e92}{summary\+Stats}}\mbox{]}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a98fb3a93d65048a8bfd4e2deb1cd1897}{generate\+Analysis\+Plots.\+table}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a252fd6ddaf7b93726d0a40f2914335fc}{generate\+Analysis\+Plots.\+weight}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_ad921daf07ec336f2b6ac28abfc7314eb}{generate\+Analysis\+Plots.\+speed\+Ranking}} = df.\+groupby(\textquotesingle{}decode\+\_\+method\textquotesingle{})\mbox{[}\textquotesingle{}qr\+\_\+decoding\+\_\+time\+\_\+ms\textquotesingle{}\mbox{]}.agg(\mbox{[}\textquotesingle{}mean\textquotesingle{}, \textquotesingle{}std\textquotesingle{}\mbox{]})
+\item 
+list \mbox{\hyperlink{namespacegenerate_analysis_plots_a75d30e7353097479dde130e09cf5b005}{generate\+Analysis\+Plots.\+colors}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a31fdab8e07de14c1fff5f60526136c72}{generate\+Analysis\+Plots.\+xerr}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_ac3ec3b047cf5ba4cbb04602e0b346246}{generate\+Analysis\+Plots.\+label}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_ab601e0f9b26aa7407278803884ac8f2e}{generate\+Analysis\+Plots.\+loc}}
+\item 
+str \mbox{\hyperlink{namespacegenerate_analysis_plots_a9ee6840f695241e8692b1c34dc5aefc1}{generate\+Analysis\+Plots.\+platform}} = "{}(Portenta H7)"{} if lib in \mbox{[}\textquotesingle{}Open\+MV\textquotesingle{}, \textquotesingle{}CNN-\/Open\+MV\textquotesingle{}\mbox{]} else "{}(Mac\+Book Air)"{}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_afd7b0fe797e500e56729ca9092ac9b98}{generate\+Analysis\+Plots.\+version\+Success}} = df.\+groupby(\mbox{[}\textquotesingle{}qr\+\_\+version\textquotesingle{}, \textquotesingle{}decode\+\_\+method\textquotesingle{}\mbox{]}).size().unstack(fill\+\_\+value=0)
+\item 
+list \mbox{\hyperlink{namespacegenerate_analysis_plots_a8f0c7e3e6ea130d266034ccf71a5c044}{generate\+Analysis\+Plots.\+colors\+\_\+lib}} = \mbox{[}\textquotesingle{}\#e74c3c\textquotesingle{}, \textquotesingle{}\#3498db\textquotesingle{}, \textquotesingle{}\#2ecc71\textquotesingle{}, \textquotesingle{}\#f39c12\textquotesingle{}, \textquotesingle{}\#9b59b6\textquotesingle{}, \textquotesingle{}\#1abc9c\textquotesingle{}\mbox{]}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a53c89efc916ac0cd12dc44642138d1c0}{generate\+Analysis\+Plots.\+title}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_ae72f0d5dd26d19e78f6f875020272e38}{generate\+Analysis\+Plots.\+bbox\+\_\+to\+\_\+anchor}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a1fae303de6d518a06d5321ce5de1989a}{generate\+Analysis\+Plots.\+title\+\_\+fontsize}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_aa169db6e19c4d792429d7f9c25398312}{generate\+Analysis\+Plots.\+avg\+Time}} = df.\+groupby(\mbox{[}\textquotesingle{}qr\+\_\+version\textquotesingle{}, \textquotesingle{}decode\+\_\+method\textquotesingle{}\mbox{]})\mbox{[}\textquotesingle{}qr\+\_\+decoding\+\_\+time\+\_\+ms\textquotesingle{}\mbox{]}.mean().unstack()
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a8a099fd73054ac0582159b0dea747025}{generate\+Analysis\+Plots.\+marker}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a5f772e246c84ecaa60dbb447cfb4d705}{generate\+Analysis\+Plots.\+markersize}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a06dd71c2375fa1fc58b01c14920010f7}{generate\+Analysis\+Plots.\+handles}}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_ac4f3e35ed04dbca3a8b9eab503436ec3}{generate\+Analysis\+Plots.\+labels}}
+\item 
+list \mbox{\hyperlink{namespacegenerate_analysis_plots_ac5abae129aaa53f179cc299069753778}{generate\+Analysis\+Plots.\+new\+\_\+labels}} = \mbox{[}$\,$\mbox{]}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_adbba2b4b21ad877736da9525676ff77b}{generate\+Analysis\+Plots.\+ecc\+Impact}} = df.\+groupby(\mbox{[}\textquotesingle{}qr\+\_\+ecc\+\_\+level\textquotesingle{}, \textquotesingle{}decode\+\_\+method\textquotesingle{}\mbox{]})\mbox{[}\textquotesingle{}qr\+\_\+decoding\+\_\+time\+\_\+ms\textquotesingle{}\mbox{]}.mean().unstack()
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a39d759b380547b51a373d7323c3c3437}{generate\+Analysis\+Plots.\+libraries}} = \mbox{\hyperlink{namespacegenerate_analysis_plots_a20f1b37adbc0c85b7c0f02b42a2d4526}{df}}\mbox{[}\textquotesingle{}decode\+\_\+method\textquotesingle{}\mbox{]}.unique()
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a6e941c9c5fd407402ee109cdf8c155ac}{generate\+Analysis\+Plots.\+lib\+Data}} = \mbox{\hyperlink{namespacegenerate_analysis_plots_a20f1b37adbc0c85b7c0f02b42a2d4526}{df}}\mbox{[}\mbox{\hyperlink{namespacegenerate_analysis_plots_a20f1b37adbc0c85b7c0f02b42a2d4526}{df}}\mbox{[}\textquotesingle{}decode\+\_\+method\textquotesingle{}\mbox{]} == library\mbox{]}.copy()
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a3d41b37bd1f75666cc0b1c6cbbe320b5}{generate\+Analysis\+Plots.\+pivot}}
+\item 
+str \mbox{\hyperlink{namespacegenerate_analysis_plots_ac10762021bc4fce56273f1eeb5a41706}{generate\+Analysis\+Plots.\+filename}} = \textquotesingle{}heatmap\+Openmv.\+png\textquotesingle{}
+\item 
+\mbox{\hyperlink{namespacegenerate_analysis_plots_a670faaca1451edbc39b16b7f79808446}{generate\+Analysis\+Plots.\+safe\+\_\+name}} = library.\+replace(\textquotesingle{} \textquotesingle{}, \textquotesingle{}\textquotesingle{}).replace(\textquotesingle{}.\textquotesingle{}, \textquotesingle{}\textquotesingle{}).replace(\textquotesingle{}(\textquotesingle{}, \textquotesingle{}\textquotesingle{}).replace(\textquotesingle{})\textquotesingle{}, \textquotesingle{}\textquotesingle{}).replace(\textquotesingle{}+\textquotesingle{}, \textquotesingle{}\textquotesingle{}).replace(\textquotesingle{}-\/\textquotesingle{}, \textquotesingle{}\textquotesingle{})
+\end{DoxyCompactItemize}

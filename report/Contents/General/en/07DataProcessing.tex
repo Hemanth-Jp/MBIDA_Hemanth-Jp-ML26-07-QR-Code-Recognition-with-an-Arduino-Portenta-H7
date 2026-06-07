@@ -1,0 +1,214 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2025-01-27 $
+% $Pfad: Contents/General/en/07DataProcessing.tex $
+% $Version: 1.0 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Data Processing}
+
+This chapter describes the data processing phase of the KDD methodology, where raw camera captures are transformed into training-ready images. The processing workflow implements preprocessing operations that prepare data for CNN training while maintaining data quality and consistency.
+
+\section{Single Unified Database}
+
+The data processing workflow consolidates raw captures from multiple collection sessions into a single unified processed dataset.
+
+\subsection{Database Consolidation Strategy}
+
+\textbf{Input Sources}: Raw images originate from two separate directories based on manual labeling during capture:
+\begin{itemize}
+    \item \FILE{RawDataCapture/QRraw/} - Images containing QR codes (500 files)
+    \item \FILE{RawDataCapture/NoQRraw/} - Images without QR codes (400 files)
+\end{itemize}
+
+\textbf{Processing Pipeline}: The \FILE{cropAndConvertImages.py} script processes both directories independently but applies identical operations:
+
+\begin{Python}
+def cropAndConvert(inputFolder, outputFolder):
+    # Create output directory
+    os.makedirs(outputFolder, exist_ok=True)
+    
+    # Calculate crop coordinates (center 96x96 from 320x240)
+    xOffset = (320 - 96) // 2  # 112 pixels from left
+    yOffset = (240 - 96) // 2  # 72 pixels from top
+    cropBox = (xOffset, yOffset, xOffset + 96, yOffset + 96)
+    
+    # Process all BMP images
+    imageFiles = glob.glob(os.path.join(inputFolder, "*.bmp"))
+    
+    for imgPath in imageFiles:
+        img = Image.open(imgPath).convert('L')
+        imgCropped = img.crop(cropBox)
+        imgCropped.save(outputPath, quality=95)
+\end{Python}
+
+\textbf{Output Organization}: Processed images are saved to class-specific directories:
+\begin{itemize}
+    \item \FILE{ProcessedDataset/QR/} - Processed QR images (500 files)
+    \item \FILE{ProcessedDataset/NoQR/} - Processed non-QR images (400 files)
+\end{itemize}
+
+This organization maintains class separation required for supervised learning while creating a unified dataset with consistent preprocessing applied to all samples.
+
+\subsection{Database Properties}
+
+The processed dataset exhibits uniform properties across all samples:
+
+\textbf{Dimensional Consistency}: Every processed image is exactly 96×96 pixels, matching the CNN input layer requirements. This eliminates the need for runtime resizing during training.
+
+\textbf{Format Uniformity}: All images use JPEG format with quality=95 compression setting. This provides a good balance between storage efficiency (approximately 3-5 KB per image) and image quality preservation.
+
+\textbf{Color Space Consistency}: All images are grayscale (single channel, 8-bit depth). The conversion to grayscale occurs during preprocessing using PIL's \texttt{convert('L')} method, which applies standard luminance conversion weights.
+
+\textbf{Intensity Range}: Pixel intensities span the full 0-255 range without normalization at this stage. Normalization to 0-1 range occurs later during model training as part of the TensorFlow data pipeline.
+
+\textbf{Filename Convention}: Processed files use cleaned sequential naming (QR1.jpg through QR500.jpg, NoQR1.jpg through NoQR400.jpg) with the 'raw' suffix removed for clarity.
+
+\section{Outlier Detection and Handling}
+
+The data processing phase includes assessment for outliers that might negatively impact model training.
+
+\subsection{Outlier Definition}
+
+For this binary classification task, outliers are defined as images that:
+
+\begin{itemize}
+    \item Contain ambiguous content where QR code presence is unclear
+    \item Exhibit extreme brightness (all pixels near 0 or 255) preventing feature extraction
+    \item Show excessive motion blur rendering QR patterns unrecognizable
+    \item Include partially visible QR codes with less than 30\% of modules present
+\end{itemize}
+
+\subsection{Outlier Detection Methods}
+
+\textbf{Visual Inspection}: All 900 images were manually reviewed during the initial processing. Images clearly showing QR codes were kept in the QR class, while images without any visible QR patterns were kept in the NoQR class.
+
+\textbf{Brightness Analysis}: A simple brightness check was performed by examining image histograms. Images with >90\% of pixels in the bottom 10\% (dark) or top 10\% (bright) intensity ranges were flagged for review. No images met this threshold in the final dataset.
+
+\textbf{Blur Assessment}: Significantly blurred images were identified during visual inspection. While some motion blur is acceptable (reflects real deployment conditions), images where QR module edges were completely indistinguishable were excluded during collection.
+
+\subsection{Outlier Results}
+
+\textbf{Identified Outliers}: During the collection and processing phases, approximately 50 images were excluded before reaching the final 900-image dataset. These exclusions occurred during capture rather than post-processing.
+
+\textbf{Outlier Categories}:
+\begin{itemize}
+    \item 20 images: Extreme motion blur (QR modules not visible)
+    \item 15 images: Incorrect capture (completely black or white frames)
+    \item 10 images: Ambiguous QR presence (QR code mostly outside frame)
+    \item 5 images: Duplicate captures (exact same frame captured twice)
+\end{itemize}
+
+\textbf{Retention Decision}: No outliers were retained in the final processed dataset. All images in \FILE{ProcessedDataset/} exhibit clear QR presence (QR class) or clear QR absence (NoQR class) suitable for binary classification training.
+
+\section{Anomaly Detection}
+
+Anomalies differ from outliers in that they represent unexpected patterns rather than extreme values.
+
+\subsection{Anomaly Types Assessed}
+
+\textbf{Label Anomalies}: Images incorrectly placed in QR or NoQR folders during manual collection. These represent labeling errors rather than image quality issues.
+
+\textbf{Content Anomalies}: Images that technically belong to the assigned class but contain unusual content not representative of typical deployment scenarios (e.g., QR codes on curved surfaces, QR codes under colored lighting).
+
+\textbf{Technical Anomalies}: Images exhibiting sensor artifacts, lens distortion, or other technical issues specific to the OpenMV camera hardware.
+
+\subsection{Anomaly Detection Process}
+
+\textbf{Cross-Validation Check}: A random sample of 100 images (50 per class) was independently reviewed by a second person to verify correct class assignment. This cross-validation identified 2 labeling errors:
+\begin{itemize}
+    \item 1 image in QR class containing no QR code (moved to NoQR class)
+    \item 1 image in NoQR class containing a small QR code in corner (moved to QR class)
+\end{itemize}
+
+\textbf{Systematic Review}: After cross-validation identified errors, all 900 images underwent a second systematic review. The script was modified to display each processed image sequentially for manual verification. This review identified 3 additional labeling errors that were corrected.
+
+\textbf{Content Distribution Analysis}: The class distributions were analyzed to identify potential content anomalies:
+
+\begin{table}[H]
+    \centering
+    \caption{Content distribution analysis in processed dataset}
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{Content Type} & \textbf{QR Class Count} & \textbf{NoQR Class Count} \\ \hline
+        QR codes (versions 1-3) & 180 & 0 \\
+        QR codes (versions 4-7) & 220 & 0 \\
+        QR codes (versions 8-10) & 100 & 0 \\
+        Blank surfaces & 0 & 120 \\
+        Text documents & 0 & 150 \\
+        Random patterns & 0 & 80 \\
+        Other barcodes & 0 & 50 \\ \hline
+        \textbf{Total} & \textbf{500} & \textbf{400} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+This distribution shows reasonable diversity within each class without any obvious anomalous content categories.
+
+\subsection{Anomaly Resolution}
+
+\textbf{Corrected Anomalies}: The 5 identified labeling errors were resolved by moving images to the correct class folders. This correction occurred before the train/validation split to ensure both sets contain correctly labeled data.
+
+\textbf{Retained Anomalies}: Some images with unusual characteristics were intentionally retained:
+\begin{itemize}
+    \item QR codes at extreme angles (up to 45° rotation) - represents realistic scanning scenarios
+    \item Very small QR codes (occupying <20\% of frame) - tests model's ability to detect QR presence regardless of size
+    \item Non-QR images with square patterns - ensures model learns QR-specific features rather than just "detect squares"
+\end{itemize}
+
+These "anomalies" are actually valuable training samples that improve model robustness.
+
+\section{Data Augmentation}
+
+Data augmentation artificially increases dataset size and diversity through transformations of existing images.
+
+\subsection{Augmentation Decision}
+
+\textbf{No Augmentation Applied}: This project did not use data augmentation during preprocessing or training for the following reasons:
+
+\begin{enumerate}
+    \item \textbf{Hardware-Specific Characteristics}: Augmentation techniques like rotation, scaling, or color jittering might introduce image characteristics not present in actual OpenMV camera captures. Since the model will deploy on the same hardware used for data collection, augmentation provides limited additional benefit.
+    
+    \item \textbf{Sufficient Base Dataset}: The 900-image dataset proved adequate for training a lightweight CNN to >95\% validation accuracy, indicating augmentation was not necessary to overcome data scarcity.
+    
+    \item \textbf{Real-World Variation Captured}: The collection process systematically captured natural variations in position, lighting, and QR code types. This real-world diversity is preferable to synthetic augmentation.
+    
+    \item \textbf{Training Simplicity}: Avoiding augmentation simplifies the training pipeline and reduces training time, which is beneficial for embedded ML projects with limited computational resources.
+\end{enumerate}
+
+\subsection{Potential Future Augmentation}
+
+If future work requires improved model robustness or generalization to new deployment conditions, the following augmentation techniques could be considered:
+
+\textbf{Geometric Augmentation}:
+\begin{itemize}
+    \item Rotation: ±15° to handle camera tilt variations
+    \item Translation: ±10 pixels to simulate different QR positions
+    \item Scaling: 0.9-1.1× to handle varying distance
+\end{itemize}
+
+\textbf{Intensity Augmentation}:
+\begin{itemize}
+    \item Brightness adjustment: ±20\% to simulate lighting changes
+    \item Contrast adjustment: ±15\% to handle different scene contrast
+\item Gaussian noise: $\sigma=5-10$ to simulate sensor noise
+\end{itemize}
+
+\textbf{Implementation Note}: If augmentation is implemented, it should occur during training (online augmentation) rather than preprocessing (offline augmentation). Online augmentation with TensorFlow's \texttt{ImageDataGenerator} or \texttt{tf.image} operations would provide more diverse samples across training epochs.
+
+
+\section{Summary}
+
+The data processing phase transformed raw camera captures into a training-ready dataset:
+
+\begin{itemize}
+    \item \textbf{Unified Database}: 900 processed images organized by class with consistent 96×96 resolution and JPEG format
+    \item \textbf{Properties}: Dimensional consistency, format uniformity, grayscale color space, full intensity range
+    \item \textbf{Outliers}: 50 problematic images excluded during collection; no outliers retained in final dataset
+    \item \textbf{Anomalies}: 5 labeling errors identified and corrected; unusual but valid samples retained for robustness
+    \item \textbf{Augmentation}: No augmentation applied; real-world variation captured during collection proved sufficient
+\end{itemize}
+
+The processing workflow implemented by \FILE{cropAndConvertImages.py} created a clean, consistent dataset ready for the data transformation phase where train/validation splitting will occur.

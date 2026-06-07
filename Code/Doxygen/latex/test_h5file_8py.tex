@@ -1,0 +1,22 @@
+\doxysection{Data\+Set/test\+H5file.py File Reference}
+\hypertarget{test_h5file_8py}{}\label{test_h5file_8py}\index{DataSet/testH5file.py@{DataSet/testH5file.py}}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespacetest_h5file}{test\+H5file}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacetest_h5file_aacc5d613962babefb52ca5c0ff713829}{test\+H5file.\+model}} = tf.\+keras.\+models.\+load\+\_\+model(\textquotesingle{}Models/qr\+Binary\+Cnn.\+h5\textquotesingle{})
+\item 
+\mbox{\hyperlink{namespacetest_h5file_a60d3d93a545f3cd3bbcc22cfe16b5fb0}{test\+H5file.\+qr\+Images}} = glob.\+glob(\textquotesingle{}Training\+Dataset/train/QR/\texorpdfstring{$\ast$}{*}.jpg\textquotesingle{})\mbox{[}\+:5\mbox{]}
+\item 
+\mbox{\hyperlink{namespacetest_h5file_abc1cf08251aa1c2096034b93fba15f1e}{test\+H5file.\+img}} = Image.\+open(img\+Path).convert(\textquotesingle{}L\textquotesingle{})
+\item 
+float \mbox{\hyperlink{namespacetest_h5file_aaf615cad65cbc6da360e361fbc503cb0}{test\+H5file.\+img\+Array}} = np.\+array(\mbox{\hyperlink{namespacetest_h5file_abc1cf08251aa1c2096034b93fba15f1e}{img}}, dtype=np.\+float32) / 255.\+0
+\item 
+\mbox{\hyperlink{namespacetest_h5file_a26d26972322a4d3f56775cdc5069ffaa}{test\+H5file.\+prediction}} = model.\+predict(\mbox{\hyperlink{namespacetest_h5file_aaf615cad65cbc6da360e361fbc503cb0}{img\+Array}}, verbose=0)
+\item 
+\mbox{\hyperlink{namespacetest_h5file_ae794c69c0db566600f5ebd1bcb054179}{test\+H5file.\+no\+Qr\+Images}} = glob.\+glob(\textquotesingle{}Training\+Dataset/train/No\+QR/\texorpdfstring{$\ast$}{*}.jpg\textquotesingle{})\mbox{[}\+:5\mbox{]}
+\end{DoxyCompactItemize}

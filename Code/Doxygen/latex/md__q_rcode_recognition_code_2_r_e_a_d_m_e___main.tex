@@ -1,0 +1,453 @@
+\chapter{QR Code Scanner with CNN Pre-\/filtering}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main}{}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main}\index{QR Code Scanner with CNN Pre-\/filtering@{QR Code Scanner with CNN Pre-\/filtering}}
+\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md64}%
+\Hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md64}%
+
+
+Open\+MV-\/based QR code scanner with optional CNN pre-\/filtering, Wi\+Fi connectivity, and Supabase database integration. Designed for Open\+MV Portenta H7 with firmware v4.\+7.\+0+.\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md65}{}\doxysection{\texorpdfstring{🎯 Features}{🎯 Features}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md65}
+
+\begin{DoxyItemize}
+\item {\bfseries{CNN Pre-\/filtering\+:}} Optional neural network to quickly reject frames without QR codes
+\item {\bfseries{QR Code Detection\+:}} Standard Open\+MV QR decoding (versions 1-\/40, all ECC levels)
+\item {\bfseries{Wi\+Fi Connectivity\+:}} Automatic Wi\+Fi connection with visual feedback
+\item {\bfseries{Supabase Integration\+:}} Automatic upload of scan results to cloud database
+\item {\bfseries{LED Status Indicators\+:}} Visual feedback for all system states
+\item {\bfseries{Lockout Period\+:}} 6-\/second cooldown after successful scan (prevents duplicates)
+\end{DoxyItemize}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md66}{}\doxysection{\texorpdfstring{📁 File Structure}{📁 File Structure}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md66}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{QRcodeRecognitionCode/}
+\DoxyCodeLine{├──\ main.py\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ Main\ application\ entry\ point}
+\DoxyCodeLine{├──\ binaryCnnScanner.py\ \ \ \ \ \ \#\ CNN\ and\ QR\ detection\ logic}
+\DoxyCodeLine{├──\ networkManager.py\ \ \ \ \ \ \ \ \#\ WiFi\ and\ Supabase\ upload\ handling}
+\DoxyCodeLine{├──\ ledController.py\ \ \ \ \ \ \ \ \ \#\ LED\ visual\ feedback\ controller}
+\DoxyCodeLine{├──\ config.py\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \#\ All\ configuration\ settings}
+\DoxyCodeLine{├──\ urequests.py\ \ \ \ \ \ \ \ \ \ \ \ \ \#\ HTTP\ client\ library\ for\ MicroPython}
+\DoxyCodeLine{└──\ qrClassifier.tflite\ \ \ \ \ \ \#\ CNN\ model\ (must\ be\ deployed\ separately)}
+
+\end{DoxyCode}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md67}{}\doxysection{\texorpdfstring{🚀 Quick Start}{🚀 Quick Start}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md67}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md68}{}\doxysubsection{\texorpdfstring{1. Hardware Requirements}{1. Hardware Requirements}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md68}
+
+\begin{DoxyItemize}
+\item {\bfseries{Open\+MV Portenta H7}} (or compatible Open\+MV board)
+\item {\bfseries{RGB LED}} connected to pins 1, 2, 3 (or modify {\ttfamily \doxylink{config_8py}{config.\+py}})
+\item {\bfseries{Wi\+Fi network}} access
+\item {\bfseries{Supabase account}} (for cloud database)
+\end{DoxyItemize}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md69}{}\doxysubsection{\texorpdfstring{2. Install Files}{2. Install Files}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md69}
+
+\begin{DoxyEnumerate}
+\item Connect Open\+MV to computer via USB
+\item Copy all {\ttfamily .py} files to Open\+MV\textquotesingle{}s root directory
+\item Copy {\ttfamily qr\+Classifier.\+tflite} to Open\+MV\textquotesingle{}s root directory (if using CNN)
+\item Ensure {\ttfamily \doxylink{main_8py}{main.\+py}} is in the root (runs automatically on boot)
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md70}{}\doxysubsection{\texorpdfstring{3. Configure Settings}{3. Configure Settings}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md70}
+Edit {\ttfamily \doxylink{config_8py}{config.\+py}} to match your environment\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{\#\ WiFi\ Settings}}
+\DoxyCodeLine{wifiSsid\ =\ \textcolor{stringliteral}{"{}YOUR\_WIFI\_NAME"{}}}
+\DoxyCodeLine{wifiPassword\ =\ \textcolor{stringliteral}{"{}YOUR\_WIFI\_PASSWORD"{}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{\#\ Supabase\ Settings}}
+\DoxyCodeLine{supabaseUrl\ =\ \textcolor{stringliteral}{"{}your-\/project.supabase.co"{}}}
+\DoxyCodeLine{supabaseKey\ =\ \textcolor{stringliteral}{"{}your-\/supabase-\/key"{}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{\#\ CNN\ Settings}}
+\DoxyCodeLine{cnnEnabled\ =\ \textcolor{keyword}{True}\ \ \textcolor{comment}{\#\ Set\ to\ False\ to\ disable\ CNN}}
+\DoxyCodeLine{cnnThreshold\ =\ 0.9\ \ \textcolor{comment}{\#\ Confidence\ threshold\ (0.0-\/1.0)}}
+
+\end{DoxyCode}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md71}{}\doxysubsection{\texorpdfstring{4. Run}{4. Run}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md71}
+
+\begin{DoxyItemize}
+\item Power on Open\+MV or press Reset button
+\item System will automatically\+:
+\begin{DoxyEnumerate}
+\item Initialize camera
+\item Load CNN model (if enabled)
+\item Connect to Wi\+Fi
+\item Start scanning for QR codes
+\end{DoxyEnumerate}
+\end{DoxyItemize}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md72}{}\doxysection{\texorpdfstring{🎨 LED Status Indicators}{🎨 LED Status Indicators}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md72}
+The RGB LED provides visual feedback for all system states\+:
+
+\tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{3}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ LED Color   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Status   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Meaning    }\\\cline{1-3}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ LED Color   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Status   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Meaning    }\\\cline{1-3}
+\endhead
+🔵 {\bfseries{Blue Blinking}}   &Connecting   &Wi\+Fi connection in progress    \\\cline{1-3}
+🟢 {\bfseries{Green Solid}}   &Ready   &System ready to scan QR codes    \\\cline{1-3}
+⚪ {\bfseries{White Solid}}   &Uploading   &Uploading scan data to Supabase    \\\cline{1-3}
+🩵 {\bfseries{Cyan Solid}}   &Locked   &6-\/second lockout after successful scan    \\\cline{1-3}
+🔴 {\bfseries{Red Blinking}}   &Error   &Upload failed or QR decode error    \\\cline{1-3}
+🟣 {\bfseries{Purple Solid}}   &Fatal Error   &Wi\+Fi connection failed -\/ system halted    \\\cline{1-3}
+🟡 {\bfseries{Yellow Solid}}   &Fatal Error   &CNN load failed (when required) -\/ system halted   \\\cline{1-3}
+\end{longtabu}
+
+
+{\bfseries{Fatal Errors (System Halts)\+:}}
+\begin{DoxyItemize}
+\item {\bfseries{Purple (Red + Blue)\+:}} Wi\+Fi connection failed
+\item {\bfseries{Yellow (Red + Green)\+:}} CNN model failed to load when {\ttfamily cnn\+Enabled = True}
+\end{DoxyItemize}
+
+Both fatal errors require fixing the issue and resetting the device.\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md73}{}\doxysection{\texorpdfstring{⚙️ Configuration Options}{⚙️ Configuration Options}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md73}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md74}{}\doxysubsection{\texorpdfstring{Wi\+Fi Configuration}{Wi\+Fi Configuration}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md74}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{wifiSsid\ =\ \textcolor{stringliteral}{"{}YourNetworkName"{}}\ \ \ \ \ \ \ \ \textcolor{comment}{\#\ WiFi\ SSID}}
+\DoxyCodeLine{wifiPassword\ =\ \textcolor{stringliteral}{"{}YourPassword"{}}\ \ \ \ \ \ \ \ \textcolor{comment}{\#\ WiFi\ password}}
+\DoxyCodeLine{wifiTimeout\ =\ 30\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Connection\ timeout\ (seconds)}}
+
+\end{DoxyCode}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md75}{}\doxysubsection{\texorpdfstring{CNN Configuration}{CNN Configuration}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md75}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cnnEnabled\ =\ \textcolor{keyword}{True}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Enable/disable\ CNN\ pre-\/filtering}}
+\DoxyCodeLine{cnnThreshold\ =\ 0.9\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Detection\ threshold\ (0.0-\/1.0)}}
+
+\end{DoxyCode}
+
+
+{\bfseries{Threshold tuning\+:}}
+\begin{DoxyItemize}
+\item {\bfseries{Higher (0.\+95-\/0.\+99)\+:}} More strict, fewer false positives, might miss some QR codes
+\item {\bfseries{Lower (0.\+70-\/0.\+85)\+:}} More permissive, catches more QR codes, more false positives
+\item {\bfseries{Recommended\+:}} 0.\+90
+\end{DoxyItemize}
+
+{\bfseries{Disabling CNN\+:}}
+\begin{DoxyItemize}
+\item Set {\ttfamily cnn\+Enabled = False} to use standard Open\+MV detection only
+\item System will still work, just without pre-\/filtering optimization
+\end{DoxyItemize}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md76}{}\doxysubsection{\texorpdfstring{Supabase Configuration}{Supabase Configuration}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md76}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{supabaseUrl\ =\ \textcolor{stringliteral}{"{}yourproject.supabase.co"{}}\ \ \ \ \ \ \ \textcolor{comment}{\#\ Your\ Supabase\ project\ URL}}
+\DoxyCodeLine{supabaseKey\ =\ \textcolor{stringliteral}{"{}your-\/api-\/key"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Anon\ or\ service\ key}}
+\DoxyCodeLine{tableName\ =\ \textcolor{stringliteral}{"{}qrcodes"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Database\ table\ name}}
+
+\end{DoxyCode}
+
+
+{\bfseries{Database Schema\+:}} The table should have these columns\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{qr\_payload\ TEXT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{-\/-\/\ QR\ code\ content}}
+\DoxyCodeLine{decode\_method\ TEXT\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{-\/-\/\ "{}CNN-\/OpenMV"{}\ or\ "{}OpenMV"{}}}
+\DoxyCodeLine{camera\_ip\ TEXT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{-\/-\/\ Camera's\ IP\ address}}
+\DoxyCodeLine{camera\_fps\ \textcolor{keywordtype}{REAL}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{-\/-\/\ Current\ FPS}}
+\DoxyCodeLine{qr\_region\_x\ \textcolor{keywordtype}{INTEGER}\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{-\/-\/\ QR\ code\ X\ position}}
+\DoxyCodeLine{qr\_region\_y\ \textcolor{keywordtype}{INTEGER}\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{-\/-\/\ QR\ code\ Y\ position}}
+\DoxyCodeLine{qr\_region\_width\ \textcolor{keywordtype}{INTEGER}\ \ \ \ \ \ \textcolor{comment}{-\/-\/\ QR\ code\ width}}
+\DoxyCodeLine{qr\_region\_height\ \textcolor{keywordtype}{INTEGER}\ \ \ \ \ \textcolor{comment}{-\/-\/\ QR\ code\ height}}
+\DoxyCodeLine{qr\_version\ \textcolor{keywordtype}{INTEGER}\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{-\/-\/\ QR\ version\ (1-\/40)}}
+\DoxyCodeLine{qr\_ecc\_level\ TEXT\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{-\/-\/\ Error\ correction\ level\ (L/M/Q/H)}}
+\DoxyCodeLine{cnn\_enabled\ \textcolor{keywordtype}{BOOLEAN}\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{-\/-\/\ Was\ CNN\ used?}}
+\DoxyCodeLine{cnn\_detection\_time\_ms\ \textcolor{keywordtype}{INTEGER}\ \textcolor{comment}{-\/-\/\ CNN\ inference\ time}}
+\DoxyCodeLine{qr\_decoding\_time\_ms\ \textcolor{keywordtype}{INTEGER}\ \ \textcolor{comment}{-\/-\/\ QR\ decode\ time}}
+\DoxyCodeLine{created\_at\ \textcolor{keywordtype}{TIMESTAMP}\ \ \ \ \ \ \ \ \ \textcolor{comment}{-\/-\/\ Auto-\/generated\ timestamp}}
+
+\end{DoxyCode}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md77}{}\doxysubsection{\texorpdfstring{Camera Configuration}{Camera Configuration}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md77}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cameraPixformat\ =\ \textcolor{stringliteral}{"{}GRAYSCALE"{}}\ \ \ \ \ \ \ \ \textcolor{comment}{\#\ "{}GRAYSCALE"{}\ or\ "{}RGB565"{}}}
+\DoxyCodeLine{cameraFramesize\ =\ \textcolor{stringliteral}{"{}QVGA"{}}\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ "{}QVGA"{}\ (320x240)}}
+\DoxyCodeLine{cameraSkipFrames\ =\ 2000\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Initial\ stabilization\ time\ (ms)}}
+\DoxyCodeLine{cameraAutoGain\ =\ \textcolor{keyword}{False}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Auto-\/gain\ control}}
+\DoxyCodeLine{cameraLensCorrection\ =\ 1.8\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Lens\ distortion\ correction}}
+
+\end{DoxyCode}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md78}{}\doxysubsection{\texorpdfstring{System Configuration}{System Configuration}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md78}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{lockoutPeriodMs\ =\ 6000\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Cooldown\ after\ scan\ (ms)}}
+\DoxyCodeLine{statusUpdateInterval\ =\ 30\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Status\ print\ frequency\ (frames)}}
+\DoxyCodeLine{uploadIndicatorDelay\ =\ 2000\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Upload\ LED\ duration\ (ms)}}
+
+\end{DoxyCode}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md79}{}\doxysubsection{\texorpdfstring{LED Pin Configuration}{LED Pin Configuration}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md79}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ledRedPin\ =\ 1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Red\ LED\ GPIO\ pin}}
+\DoxyCodeLine{ledGreenPin\ =\ 2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Green\ LED\ GPIO\ pin}}
+\DoxyCodeLine{ledBluePin\ =\ 3\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Blue\ LED\ GPIO\ pin}}
+
+\end{DoxyCode}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md80}{}\doxysection{\texorpdfstring{🔧 How It Works}{🔧 How It Works}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md80}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md81}{}\doxysubsection{\texorpdfstring{Main Loop Flow}{Main Loop Flow}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md81}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1.\ Initialize\ Components}
+\DoxyCodeLine{\ \ \ ├──\ Camera\ setup}
+\DoxyCodeLine{\ \ \ ├──\ CNN\ model\ loading\ (if\ enabled)}
+\DoxyCodeLine{\ \ \ └──\ LED\ controller}
+\DoxyCodeLine{}
+\DoxyCodeLine{2.\ WiFi\ Connection}
+\DoxyCodeLine{\ \ \ ├──\ Blue\ LED\ blinking\ during\ connection}
+\DoxyCodeLine{\ \ \ ├──\ Success:\ Green\ LED}
+\DoxyCodeLine{\ \ \ └──\ Failure:\ Purple\ LED\ +\ HALT}
+\DoxyCodeLine{}
+\DoxyCodeLine{3.\ Main\ Scanning\ Loop}
+\DoxyCodeLine{\ \ \ ├──\ Capture\ frame}
+\DoxyCodeLine{\ \ \ ├──\ Check\ lockout\ period}
+\DoxyCodeLine{\ \ \ │\ \ \ └──\ If\ locked:\ Show\ cyan\ LED,\ skip\ detection}
+\DoxyCodeLine{\ \ \ ├──\ CNN\ Pre-\/filter\ (if\ enabled)}
+\DoxyCodeLine{\ \ \ │\ \ \ ├──\ Extract\ 96x96\ center\ region}
+\DoxyCodeLine{\ \ \ │\ \ \ ├──\ Run\ CNN\ inference}
+\DoxyCodeLine{\ \ \ │\ \ \ └──\ If\ confidence\ <\ threshold:\ Skip\ QR\ decode}
+\DoxyCodeLine{\ \ \ ├──\ QR\ Code\ Decoding}
+\DoxyCodeLine{\ \ \ │\ \ \ └──\ OpenMV\ find\_qrcodes()}
+\DoxyCodeLine{\ \ \ ├──\ If\ QR\ found:}
+\DoxyCodeLine{\ \ \ │\ \ \ ├──\ Show\ white\ LED\ (uploading)}
+\DoxyCodeLine{\ \ \ │\ \ \ ├──\ Prepare\ scan\ data}
+\DoxyCodeLine{\ \ \ │\ \ \ ├──\ Upload\ to\ Supabase}
+\DoxyCodeLine{\ \ \ │\ \ \ ├──\ Start\ lockout\ period}
+\DoxyCodeLine{\ \ \ │\ \ \ └──\ Show\ upload\ result}
+\DoxyCodeLine{\ \ \ └──\ Repeat}
+
+\end{DoxyCode}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md82}{}\doxysubsection{\texorpdfstring{CNN Pre-\/filtering Benefits}{CNN Pre-\/filtering Benefits}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md82}
+
+\begin{DoxyItemize}
+\item {\bfseries{Fast\+:}} 10-\/30ms inference time
+\item {\bfseries{Purpose\+:}} Quickly reject frames without QR codes
+\item {\bfseries{Benefit\+:}} Avoids unnecessary QR decoding on empty frames
+\item {\bfseries{Result\+:}} Intelligent QR scanner that only decodes when needed
+\end{DoxyItemize}
+
+{\bfseries{Performance Comparison\+:}} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{4}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Mode   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Empty Frame Time   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ QR Frame Time   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Typical FPS    }\\\cline{1-4}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Mode   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Empty Frame Time   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ QR Frame Time   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Typical FPS    }\\\cline{1-4}
+\endhead
+CNN Enabled   &\texorpdfstring{$\sim$}{\string~}130ms (decode skip)   &\texorpdfstring{$\sim$}{\string~}(130+35)ms (CNN + full decode)   &5-\/10 FPS    \\\cline{1-4}
+CNN Disabled   &\texorpdfstring{$\sim$}{\string~}35ms (full decode)   &\texorpdfstring{$\sim$}{\string~}35ms (full decode)   &30-\/60 FPS   \\\cline{1-4}
+\end{longtabu}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md83}{}\doxysection{\texorpdfstring{📊 Uploaded Data Format}{📊 Uploaded Data Format}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md83}
+Each successful QR scan uploads this JSON to Supabase\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ "{}qr\_payload"{}:\ "{}https://example.com"{},}
+\DoxyCodeLine{\ \ "{}decode\_method"{}:\ "{}CNN-\/OpenMV"{},}
+\DoxyCodeLine{\ \ "{}camera\_ip"{}:\ "{}192.168.1.100"{},}
+\DoxyCodeLine{\ \ "{}camera\_fps"{}:\ 35.2,}
+\DoxyCodeLine{\ \ "{}qr\_region\_x"{}:\ 112,}
+\DoxyCodeLine{\ \ "{}qr\_region\_y"{}:\ 72,}
+\DoxyCodeLine{\ \ "{}qr\_region\_width"{}:\ 96,}
+\DoxyCodeLine{\ \ "{}qr\_region\_height"{}:\ 96,}
+\DoxyCodeLine{\ \ "{}qr\_version"{}:\ 3,}
+\DoxyCodeLine{\ \ "{}qr\_ecc\_level"{}:\ "{}M"{},}
+\DoxyCodeLine{\ \ "{}cnn\_enabled"{}:\ true,}
+\DoxyCodeLine{\ \ "{}cnn\_detection\_time\_ms"{}:\ 12,}
+\DoxyCodeLine{\ \ "{}qr\_decoding\_time\_ms"{}:\ 28}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+{\bfseries{Decode Methods\+:}}
+\begin{DoxyItemize}
+\item {\ttfamily "{}\+CNN-\/\+Open\+MV img.\+find\+\_\+qrcodes()"{}}\+: CNN pre-\/filtering was used
+\item {\ttfamily "{}\+Open\+MV img.\+find\+\_\+qrcodes()"{}}\+: Standard Open\+MV detection only
+\end{DoxyItemize}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md84}{}\doxysection{\texorpdfstring{🚨 Troubleshooting}{🚨 Troubleshooting}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md84}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md85}{}\doxysubsection{\texorpdfstring{System halts with Purple LED}{System halts with Purple LED}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md85}
+{\bfseries{Problem\+:}} Wi\+Fi connection failed
+
+{\bfseries{Solutions\+:}}
+\begin{DoxyEnumerate}
+\item Verify Wi\+Fi credentials in {\ttfamily \doxylink{config_8py}{config.\+py}}
+\item Check Wi\+Fi signal strength
+\item Ensure Wi\+Fi network is 2.\+4\+GHz (many Open\+MV boards don\textquotesingle{}t support 5GHz)
+\item Check Wi\+Fi network is not using enterprise authentication
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md86}{}\doxysubsection{\texorpdfstring{System halts with Yellow LED}{System halts with Yellow LED}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md86}
+{\bfseries{Problem\+:}} CNN model failed to load (when {\ttfamily cnn\+Enabled = True})
+
+{\bfseries{Solutions\+:}}
+\begin{DoxyEnumerate}
+\item Verify {\ttfamily qr\+Classifier.\+tflite} exists in Open\+MV root directory
+\item Check file is not corrupted (should be \texorpdfstring{$\sim$}{\string~}600\+KB)
+\item Ensure Open\+MV firmware supports {\ttfamily ml} module (v4.\+7.\+0+)
+\item Set {\ttfamily cnn\+Enabled = False} in {\ttfamily \doxylink{config_8py}{config.\+py}} to disable CNN
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md87}{}\doxysubsection{\texorpdfstring{QR codes not detected}{QR codes not detected}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md87}
+{\bfseries{Problem\+:}} Scanner doesn\textquotesingle{}t find QR codes
+
+{\bfseries{Solutions\+:}}
+\begin{DoxyEnumerate}
+\item Check lighting (too bright or too dark affects detection)
+\item Ensure QR code is in focus
+\item Try larger QR codes (versions 1-\/5 work best)
+\item Lower {\ttfamily cnn\+Threshold} in {\ttfamily \doxylink{config_8py}{config.\+py}} (try 0.\+80)
+\item Set {\ttfamily cnn\+Enabled = False} to test without CNN
+\item Check QR code is not damaged or distorted
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md88}{}\doxysubsection{\texorpdfstring{False positives (detects QR when none present)}{False positives (detects QR when none present)}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md88}
+{\bfseries{Problem\+:}} CNN thinks frames have QR codes when they don\textquotesingle{}t
+
+{\bfseries{Solutions\+:}}
+\begin{DoxyEnumerate}
+\item Increase {\ttfamily cnn\+Threshold} in {\ttfamily \doxylink{config_8py}{config.\+py}} (try 0.\+95)
+\item Retrain CNN model with more diverse non-\/\+QR images
+\item Set {\ttfamily cnn\+Enabled = False} to disable CNN filtering
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md89}{}\doxysubsection{\texorpdfstring{Upload failures (Red blinking LED)}{Upload failures (Red blinking LED)}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md89}
+{\bfseries{Problem\+:}} Supabase upload fails
+
+{\bfseries{Solutions\+:}}
+\begin{DoxyEnumerate}
+\item Verify Supabase credentials in {\ttfamily \doxylink{config_8py}{config.\+py}}
+\item Check Wi\+Fi connection is stable
+\item Verify Supabase table exists and has correct schema
+\item Check Supabase API key has write permissions
+\item Monitor Open\+MV serial console for error messages
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md90}{}\doxysubsection{\texorpdfstring{Duplicate scans}{Duplicate scans}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md90}
+{\bfseries{Problem\+:}} Same QR code scanned multiple times rapidly
+
+{\bfseries{Solutions\+:}}
+\begin{DoxyEnumerate}
+\item Increase {\ttfamily lockout\+Period\+Ms} in {\ttfamily \doxylink{config_8py}{config.\+py}} (default\+: 6000ms)
+\item Move QR code out of view during lockout (cyan LED)
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md91}{}\doxysection{\texorpdfstring{🔄 Updating the System}{🔄 Updating the System}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md91}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md92}{}\doxysubsection{\texorpdfstring{Update Configuration}{Update Configuration}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md92}
+
+\begin{DoxyEnumerate}
+\item Edit {\ttfamily \doxylink{config_8py}{config.\+py}} on Open\+MV
+\item Reset Open\+MV or power cycle
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md93}{}\doxysubsection{\texorpdfstring{Update Code}{Update Code}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md93}
+
+\begin{DoxyEnumerate}
+\item Copy new {\ttfamily .py} files to Open\+MV (overwrite existing)
+\item Reset Open\+MV
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md94}{}\doxysubsection{\texorpdfstring{Update CNN Model}{Update CNN Model}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md94}
+
+\begin{DoxyEnumerate}
+\item Train new model (see Data\+Set README)
+\item Copy new {\ttfamily qr\+Classifier.\+tflite} to Open\+MV (overwrite existing)
+\item Reset Open\+MV
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md95}{}\doxysection{\texorpdfstring{📈 Performance Monitoring}{📈 Performance Monitoring}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md95}
+The system prints status updates to serial console\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Camera\ initialized}
+\DoxyCodeLine{✓\ CNN\ model\ loaded\ via\ ml.Model}
+\DoxyCodeLine{Connecting\ to\ WiFi...}
+\DoxyCodeLine{WiFi\ OK!\ IP:\ 192.168.1.100}
+\DoxyCodeLine{}
+\DoxyCodeLine{FPS:\ 35.2\ \ |\ WiFi:\ True}
+\DoxyCodeLine{CNN\ confidence:\ 0.956\ (threshold:\ 0.9)}
+\DoxyCodeLine{\ \ CNN\ time:\ 12ms}
+\DoxyCodeLine{\ \ →\ CNN\ accepted!}
+\DoxyCodeLine{QR\ Found:\ https://example.com}
+\DoxyCodeLine{\ \ →\ Sending\ to\ Supabase...}
+\DoxyCodeLine{\ \ →\ Status:\ 201}
+\DoxyCodeLine{Upload\ Success!}
+\DoxyCodeLine{}
+\DoxyCodeLine{FPS:\ 34.8\ \ |\ WiFi:\ True}
+
+\end{DoxyCode}
+
+
+{\bfseries{Metrics to watch\+:}}
+\begin{DoxyItemize}
+\item {\bfseries{FPS\+:}} Should be \texorpdfstring{$>$}{>}5 for smooth operation
+\item {\bfseries{CNN time\+:}} Should be \texorpdfstring{$<$}{<}150ms
+\item {\bfseries{QR decode time\+:}} Should be \texorpdfstring{$<$}{<}50ms
+\item {\bfseries{Wi\+Fi status\+:}} Should always be True
+\end{DoxyItemize}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md96}{}\doxysection{\texorpdfstring{🧪 Testing}{🧪 Testing}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md96}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md97}{}\doxysubsection{\texorpdfstring{Test Wi\+Fi Connection}{Test Wi\+Fi Connection}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md97}
+
+\begin{DoxyEnumerate}
+\item Set correct credentials in {\ttfamily \doxylink{config_8py}{config.\+py}}
+\item Boot Open\+MV
+\item Watch for blue blinking → green solid
+\item Check serial console for IP address
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md98}{}\doxysubsection{\texorpdfstring{Test CNN Model}{Test CNN Model}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md98}
+
+\begin{DoxyEnumerate}
+\item Point camera at various scenes
+\item Watch serial console for CNN confidence values
+\item Values should be high (\texorpdfstring{$\sim$}{\string~}0.95+) for QR codes
+\item Values should be low (\texorpdfstring{$\sim$}{\string~}0.1-\/) for non-\/\+QR scenes
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md99}{}\doxysubsection{\texorpdfstring{Test QR Detection}{Test QR Detection}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md99}
+
+\begin{DoxyEnumerate}
+\item Display QR code on phone/monitor
+\item Point camera at QR code
+\item Should see\+:
+\begin{DoxyItemize}
+\item White LED (uploading)
+\item "{}\+QR Found"{} in console
+\item "{}\+Upload Success"{} in console
+\item Cyan LED (lockout)
+\end{DoxyItemize}
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md100}{}\doxysubsection{\texorpdfstring{Test Lockout}{Test Lockout}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md100}
+
+\begin{DoxyEnumerate}
+\item Scan a QR code successfully
+\item Watch for cyan LED (6 seconds)
+\item During cyan LED, QR codes should be ignored
+\item After cyan → green, scanning resumes
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md101}{}\doxysection{\texorpdfstring{📚 Advanced Topics}{📚 Advanced Topics}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md101}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md102}{}\doxysubsection{\texorpdfstring{Custom Database Schema}{Custom Database Schema}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md102}
+Modify {\ttfamily prepare\+Scan\+Data()} in {\ttfamily \doxylink{binary_cnn_scanner_8py}{binary\+Cnn\+Scanner.\+py}} to change uploaded data\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{def\ }prepareScanData(self,\ code,\ cameraIp):}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}qr\_payload"{}}:\ str(code.payload()),}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}custom\_field"{}}:\ \textcolor{stringliteral}{"{}your\_value"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{comment}{\#\ ...\ other\ fields}}
+\DoxyCodeLine{\ \ \ \ \}}
+
+\end{DoxyCode}
+\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md103}{}\doxysubsection{\texorpdfstring{Multiple Cameras}{Multiple Cameras}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md103}
+Each camera needs\+:
+\begin{DoxyItemize}
+\item Unique Wi\+Fi connection (or same network)
+\item Same Supabase configuration
+\item Different {\ttfamily camera\+\_\+ip} will identify each camera
+\end{DoxyItemize}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md104}{}\doxysubsection{\texorpdfstring{Offline Mode}{Offline Mode}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md104}
+To run without Supabase\+:
+\begin{DoxyEnumerate}
+\item Comment out upload code in {\ttfamily \doxylink{main_8py}{main.\+py}}
+\item Store data locally or process differently
+\item LED will still indicate detection
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md105}{}\doxysection{\texorpdfstring{📝 Notes}{📝 Notes}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md105}
+
+\begin{DoxyItemize}
+\item {\bfseries{Firmware\+:}} Requires Open\+MV firmware v4.\+7.\+0 or newer (for {\ttfamily ml} module)
+\item {\bfseries{Memory\+:}} CNN model uses \texorpdfstring{$\sim$}{\string~}1.5MB RAM during inference
+\item {\bfseries{Power\+:}} Consider external power for continuous operation
+\item {\bfseries{Storage\+:}} All files + model must fit in Open\+MV flash (\texorpdfstring{$\sim$}{\string~}2\+MB available)
+\item {\bfseries{Network\+:}} Only 2.\+4\+GHz Wi\+Fi supported on most Open\+MV boards
+\end{DoxyItemize}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md106}{}\doxysection{\texorpdfstring{🆘 Getting Help}{🆘 Getting Help}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md106}
+
+\begin{DoxyEnumerate}
+\item {\bfseries{Check serial console\+:}} Most errors are logged with details
+\item {\bfseries{LED colors\+:}} Indicate current system state
+\item {\bfseries{Test components individually\+:}} Wi\+Fi → CNN → QR detection
+\item {\bfseries{Simplify\+:}} Disable CNN to isolate issues
+\item {\bfseries{Verify hardware\+:}} Check LED connections, Wi\+Fi antenna, camera focus
+\end{DoxyEnumerate}\hypertarget{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md107}{}\doxysection{\texorpdfstring{🎓 Learning Resources}{🎓 Learning Resources}}\label{md__q_rcode_recognition_code_2_r_e_a_d_m_e___main_autotoc_md107}
+
+\begin{DoxyItemize}
+\item {\bfseries{Open\+MV Documentation\+:}} \href{https://docs.openmv.io/}{\texttt{ https\+://docs.\+openmv.\+io/}}
+\item {\bfseries{Tensor\+Flow Lite\+:}} \href{https://www.tensorflow.org/lite}{\texttt{ https\+://www.\+tensorflow.\+org/lite}}
+\item {\bfseries{Supabase Docs\+:}} \href{https://supabase.com/docs}{\texttt{ https\+://supabase.\+com/docs}}
+\item {\bfseries{QR Code Specs\+:}} ISO/\+IEC 18004 
+\end{DoxyItemize}

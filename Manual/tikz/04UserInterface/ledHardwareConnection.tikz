@@ -1,0 +1,53 @@
+\begin{tikzpicture}[node distance=2cm, auto,
+	% Added align=center to all styles to allow for \\ and multi-line text
+	component/.style={rectangle, draw, thick, minimum width=4cm, minimum height=3cm, fill=gray!20, align=center},
+	pin/.style={circle, draw, fill=blue!30, minimum size=0.4cm},
+	led/.style={rectangle, draw, thick, minimum width=2.5cm, minimum height=2.5cm, fill=yellow!20, align=center},
+	info/.style={rectangle, draw, font=\scriptsize, align=flush left}]
+	
+	% Portenta H7
+	\node[component] (portenta) at (0,0) {
+		\textbf{Portenta H7}\\[0.2cm]
+		GPIO Pins\\
+		Digital Control
+	};
+	
+	% Pins - Wrapped in parentheses for coordinate safety
+	\node[pin] (pin1) at (2,-0.8) {};
+	\node[right=0.1cm of pin1, font=\scriptsize] {Pin 1};
+	\node[pin] (pin2) at (2,0) {};
+	\node[right=0.1cm of pin2, font=\scriptsize] {Pin 2};
+	\node[pin] (pin3) at (2,0.8) {};
+	\node[right=0.1cm of pin3, font=\scriptsize] {Pin 3};
+	
+	% RGB LED
+	\node[led] (rgbled) at (7,0) {
+		\textbf{RGB LED}\\[0.2cm]
+		Red Channel\\
+		Green Channel\\
+		Blue Channel
+	};
+	
+	% Connections
+	\draw[thick, red!60!black] (pin1) -- (5.5,-0.8) node[midway, above, font=\scriptsize] {Red} -- (rgbled.195);
+	\draw[thick, green!60!black] (pin2) -- (5.5,0) node[midway, above, font=\scriptsize] {Green} -- (rgbled.180);
+	\draw[thick, blue!60!black] (pin3) -- (5.5,0.8) node[midway, above, font=\scriptsize] {Blue} -- (rgbled.165);
+	
+	% Color combinations box
+	\node[info, fill=blue!10, text width=4cm, below=2cm of rgbled] (colors) {
+		\textbf{Color Combinations:}\\
+		R only = Red \quad R+G = Yellow\\
+		G only = Green \quad R+B = Purple\\
+		B only = Blue \quad G+B = Cyan\\
+		R+G+B = White
+	};
+	
+	% Power note
+	\node[info, fill=yellow!10, text width=3.5cm, below=1.5cm of portenta] (power) {
+		\textbf{Note:}\\
+		LED operates in digital\\
+		on/off mode. Color mixing\\
+		by channel combination.
+	};
+	
+\end{tikzpicture}

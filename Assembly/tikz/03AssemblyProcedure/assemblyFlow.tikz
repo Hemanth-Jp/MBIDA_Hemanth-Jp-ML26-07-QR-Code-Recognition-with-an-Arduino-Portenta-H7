@@ -1,0 +1,63 @@
+
+
+\begin{tikzpicture}[
+	node distance=1cm and 1.2cm,
+	stepbox/.style={rectangle, draw, thick, minimum width=3cm, minimum height=1cm, fill=blue!15, text width=2.8cm, align=center, rounded corners, font=\small},
+	decision/.style={diamond, draw, thick, minimum width=2.5cm, minimum height=1.5cm, fill=green!15, text width=1.8cm, align=center, font=\small, aspect=1.5},
+	% Increased width here to 3cm to prevent "COMPLETE" overflow
+	startend/.style={rectangle, draw, thick, minimum width=3cm, minimum height=0.8cm, fill=gray!30, text width=2.8cm, align=center, rounded corners, font=\small},
+	arrowlabel/.style={midway, font=\tiny, fill=white, inner sep=1pt},
+	very thickarrow/.style={->, very thick, >=stealth}
+	]
+	
+	% --- Row 1 (Left to Right) ---
+	\node[startend] (start) {START};
+	\node[stepbox, right=of start] (step1) {Step 1:\\Stack Boards};
+	\node[stepbox, right=of step1] (step2) {Step 2:\\Connect WiFi Antenna};
+	
+	% --- Row 2 (Right to Left) ---
+	\node[stepbox, below=of step2] (step3) {Step 3:\\Connect LoRa Antenna};
+	\node[stepbox, left=of step3] (step4) {Step 4:\\Mount in Chassis};
+	\node[stepbox, left=of step4] (step5) {Step 5:\\Attach Front Cover};
+	
+	% --- Row 3 (Left to Right) ---
+	\node[stepbox, below=of step5] (step6) {Step 6:\\Attach Back Cover};
+	\node[stepbox, right=of step6] (step7) {Step 7:\\Position Antenna};
+	\node[decision, right=of step7] (check) {Visual\\Inspection};
+	
+	% --- End Node (Aligned below the decision) ---
+	\node[startend, below=of check] (end) {COMPLETE};
+	
+	% --- Arrows ---
+	\draw[very thickarrow] (start) -- (step1);
+	\draw[very thickarrow] (step1) -- (step2) node[arrowlabel, below=2pt] {30s};
+	
+	% Turn 1
+	\draw[very thickarrow] (step2.south) |- ($(step2.south)!0.5!(step3.north)$) -| (step3.north);
+	
+	% Row 2
+	\draw[very thickarrow] (step3) -- (step4) node[arrowlabel, below=2pt] {30s};
+	\draw[very thickarrow] (step4) -- (step5) node[arrowlabel, below=2pt] {2min};
+	
+	% Turn 2
+	\draw[very thickarrow] (step5.south) |- ($(step5.south)!0.5!(step6.north)$) -| (step6.north);
+	
+	% Row 3
+	\draw[very thickarrow] (step6) -- (step7) node[arrowlabel, below=2pt] {30s};
+	\draw[very thickarrow] (step7) -- (check) node[arrowlabel, below=2pt] {15s};
+	\draw[very thickarrow] (check) -- (end);
+	
+	% Annotations
+	\node[rectangle, draw, dashed, thick, minimum width=3.5cm, fill=cyan!5, text width=3.3cm, align=left, above=0.8cm of step2, font=\scriptsize] (key) {
+		\textbf{Key Points:}\\
+		• Int. WiFi ant.\\
+		• Ext. LoRa ant.\\
+		• Hand-tighten screws\\
+		• Check alignments
+	};
+	
+	\node[rectangle, draw, dashed, thick, minimum width=3.5cm, fill=yellow!10, text width=3.3cm, align=center, right=0.8cm of end, font=\small] (time) {
+		\textbf{Total Time:}\\5-6 minutes
+	};
+	
+\end{tikzpicture}

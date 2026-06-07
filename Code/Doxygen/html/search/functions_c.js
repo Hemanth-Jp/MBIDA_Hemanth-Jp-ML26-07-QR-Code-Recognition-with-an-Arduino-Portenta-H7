@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['temp_5fdir_0',['temp_dir',['../namespacetest_q_rscanner.html#a916ff6bafae93cb65c3ad69d03aa8a59',1,'testQRscanner']]],
+  ['test_5fadd_5flabel_1',['test_add_label',['../classtest_q_rscanner_1_1_test_q_r_generation.html#ab5286956935aa1ae848594d9f5a013ae',1,'testQRscanner::TestQRGeneration']]],
+  ['test_5fbenchmark_5fclass_5finit_2',['test_benchmark_class_init',['../classtest_q_rscanner_1_1_test_benchmark.html#a0d4fd5acb6209d31c7f539f6ba0a4d61',1,'testQRscanner::TestBenchmark']]],
+  ['test_5fconfig_5fhas_5frequired_5ffields_3',['test_config_has_required_fields',['../classtest_q_rscanner_1_1_test_configuration.html#a3adccd73ce4a3d060b196910e2f86512',1,'testQRscanner::TestConfiguration']]],
+  ['test_5fconfig_5fimports_4',['test_config_imports',['../classtest_q_rscanner_1_1_test_configuration.html#a9b0f22d3c83c3a208d48d6d20978251d',1,'testQRscanner::TestConfiguration']]],
+  ['test_5fconfig_5ftypes_5',['test_config_types',['../classtest_q_rscanner_1_1_test_configuration.html#a681487682b774cdd32e5f78eaf2519e2',1,'testQRscanner::TestConfiguration']]],
+  ['test_5fcreate_5fqr_5fcode_6',['test_create_qr_code',['../classtest_q_rscanner_1_1_test_q_r_generation.html#a44e718e7d7c96e4b4ef92e84eb65fb66',1,'testQRscanner::TestQRGeneration']]],
+  ['test_5fcrop_5fand_5fconvert_5ffunction_7',['test_crop_and_convert_function',['../classtest_q_rscanner_1_1_test_data_processing.html#acce1daeeadf50583ad22748420a2d9a7',1,'testQRscanner::TestDataProcessing']]],
+  ['test_5fdataset_5fstructure_8',['test_dataset_structure',['../classtest_q_rscanner_1_1_test_integration.html#ab3a944c9a69877ac69d515fd3f49d6a6',1,'testQRscanner::TestIntegration']]],
+  ['test_5fempty_5fdirectory_5fhandling_9',['test_empty_directory_handling',['../classtest_q_rscanner_1_1_test_edge_cases.html#a00afbb870565c24dab65916c783ba667',1,'testQRscanner::TestEdgeCases']]],
+  ['test_5fextract_5fmetadata_5ffrom_5fpayload_10',['test_extract_metadata_from_payload',['../classtest_q_rscanner_1_1_test_benchmark.html#a13d18c19d1c09e748d7fba369674402c',1,'testQRscanner::TestBenchmark']]],
+  ['test_5ffull_5fpreprocessing_5fpipeline_11',['test_full_preprocessing_pipeline',['../classtest_q_rscanner_1_1_test_integration.html#a0ea7830cf4a602a2ad45d470d198c95e',1,'testQRscanner::TestIntegration']]],
+  ['test_5fgenerate_5ftest_5fpayload_12',['test_generate_test_payload',['../classtest_q_rscanner_1_1_test_q_r_generation.html#a600def85352c42caa302d7c7d15f5c60',1,'testQRscanner::TestQRGeneration']]],
+  ['test_5fh5_5fmodel_5fexists_13',['test_h5_model_exists',['../classtest_q_rscanner_1_1_test_model.html#ada6036cbf316df9d22d21ef0456e3129',1,'testQRscanner::TestModel']]],
+  ['test_5fimage_5fnormalization_14',['test_image_normalization',['../classtest_q_rscanner_1_1_test_data_processing.html#a9d16c6390a55a50fe1abaca43697f968',1,'testQRscanner::TestDataProcessing']]],
+  ['test_5fimage_5fprocessing_5fspeed_15',['test_image_processing_speed',['../classtest_q_rscanner_1_1_test_performance.html#a7bbea08719785434385a8cfb20ee3534',1,'testQRscanner::TestPerformance']]],
+  ['test_5finvalid_5fcnn_5fthreshold_16',['test_invalid_cnn_threshold',['../classtest_q_rscanner_1_1_test_edge_cases.html#a5570e54a7d27b32c9862da9b71782f73',1,'testQRscanner::TestEdgeCases']]],
+  ['test_5fmodel_5finput_5fshape_17',['test_model_input_shape',['../classtest_q_rscanner_1_1_test_model.html#a7b8805c4eeeafa31b42de410cc492e49',1,'testQRscanner::TestModel']]],
+  ['test_5fqr_5fversion_5fbounds_18',['test_qr_version_bounds',['../classtest_q_rscanner_1_1_test_edge_cases.html#a54f42b539177f41b23034877ff587ff9',1,'testQRscanner::TestEdgeCases']]],
+  ['test_5frequired_5fopenmv_5ffiles_19',['test_required_openmv_files',['../classtest_q_rscanner_1_1_test_file_validation.html#a7feca27746bb57d1580284e925925af4',1,'testQRscanner::TestFileValidation']]],
+  ['test_5frequired_5fpython_5ffiles_20',['test_required_python_files',['../classtest_q_rscanner_1_1_test_file_validation.html#a39dfe7cacc97e3b05ed301a8c1efdc89',1,'testQRscanner::TestFileValidation']]],
+  ['test_5ftflite_5fmodel_5fexists_21',['test_tflite_model_exists',['../classtest_q_rscanner_1_1_test_model.html#ab3b55e2e988fdcef8ef4d38f6aab8445',1,'testQRscanner::TestModel']]],
+  ['text_22',['text',['../classurequests_1_1_response.html#a896633cf81e4115cbd24fd598cea577d',1,'urequests::Response']]],
+  ['turnoffall_23',['turnOffAll',['../classled_controller_1_1_led_controller.html#a920489847ba66f84d46ccd2723415b6f',1,'ledController::LedController']]]
+];

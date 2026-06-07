@@ -1,0 +1,248 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% $Autor: Hemanth Jadiswami Prabhakaran $
+% $Datum: 2026-01-25 22:39:05Z $
+% $Pfad: GitHub/ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/Assembly/Chapters/en/03AssemblyProcedure.tex $
+% $Version: 1 $
+%
+% $Project: ML26-07 QR code Recognition with an Arduino Portenta H7 $
+%
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\chapter{Assembly Procedure}
+
+\section{Overview}
+
+This chapter provides step-by-step instructions for assembling the QR Code Scanner. The complete assembly process takes approximately 6 minutes and requires only a Phillips head screwdriver.
+
+\section{Safety and Handling}
+
+\begin{itemize}
+\item Handle electronic components by their edges to avoid touching sensitive components or connectors
+\item Ensure hands are clean and dry before handling electronics
+\item Work on a clean, static-free surface
+\item Do not overtighten screws in plastic screw bosses
+\item Verify antenna connectors are properly seated before applying force
+\end{itemize}
+
+\section{Assembly Flow}
+
+Figure~\ref{fig:assemblyflow} shows the complete assembly sequence.
+
+\begin{figure}[H]
+\centering
+\input{tikz/03AssemblyProcedure/assemblyFlow.tikz}
+\caption{Assembly process flow diagram}
+\label{fig:assemblyflow}
+\end{figure}
+
+\section{Step-by-Step Instructions}
+
+\subsection{Step 1: Prepare Electronics Stack}
+
+\textbf{Components required:}
+\begin{itemize}
+\item Arduino Portenta H7 (ELC-001)
+\item Portenta Vision Shield - LoRa (ELC-002)
+\end{itemize}
+
+\textbf{Procedure:}
+
+Align the Portenta H7 board with the Vision Shield - LoRa. Both boards have high-density connectors that must mate correctly. The connectors are keyed to ensure proper orientation.
+
+Hold the Portenta H7 board steady and position the Vision Shield directly above it with connectors aligned. Press the Vision Shield straight down onto the Portenta H7 with firm, even pressure until fully seated. There should be no visible gap between the two boards when properly connected.
+
+Verify the camera module on the Vision Shield is facing upward and is not obstructed.
+
+\textbf{Estimated time:} 30 seconds
+
+\textbf{Verification:} No gap between boards, camera facing up, boards feel firmly connected.
+
+\subsection{Step 2: Connect WiFi Antenna}
+
+\textbf{Components required:}
+\begin{itemize}
+\item Assembled board stack from Step 1
+\item WiFi Antenna UFL Cable (ELC-003, already attached to Portenta H7)
+\end{itemize}
+
+\textbf{Procedure:}
+
+Locate the UFL connector on the Portenta H7 board. The WiFi antenna (ELC-003) is an onboard antenna integrated into the Portenta H7 board body or case area. A UFL cable connects this onboard antenna to the UFL connector on the board.
+
+If the UFL cable is not already connected, align the UFL cable connector with the UFL socket on the Portenta H7. Press firmly straight down until you feel or hear a slight click indicating the connector is fully seated. Do not pull or twist the connector during installation.
+
+This antenna remains internal to the assembly and is not visible in the final product.
+
+\textbf{Estimated time:} 30 seconds
+
+\textbf{Verification:} UFL connector fully seated and secure, no gaps visible around connector.
+
+\subsection{Step 3: Connect LoRa Antenna}
+
+\textbf{Components required:}
+\begin{itemize}
+\item Assembled board stack from Step 2
+\item LoRa Antenna - White External (ELC-004)
+\end{itemize}
+
+\textbf{Procedure:}
+
+Locate the UFL/SMA connector on the Portenta Vision Shield. This connector is designed for the external LoRa antenna.
+
+Align the LoRa antenna connector (gold-colored threaded connector) with the UFL/SMA socket on the Vision Shield. Thread the connector clockwise by hand until snug. Hand-tighten only; do not use pliers or wrenches as this may damage the connector or circuit board.
+
+The white antenna cable should extend freely from the Vision Shield. This antenna will be routed through the top of the chassis in a later step.
+
+\textbf{Estimated time:} 30 seconds
+
+\textbf{Verification:} Antenna connector hand-tight and secure, antenna cable extends freely without kinks.
+
+\textbf{Warning:} Do not overtighten. Excessive torque may damage the UFL/SMA connector or circuit board traces.
+
+\subsection{Step 4: Install Board Stack in Chassis}
+
+\textbf{Components required:}
+\begin{itemize}
+\item Assembled board stack with antennas from Step 3
+\item Main Chassis (3DP-001)
+\item M2.5 × 6mm Phillips Screws (HW-001), quantity 4
+\item Phillips head screwdriver
+\end{itemize}
+
+\textbf{Procedure:}
+
+Place the main chassis on your work surface with the screw bosses facing upward. Carefully lower the assembled board stack into the chassis frame. The Vision Shield (top board) has four mounting holes that must align with the four screw bosses in the chassis.
+
+Before inserting screws, route the LoRa antenna cable through the top opening of the chassis. The white antenna should extend above the chassis frame.
+
+Once the board is properly positioned and the antenna is routed, insert one M2.5 × 6mm screw through each of the four mounting holes. Start all four screws by hand before tightening any of them.
+
+Tighten the screws in a cross pattern (opposite corners) to ensure even pressure distribution. Tighten by hand until the screw feels snug. Do not overtighten as this may crack the plastic screw bosses or strip the threads.
+
+The WiFi antenna remains internal within the chassis and requires no routing.
+
+\textbf{Estimated time:} 2 minutes
+
+\textbf{Verification:} All four screws snug but not overtightened, board sits flat in chassis with no rocking, LoRa antenna cable routed through top opening, no strain on antenna connections.
+
+\textbf{Warning:} Plastic screw bosses can crack if overtightened. Stop tightening when the screw feels snug.
+
+\subsection{Step 5: Attach Front Cover}
+
+\textbf{Components required:}
+\begin{itemize}
+\item Assembly from Step 4
+\item Front Cover with Camera Opening (3DP-002)
+\end{itemize}
+
+\textbf{Procedure:}
+
+Position the front cover over the chassis frame. The circular camera opening in the front cover must align with the camera lens on the Vision Shield.
+
+Hold the cover at a slight angle and align the bottom edge first, then rotate the cover into position. Once aligned, press or snap the cover firmly onto the chassis until you feel or hear it click into place.
+
+After attachment, visually verify that the camera lens is visible and centered within the circular opening. The lens should not be obscured by the cover edges.
+
+\textbf{Estimated time:} 30 seconds
+
+\textbf{Verification:} Cover fully seated with no gaps, camera lens visible and centered in opening, cover feels secure.
+
+\subsection{Step 6: Attach Back Cover}
+
+\textbf{Components required:}
+\begin{itemize}
+\item Assembly from Step 5
+\item Back Cover (3DP-003)
+\end{itemize}
+
+\textbf{Procedure:}
+
+Slide or press the back cover onto the chassis frame. Depending on the chassis design, the cover may slide into grooves or snap into place. Apply firm, even pressure until the cover is fully seated.
+
+
+\textbf{Estimated time:} 30 seconds
+
+\textbf{Verification:} Cover fully seated with no gaps, cover feels secure.
+
+\subsection{Step 7: Position LoRa Antenna}
+
+\textbf{Components required:}
+\begin{itemize}
+\item Assembly from Step 6
+\end{itemize}
+
+\textbf{Procedure:}
+
+Locate the white LoRa antenna extending through the top opening of the chassis. Gently extend the antenna to its full length if it is telescoping. If it is a fixed-length whip antenna, ensure it is straight and not bent.
+
+Position the antenna horizontally (horizontal to the chassis top surface). The antenna should move freely without binding or resistance. Do not force the antenna into position.
+
+The antenna should extend approximately 80-100mm above the chassis depending on the specific antenna model used.
+
+\textbf{Estimated time:} 15 seconds
+
+\textbf{Verification:} Antenna extends freely, positioned horizontally, no binding or kinks in cable.
+
+\section{Assembly Complete}
+
+The QR Code Scanner assembly is now complete. Total assembly time is approximately 5-6 minutes.
+
+\subsection{Final Visual Inspection}
+
+Perform a final inspection of the completed assembly:
+
+\begin{itemize}
+\item[$\square$] All covers properly attached with no gaps
+\item[$\square$] Camera lens visible and centered in front cover opening
+\item[$\square$] USB-C port accessible through back cover cutout
+\item[$\square$] LoRa antenna extends horizontally without binding
+\item[$\square$] All four mounting screws tight (but not overtightened)
+\item[$\square$] No loose components or cables
+\item[$\square$] Enclosure feels solid and secure
+\end{itemize}
+
+\subsection{Next Steps}
+
+After assembly is complete, the device is ready for:
+\begin{itemize}
+\item Software configuration (WiFi credentials, database settings)
+\item Firmware programming via USB-C port
+\item Functional testing and validation
+\end{itemize}
+
+Refer to the User Manual for instructions on device configuration, operation, and troubleshooting.
+
+\section{Common Assembly Issues}
+
+\subsection{Boards Not Fully Seated (Step 1)}
+
+\textbf{Symptom:} Visible gap between Portenta H7 and Vision Shield.
+
+\textbf{Solution:} Remove Vision Shield and check connector alignment. Ensure no debris or bent pins. Press firmly with even pressure until boards are flush.
+
+\subsection{UFL Connector Won't Seat (Step 2 or Step 3)}
+
+\textbf{Symptom:} UFL connector does not click into place or appears loose.
+
+\textbf{Solution:} Verify connector orientation and alignment. UFL connectors require straight-down pressure and should click when properly seated. Do not force or twist.
+
+\subsection{Screws Strip or Crack Bosses (Step 4)}
+
+\textbf{Symptom:} Screw boss cracks or screw spins without tightening.
+
+\textbf{Solution:} Stop tightening immediately. If screw boss is damaged, consider using slightly shorter screws or adding a small washer to distribute force. For cracked bosses, consider using adhesive to secure the board or reprinting the chassis.
+
+\subsection{Camera Misaligned (Step 5)}
+
+\textbf{Symptom:} Camera lens not visible or not centered in front cover opening.
+
+\textbf{Solution:} Remove front cover and verify board position in chassis. Adjust board position before reattaching front cover. If issue persists, check that camera opening is correctly sized and positioned on front cover.
+
+\subsection{Antenna Binding (Step 7)}
+
+\textbf{Symptom:} LoRa antenna does not move freely or cable is kinked.
+
+\textbf{Solution:} Remove covers and check antenna cable routing. Ensure cable is not pinched between covers and chassis. Re-route cable with more clearance and reassemble.

@@ -1,0 +1,659 @@
+\acswitchoff 
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Contents}{3}{chapter*.1}%
+\contentsline {chapter}{List of Figures}{15}{chapter*.2}%
+\contentsline {chapter}{ List of Listings}{19}{chapter*.3}%
+\contentsline {chapter}{\numberline {1}Introduction}{23}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduction to the Project}{23}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Challenges}{24}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Solution}{25}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Applications}{26}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Limitations}{26}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Key Findings Preview}{27}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Structure of the Report}{28}{section.1.7}%
+\contentsline {part}{\numberline {I}Domain Knowledge - Application}{31}{part.1}%
+\contentsline {chapter}{\numberline {2}QR Codes}{33}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Application}{33}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Common Applications}{33}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Application in This Project}{33}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Problem}{33}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Problems Solved by QR Codes}{33}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Problem Addressed in This Project}{34}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Data Acquisition}{34}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Acquisition Methods}{34}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Acquisition Pipeline}{35}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Acquisition in This Project}{35}{subsection.2.3.3}%
+\contentsline {section}{\numberline {2.4}Data Quantity}{35}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}QR Code Versions}{35}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Data Capacity by Version}{36}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Error Correction Levels}{36}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Data Quantity in This Project}{36}{subsection.2.4.4}%
+\contentsline {section}{\numberline {2.5}Data Quality}{36}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Quality Factors}{37}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Quality Assessment Metrics}{37}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Quality Considerations in This Project}{37}{subsection.2.5.3}%
+\contentsline {section}{\numberline {2.6}Data Relevance}{37}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Version Selection}{37}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Error Correction Selection}{38}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Encoding Mode Selection}{38}{subsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.6.4}Relevance in This Project}{38}{subsection.2.6.4}%
+\contentsline {section}{\numberline {2.7}Outliers}{38}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Types of Outliers}{38}{subsection.2.7.1}%
+\contentsline {subsection}{\numberline {2.7.2}Outlier Handling Strategies}{38}{subsection.2.7.2}%
+\contentsline {subsection}{\numberline {2.7.3}Outliers in This Project}{39}{subsection.2.7.3}%
+\contentsline {section}{\numberline {2.8}Anomalies}{39}{section.2.8}%
+\contentsline {subsection}{\numberline {2.8.1}Types of Anomalies}{39}{subsection.2.8.1}%
+\contentsline {subsection}{\numberline {2.8.2}Anomaly Detection}{40}{subsection.2.8.2}%
+\contentsline {subsection}{\numberline {2.8.3}Anomalies in This Project}{40}{subsection.2.8.3}%
+\contentsline {section}{\numberline {2.9}QR Code Types and Variations}{40}{section.2.9}%
+\contentsline {subsection}{\numberline {2.9.1}QR Code Model 1 vs Model 2}{40}{subsection.2.9.1}%
+\contentsline {subsection}{\numberline {2.9.2}Micro QR Codes}{40}{subsection.2.9.2}%
+\contentsline {subsection}{\numberline {2.9.3}Other QR Code Variants}{41}{subsection.2.9.3}%
+\contentsline {subsection}{\numberline {2.9.4}QR Code Types in This Project}{41}{subsection.2.9.4}%
+\contentsline {section}{\numberline {2.10}Further Reading}{41}{section.2.10}%
+\contentsline {section}{\numberline {2.11}Summary}{41}{section.2.11}%
+\contentsline {part}{\numberline {II}Domain Knowledge - Hardware}{43}{part.2}%
+\contentsline {section}{\numberline {2.12}Portenta H7 - Hardware}{45}{section.2.12}%
+\contentsline {section}{\numberline {2.13}Hardware Installation}{46}{section.2.13}%
+\contentsline {chapter}{\numberline {3}First Steps with the Portenta H7}{49}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{49}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Configuration}{49}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Example Blink Sketch}{50}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Serial Blink Example for Dual Core Processing}{51}{subsection.3.2.2}%
+\contentsline {chapter}{\numberline {4}First Steps with the Vision Shield}{53}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{53}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Update Bootloader version}{53}{section.4.2}%
+\contentsline {section}{\numberline {4.3}OpenMV Examples}{54}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Creating a basic face filter with OpenMV}{54}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Face tracking}{55}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Finding circles around the objects}{56}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}QR Code information extraction}{57}{subsection.4.3.4}%
+\contentsline {section}{\numberline {4.4}Arduino Portenta Vision Shield}{57}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Camera Module}{58}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Microphones}{58}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Micro SD card}{58}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Ethernet}{58}{subsection.4.4.4}%
+\contentsline {subsection}{\numberline {4.4.5}LoRa Module}{58}{subsection.4.4.5}%
+\contentsline {subsection}{\numberline {4.4.6}Power}{58}{subsection.4.4.6}%
+\contentsline {chapter}{\numberline {5}Portenta Vision Shield with LoRa}{61}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Key Features}{61}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Hardware Components}{62}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}LoRa Transceiver Module}{62}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Microcontroller Unit (MCU)}{63}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Antenna}{63}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Power Supply}{63}{subsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.2.5}Sensors and Peripherals}{64}{subsection.5.2.5}%
+\contentsline {subsection}{\numberline {5.2.6}Memory}{64}{subsection.5.2.6}%
+\contentsline {section}{\numberline {5.3}Application Examples}{64}{section.5.3}%
+\contentsline {chapter}{\numberline {6}First Step with Portenta Vision Shield}{67}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introduction}{67}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Getting Started With the Portenta Vision Shield Camera}{67}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Required Hardware and Software:}{67}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Instructions:}{68}{subsection.6.2.2}%
+\contentsline {subsubsection}{\nonumberline The Basic Setup:}{68}{subsubsection*.38}%
+\contentsline {subsubsection}{\nonumberline Capturing the Frames:}{69}{subsubsection*.42}%
+\contentsline {subsubsection}{\nonumberline Create the Processing Sketch:}{70}{subsubsection*.44}%
+\contentsline {subsubsection}{\nonumberline Visualizing the Frames:}{71}{subsubsection*.47}%
+\contentsline {subsubsection}{\nonumberline Upload the Sketch:}{73}{subsubsection*.49}%
+\contentsline {subsection}{\numberline {6.2.3}Conclusion:}{73}{subsection.6.2.3}%
+\contentsline {subsubsection}{\nonumberline Complete Sketch:}{73}{subsubsection*.52}%
+\contentsline {section}{\numberline {6.3}Saving Bitmap Camera Images to the SD Card and PC}{76}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Goals:}{76}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Required Hardware and Software:}{76}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Instructions:}{76}{subsection.6.3.3}%
+\contentsline {subsubsection}{\nonumberline The Setup:}{76}{subsubsection*.55}%
+\contentsline {subsubsection}{\nonumberline The Sketch:}{77}{subsubsection*.59}%
+\contentsline {subsubsection}{\nonumberline Upload the Sketch}{80}{subsubsection*.61}%
+\contentsline {subsubsection}{\nonumberline Try It Out}{80}{subsubsection*.63}%
+\contentsline {subsection}{\numberline {6.3.4}Conclusion}{83}{subsection.6.3.4}%
+\contentsline {section}{\numberline {6.4}Creating a Basic Face Filter With OpenMV}{83}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Goals:}{83}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Required Hardware and Software:}{84}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}The Haar Cascade Algorithm}{84}{subsection.6.4.3}%
+\contentsline {subsection}{\numberline {6.4.4}Instructions:}{84}{subsection.6.4.4}%
+\contentsline {subsubsection}{\nonumberline The Basic Setup}{85}{subsubsection*.67}%
+\contentsline {subsubsection}{\nonumberline Importing the Modules}{85}{subsubsection*.69}%
+\contentsline {subsubsection}{\nonumberline Preparing the Sensor}{85}{subsubsection*.71}%
+\contentsline {subsubsection}{\nonumberline Displaying a Bitmap Image}{85}{subsubsection*.73}%
+\contentsline {subsubsection}{\nonumberline Uploading the Script}{86}{subsubsection*.76}%
+\contentsline {section}{\numberline {6.5}Portenta H7 - Hardware}{87}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Hardware Installation}{90}{section.6.6}%
+\contentsline {chapter}{\numberline {7}First Steps with the Portenta H7}{91}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Introduction}{91}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Configuration}{91}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Example Blink Sketch}{92}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.2}Serial Blink Example for Dual Core Processing}{93}{subsection.7.2.2}%
+\contentsline {chapter}{\numberline {8}First Steps with the Vision Shield}{95}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Introduction}{95}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Update Bootloader version}{95}{section.8.2}%
+\contentsline {section}{\numberline {8.3}OpenMV Examples}{96}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}Creating a basic face filter with OpenMV}{96}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}Face tracking}{97}{subsection.8.3.2}%
+\contentsline {subsection}{\numberline {8.3.3}Finding circles around the objects}{98}{subsection.8.3.3}%
+\contentsline {subsection}{\numberline {8.3.4}QR Code information extraction}{99}{subsection.8.3.4}%
+\contentsline {chapter}{\numberline {9}Portenta H7 Power LED}{101}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Description}{101}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Specific Sensor}{101}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Specification}{102}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Simple Code}{102}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Test}{102}{section.9.5}%
+\contentsline {subsection}{\numberline {9.5.1}Simple Function Test}{102}{subsection.9.5.1}%
+\contentsline {subsection}{\numberline {9.5.2}Test all Functions}{103}{subsection.9.5.2}%
+\contentsline {section}{\numberline {9.6}Simple Application}{103}{section.9.6}%
+\contentsline {chapter}{\numberline {10}WIFI Module}{105}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Description}{105}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Specific Sensor}{105}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Specification}{105}{section.10.3}%
+\contentsline {section}{\numberline {10.4}TESTS}{106}{section.10.4}%
+\contentsline {subsection}{\numberline {10.4.1}WiFi Access Point}{106}{subsection.10.4.1}%
+\contentsline {subsubsection}{\nonumberline Overview}{106}{subsubsection*.98}%
+\contentsline {subsubsection}{\nonumberline Goals}{106}{subsubsection*.100}%
+\contentsline {subsubsection}{\nonumberline Required Hardware and Software}{106}{subsubsection*.102}%
+\contentsline {subsubsection}{\nonumberline Instructions}{107}{subsubsection*.105}%
+\contentsline {subsubsection}{\nonumberline Conclusion}{116}{subsubsection*.120}%
+\contentsline {chapter}{\numberline {11}LoRa}{117}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Description}{117}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Specific Module}{117}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Specification}{117}{section.11.3}%
+\contentsline {section}{\numberline {11.4}Simple Code}{118}{section.11.4}%
+\contentsline {section}{\numberline {11.5}EXAMPLES}{121}{section.11.5}%
+\contentsline {subsection}{\numberline {11.5.1}Connecting the Portenta Vision Shield to TTN Using LoRa}{121}{subsection.11.5.1}%
+\contentsline {subsubsection}{\nonumberline Overview}{121}{subsubsection*.122}%
+\contentsline {subsubsection}{\nonumberline Goals}{121}{subsubsection*.124}%
+\contentsline {subsubsection}{\nonumberline Required Hardware and Software}{121}{subsubsection*.126}%
+\contentsline {subsubsection}{\nonumberline Updating the LoRa Module Firmware}{121}{subsubsection*.128}%
+\contentsline {subsubsection}{\nonumberline Connecting to the TTN}{123}{subsubsection*.133}%
+\contentsline {chapter}{\numberline {12}LoRa}{129}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Description}{130}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Key Features of LoRa}{130}{section.12.2}%
+\contentsline {section}{\numberline {12.3}Hardware Components of the LoRa Implementation}{130}{section.12.3}%
+\contentsline {subsection}{\numberline {12.3.1}LoRa Transceiver Module}{130}{subsection.12.3.1}%
+\contentsline {subsection}{\numberline {12.3.2}Antenna}{131}{subsection.12.3.2}%
+\contentsline {subsection}{\numberline {12.3.3}Microcontroller Unit (MCU)}{131}{subsection.12.3.3}%
+\contentsline {subsection}{\numberline {12.3.4}Power Supply}{132}{subsection.12.3.4}%
+\contentsline {subsection}{\numberline {12.3.5}Interface}{132}{subsection.12.3.5}%
+\contentsline {subsection}{\numberline {12.3.6}Memory}{132}{subsection.12.3.6}%
+\contentsline {subsection}{\numberline {12.3.7}Peer-To-Peer (P2P) LoRa Communication}{133}{subsection.12.3.7}%
+\contentsline {subsubsection}{\nonumberline Benefits of P2P LoRa Communication}{134}{subsubsection*.152}%
+\contentsline {section}{\numberline {12.4}Low-Power Wide Area Networks(LPWAN)}{135}{section.12.4}%
+\contentsline {subsection}{\numberline {12.4.1}Difference between LoRa and LoRaWAN?}{135}{subsection.12.4.1}%
+\contentsline {subsection}{\numberline {12.4.2}LoRaWAN Network Architecture}{136}{subsection.12.4.2}%
+\contentsline {subsection}{\numberline {12.4.3}Data Rates}{137}{subsection.12.4.3}%
+\contentsline {subsection}{\numberline {12.4.4}Classes}{138}{subsection.12.4.4}%
+\contentsline {subsubsection}{\nonumberline Class A: "Aloha"}{138}{subsubsection*.157}%
+\contentsline {subsubsection}{\nonumberline Class B: The "Beaconing" Class}{138}{subsubsection*.160}%
+\contentsline {subsubsection}{\nonumberline Class C: Continuous Reception}{139}{subsubsection*.163}%
+\contentsline {subsection}{\numberline {12.4.5}Authentication and Security}{139}{subsection.12.4.5}%
+\contentsline {subsection}{\numberline {12.4.6}Connecting to the LoRaWAN-TTN}{140}{subsection.12.4.6}%
+\contentsline {section}{\numberline {12.5}Tests}{146}{section.12.5}%
+\contentsline {subsection}{\numberline {12.5.1}Connecting the Portenta Vision Shield to TTN Using LoRa}{146}{subsection.12.5.1}%
+\contentsline {subsubsection}{\nonumberline Overview}{147}{subsubsection*.178}%
+\contentsline {subsubsection}{\nonumberline Required Hardware and Software}{147}{subsubsection*.180}%
+\contentsline {subsubsection}{\nonumberline Installing the LoRa Module Firmware}{147}{subsubsection*.182}%
+\contentsline {subsubsection}{\nonumberline Connecting to TTN}{148}{subsubsection*.187}%
+\contentsline {subsection}{\numberline {12.5.2}Designing a Double LoRa Connectivity for the Arduino Portenta H7}{149}{subsection.12.5.2}%
+\contentsline {subsubsection}{\nonumberline DESIGN}{150}{subsubsection*.190}%
+\contentsline {subsection}{\numberline {12.5.3}LoRaWAN vision with Edge Impulse and Portenta H7}{153}{subsection.12.5.3}%
+\contentsline {subsubsection}{\nonumberline Required Hardware and Software}{153}{subsubsection*.194}%
+\contentsline {subsubsection}{\nonumberline Header Files and Dependencies}{153}{subsubsection*.196}%
+\contentsline {subsubsection}{\nonumberline LoRa Modem and LED Initialization}{153}{subsubsection*.198}%
+\contentsline {subsubsection}{\nonumberline AT Command Interpreter Setup}{154}{subsubsection*.200}%
+\contentsline {subsubsection}{\nonumberline LoRaWAN Credentials}{154}{subsubsection*.202}%
+\contentsline {subsubsection}{\nonumberline Memory Allocation Function}{154}{subsubsection*.204}%
+\contentsline {subsubsection}{\nonumberline LoRaWAN Connection and Data Transmission}{154}{subsubsection*.206}%
+\contentsline {subsubsection}{\nonumberline Sending AI Inference Results via LoRa}{155}{subsubsection*.208}%
+\contentsline {subsubsection}{\nonumberline Running Edge Impulse Model}{155}{subsubsection*.210}%
+\contentsline {subsubsection}{\nonumberline Main Execution Flow (ei\_main)}{155}{subsubsection*.212}%
+\contentsline {subsubsection}{\nonumberline Conclusion}{156}{subsubsection*.215}%
+\contentsline {part}{\numberline {III}Domain Knowledge - Machine Learning/Algorithms}{157}{part.3}%
+\contentsline {chapter}{\numberline {13}pyzbar Package}{159}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Introduction}{159}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Description}{159}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Installation}{159}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Example - Description}{159}{section.13.4}%
+\contentsline {section}{\numberline {13.5}Example - Manual}{159}{section.13.5}%
+\contentsline {section}{\numberline {13.6}Example - Version}{160}{section.13.6}%
+\contentsline {section}{\numberline {13.7}Example - Files}{160}{section.13.7}%
+\contentsline {section}{\numberline {13.8}Further Reading}{160}{section.13.8}%
+\contentsline {chapter}{\numberline {14}qreader Package}{161}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Introduction}{161}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Description}{161}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Installation}{161}{section.14.3}%
+\contentsline {section}{\numberline {14.4}Example - Description}{161}{section.14.4}%
+\contentsline {section}{\numberline {14.5}Example - Manual}{161}{section.14.5}%
+\contentsline {section}{\numberline {14.6}Example - Version}{162}{section.14.6}%
+\contentsline {section}{\numberline {14.7}Example - Files}{162}{section.14.7}%
+\contentsline {section}{\numberline {14.8}Further Reading}{162}{section.14.8}%
+\contentsline {chapter}{\numberline {15}OpenCV Package}{163}{chapter.15}%
+\contentsline {section}{\numberline {15.1}Introduction}{163}{section.15.1}%
+\contentsline {section}{\numberline {15.2}Description}{163}{section.15.2}%
+\contentsline {section}{\numberline {15.3}Installation}{163}{section.15.3}%
+\contentsline {section}{\numberline {15.4}Example - Description}{163}{section.15.4}%
+\contentsline {section}{\numberline {15.5}Example - Manual}{163}{section.15.5}%
+\contentsline {section}{\numberline {15.6}Example - Version}{164}{section.15.6}%
+\contentsline {section}{\numberline {15.7}Example - Files}{164}{section.15.7}%
+\contentsline {section}{\numberline {15.8}Further Reading}{164}{section.15.8}%
+\contentsline {chapter}{\numberline {16}Domain Knowledge - CNN Algorithm}{165}{chapter.16}%
+\contentsline {section}{\numberline {16.1}Description}{165}{section.16.1}%
+\contentsline {section}{\numberline {16.2}Applications}{165}{section.16.2}%
+\contentsline {section}{\numberline {16.3}Relevance}{165}{section.16.3}%
+\contentsline {section}{\numberline {16.4}Hyperparameters}{166}{section.16.4}%
+\contentsline {section}{\numberline {16.5}Requirements}{166}{section.16.5}%
+\contentsline {subsection}{\numberline {16.5.1}Software Requirements}{166}{subsection.16.5.1}%
+\contentsline {subsection}{\numberline {16.5.2}Hardware Requirements}{166}{subsection.16.5.2}%
+\contentsline {section}{\numberline {16.6}Input}{167}{section.16.6}%
+\contentsline {section}{\numberline {16.7}Output}{167}{section.16.7}%
+\contentsline {section}{\numberline {16.8}Example with Program}{168}{section.16.8}%
+\contentsline {section}{\numberline {16.9}Further Reading}{169}{section.16.9}%
+\contentsline {section}{\numberline {16.10}Summary}{169}{section.16.10}%
+\contentsline {part}{\numberline {IV}Domain Knowledge - Tools}{171}{part.4}%
+\contentsline {chapter}{\numberline {17}Domain Knowledge - Supabase}{173}{chapter.17}%
+\contentsline {section}{\numberline {17.1}Introduction}{173}{section.17.1}%
+\contentsline {section}{\numberline {17.2}Description}{173}{section.17.2}%
+\contentsline {subsection}{\numberline {17.2.1}Key Features for This Project}{173}{subsection.17.2.1}%
+\contentsline {section}{\numberline {17.3}Installation}{173}{section.17.3}%
+\contentsline {subsection}{\numberline {17.3.1}Desktop Installation}{173}{subsection.17.3.1}%
+\contentsline {subsection}{\numberline {17.3.2}OpenMV (Embedded) Usage}{174}{subsection.17.3.2}%
+\contentsline {section}{\numberline {17.4}Setup and Configuration}{174}{section.17.4}%
+\contentsline {subsection}{\numberline {17.4.1}Account Access}{174}{subsection.17.4.1}%
+\contentsline {subsection}{\numberline {17.4.2}Obtaining API Credentials}{174}{subsection.17.4.2}%
+\contentsline {section}{\numberline {17.5}Database Schema}{175}{section.17.5}%
+\contentsline {subsection}{\numberline {17.5.1}Table Structure}{175}{subsection.17.5.1}%
+\contentsline {subsection}{\numberline {17.5.2}Table Creation SQL}{175}{subsection.17.5.2}%
+\contentsline {section}{\numberline {17.6}Desktop Usage}{176}{section.17.6}%
+\contentsline {subsection}{\numberline {17.6.1}Querying Data}{176}{subsection.17.6.1}%
+\contentsline {subsection}{\numberline {17.6.2}Filtered Queries}{176}{subsection.17.6.2}%
+\contentsline {subsection}{\numberline {17.6.3}Uploading from Desktop}{177}{subsection.17.6.3}%
+\contentsline {section}{\numberline {17.7}OpenMV (Embedded) Usage}{177}{section.17.7}%
+\contentsline {subsection}{\numberline {17.7.1}Upload Implementation}{177}{subsection.17.7.1}%
+\contentsline {subsection}{\numberline {17.7.2}Data Preparation}{178}{subsection.17.7.2}%
+\contentsline {subsection}{\numberline {17.7.3}Main Loop Integration}{179}{subsection.17.7.3}%
+\contentsline {section}{\numberline {17.8}Navigation Guide}{179}{section.17.8}%
+\contentsline {subsection}{\numberline {17.8.1}Accessing the Dashboard}{179}{subsection.17.8.1}%
+\contentsline {subsection}{\numberline {17.8.2}Viewing Data in Table Editor}{179}{subsection.17.8.2}%
+\contentsline {subsection}{\numberline {17.8.3}Using SQL Editor}{179}{subsection.17.8.3}%
+\contentsline {subsection}{\numberline {17.8.4}Accessing API Documentation}{180}{subsection.17.8.4}%
+\contentsline {section}{\numberline {17.9}Security and Keys}{180}{section.17.9}%
+\contentsline {subsection}{\numberline {17.9.1}Key Types}{180}{subsection.17.9.1}%
+\contentsline {subsection}{\numberline {17.9.2}Best Practices}{181}{subsection.17.9.2}%
+\contentsline {subsection}{\numberline {17.9.3}Project Security Configuration}{181}{subsection.17.9.3}%
+\contentsline {section}{\numberline {17.10}Further Reading}{181}{section.17.10}%
+\contentsline {section}{\numberline {17.11}Summary}{182}{section.17.11}%
+\contentsline {chapter}{\numberline {18}OpenMV IDE}{183}{chapter.18}%
+\contentsline {subsection}{\numberline {18.0.1}OpenMV IDE Installation}{184}{subsection.18.0.1}%
+\contentsline {subsection}{\numberline {18.0.2}OpenMV IDE Overview}{187}{subsection.18.0.2}%
+\contentsline {section}{\numberline {18.1}Implementing MicroPython on Portenta H7 with OpenMV IDE}{188}{section.18.1}%
+\contentsline {subsection}{\numberline {18.1.1}Example script for blinking builtin LED on the Arduino Portenta H7 with OpenMV}{188}{subsection.18.1.1}%
+\contentsline {chapter}{\numberline {19}First Steps with the Vision Shield}{191}{chapter.19}%
+\contentsline {section}{\numberline {19.1}Introduction}{191}{section.19.1}%
+\contentsline {section}{\numberline {19.2}OpenMV Examples}{191}{section.19.2}%
+\contentsline {subsection}{\numberline {19.2.1}Creating a basic face filter with OpenMV}{191}{subsection.19.2.1}%
+\contentsline {subsection}{\numberline {19.2.2}Face tracking}{192}{subsection.19.2.2}%
+\contentsline {subsection}{\numberline {19.2.3}Finding circles around the objects}{192}{subsection.19.2.3}%
+\contentsline {subsection}{\numberline {19.2.4}QR Code information extraction}{193}{subsection.19.2.4}%
+\contentsline {chapter}{\numberline {20}MicroPython \& OpenMV}{195}{chapter.20}%
+\contentsline {section}{\numberline {20.1}Introduction}{195}{section.20.1}%
+\contentsline {section}{\numberline {20.2}MicroPython}{195}{section.20.2}%
+\contentsline {section}{\numberline {20.3}Implementing MicroPython on Portenta H7 with OpenMV IDE}{195}{section.20.3}%
+\contentsline {subsection}{\numberline {20.3.1}Example script for blinking builtin LED on the Arduino Portenta H7 with OpenMV}{196}{subsection.20.3.1}%
+\contentsline {part}{\numberline {V}Methodology}{199}{part.5}%
+\contentsline {chapter}{\numberline {21}Methodology}{201}{chapter.21}%
+\contentsline {section}{\numberline {21.1}Methodology Selection}{201}{section.21.1}%
+\contentsline {subsection}{\numberline {21.1.1}Methodology Options}{201}{subsection.21.1.1}%
+\contentsline {subsection}{\numberline {21.1.2}Methodology Choice: KDD Process}{201}{subsection.21.1.2}%
+\contentsline {section}{\numberline {21.2}KDD Process Overview}{202}{section.21.2}%
+\contentsline {section}{\numberline {21.3}KDD Process Applied to This Project}{202}{section.21.3}%
+\contentsline {subsection}{\numberline {21.3.1}Phase 1: Selection - Data Collection}{203}{subsection.21.3.1}%
+\contentsline {subsection}{\numberline {21.3.2}Phase 2: Preprocessing - Image Processing}{203}{subsection.21.3.2}%
+\contentsline {subsection}{\numberline {21.3.3}Phase 3: Transformation - Dataset Organization and Splitting}{203}{subsection.21.3.3}%
+\contentsline {subsection}{\numberline {21.3.4}Phase 4: Data Mining - Model Training and Quantization}{204}{subsection.21.3.4}%
+\contentsline {subsubsection}{\nonumberline Model Training}{204}{subsubsection*.233}%
+\contentsline {subsubsection}{\nonumberline Model Validation}{205}{subsubsection*.235}%
+\contentsline {subsubsection}{\nonumberline Model Quantization}{205}{subsubsection*.237}%
+\contentsline {subsection}{\numberline {21.3.5}Phase 5: Interpretation/Evaluation - Deployment and Performance Assessment}{205}{subsection.21.3.5}%
+\contentsline {subsubsection}{\nonumberline Model Integration}{205}{subsubsection*.239}%
+\contentsline {subsubsection}{\nonumberline Performance Evaluation}{206}{subsubsection*.241}%
+\contentsline {section}{\numberline {21.4}Summary}{206}{section.21.4}%
+\contentsline {part}{\numberline {VI}Application Developmenmt}{207}{part.6}%
+\contentsline {chapter}{\numberline {22}Database and Data Selection}{209}{chapter.22}%
+\contentsline {section}{\numberline {22.1}Data Origin}{209}{section.22.1}%
+\contentsline {subsection}{\numberline {22.1.1}Hardware Platform}{209}{subsection.22.1.1}%
+\contentsline {subsection}{\numberline {22.1.2}Data Collection Process}{209}{subsection.22.1.2}%
+\contentsline {section}{\numberline {22.2}Dataset Features}{209}{section.22.2}%
+\contentsline {subsection}{\numberline {22.2.1}Visual Features}{210}{subsection.22.2.1}%
+\contentsline {subsection}{\numberline {22.2.2}Label Features}{210}{subsection.22.2.2}%
+\contentsline {section}{\numberline {22.3}Data Types}{210}{section.22.3}%
+\contentsline {subsection}{\numberline {22.3.1}Raw Data Format}{210}{subsection.22.3.1}%
+\contentsline {subsection}{\numberline {22.3.2}Processed Data Format}{210}{subsection.22.3.2}%
+\contentsline {subsection}{\numberline {22.3.3}Training Data Format}{211}{subsection.22.3.3}%
+\contentsline {section}{\numberline {22.4}Data Quality}{211}{section.22.4}%
+\contentsline {subsection}{\numberline {22.4.1}Image Quality Assessment}{211}{subsection.22.4.1}%
+\contentsline {subsection}{\numberline {22.4.2}Label Quality Verification}{211}{subsection.22.4.2}%
+\contentsline {section}{\numberline {22.5}Data Quantity}{211}{section.22.5}%
+\contentsline {subsection}{\numberline {22.5.1}Total Dataset Size}{212}{subsection.22.5.1}%
+\contentsline {subsection}{\numberline {22.5.2}Sample Size Justification}{212}{subsection.22.5.2}%
+\contentsline {section}{\numberline {22.6}Fairness and Bias Considerations}{212}{section.22.6}%
+\contentsline {subsection}{\numberline {22.6.1}Class Balance Analysis}{212}{subsection.22.6.1}%
+\contentsline {subsection}{\numberline {22.6.2}Diversity Considerations}{212}{subsection.22.6.2}%
+\contentsline {subsection}{\numberline {22.6.3}Bias Mitigation Strategies}{213}{subsection.22.6.3}%
+\contentsline {section}{\numberline {22.7}Summary}{213}{section.22.7}%
+\contentsline {chapter}{\numberline {23}Data Processing}{215}{chapter.23}%
+\contentsline {section}{\numberline {23.1}Single Unified Database}{215}{section.23.1}%
+\contentsline {subsection}{\numberline {23.1.1}Database Consolidation Strategy}{215}{subsection.23.1.1}%
+\contentsline {subsection}{\numberline {23.1.2}Database Properties}{216}{subsection.23.1.2}%
+\contentsline {section}{\numberline {23.2}Outlier Detection and Handling}{216}{section.23.2}%
+\contentsline {subsection}{\numberline {23.2.1}Outlier Definition}{216}{subsection.23.2.1}%
+\contentsline {subsection}{\numberline {23.2.2}Outlier Detection Methods}{216}{subsection.23.2.2}%
+\contentsline {subsection}{\numberline {23.2.3}Outlier Results}{216}{subsection.23.2.3}%
+\contentsline {section}{\numberline {23.3}Anomaly Detection}{217}{section.23.3}%
+\contentsline {subsection}{\numberline {23.3.1}Anomaly Types Assessed}{217}{subsection.23.3.1}%
+\contentsline {subsection}{\numberline {23.3.2}Anomaly Detection Process}{217}{subsection.23.3.2}%
+\contentsline {subsection}{\numberline {23.3.3}Anomaly Resolution}{218}{subsection.23.3.3}%
+\contentsline {section}{\numberline {23.4}Data Augmentation}{218}{section.23.4}%
+\contentsline {subsection}{\numberline {23.4.1}Augmentation Decision}{218}{subsection.23.4.1}%
+\contentsline {subsection}{\numberline {23.4.2}Potential Future Augmentation}{218}{subsection.23.4.2}%
+\contentsline {section}{\numberline {23.5}Summary}{219}{section.23.5}%
+\contentsline {chapter}{\numberline {24}Data Transformation}{221}{chapter.24}%
+\contentsline {section}{\numberline {24.1}Dataset Splitting Strategy}{221}{section.24.1}%
+\contentsline {subsection}{\numberline {24.1.1}Split Rationale}{221}{subsection.24.1.1}%
+\contentsline {subsection}{\numberline {24.1.2}Split Proportions}{221}{subsection.24.1.2}%
+\contentsline {subsection}{\numberline {24.1.3}Split Quality Verification}{222}{subsection.24.1.3}%
+\contentsline {section}{\numberline {24.2}Data Normalization}{222}{section.24.2}%
+\contentsline {subsection}{\numberline {24.2.1}Normalization Method}{222}{subsection.24.2.1}%
+\contentsline {subsection}{\numberline {24.2.2}Normalization Rationale}{222}{subsection.24.2.2}%
+\contentsline {subsection}{\numberline {24.2.3}Alternative Normalization Approaches}{223}{subsection.24.2.3}%
+\contentsline {section}{\numberline {24.3}Feature Engineering}{223}{section.24.3}%
+\contentsline {subsection}{\numberline {24.3.1}Feature Engineering Decision}{223}{subsection.24.3.1}%
+\contentsline {subsection}{\numberline {24.3.2}Implicit Features Learned by CNN}{223}{subsection.24.3.2}%
+\contentsline {subsection}{\numberline {24.3.3}Comparison to Traditional Computer Vision}{224}{subsection.24.3.3}%
+\contentsline {section}{\numberline {24.4}Data Format Transformation}{224}{section.24.4}%
+\contentsline {subsection}{\numberline {24.4.1}Directory Structure Organization}{224}{subsection.24.4.1}%
+\contentsline {subsection}{\numberline {24.4.2}Batch Preparation}{225}{subsection.24.4.2}%
+\contentsline {subsection}{\numberline {24.4.3}Label Encoding}{225}{subsection.24.4.3}%
+\contentsline {section}{\numberline {24.5}Summary}{225}{section.24.5}%
+\contentsline {chapter}{\numberline {25}Data Mining}{227}{chapter.25}%
+\contentsline {section}{\numberline {25.1}Model Architecture and Hyperparameters}{227}{section.25.1}%
+\contentsline {subsection}{\numberline {25.1.1}Hyperparameter Selection}{227}{subsection.25.1.1}%
+\contentsline {subsection}{\numberline {25.1.2}Optimizer Configuration}{228}{subsection.25.1.2}%
+\contentsline {subsection}{\numberline {25.1.3}Regularization Parameters}{228}{subsection.25.1.3}%
+\contentsline {section}{\numberline {25.2}Input Specifications}{229}{section.25.2}%
+\contentsline {subsection}{\numberline {25.2.1}Input Layer Configuration}{229}{subsection.25.2.1}%
+\contentsline {subsection}{\numberline {25.2.2}Input Preprocessing Pipeline}{229}{subsection.25.2.2}%
+\contentsline {section}{\numberline {25.3}Training Execution}{229}{section.25.3}%
+\contentsline {subsection}{\numberline {25.3.1}Training Loop}{230}{subsection.25.3.1}%
+\contentsline {subsection}{\numberline {25.3.2}Training Dynamics}{230}{subsection.25.3.2}%
+\contentsline {subsection}{\numberline {25.3.3}Training Time and Resources}{230}{subsection.25.3.3}%
+\contentsline {section}{\numberline {25.4}Model Interpretation and Validation}{231}{section.25.4}%
+\contentsline {subsection}{\numberline {25.4.1}Performance Metrics}{231}{subsection.25.4.1}%
+\contentsline {subsection}{\numberline {25.4.2}Confusion Matrix Analysis}{231}{subsection.25.4.2}%
+\contentsline {subsection}{\numberline {25.4.3}Feature Visualization}{232}{subsection.25.4.3}%
+\contentsline {section}{\numberline {25.5}Output Format and Quantization}{232}{section.25.5}%
+\contentsline {subsection}{\numberline {25.5.1}Output Layer Specification}{232}{subsection.25.5.1}%
+\contentsline {subsection}{\numberline {25.5.2}INT8 Quantization Process}{232}{subsection.25.5.2}%
+\contentsline {subsection}{\numberline {25.5.3}TFLite Model Properties}{233}{subsection.25.5.3}%
+\contentsline {subsection}{\numberline {25.5.4}Quantization Accuracy Impact}{233}{subsection.25.5.4}%
+\contentsline {section}{\numberline {25.6}Deployment to OpenMV}{234}{section.25.6}%
+\contentsline {subsection}{\numberline {25.6.1}Model Integration}{234}{subsection.25.6.1}%
+\contentsline {subsection}{\numberline {25.6.2}Inference Execution}{234}{subsection.25.6.2}%
+\contentsline {subsection}{\numberline {25.6.3}Inference Performance}{234}{subsection.25.6.3}%
+\contentsline {section}{\numberline {25.7}Summary}{234}{section.25.7}%
+\contentsline {part}{\numberline {VII}Development to Deployment}{237}{part.7}%
+\contentsline {chapter}{\numberline {26}Development to Deployment}{239}{chapter.26}%
+\contentsline {section}{\numberline {26.1}Data Structure}{239}{section.26.1}%
+\contentsline {subsection}{\numberline {26.1.1}Training Environment Data Structure}{239}{subsection.26.1.1}%
+\contentsline {subsection}{\numberline {26.1.2}Deployment Environment Data Structure}{239}{subsection.26.1.2}%
+\contentsline {subsection}{\numberline {26.1.3}Data Structure Transformation}{240}{subsection.26.1.3}%
+\contentsline {section}{\numberline {26.2}Tools}{240}{section.26.2}%
+\contentsline {subsection}{\numberline {26.2.1}Development Tools}{240}{subsection.26.2.1}%
+\contentsline {subsection}{\numberline {26.2.2}Deployment Tools}{240}{subsection.26.2.2}%
+\contentsline {subsection}{\numberline {26.2.3}Tool Workflow}{241}{subsection.26.2.3}%
+\contentsline {section}{\numberline {26.3}Saving}{241}{section.26.3}%
+\contentsline {subsection}{\numberline {26.3.1}Keras Model Saving}{241}{subsection.26.3.1}%
+\contentsline {subsection}{\numberline {26.3.2}TensorFlow Lite Saving}{241}{subsection.26.3.2}%
+\contentsline {subsection}{\numberline {26.3.3}File Transfer to OpenMV}{242}{subsection.26.3.3}%
+\contentsline {section}{\numberline {26.4}Loading}{242}{section.26.4}%
+\contentsline {subsection}{\numberline {26.4.1}Model Loading Process}{243}{subsection.26.4.1}%
+\contentsline {subsection}{\numberline {26.4.2}Inference Execution}{243}{subsection.26.4.2}%
+\contentsline {subsection}{\numberline {26.4.3}Error Handling}{244}{subsection.26.4.3}%
+\contentsline {subsection}{\numberline {26.4.4}Memory Management}{244}{subsection.26.4.4}%
+\contentsline {section}{\numberline {26.5}Summary}{244}{section.26.5}%
+\contentsline {part}{\numberline {VIII}Deployment}{245}{part.8}%
+\contentsline {chapter}{\numberline {27}Deployment}{247}{chapter.27}%
+\contentsline {section}{\numberline {27.1}Deployment Pipeline}{247}{section.27.1}%
+\contentsline {subsection}{\numberline {27.1.1}Pipeline Stages}{247}{subsection.27.1.1}%
+\contentsline {subsection}{\numberline {27.1.2}Pipeline Architecture}{247}{subsection.27.1.2}%
+\contentsline {subsection}{\numberline {27.1.3}Deployment Requirements}{247}{subsection.27.1.3}%
+\contentsline {section}{\numberline {27.2}LiteRT (TensorFlow Lite Converter)}{248}{section.27.2}%
+\contentsline {subsection}{\numberline {27.2.1}Description}{248}{subsection.27.2.1}%
+\contentsline {subsection}{\numberline {27.2.2}Code Example}{248}{subsection.27.2.2}%
+\contentsline {subsection}{\numberline {27.2.3}Use in the Project}{249}{subsection.27.2.3}%
+\contentsline {section}{\numberline {27.3}LiteRT Micro (OpenMV ML Module)}{249}{section.27.3}%
+\contentsline {subsection}{\numberline {27.3.1}Description}{250}{subsection.27.3.1}%
+\contentsline {subsection}{\numberline {27.3.2}Code Example}{250}{subsection.27.3.2}%
+\contentsline {subsection}{\numberline {27.3.3}Use in the Project}{251}{subsection.27.3.3}%
+\contentsline {subsubsection}{\nonumberline main.py - System Orchestration}{251}{subsubsection*.251}%
+\contentsline {subsubsection}{\nonumberline binaryCnnScanner.py - CNN Inference and QR Detection}{252}{subsubsection*.253}%
+\contentsline {subsubsection}{\nonumberline config.py - System Configuration}{253}{subsubsection*.255}%
+\contentsline {subsubsection}{\nonumberline networkManager.py - WiFi and Cloud Communication}{253}{subsubsection*.257}%
+\contentsline {subsubsection}{\nonumberline ledController.py - Visual Feedback System}{254}{subsubsection*.259}%
+\contentsline {subsection}{\numberline {27.3.4}Deployment Performance}{255}{subsection.27.3.4}%
+\contentsline {section}{\numberline {27.4}Summary}{255}{section.27.4}%
+\contentsline {part}{\numberline {IX}Monitoring}{257}{part.9}%
+\contentsline {chapter}{\numberline {28}Monitoring}{259}{chapter.28}%
+\contentsline {section}{\numberline {28.1}Idea}{259}{section.28.1}%
+\contentsline {section}{\numberline {28.2}Plan and Description}{259}{section.28.2}%
+\contentsline {subsection}{\numberline {28.2.1}Cloud-Based Performance Monitoring}{259}{subsection.28.2.1}%
+\contentsline {subsection}{\numberline {28.2.2}Automated Code Testing}{260}{subsection.28.2.2}%
+\contentsline {section}{\numberline {28.3}Getting New Data}{260}{section.28.3}%
+\contentsline {subsection}{\numberline {28.3.1}Data Collection Workflow}{260}{subsection.28.3.1}%
+\contentsline {subsection}{\numberline {28.3.2}Data Capture Code}{260}{subsection.28.3.2}%
+\contentsline {subsection}{\numberline {28.3.3}Upload Implementation}{261}{subsection.28.3.3}%
+\contentsline {section}{\numberline {28.4}Data Updating in the ML Pipeline}{262}{section.28.4}%
+\contentsline {subsection}{\numberline {28.4.1}Performance Analysis Loop}{262}{subsection.28.4.1}%
+\contentsline {subsection}{\numberline {28.4.2}Data-Driven Findings}{262}{subsection.28.4.2}%
+\contentsline {subsection}{\numberline {28.4.3}Pipeline Update Workflow}{262}{subsection.28.4.3}%
+\contentsline {section}{\numberline {28.5}Checks}{263}{section.28.5}%
+\contentsline {subsection}{\numberline {28.5.1}Production Runtime Checks}{263}{subsection.28.5.1}%
+\contentsline {subsection}{\numberline {28.5.2}Automated Test Checks}{263}{subsection.28.5.2}%
+\contentsline {section}{\numberline {28.6}Code: Functions}{264}{section.28.6}%
+\contentsline {subsection}{\numberline {28.6.1}Data Logging Functions}{264}{subsection.28.6.1}%
+\contentsline {subsection}{\numberline {28.6.2}Performance Tracking Functions}{264}{subsection.28.6.2}%
+\contentsline {subsection}{\numberline {28.6.3}Analysis Functions}{264}{subsection.28.6.3}%
+\contentsline {section}{\numberline {28.7}Code: Test}{265}{section.28.7}%
+\contentsline {subsection}{\numberline {28.7.1}Local Test Execution}{265}{subsection.28.7.1}%
+\contentsline {subsection}{\numberline {28.7.2}Automated CI/CD Testing with GitHub Actions}{265}{subsection.28.7.2}%
+\contentsline {subsection}{\numberline {28.7.3}Test Coverage}{266}{subsection.28.7.3}%
+\contentsline {subsection}{\numberline {28.7.4}Example Test Cases}{267}{subsection.28.7.4}%
+\contentsline {section}{\numberline {28.8}Privacy}{267}{section.28.8}%
+\contentsline {subsection}{\numberline {28.8.1}Data Anonymization}{267}{subsection.28.8.1}%
+\contentsline {subsection}{\numberline {28.8.2}Access Control}{267}{subsection.28.8.2}%
+\contentsline {subsection}{\numberline {28.8.3}Privacy Best Practices}{267}{subsection.28.8.3}%
+\contentsline {section}{\numberline {28.9}Robustness}{268}{section.28.9}%
+\contentsline {subsection}{\numberline {28.9.1}Network Failure Handling}{268}{subsection.28.9.1}%
+\contentsline {subsection}{\numberline {28.9.2}Memory Management}{268}{subsection.28.9.2}%
+\contentsline {subsection}{\numberline {28.9.3}Error Recovery}{268}{subsection.28.9.3}%
+\contentsline {subsection}{\numberline {28.9.4}Data Integrity}{268}{subsection.28.9.4}%
+\contentsline {section}{\numberline {28.10}Process}{269}{section.28.10}%
+\contentsline {subsection}{\numberline {28.10.1}Monitoring Workflow}{269}{subsection.28.10.1}%
+\contentsline {subsection}{\numberline {28.10.2}Testing Workflow}{269}{subsection.28.10.2}%
+\contentsline {subsection}{\numberline {28.10.3}Integration of Monitoring and Testing}{270}{subsection.28.10.3}%
+\contentsline {section}{\numberline {28.11}Summary}{270}{section.28.11}%
+\contentsline {chapter}{\numberline {29}Hardware Testing}{273}{chapter.29}%
+\contentsline {section}{\numberline {29.1}Hardware Functions}{273}{section.29.1}%
+\contentsline {subsection}{\numberline {29.1.1}LED Indicators}{273}{subsection.29.1.1}%
+\contentsline {subsection}{\numberline {29.1.2}Camera Sensor}{274}{subsection.29.1.2}%
+\contentsline {subsection}{\numberline {29.1.3}WiFi Connectivity}{275}{subsection.29.1.3}%
+\contentsline {section}{\numberline {29.2}Hardware Parts}{275}{section.29.2}%
+\contentsline {subsection}{\numberline {29.2.1}Microcontroller Unit}{276}{subsection.29.2.1}%
+\contentsline {subsection}{\numberline {29.2.2}Camera Sensor}{276}{subsection.29.2.2}%
+\contentsline {subsection}{\numberline {29.2.3}LED Indicators}{276}{subsection.29.2.3}%
+\contentsline {subsection}{\numberline {29.2.4}WiFi Module}{277}{subsection.29.2.4}%
+\contentsline {subsection}{\numberline {29.2.5}Physical Specifications}{277}{subsection.29.2.5}%
+\contentsline {section}{\numberline {29.3}Documentation}{277}{section.29.3}%
+\contentsline {subsection}{\numberline {29.3.1}Complete Test Script}{277}{subsection.29.3.1}%
+\contentsline {subsection}{\numberline {29.3.2}Usage Instructions}{278}{subsection.29.3.2}%
+\contentsline {subsection}{\numberline {29.3.3}Troubleshooting}{280}{subsection.29.3.3}%
+\contentsline {subsection}{\numberline {29.3.4}Test Output Interpretation}{280}{subsection.29.3.4}%
+\contentsline {subsection}{\numberline {29.3.5}Hardware Validation Checklist}{280}{subsection.29.3.5}%
+\contentsline {subsection}{\numberline {29.3.6}Reference Documentation}{281}{subsection.29.3.6}%
+\contentsline {section}{\numberline {29.4}Summary}{281}{section.29.4}%
+\contentsline {part}{\numberline {X}Verification - Evaluation - Conclusion}{283}{part.10}%
+\contentsline {chapter}{\numberline {30}Evaluation}{285}{chapter.30}%
+\contentsline {section}{\numberline {30.1}Evaluation Methodology}{285}{section.30.1}%
+\contentsline {subsection}{\numberline {30.1.1}Performance Metrics}{285}{subsection.30.1.1}%
+\contentsline {subsection}{\numberline {30.1.2}Testing Framework}{285}{subsection.30.1.2}%
+\contentsline {subsection}{\numberline {30.1.3}Statistical Analysis Methods}{285}{subsection.30.1.3}%
+\contentsline {subsection}{\numberline {30.1.4}Test Dataset Design}{286}{subsection.30.1.4}%
+\contentsline {section}{\numberline {30.2}Evaluation Application}{286}{section.30.2}%
+\contentsline {subsection}{\numberline {30.2.1}Embedded Platform Testing Procedure}{286}{subsection.30.2.1}%
+\contentsline {subsection}{\numberline {30.2.2}Desktop Library Benchmarking Procedure}{286}{subsection.30.2.2}%
+\contentsline {subsection}{\numberline {30.2.3}Sample Sizes and Test Conditions}{287}{subsection.30.2.3}%
+\contentsline {section}{\numberline {30.3}Evaluation Results}{288}{section.30.3}%
+\contentsline {subsection}{\numberline {30.3.1}CNN Impact on OpenMV Performance}{288}{subsection.30.3.1}%
+\contentsline {subsection}{\numberline {30.3.2}Framerate Impact}{289}{subsection.30.3.2}%
+\contentsline {subsection}{\numberline {30.3.3}Cross-Platform Performance Comparison}{289}{subsection.30.3.3}%
+\contentsline {subsection}{\numberline {30.3.4}Detection Success Rates by QR Version}{290}{subsection.30.3.4}%
+\contentsline {subsection}{\numberline {30.3.5}Decode Time Analysis by QR Version}{291}{subsection.30.3.5}%
+\contentsline {subsection}{\numberline {30.3.6}Decode Time Analysis by Error Correction Level}{292}{subsection.30.3.6}%
+\contentsline {subsection}{\numberline {30.3.7}Detailed Performance Heatmaps}{292}{subsection.30.3.7}%
+\contentsline {subsection}{\numberline {30.3.8}Statistical Overview}{297}{subsection.30.3.8}%
+\contentsline {subsection}{\numberline {30.3.9}Summary of Evaluation Results}{298}{subsection.30.3.9}%
+\contentsline {chapter}{\numberline {31}Validation}{299}{chapter.31}%
+\contentsline {section}{\numberline {31.1}Result Validation}{299}{section.31.1}%
+\contentsline {subsection}{\numberline {31.1.1}Data Quality and Measurement Consistency}{299}{subsection.31.1.1}%
+\contentsline {subsection}{\numberline {31.1.2}Sample Size Adequacy}{299}{subsection.31.1.2}%
+\contentsline {subsection}{\numberline {31.1.3}Testing Methodology Soundness}{300}{subsection.31.1.3}%
+\contentsline {subsection}{\numberline {31.1.4}Limitations Affecting Validity}{300}{subsection.31.1.4}%
+\contentsline {subsection}{\numberline {31.1.5}Validation Confidence Assessment}{300}{subsection.31.1.5}%
+\contentsline {section}{\numberline {31.2}Validation Strategies}{301}{section.31.2}%
+\contentsline {subsection}{\numberline {31.2.1}Extended Real-World Testing Scenarios}{301}{subsection.31.2.1}%
+\contentsline {subsubsection}{\nonumberline Motivation}{301}{subsubsection*.279}%
+\contentsline {subsubsection}{\nonumberline Proposed Testing Extensions}{301}{subsubsection*.281}%
+\contentsline {subsubsection}{\nonumberline Expected Insights}{301}{subsubsection*.283}%
+\contentsline {subsubsection}{\nonumberline Implementation Approach}{302}{subsubsection*.285}%
+\contentsline {subsection}{\numberline {31.2.2}CNN Architecture Optimization}{302}{subsection.31.2.2}%
+\contentsline {subsubsection}{\nonumberline Motivation}{302}{subsubsection*.287}%
+\contentsline {subsubsection}{\nonumberline Proposed Architecture Alternatives}{302}{subsubsection*.289}%
+\contentsline {subsubsection}{\nonumberline Target Performance Goal}{303}{subsubsection*.291}%
+\contentsline {subsubsection}{\nonumberline Implementation Workflow}{303}{subsubsection*.293}%
+\contentsline {subsubsection}{\nonumberline Expected Insights}{303}{subsubsection*.295}%
+\contentsline {subsection}{\numberline {31.2.3}Alternative Hardware Platform Evaluation}{303}{subsection.31.2.3}%
+\contentsline {subsubsection}{\nonumberline Motivation}{303}{subsubsection*.297}%
+\contentsline {subsubsection}{\nonumberline Proposed Hardware Platforms}{304}{subsubsection*.299}%
+\contentsline {subsubsection}{\nonumberline Comparative Metrics}{304}{subsubsection*.301}%
+\contentsline {subsubsection}{\nonumberline Expected Performance Scaling}{304}{subsubsection*.304}%
+\contentsline {subsubsection}{\nonumberline Implementation Approach}{304}{subsubsection*.306}%
+\contentsline {subsubsection}{\nonumberline Expected Insights}{305}{subsubsection*.308}%
+\contentsline {subsection}{\numberline {31.2.4}Summary of Validation Strategies}{305}{subsection.31.2.4}%
+\contentsline {chapter}{\numberline {32}Conclusion}{307}{chapter.32}%
+\contentsline {section}{\numberline {32.1}Critical Reflection}{307}{section.32.1}%
+\contentsline {subsection}{\numberline {32.1.1}Project Assessment}{307}{subsection.32.1.1}%
+\contentsline {subsection}{\numberline {32.1.2}What Went Wrong and Why}{307}{subsection.32.1.2}%
+\contentsline {subsubsection}{\nonumberline Over-Optimistic Assumptions About Inference Speed}{307}{subsubsection*.310}%
+\contentsline {subsubsection}{\nonumberline Underestimating the Efficiency of quirc Library}{307}{subsubsection*.312}%
+\contentsline {subsubsection}{\nonumberline Inadequate Early-Stage Performance Profiling}{308}{subsubsection*.314}%
+\contentsline {subsubsection}{\nonumberline Focusing on Accuracy Rather Than Speed}{308}{subsubsection*.316}%
+\contentsline {subsection}{\numberline {32.1.3}Methodological Limitations}{308}{subsection.32.1.3}%
+\contentsline {subsubsection}{\nonumberline Cross-Platform Comparison Challenges}{308}{subsubsection*.318}%
+\contentsline {subsubsection}{\nonumberline Sample Size Disparity}{309}{subsubsection*.320}%
+\contentsline {subsubsection}{\nonumberline Limited QR Version Range on Embedded Platform}{309}{subsubsection*.322}%
+\contentsline {subsection}{\numberline {32.1.4}What Could Have Been Done Differently}{309}{subsection.32.1.4}%
+\contentsline {subsubsection}{\nonumberline Early Feasibility Assessment}{309}{subsubsection*.324}%
+\contentsline {subsubsection}{\nonumberline Speed-First Architecture Design}{309}{subsubsection*.326}%
+\contentsline {subsubsection}{\nonumberline Hybrid Optimization Strategies}{310}{subsubsection*.328}%
+\contentsline {subsubsection}{\nonumberline Platform Selection Reconsideration}{310}{subsubsection*.330}%
+\contentsline {subsection}{\numberline {32.1.5}Value of Negative Results}{310}{subsection.32.1.5}%
+\contentsline {section}{\numberline {32.2}Open Questions and Future Research}{311}{section.32.2}%
+\contentsline {subsection}{\numberline {32.2.1}Platform Scalability Questions}{311}{subsection.32.2.1}%
+\contentsline {subsection}{\numberline {32.2.2}Alternative Optimization Approaches}{311}{subsection.32.2.2}%
+\contentsline {subsection}{\numberline {32.2.3}Model Architecture and Optimization Questions}{312}{subsection.32.2.3}%
+\contentsline {subsection}{\numberline {32.2.4}Application Domain Questions}{312}{subsection.32.2.4}%
+\contentsline {subsection}{\numberline {32.2.5}Methodological and Measurement Questions}{312}{subsection.32.2.5}%
+\contentsline {section}{\numberline {32.3}Future Work and Recommendations}{313}{section.32.3}%
+\contentsline {subsection}{\numberline {32.3.1}Immediate Next Steps}{313}{subsection.32.3.1}%
+\contentsline {subsubsection}{\nonumberline Architecture Optimization Investigation}{313}{subsubsection*.332}%
+\contentsline {subsubsection}{\nonumberline Traditional Computer Vision Baseline}{313}{subsubsection*.334}%
+\contentsline {subsubsection}{\nonumberline Extended Sample Size Collection}{313}{subsubsection*.336}%
+\contentsline {subsection}{\numberline {32.3.2}Long-Term Research Directions}{314}{subsection.32.3.2}%
+\contentsline {subsubsection}{\nonumberline Multi-Platform Comparative Study}{314}{subsubsection*.338}%
+\contentsline {subsubsection}{\nonumberline Real-World Deployment Study}{314}{subsubsection*.340}%
+\contentsline {subsubsection}{\nonumberline Alternative Barcode Type Investigation}{314}{subsubsection*.342}%
+\contentsline {subsection}{\numberline {32.3.3}Practical Applications of Findings}{315}{subsection.32.3.3}%
+\contentsline {subsubsection}{\nonumberline Embedded ML Feasibility Framework}{315}{subsubsection*.344}%
+\contentsline {subsubsection}{\nonumberline Guidelines for Embedded ML Optimization}{315}{subsubsection*.346}%
+\contentsline {subsubsection}{\nonumberline Educational Value}{316}{subsubsection*.348}%
+\contentsline {subsection}{\numberline {32.3.4}Research Contribution Summary}{316}{subsection.32.3.4}%
+\contentsline {section}{\numberline {32.4}Final Remarks}{316}{section.32.4}%
+\contentsline {part}{\numberline {XI} Appendix}{317}{part.11}%
+\contentsline {chapter}{\numberline {33}BOM}{319}{chapter.33}%
+\contentsline {chapter}{\numberline {34}SBOM List for QR-Recognition-System}{321}{chapter.34}%
+\contentsline {chapter}{\numberline {35}GitHub Badges}{325}{chapter.35}%
+\contentsline {section}{\numberline {35.1}Introduction}{325}{section.35.1}%
+\contentsline {section}{\numberline {35.2}Badge Types}{325}{section.35.2}%
+\contentsline {subsection}{\numberline {35.2.1}Status Badges}{325}{subsection.35.2.1}%
+\contentsline {subsection}{\numberline {35.2.2}Technology Stack Badges}{325}{subsection.35.2.2}%
+\contentsline {subsection}{\numberline {35.2.3}Custom Badges}{325}{subsection.35.2.3}%
+\contentsline {section}{\numberline {35.3}Badge Services}{326}{section.35.3}%
+\contentsline {subsection}{\numberline {35.3.1}Shields.io}{326}{subsection.35.3.1}%
+\contentsline {subsection}{\numberline {35.3.2}GitHub Actions Badges}{326}{subsection.35.3.2}%
+\contentsline {section}{\numberline {35.4}Badge Implementation}{326}{section.35.4}%
+\contentsline {subsection}{\numberline {35.4.1}Markdown Syntax}{326}{subsection.35.4.1}%
+\contentsline {subsection}{\numberline {35.4.2}Badge Styling}{326}{subsection.35.4.2}%
+\contentsline {subsection}{\numberline {35.4.3}Logo Integration}{327}{subsection.35.4.3}%
+\contentsline {section}{\numberline {35.5}Project Badge Implementation}{327}{section.35.5}%
+\contentsline {subsection}{\numberline {35.5.1}GitHub Actions Status Badge}{327}{subsection.35.5.1}%
+\contentsline {subsection}{\numberline {35.5.2}Supabase Badge}{327}{subsection.35.5.2}%
+\contentsline {subsection}{\numberline {35.5.3}Arduino Badge}{328}{subsection.35.5.3}%
+\contentsline {subsection}{\numberline {35.5.4}Supabase DB Badge}{328}{subsection.35.5.4}%
+\contentsline {subsection}{\numberline {35.5.5}TinyML Badge}{328}{subsection.35.5.5}%
+\contentsline {subsection}{\numberline {35.5.6}Python Badge}{328}{subsection.35.5.6}%
+\contentsline {subsection}{\numberline {35.5.7}MicroPython Badge}{329}{subsection.35.5.7}%
+\contentsline {section}{\numberline {35.6}Badge Layout}{329}{section.35.6}%
+\contentsline {subsection}{\numberline {35.6.1}Visual Organization}{329}{subsection.35.6.1}%
+\contentsline {subsection}{\numberline {35.6.2}README Placement}{329}{subsection.35.6.2}%
+\contentsline {section}{\numberline {35.7}Badge Benefits}{330}{section.35.7}%
+\contentsline {subsection}{\numberline {35.7.1}Documentation Enhancement}{330}{subsection.35.7.1}%
+\contentsline {subsection}{\numberline {35.7.2}Professional Presentation}{330}{subsection.35.7.2}%
+\contentsline {subsection}{\numberline {35.7.3}Navigation Shortcuts}{330}{subsection.35.7.3}%
+\contentsline {section}{\numberline {35.8}Best Practices}{330}{section.35.8}%
+\contentsline {subsection}{\numberline {35.8.1}Badge Selection}{330}{subsection.35.8.1}%
+\contentsline {subsection}{\numberline {35.8.2}Badge Maintenance}{330}{subsection.35.8.2}%
+\contentsline {subsection}{\numberline {35.8.3}Accessibility}{331}{subsection.35.8.3}%
+\contentsline {section}{\numberline {35.9}Advanced Badge Techniques}{331}{section.35.9}%
+\contentsline {subsection}{\numberline {35.9.1}Custom Badge Colors}{331}{subsection.35.9.1}%
+\contentsline {subsection}{\numberline {35.9.2}Dynamic Data Badges}{331}{subsection.35.9.2}%
+\contentsline {subsection}{\numberline {35.9.3}Badge Grouping}{331}{subsection.35.9.3}%
+\contentsline {section}{\numberline {35.10}Further Reading}{332}{section.35.10}%
+\contentsline {section}{\numberline {35.11}Summary}{332}{section.35.11}%
+\contentsline {chapter}{\numberline {36}Comments with doxygen}{333}{chapter.36}%
+\contentsline {section}{\numberline {36.1}Installation}{333}{section.36.1}%
+\contentsline {subsection}{\numberline {36.1.1}doxygen}{333}{subsection.36.1.1}%
+\contentsline {subsection}{\numberline {36.1.2}Graphviz}{335}{subsection.36.1.2}%
+\contentsline {section}{\numberline {36.2}Configuration of Graphviz and doxygen with doxywizard}{338}{section.36.2}%
+\contentsline {subsection}{\numberline {36.2.1}Graphviz}{338}{subsection.36.2.1}%
+\contentsline {subsection}{\numberline {36.2.2}DoxyWizard}{338}{subsection.36.2.2}%
+\contentsline {subsubsection}{\nonumberline DoxyWizard tab ``Wizard'' - Project}{338}{subsubsection*.351}%
+\contentsline {subsubsection}{\nonumberline DoxyWizard tab ``Wizard'' - Mode}{339}{subsubsection*.353}%
+\contentsline {subsubsection}{\nonumberline DoxyWizard tab ``Wizard'' - Output}{340}{subsubsection*.355}%
+\contentsline {subsubsection}{\nonumberline DoxyWizard tab ``Wizard'' - Diagrams}{341}{subsubsection*.357}%
+\contentsline {subsubsection}{\nonumberline DoxyWizard tab ``Wizard'' - Expert - Build}{341}{subsubsection*.359}%
+\contentsline {subsubsection}{\nonumberline DoxyWizard tab ``Wizard'' - Expert - Dot}{342}{subsubsection*.361}%
+\contentsline {subsubsection}{\nonumberline DoxyWizard tab ``Wizard'' - Run}{343}{subsubsection*.363}%
+\contentsline {subsection}{\numberline {36.2.3}Saving the Configuration}{344}{subsection.36.2.3}%
+\contentsline {section}{\numberline {36.3}Run of doxygen}{344}{section.36.3}%
+\contentsline {subsection}{\numberline {36.3.1}Run of doxygen using DoxyWizard}{344}{subsection.36.3.1}%
+\contentsline {subsection}{\numberline {36.3.2}Run of doxygen using a Command Shell}{344}{subsection.36.3.2}%
+\contentsline {subsubsection}{\nonumberline Filetype \textcolor {FileColor}{\texttt {\fontdimen 2\font =0.4em\fontdimen 3\font =0.2em\fontdimen 4\font =0.1em\fontdimen 7\font =0.1em\hyphenchar \font =`\-.ino}}}{345}{subsubsection*.365}%
+\contentsline {section}{\numberline {36.4}Syntax and Keywords}{345}{section.36.4}%
+\contentsline {subsection}{\numberline {36.4.1}Keywords for Files}{346}{subsection.36.4.1}%
+\contentsline {subsection}{\numberline {36.4.2}Keywords for Functions}{347}{subsection.36.4.2}%
+\contentsline {subsection}{\numberline {36.4.3}Keywords for Definitions}{347}{subsection.36.4.3}%
+\contentsline {section}{\numberline {36.5}Use of Documentation}{347}{section.36.5}%
+\contentsline {section}{\numberline {36.6}Add Ons}{347}{section.36.6}%
+\contentsline {subsection}{\numberline {36.6.1}Mainpage}{347}{subsection.36.6.1}%
+\contentsline {subsection}{\numberline {36.6.2}Use of simple HTML Commands}{348}{subsection.36.6.2}%
+\contentsline {subsection}{\numberline {36.6.3}Inserting Enumerations}{348}{subsection.36.6.3}%
+\contentsline {subsection}{\numberline {36.6.4}Inserting Images}{349}{subsection.36.6.4}%
+\contentsline {subsection}{\numberline {36.6.5}Inserting HTML pages}{349}{subsection.36.6.5}%
+\contentsline {chapter}{\nonumberline Literature}{351}{chapter*.366}%
+\contentsline {chapter}{Index}{355}{chapter*.366}%

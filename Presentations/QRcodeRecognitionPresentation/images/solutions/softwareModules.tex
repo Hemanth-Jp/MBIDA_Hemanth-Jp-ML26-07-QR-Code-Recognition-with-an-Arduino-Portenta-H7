@@ -1,0 +1,47 @@
+\begin{tikzpicture}[
+	node distance=0.6cm,
+	scale=0.9,
+	transform shape,
+	module/.style={
+		rectangle,
+		rounded corners,
+		fill=HSELhellblau!30,
+		draw=HSELblau,
+		thick,
+		minimum width=3.2cm,
+		minimum height=0.7cm,
+		align=center,
+		font=\footnotesize
+	},
+	center/.style={
+		rectangle,
+		rounded corners,
+		fill=HSELblau!20,
+		draw=HSELblau,
+		very thick,
+		minimum width=2.6cm,
+		minimum height=0.7cm,
+		align=center,
+		font=\footnotesize\bfseries
+	}
+	]
+	
+	% Central module
+	\node[center] (main) {main.py\\Orchestrator};
+	
+	% Surrounding modules (closer + symmetric)
+	\node[module, above=1.1cm of main] (scanner) {binaryCnnScanner.py\\CNN \& QR Detection};
+	\node[module, above right=0.8cm and 1.4cm of main] (network) {networkManager.py\\WiFi \& Supabase};
+	\node[module, below right=0.8cm and 1.4cm of main] (led) {ledController.py\\LED Feedback};
+	\node[module, below=1.1cm of main] (config) {config.py\\Configuration};
+\node[module, above=0.6cm of network] (urequests)
+{urequests.py\\HTTP Client};
+	
+	% Arrows
+	\draw[->, thick, HSELblau] (scanner) -- (main);
+	\draw[->, thick, HSELblau] (network) -- (main);
+	\draw[->, thick, HSELblau] (led) -- (main);
+	\draw[->, thick, HSELblau] (config) -- (main);
+	\draw[->, thick, HSELblau] (urequests) -- (network);
+	
+\end{tikzpicture}
