@@ -1,6 +1,6 @@
 # ML26-07 QR Code Recognition with Arduino Portenta H7
 
-[![GitHub Actions Test Cases](https://github.com/Hemanth-Jp/MBIDA_Hemanth-Jp-ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/actions/workflows/GitHubActionsTestsCases.yml/badge.svg)](https://github.com/Hemanth-Jp/MBIDA_Hemanth-Jp-ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/actions/workflows/GitHubActionsTestsCases.yml)
+[![GitHub Actions Test Cases](https://github.com/Hemanth-Jp/MBIDA_Hemanth-Jp-ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/actions/workflows/GitHubActionsTestsCases.yml/badge.svg?branch=main)](https://github.com/Hemanth-Jp/MBIDA_Hemanth-Jp-ML26-07-QR-Code-Recognition-with-an-Arduino-Portenta-H7/actions/workflows/GitHubActionsTestsCases.yml)
 
 [![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 [![Arduino](https://img.shields.io/badge/Arduino-009486?style=for-the-badge&logo=arduino&logoColor=white)](https://arduino.cc)
