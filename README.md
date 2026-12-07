@@ -14,7 +14,7 @@
 <td width="60%">
 
 **Authors:** 
-- Hemanth Jadiswami Prabhakaran (7026000)
+- Hemanth Jadiswami Prabhakaran **[Lead]** (7026000)
 - Nanda Srikanth Saroj Kumar Nanda (7026002)
 - Subash Karapparambu Suresh Kumar (7026794)
 
